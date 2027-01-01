@@ -525,6 +525,121 @@
     header.hero{box-shadow:none}
     .history,.about{box-shadow:none}
   }
+
+  /* ===== in-app update notice ===== */
+  .update-banner{
+    position:relative;margin-top:16px;border-radius:20px;overflow:hidden;
+    background:linear-gradient(130deg,#8a3c05,#e85d04 55%,#f48c06);
+    box-shadow:0 16px 36px rgba(232,93,4,.35),inset 0 1px 0 rgba(255,255,255,.3);
+    border:1.5px solid rgba(255,255,255,.35);
+  }
+  .update-banner[hidden]{display:none}
+  .update-banner a{
+    display:flex;flex-direction:column;gap:5px;padding:18px 58px 18px 20px;
+    color:#fff;text-decoration:none;min-height:48px;
+  }
+  .update-banner a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+  .ub-title{font-size:19px;font-weight:800;line-height:1.45}
+  .ub-sub{font-size:14.5px;line-height:1.65;color:#ffe9d6}
+  .ub-cta{
+    align-self:flex-start;margin-top:9px;background:#fff;color:#a63e00;font-weight:800;font-size:15.5px;
+    border-radius:999px;padding:10px 20px;box-shadow:0 6px 16px rgba(0,0,0,.2);
+  }
+  .update-dismiss{
+    position:absolute;top:8px;right:8px;width:44px;height:44px;border:none;border-radius:50%;
+    background:rgba(255,255,255,.18);color:#fff;font-size:17px;font-weight:800;cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+  }
+  .update-dismiss:hover{background:rgba(255,255,255,.32)}
+  .update-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px}
+  .update-status{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65;flex:1 1 220px}
+  .update-status.ok{color:var(--good);font-weight:700}
+  .update-status.warn{color:var(--danger);font-weight:700}
+  #update-check[disabled]{opacity:.65;cursor:wait}
+  @media print{.update-banner,.update-row{display:none!important}}
+
+  /* ===== গুরুত্বপূর্ণ রুলস + সাইট ইঞ্জিনিয়ার বিস্তারিত ===== */
+  .rules-banner{
+    display:flex;align-items:center;gap:14px;width:100%;text-align:left;cursor:pointer;font:inherit;
+    margin-top:12px;border:1.5px solid var(--gold);border-radius:18px;padding:15px 18px;color:var(--ink);
+    background:linear-gradient(135deg,var(--gold-soft),var(--surface) 75%);box-shadow:var(--shadow-sm);
+    transition:border-color .15s ease,transform .15s ease;
+  }
+  .rules-banner:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .rules-banner:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .rules-banner .rb-ic{font-size:30px;line-height:1;flex:0 0 auto}
+  .rules-banner .rb-t{display:block;font-weight:800;font-size:17.5px;line-height:1.45}
+  .rules-banner .rb-d{display:block;color:var(--muted);font-size:14px;line-height:1.6;margin-top:2px}
+  .rules-banner .rb-go{margin-left:auto;flex:0 0 auto;font-weight:800;color:var(--accent-text);font-size:15px;white-space:nowrap}
+  .top-imp{
+    border:2px solid var(--gold);background:linear-gradient(160deg,var(--gold-soft),var(--surface) 130%);
+    border-radius:18px;padding:16px 18px;margin:0 0 16px;box-shadow:var(--shadow-sm);
+  }
+  .top-imp h3{margin:0 0 10px;font-size:17.5px}
+  .top-imp ol{margin:0;padding-left:22px}
+  .top-imp li{margin-bottom:7px;font-size:15.5px;line-height:1.7;font-weight:600}
+  .top-imp li:last-child{margin-bottom:0}
+  .top-imp .ti-note{margin:10px 0 0;color:var(--muted);font-size:14px;line-height:1.7;font-weight:600}
+  .setback-fig{
+    border:1.5px solid var(--line);background:var(--surface);border-radius:16px;
+    padding:14px;margin:0 0 16px;box-shadow:var(--shadow-sm);
+  }
+  .setback-fig svg{display:block;width:100%;max-width:460px;height:auto;margin:0 auto}
+  .setback-fig figcaption{margin-top:10px;color:var(--muted);font-size:14px;line-height:1.7;text-align:center}
+  .se-toc{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+  .se-sec>h3 .imp-badge{margin-left:8px}
+  @media (prefers-reduced-motion:reduce){.rules-banner{transition:none}.rules-banner:hover{transform:none}}
+
+  /* ===== PREMIUM v7: final polish (typography, spacing, cards, hero, nav) ===== */
+  :root{--radius:20px;--ease:cubic-bezier(.22,.8,.32,1)}
+  body{line-height:1.65;text-rendering:optimizeLegibility}
+  .wrap{padding-top:26px}
+  header.hero{padding:34px 28px 28px}
+  header.hero p{font-size:15.5px;line-height:1.75}
+  .hero-credit{margin-top:16px;padding:7px 16px;letter-spacing:.01em}
+  .chips{margin-top:16px}
+  .chip{padding:7px 14px;font-size:13.5px}
+  .searchbar{margin-top:20px}
+  .quick{margin-top:22px}
+  .quick h3,.site-quick h3{letter-spacing:-.01em}
+  .panel h2{letter-spacing:-.015em}
+  .panel .sub{font-size:14.5px;line-height:1.75;margin-bottom:18px}
+  .tool-btn{padding:16px 6px 13px;font-size:14.5px}
+  .tool-btn svg{stroke-width:1.7}
+  .must-card,.qa-item,.ref-card{border-radius:var(--radius);margin-bottom:12px}
+  .must-head,.qa-q,.ref-head{padding:17px 18px}
+  .must-body,.qa-a,.ref-body{padding:0 18px 18px;line-height:1.85}
+  .must-card.open,.qa-item.open,.ref-card.open{border-color:var(--accent);box-shadow:0 12px 28px rgba(232,93,4,.14)}
+  .must-card.imp.open{border-color:var(--gold);box-shadow:0 12px 28px rgba(185,126,10,.18)}
+  .se-sec{margin-bottom:20px}
+  .se-sec>h3{font-size:18px;margin:22px 0 10px;letter-spacing:-.01em}
+  .se-list li{border-radius:14px;padding:12px 15px}
+  .top-imp{border-radius:var(--radius);padding:19px 20px}
+  .top-imp h3{font-size:18.5px}
+  .disclaimer{border-radius:16px;padding:14px 16px}
+  .btn{min-height:50px;padding:0 22px;letter-spacing:.01em}
+  .mini-btn,.cat-chip{padding:0 17px}
+  .bnav{padding-top:2px}
+  .bnav-btn{font-size:13.5px;min-height:58px}
+  .bnav-btn.active{box-shadow:inset 0 0 0 1.5px var(--accent)}
+  .sq-card{border-radius:var(--radius);padding:16px}
+  .home-card{border-radius:var(--radius);padding:17px 18px}
+  .result{padding:18px}
+  .row{padding:13px 15px;border-radius:14px}
+  footer{margin-top:26px;line-height:1.85}
+  @media (max-width:560px){
+    .wrap{padding:16px 13px 44px}
+    header.hero{padding:24px 19px 21px;border-radius:22px}
+    .panel,.history,.share-bar,.about{border-radius:20px}
+    .must-head,.qa-q,.ref-head{padding:15px 15px;font-size:16px}
+    .must-body,.qa-a,.ref-body{padding:0 15px 16px}
+    .top-imp{padding:16px 16px}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .panel.active{animation:panelIn .28s var(--ease)}
+    .must-body,.qa-a,.ref-body{animation:panelIn .22s var(--ease)}
+    .tool-btn,.quick-btn,.sq-card,.rules-banner,.btn,.mini-btn,.cat-chip{transition:transform .18s var(--ease),border-color .18s ease,box-shadow .18s ease,background .18s ease,filter .18s ease}
+  }
 </style>
 </head>
 <body>
@@ -535,9 +650,18 @@
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">ডার্ক মোড</button>
     </div>
     <p>হিসাব, ভাইভা প্রস্তুতি আর সূত্র-নোট — সিভিলের সব দরকারি জিনিস এক জায়গায়, হাতের নাগালে। উপরে খুঁজলেই প্রশ্ন, নোট, হিসাব সব পাওয়া যাবে; নিচের বার থেকেও এক চাপেই যেকোনো জায়গায় যাওয়া যাবে।</p>
-    <div class="hero-credit">⭐ Premium Civil App &nbsp;·&nbsp; Developed by Ahasan Ullah</div>
-    <div class="chips"><span class="chip">১৭টি হিসাবের টুল</span><span class="chip">১০০টি ভাইভা প্রশ্ন</span><span class="chip">অবশ্যই জানতে হবে</span><span class="chip">সাইট চেকলিস্ট</span><span class="chip">BNBC 2020</span><span class="chip">৫০টি নোট কার্ড</span><span class="chip">সাইট ইঞ্জিনিয়ার গাইড</span><span class="chip">PDF / Excel ডাউনলোড</span></div>
+    <div class="hero-credit">⭐ Premium Civil App &nbsp;·&nbsp; <span id="hero-version">v6.0</span> &nbsp;·&nbsp; Developed by Ahasan Ullah</div>
+    <div class="chips"><span class="chip">১৭টি হিসাবের টুল</span><span class="chip">১০০টি ভাইভা প্রশ্ন</span><span class="chip">অবশ্যই জানতে হবে</span><span class="chip">📏 গুরুত্বপূর্ণ রুলস</span><span class="chip">সাইট চেকলিস্ট</span><span class="chip">BNBC 2020</span><span class="chip">৫০টি নোট কার্ড</span><span class="chip">সাইট ইঞ্জিনিয়ার গাইড</span><span class="chip">PDF / Excel ডাউনলোড</span></div>
   </header>
+
+  <div class="update-banner" id="update-banner" role="alert" hidden>
+    <a id="update-banner-link" href="https://ahasan-civilhub.github.io/civil-calculator.apk">
+      <span class="ub-title" id="update-banner-title">🔔 নতুন আপডেট এসেছে — আপডেট করুন</span>
+      <span class="ub-sub" id="update-banner-sub">চাপ দিলেই নতুন APK ডাউনলোড হবে। ডাউনলোড শেষে ফাইলটি খুলে install করলেই অ্যাপ আপডেট হয়ে যাবে।</span>
+      <span class="ub-cta">⬇ এখনই আপডেট করুন</span>
+    </a>
+    <button class="update-dismiss" id="update-dismiss" type="button" aria-label="আপডেটের বার্তা বন্ধ করুন">✕</button>
+  </div>
 
   <div class="searchbar">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -558,6 +682,12 @@
       <button class="quick-btn" type="button" data-quick="checklist"><span class="qi">✅</span>চেকলিস্ট</button>
       <button class="quick-btn" type="button" data-quick="convert"><span class="qi">⇅</span>একক বদল</button>
     </div>
+    <button class="rules-banner" type="button" data-quick="rules">
+      <span class="rb-ic" aria-hidden="true">📏</span>
+      <span><span class="rb-t">গুরুত্বপূর্ণ রুলস — সহজ ভাষায়</span>
+      <span class="rb-d">সেটব্যাক, FAR, গ্রাউন্ড কভারেজ, রাস্তা ও ভবনের উচ্চতা, পার্কিং, প্ল্যান অনুমোদন — বাড়ি বানানোর আগে যা জানতেই হবে</span></span>
+      <span class="rb-go">পড়ুন →</span>
+    </button>
   </div>
 
 
@@ -995,6 +1125,47 @@
     <p class="empty" id="must-empty" style="display:none">কিছু পাওয়া যায়নি। অন্য শব্দে খুঁজে দেখুন।</p>
   </section>
 
+  <!-- Important rules -->
+  <section class="panel" id="panel-rules">
+    <h2>গুরুত্বপূর্ণ রুলস 📏</h2>
+    <p class="sub">বাড়ি বা ভবন বানানোর আগে যে নিয়মগুলো জানতেই হবে — সেটব্যাক, FAR, গ্রাউন্ড কভারেজ, রাস্তা ও উচ্চতা, পার্কিং, অগ্নি নিরাপত্তা, ভূমিকম্প, প্ল্যান অনুমোদন — সব সহজ ভাষায়, উদাহরণসহ। কার্ডে চাপ দিলে বিস্তারিত খুলবে।</p>
+
+    <div class="top-imp">
+      <h3>⭐ সবচেয়ে গুরুত্বপূর্ণ — আগে এই ৬টি মনে রাখুন</h3>
+      <ol>
+        <li><strong>সেটব্যাক:</strong> জমির সীমানা থেকে ছাড় দিয়ে ভবন বসাতে হয় — পুরো জমি জুড়ে বাড়ি তোলা যায় না।</li>
+        <li><strong>FAR ও গ্রাউন্ড কভারেজ:</strong> এই দুটোই ঠিক করে দেয় মোট কত বর্গফুট আর কয় তলা বানানো যাবে।</li>
+        <li><strong>রাস্তা যত চওড়া, ভবন তত উঁচু:</strong> সরু রাস্তায় উঁচু ভবনের অনুমোদন মেলে না।</li>
+        <li><strong>অনুমোদন ছাড়া কাজ নয়:</strong> প্ল্যান পাস না করে নির্মাণ শুরু করলে ভাঙা/জরিমানার ঝুঁকি থাকে।</li>
+        <li><strong>আগুন ও ভূমিকম্প:</strong> বের হওয়ার সিঁড়ি আর BNBC মেনে কাঠামো — জীবনের নিরাপত্তা সবার আগে।</li>
+        <li><strong>কাজ শেষে অকুপ্যান্সি সার্টিফিকেট:</strong> অনুমোদিত প্ল্যান অনুযায়ী কাজ শেষের প্রমাণ এটাই।</li>
+      </ol>
+      <p class="ti-note">মনে রাখুন: নিয়ম এলাকা, রাস্তার প্রস্থ ও জমির আকার অনুযায়ী বদলায়। চূড়ান্ত অনুমোদন দেবে RAJUK / স্থানীয় কর্তৃপক্ষ, আর ডিজাইন মানতে হবে BNBC।</p>
+    </div>
+
+    <figure class="setback-fig">
+      <svg viewBox="0 0 460 300" role="img" aria-label="সেটব্যাকের ছবি: জমির মাঝখানে ভবন, চারপাশে সামনে পেছনে ও দুই পাশে ছাড়া জায়গা, সামনে রাস্তা">
+        <rect x="70" y="30" width="320" height="200" fill="none" stroke="var(--gold)" stroke-width="2.5" stroke-dasharray="8 5" rx="4"/>
+        <rect x="130" y="75" width="200" height="115" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.5" rx="4"/>
+        <text x="230" y="128" text-anchor="middle" font-size="19" font-weight="800" fill="var(--ink)">ভবন</text>
+        <text x="230" y="152" text-anchor="middle" font-size="13" fill="var(--muted)">(বিল্ডিং এরিয়া)</text>
+        <text x="230" y="55" text-anchor="middle" font-size="14" font-weight="700" fill="var(--gold-text)">পেছনে ছাড় (সেটব্যাক)</text>
+        <text x="230" y="216" text-anchor="middle" font-size="14" font-weight="700" fill="var(--gold-text)">সামনে ছাড় (সেটব্যাক)</text>
+        <text x="100" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="var(--gold-text)" transform="rotate(-90 100 135)">পাশে ছাড়</text>
+        <text x="362" y="135" text-anchor="middle" font-size="13" font-weight="700" fill="var(--gold-text)" transform="rotate(90 362 135)">পাশে ছাড়</text>
+        <rect x="40" y="248" width="380" height="34" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5" rx="4"/>
+        <line x1="55" y1="265" x2="405" y2="265" stroke="var(--muted)" stroke-width="2" stroke-dasharray="16 12"/>
+        <text x="230" y="244" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted)">রাস্তা</text>
+      </svg>
+      <figcaption>সেটব্যাক মানে জমির চারপাশে ছাড়া ফাঁকা জায়গা। এই ফাঁক দিয়েই আলো-বাতাস আসে, আগুন লাগলে মানুষ বের হতে পারে, আর প্রতিবেশীর বাড়িও আলো পায়।</figcaption>
+    </figure>
+
+    <input class="inner-search" id="rules-search" type="search" placeholder="রুলস খুঁজুন — যেমন: সেটব্যাক, FAR, পার্কিং, অনুমোদন" aria-label="গুরুত্বপূর্ণ রুলস খুঁজুন">
+    <div id="rules-list"></div>
+    <p class="empty" id="rules-empty" style="display:none">কিছু পাওয়া যায়নি। অন্য শব্দে খুঁজে দেখুন।</p>
+    <div class="disclaimer">⚠️ <strong>সতর্কতা:</strong> এখানে নিয়মগুলো সহজ ভাষায় বোঝানো হয়েছে মাত্র। সেটব্যাক, FAR, কভারেজ, উচ্চতা ও পার্কিংয়ের আসল সংখ্যা এলাকা (RAJUK / সিটি কর্পোরেশন / পৌরসভা / ইউনিয়ন), রাস্তার প্রস্থ, জমির আকার ও ভবনের ধরন অনুযায়ী বদলায়। ডিজাইন ও অনুমোদনের আগে অবশ্যই সংশ্লিষ্ট কর্তৃপক্ষের সর্বশেষ বিধিমালা ও BNBC দেখে লাইসেন্সপ্রাপ্ত ইঞ্জিনিয়ার/আর্কিটেক্ট দিয়ে যাচাই করিয়ে নিন।</div>
+  </section>
+
   <!-- Q&A -->
   <section class="panel" id="panel-qa">
     <h2>সিভিল ভাইভা প্রশ্ন-উত্তর</h2>
@@ -1037,7 +1208,112 @@
   <!-- Site engineer guide -->
   <section class="panel" id="panel-siteeng">
     <h2>সাইট ইঞ্জিনিয়ারের দরকারি বিষয়</h2>
-    <p class="sub">প্রতিদিনের রিপোর্ট, মালামাল গ্রহণ, ঢালাইয়ের আগের যাচাই, কিউব/স্লাম্প রেকর্ড, কিউরিং রেকর্ড, মেজারমেন্ট বুক, সেফটি টুলবক্স টক আর সাধারণ ভুল — সাইটের সব কাজ এক জায়গায়।</p>
+    <p class="sub">একজন সাইট ইঞ্জিনিয়ারের যা যা দরকার — প্রতিদিনের দায়িত্ব, লেআউট ও লেভেল যাচাই, ড্রয়িং পড়া, মালামালের হিসাব ও ইনডেন্ট, শ্রমিক ব্যবস্থাপনা, মান যাচাই, নিরাপত্তা, খাতাপত্র (DPR, মেজারমেন্ট বুক, কিউব রেজিস্টার), রিপোর্টিং আর সাধারণ সমস্যার সমাধান — সব সহজ ভাষায় এক জায়গায়।</p>
+
+    <div class="top-imp">
+      <h3>⭐ সবচেয়ে গুরুত্বপূর্ণ — সাইট ইঞ্জিনিয়ারের ৬টি সোনালি নিয়ম</h3>
+      <ol>
+        <li><strong>ড্রয়িং ছাড়া কাজ নয়:</strong> সর্বশেষ (সংশোধিত) ড্রয়িং হাতে নিয়ে মাপ মিলিয়ে তবেই কাজ শুরু।</li>
+        <li><strong>ঢালাইয়ের আগে যাচাই:</strong> রড, কভার, ল্যাপ, শাটারিং — ঢালাই হয়ে গেলে ভুল শোধরানো যায় না।</li>
+        <li><strong>মাপ ও লেভেল নিজে দেখুন:</strong> মিস্ত্রির কথায় নয়, টেপ আর লেভেল যন্ত্রে নিজে মেপে নিশ্চিত হোন।</li>
+        <li><strong>সবকিছু লিখে রাখুন:</strong> DPR, মেজারমেন্ট বুক, কিউব ও মালামালের হিসাব — লেখা না থাকলে প্রমাণও থাকে না।</li>
+        <li><strong>নিরাপত্তা সবার আগে:</strong> হেলমেট, বেল্ট, গর্তে বেড়া — কাজের চেয়ে মানুষের জীবন বড়।</li>
+        <li><strong>সমস্যা লুকাবেন না:</strong> ভুল বা দেরি হলে সঙ্গে সঙ্গে উপরে জানান — ছোট সমস্যা তখনই ছোট থাকে।</li>
+      </ol>
+    </div>
+
+    <div class="se-toc" aria-label="সাইট ইঞ্জিনিয়ার অংশের সূচি">
+      <button class="mini-btn" type="button" data-goto="se-daily">🌅 প্রতিদিনের দায়িত্ব</button>
+      <button class="mini-btn" type="button" data-goto="se-layout">📏 লেআউট ও লেভেল</button>
+      <button class="mini-btn" type="button" data-goto="se-drawing">🗺️ ড্রয়িং পড়া</button>
+      <button class="mini-btn" type="button" data-goto="se-indent">🧮 হিসাব ও ইনডেন্ট</button>
+      <button class="mini-btn" type="button" data-goto="se-labour">👷 শ্রমিক ব্যবস্থাপনা</button>
+      <button class="mini-btn" type="button" data-goto="se-quality">🔍 মান যাচাই</button>
+      <button class="mini-btn" type="button" data-goto="se-docs">🗂️ খাতাপত্র</button>
+      <button class="mini-btn" type="button" data-goto="se-problems">🧩 সমস্যা ও সমাধান</button>
+    </div>
+
+    <div class="se-sec" id="se-daily">
+      <h3>🌅 প্রতিদিনের দায়িত্ব — সকাল থেকে বিকাল<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <ul class="se-list plain">
+        <li><strong>কাজ শুরুর আগে:</strong> আজকের কাজের পরিকল্পনা দেখুন, ড্রয়িং ও মালামাল প্রস্তুত আছে কিনা যাচাই করুন, শ্রমিক হাজিরা নিন, ৫ মিনিটের সেফটি টুলবক্স টক করুন</li>
+        <li><strong>সকালে:</strong> লেআউট/মাপ বুঝিয়ে দিন, আগের দিনের কাজের মান দেখুন, কিউরিংয়ে পানি দেওয়া হচ্ছে কিনা নিশ্চিত করুন</li>
+        <li><strong>দুপুরে:</strong> চলমান কাজ ঘুরে দেখুন — রড বাঁধা, শাটারিং, গাঁথুনির লাইন ও লেভেল ঠিক আছে কিনা; মালামাল এলে মেপে গ্রহণ করুন</li>
+        <li><strong>বিকালে:</strong> আজ কতটুকু কাজ হলো মেপে লিখুন, আগামীকালের কাজ ও মালামালের প্রয়োজন ঠিক করুন, সাইট গুছিয়ে মাল ঢেকে রাখুন</li>
+        <li><strong>দিন শেষে:</strong> DPR পাঠান, ছবি তুলে রাখুন, মেজারমেন্ট বুক ও স্টক খাতা হালনাগাদ করুন</li>
+        <li>সপ্তাহে একবার: পুরো কাজের অগ্রগতি সূচির (schedule) সঙ্গে মিলিয়ে দেখুন — পিছিয়ে থাকলে কারণ ও ব্যবস্থা লিখুন</li>
+      </ul>
+    </div>
+
+    <div class="se-sec" id="se-layout">
+      <h3>📏 লেআউট ও লেভেল যাচাই<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <ul class="se-list">
+        <li>বেঞ্চমার্ক (স্থায়ী লেভেল বিন্দু) থেকে লেভেল তুলুন; প্রতিদিন কাজের আগে যন্ত্র ঠিক আছে কিনা দেখুন</li>
+        <li>গ্রিড লাইন ও কলামের কেন্দ্র সুতো/চুন দিয়ে চিহ্নিত করুন; কর্ণ (diagonal) মেপে কোণ ৯০° আছে কিনা যাচাই করুন</li>
+        <li>ফাউন্ডেশন, কলাম, বিম, স্ল্যাব — প্রতিটা ধাপে মাপ ও লেভেল ড্রয়িংয়ের সঙ্গে মিলিয়ে দেখুন</li>
+        <li>প্লিন্থ লেভেল, ফ্লোর লেভেল ও রাস্তার লেভেলের সম্পর্ক ঠিক রাখুন — ভুল হলে পানি জমবে, সিঁড়ি মিলবে না</li>
+        <li>দেয়ালের লাইন সোজা কিনা প্লাম্ব বব/সুতো দিয়ে দেখুন; দরজা-জানালার জায়গা আগেই চিহ্নিত করুন</li>
+        <li>মাপে গরমিল পেলে নিজে বদলাবেন না — ডিজাইন ইঞ্জিনিয়ারকে জানিয়ে লিখিত নির্দেশ নিন</li>
+      </ul>
+    </div>
+
+    <div class="se-sec" id="se-drawing">
+      <h3>🗺️ ড্রয়িং পড়া — সাইটে যা বুঝতেই হবে<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <ul class="se-list plain">
+        <li><strong>প্ল্যান:</strong> উপর থেকে দেখা — ঘরের মাপ, দেয়াল, দরজা-জানালা, কলামের অবস্থান</li>
+        <li><strong>সেকশন:</strong> কেটে দেখা — তলার উচ্চতা, বিম-স্ল্যাবের পুরুত্ব, সিঁড়ির ধাপ</li>
+        <li><strong>এলিভেশন:</strong> সামনে থেকে দেখা — ভবনের বাইরের রূপ ও উচ্চতা</li>
+        <li><strong>স্ট্রাকচারাল ড্রয়িং:</strong> ফাউন্ডেশন, কলাম, বিম, স্ল্যাবে রডের ব্যাস, সংখ্যা ও ব্যবধান</li>
+        <li><strong>বার শিডিউল:</strong> কোন রড কত লম্বা, কয়টা, কী আকারে বাঁকাতে হবে — রড কাটার আগে এটাই দেখুন</li>
+        <li>স্কেল ও একক খেয়াল করুন (ফুট-ইঞ্চি নাকি মিটার); গ্রিড নম্বর (A, B, 1, 2) দিয়ে জায়গা চিনুন</li>
+        <li>সংশোধিত ড্রয়িং এলে পুরনোটা আলাদা করে "বাতিল" লিখে রাখুন — পুরনো ড্রয়িংয়ে কাজ মানেই ভুল</li>
+        <li>আর্কিটেকচারাল, স্ট্রাকচারাল, ইলেকট্রিক্যাল ও প্লাম্বিং ড্রয়িং একসঙ্গে মিলিয়ে দেখুন — পাইপ/তার যেন বিম-কলাম কেটে না যায়</li>
+      </ul>
+    </div>
+
+    <div class="se-sec" id="se-indent">
+      <h3>🧮 মালামালের হিসাব ও ইনডেন্ট (চাহিদাপত্র)<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <ul class="se-list plain">
+        <li>কাজ শুরুর আগেই ড্রয়িং থেকে পরিমাণ বের করুন: কংক্রিট ঘনফুটে, রড কেজিতে, ইট সংখ্যায়, সিমেন্ট বস্তায়</li>
+        <li>অপচয় যোগ করুন: ইটে প্রায় ৫%, টাইলসে প্রায় ১০%, বালি-খোয়ায় পরিবহন ও ছড়ানো বাবদ কিছুটা</li>
+        <li>ইনডেন্টে লিখুন: মালের নাম ও স্পেসিফিকেশন, পরিমাণ, কবে লাগবে, কোন কাজে লাগবে</li>
+        <li>মাল ফুরানোর আগেই অর্ডার করুন — সিমেন্ট-রডের অভাবে ঢালাই আটকে গেলে পুরো সূচি পিছিয়ে যায়</li>
+        <li>অতিরিক্ত মজুতও নয়: সিমেন্ট পুরনো হয়, জায়গা আটকায়, টাকা আটকে থাকে</li>
+        <li>প্রতিদিন স্টক খাতায় যোগ-বিয়োগ মেলান: কত এলো, কত খরচ হলো, কত বাকি</li>
+      </ul>
+      <div class="actions">
+        <button class="btn ghost" type="button" data-open="concrete">কংক্রিটের হিসাব</button>
+        <button class="btn ghost" type="button" data-open="steel">রডের ওজন</button>
+        <button class="btn ghost" type="button" data-open="brick">ইটের হিসাব</button>
+        <button class="btn ghost" type="button" data-open="cost">খরচের হিসাব</button>
+      </div>
+    </div>
+
+    <div class="se-sec" id="se-labour">
+      <h3>👷 শ্রমিক ব্যবস্থাপনা</h3>
+      <ul class="se-list plain">
+        <li>প্রতিদিন হাজিরা খাতা (মাস্টার রোল): কে এলো, কোন কাজে, কত ঘণ্টা — মজুরির হিসাব এর উপরই দাঁড়ায়</li>
+        <li>কাজ ভাগ করে দিন: কোন দল কোথায়, কতটুকু শেষ করবে, কে তদারকি করবে — সকালে পরিষ্কার করে বলুন</li>
+        <li>দক্ষ মিস্ত্রিকে কঠিন কাজে, হেল্পারকে সহায়ক কাজে রাখুন; নতুন শ্রমিককে কাজ বুঝিয়ে দিন</li>
+        <li>মজুরি ও ওভারটাইমের হিসাব স্বচ্ছ রাখুন; বকেয়া জমলে শ্রমিক থাকে না, কাজও থামে</li>
+        <li>খাবার পানি, ছায়া, টয়লেট ও বিশ্রামের ব্যবস্থা রাখুন — সুস্থ শ্রমিক মানেই ভালো কাজ</li>
+        <li>ঝগড়া-বিবাদে শান্তভাবে শুনুন, নিয়ম সবার জন্য এক রাখুন; ভালো কাজের প্রশংসা করুন</li>
+      </ul>
+    </div>
+
+    <div class="se-sec" id="se-quality">
+      <h3>🔍 মান যাচাই (কোয়ালিটি চেক) — ধাপে ধাপে<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <ul class="se-list">
+        <li><strong>মাটি ও ফাউন্ডেশন:</strong> মাটি পরীক্ষার রিপোর্ট অনুযায়ী গভীরতা; খননের তলা সমান ও শক্ত কিনা</li>
+        <li><strong>রড বাঁধা:</strong> ব্যাস, সংখ্যা, ব্যবধান, ল্যাপ, কভার ব্লক, স্টিরাপের হুক — ঢালাইয়ের আগেই যাচাই</li>
+        <li><strong>ঢালাই:</strong> অনুপাত ঠিক, বাড়তি পানি নয়, স্লাম্প মাপা, ভাইব্রেটর ব্যবহার, কিউব নমুনা নেওয়া</li>
+        <li><strong>গাঁথুনি:</strong> ইট ভিজিয়ে ব্যবহার, মসলার অনুপাত, লাইন-লেভেল, জয়েন্ট ভরাট</li>
+        <li><strong>প্লাস্টার ও রঙ:</strong> দেয়াল ভিজিয়ে প্লাস্টার, পুরুত্ব সমান, কিউরিং; রঙের আগে প্রাইমার ও শুকনো দেয়াল</li>
+        <li><strong>টাইলস ও ফিনিশিং:</strong> লেভেল ও ঢাল (বাথরুমে পানি যাওয়ার দিকে), ফাঁক সমান, খালি শব্দ হলে খুলে আবার বসানো</li>
+        <li><strong>প্লাম্বিং-ইলেকট্রিক:</strong> পাইপে লিক টেস্ট, তারের ইনসুলেশন ও আর্থিং যাচাই — ঢেকে ফেলার আগেই</li>
+        <li>টেস্ট রিপোর্ট (কিউব, রড, সিমেন্ট) না দেখে পরের ধাপের কাজ/বিল ছাড়বেন না</li>
+      </ul>
+    </div>
 
     <div class="se-sec">
       <h3>📝 দৈনিক অগ্রগতি রিপোর্ট (DPR) তৈরি করুন</h3>
@@ -1154,6 +1430,72 @@
         <li>মাপ ও হিসাব খাতায় না তোলা — পরে বিলে ঝামেলা</li>
       </ul>
     </div>
+
+    <div class="se-sec" id="se-docs">
+      <h3>🗂️ খাতাপত্র ও ডকুমেন্টেশন — কোন খাতায় কী<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <ul class="se-list plain">
+        <li><strong>DPR (দৈনিক রিপোর্ট):</strong> আজকের কাজ, শ্রমিক, মালামাল, সমস্যা ও আগামীকালের পরিকল্পনা</li>
+        <li><strong>মেজারমেন্ট বুক (MB):</strong> সম্পন্ন কাজের মাপ — বিলের ভিত্তি, ঢেকে যাওয়া কাজের মাপ আগেই তুলুন</li>
+        <li><strong>কিউব রেজিস্টার:</strong> ঢালাইয়ের তারিখ, জায়গা, গ্রেড, স্লাম্প, ৭ ও ২৮ দিনের শক্তি</li>
+        <li><strong>স্টক রেজিস্টার:</strong> মালামাল আসা-খরচ-বাকির হিসাব, চালান নম্বরসহ</li>
+        <li><strong>ইনডেন্ট বই:</strong> কী মাল, কতটা, কবে চাওয়া হলো ও কবে এলো</li>
+        <li><strong>হাজিরা খাতা:</strong> শ্রমিকের উপস্থিতি, ওভারটাইম ও মজুরির হিসাব</li>
+        <li><strong>ড্রয়িং রেজিস্টার:</strong> কোন ড্রয়িং কবে এলো, কোনটা সংশোধিত, কোনটা বাতিল</li>
+        <li><strong>টেস্ট রিপোর্ট ফাইল:</strong> মাটি, কিউব, রড, সিমেন্ট — সব রিপোর্ট তারিখ অনুযায়ী সাজিয়ে রাখুন</li>
+        <li><strong>ছবি:</strong> প্রতিদিনের কাজ, ঢেকে যাওয়া রড-পাইপ, মালামাল গ্রহণ — তারিখসহ ছবি পরে সবচেয়ে বড় প্রমাণ</li>
+        <li>নির্দেশ মুখে নয়, লিখিতভাবে নিন ও দিন; সভার সিদ্ধান্ত (মিটিং মিনিটস) লিখে সই করিয়ে রাখুন</li>
+      </ul>
+    </div>
+
+    <div class="se-sec">
+      <h3>🗣️ যোগাযোগ ও রিপোর্টিং</h3>
+      <ul class="se-list plain">
+        <li>মালিক/কনসালট্যান্টকে নিয়মিত অগ্রগতি জানান — ভালো খবরের সঙ্গে সমস্যাও আগেভাগে বলুন</li>
+        <li>রিপোর্টে সংখ্যা দিন: "কাজ এগিয়েছে" নয়, "স্ল্যাব ঢালাই ৬০% শেষ, বাকি ২ দিন"</li>
+        <li>ঠিকাদার/মিস্ত্রিকে নির্দেশ পরিষ্কার ও লিখিতভাবে দিন; বুঝেছে কিনা জিজ্ঞেস করে নিশ্চিত হোন</li>
+        <li>প্রতিবেশী ও পথচারীর অসুবিধা (ধুলা, শব্দ, রাস্তা বন্ধ) কম রাখুন — অভিযোগ মানেই কাজে বাধা</li>
+        <li>দুর্ঘটনা বা বড় সমস্যা হলে সঙ্গে সঙ্গে ফোনে জানান, পরে লিখিত রিপোর্ট দিন</li>
+      </ul>
+    </div>
+
+    <div class="se-sec" id="se-problems">
+      <h3>🧩 সাধারণ সমস্যা ও সমাধান<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <ul class="se-list plain">
+        <li><strong>কংক্রিটে ফাটল:</strong> কারণ — কিউরিং কম, বাড়তি পানি, তাড়াতাড়ি শাটারিং খোলা। সমাধান — নিয়মিত কিউরিং, অনুপাত ঠিক রাখা, বড় ফাটলে ইঞ্জিনিয়ারের পরামর্শ</li>
+        <li><strong>হানিকম্ব (ঢালাইয়ে ফাঁকা গর্ত):</strong> কারণ — ভাইব্রেটর কম, শাটারিংয়ে ফাঁক। সমাধান — টাইট শাটারিং, ঠিকমতো কমপ্যাকশন; হয়ে গেলে আলগা অংশ ভেঙে মেরামত</li>
+        <li><strong>দেয়ালে স্যাঁতসেঁতে/লবণ (efflorescence):</strong> কারণ — পানি ওঠা, লবণাক্ত বালি/ইট। সমাধান — ড্যাম্প প্রুফ কোর্স, ভালো বালি, পানির উৎস বন্ধ করা</li>
+        <li><strong>ছাদ/বাথরুমে পানি চোঁয়ানো:</strong> কারণ — ঢাল ভুল, ওয়াটারপ্রুফিং নেই। সমাধান — সঠিক ঢাল, ওয়াটারপ্রুফিং ও পানি জমিয়ে পরীক্ষা</li>
+        <li><strong>কাজ পিছিয়ে যাওয়া:</strong> কারণ — মাল/শ্রমিকের অভাব, বৃষ্টি, ড্রয়িং দেরি। সমাধান — আগাম ইনডেন্ট, বর্ষার আগে ছাদের কাজ, সাপ্তাহিক পরিকল্পনা</li>
+        <li><strong>মালামালের ঘাটতি/চুরি:</strong> সমাধান — স্টক খাতা প্রতিদিন মেলানো, গেটে চালান যাচাই, মাল ঢেকে ও তালাবদ্ধ রাখা</li>
+        <li><strong>মাপে ভুল ধরা পড়লে:</strong> লুকাবেন না — সঙ্গে সঙ্গে জানান, ক্ষতি কম থাকতেই শোধরানো যায়</li>
+      </ul>
+    </div>
+
+    <div class="se-sec">
+      <h3>🏁 হ্যান্ডওভার ও স্ন্যাগ লিস্ট (কাজ বুঝিয়ে দেওয়া)</h3>
+      <ul class="se-list">
+        <li>ঘর ধরে ধরে ঘুরে ত্রুটির তালিকা (স্ন্যাগ লিস্ট) করুন: ফাটল, রঙের দাগ, দরজা-জানালা, ট্যাপ-সুইচ</li>
+        <li>পানি, বিদ্যুৎ, ড্রেনেজ — সব চালু করে পরীক্ষা করুন; লিক বা শর্ট থাকলে ঠিক করিয়ে নিন</li>
+        <li>চাবি, ওয়ারেন্টি কার্ড, টেস্ট রিপোর্ট ও অনুমোদনের কাগজ তালিকা করে বুঝিয়ে দিন</li>
+        <li>ত্রুটি সারানোর সময়সীমা লিখিতভাবে ঠিক করুন; সারানো হলে আবার যাচাই করে সই নিন</li>
+      </ul>
+    </div>
+
+    <div class="se-sec">
+      <h3>🎒 সাইট ইঞ্জিনিয়ারের সঙ্গে যা থাকবে</h3>
+      <ul class="se-list plain">
+        <li>টেপ (৫ মিটার ও ৩০ মিটার), প্লাম্ব বব, স্পিরিট লেভেল, সুতো ও চক/মার্কার</li>
+        <li>সর্বশেষ ড্রয়িংয়ের কপি, বার শিডিউল, নোটবুক ও কলম</li>
+        <li>হেলমেট, সেফটি জুতা, গ্লাভস, মাস্ক — নিজে পরে অন্যকে বলুন</li>
+        <li>ক্যালকুলেটর ও এই অ্যাপ — হিসাব সঙ্গে সঙ্গে যাচাই করতে</li>
+        <li>প্রাথমিক চিকিৎসা বাক্সের জায়গা ও জরুরি ফোন নম্বর মুখস্থ রাখুন</li>
+      </ul>
+      <div class="actions">
+        <button class="btn ghost" type="button" data-open="rules">📏 গুরুত্বপূর্ণ রুলস পড়ুন</button>
+        <button class="btn ghost" type="button" data-open="mustknow">⭐ অবশ্যই জানুন</button>
+        <button class="btn ghost" type="button" data-open="checklist">✅ দৈনিক চেকলিস্ট</button>
+      </div>
+    </div>
   </section>
 
   <!-- History -->
@@ -1191,13 +1533,17 @@
     <h3>ℹ️ অ্যাপ সম্পর্কে</h3>
     <div class="ab-rows">
       <div class="ab-row"><span class="k">অ্যাপ</span><span class="v">Civil Calculator (সিভিল ক্যালকুলেটর)</span></div>
-      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v">4.0</span></div>
+      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">6.0</span></div>
       <div class="ab-row"><span class="k">Developed by</span><span class="v">Ahasan Ullah</span></div>
       <div class="ab-row"><span class="k">স্থায়ী লিংক</span><span class="v"><a class="share-link" style="display:inline;margin:0" href="https://ahasan-civilhub.github.io/" target="_blank" rel="noopener">ahasan-civilhub.github.io</a></span></div>
       <div class="ab-row"><span class="k">মান ও কোড</span><span class="v">BNBC 2020 · ACI 318 · IS 456 · ASTM · PWD</span></div>
-      <div class="ab-row"><span class="k">যা আছে</span><span class="v">১৭টি হিসাবের টুল · ১০০ ভাইভা প্রশ্ন · ৫০ নোট কার্ড</span></div>
+      <div class="ab-row"><span class="k">যা আছে</span><span class="v">১৭টি হিসাবের টুল · ১০০ ভাইভা প্রশ্ন · ৫০ নোট কার্ড · গুরুত্বপূর্ণ রুলস · সাইট ইঞ্জিনিয়ার গাইড</span></div>
     </div>
     <p>হিসাবগুলো প্রাথমিক ধারণা ও বাজেটের জন্য; চূড়ান্ত ডিজাইন অবশ্যই লাইসেন্সপ্রাপ্ত ইঞ্জিনিয়ার দিয়ে BNBC 2020 মেনে যাচাই করিয়ে নিতে হবে। কোনো ভুল চোখে পড়লে বা নতুন টুল চাইলে উপরের শেয়ার বাটনে লিংকসহ মতামত পাঠিয়ে দিন — পরের সংস্করণে ঠিক করে দেওয়া হবে।</p>
+    <div class="update-row">
+      <button class="btn" id="update-check" type="button">🔄 আপডেট চেক করুন</button>
+      <p class="update-status" id="update-status" aria-live="polite">নতুন সংস্করণ এলে অ্যাপ খুললেই উপরে জানিয়ে দেওয়া হবে — সেখানে চাপ দিলেই আপডেট করা যাবে। নিজে দেখতে চাইলে এই বাটনে চাপ দিন।</p>
+    </div>
   </div>
 
   <footer><span class="credit">Developed by Ahasan Ullah</span><br>হিসাব ও নোট BNBC 2020, ACI 318, IS 456, ASTM ও PWD রেট শিডিউলের সাধারণ নিয়ম অনুযায়ী আনুমানিক ধারণার জন্য।<br><strong>চূড়ান্ত ডিজাইন অবশ্যই লাইসেন্সপ্রাপ্ত ইঞ্জিনিয়ার দিয়ে BNBC মেনে যাচাই করিয়ে নিতে হবে।</strong></footer>
@@ -1308,20 +1654,21 @@
     {id:"cost", label:"খরচের হিসাব", kw:"cost estimate budget খরচ বাজেট এস্টিমেট দর", icon:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>'},
     {id:"pricelist", label:"দর তালিকা", kw:"price list rate দর তালিকা মালামালের দাম রেট", icon:'<path d="M4 4h7l9 9-7 7-9-9zM8 8h.01"/>'},
     {id:"convert", label:"একক বদল", kw:"unit convert ফুট মিটার কাঠা শতাংশ বিঘা ব্রাস গ্যালন মণ", icon:'<path d="M7 4v13M7 4L4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/>'},
-    {id:"siteeng", label:"সাইট ইঞ্জিনিয়ার", kw:"site engineer dpr daily progress report material receiving cube test slump curing measurement book mb toolbox safety সাইট ইঞ্জিনিয়ার দৈনিক রিপোর্ট মালামাল গ্রহণ কিউব টেস্ট স্লাম্প কিউরিং মেজারমেন্ট বুক টুলবক্স ঢালাই যাচাই", icon:'<path d="M4 21h16M6 21V10l6-6 6 6v11M10 21v-5h4v5M4 10h16"/>'},
+    {id:"siteeng", label:"সাইট ইঞ্জিনিয়ার", kw:"site engineer dpr daily progress report material receiving cube test slump curing measurement book mb toolbox safety layout level drawing indent labour quality documentation handover snag সাইট ইঞ্জিনিয়ার দৈনিক দায়িত্ব রিপোর্ট মালামাল গ্রহণ কিউব টেস্ট স্লাম্প কিউরিং মেজারমেন্ট বুক টুলবক্স ঢালাই যাচাই লেআউট লেভেল ড্রয়িং ইনডেন্ট শ্রমিক মান যাচাই খাতাপত্র হ্যান্ডওভার সমস্যা সমাধান", icon:'<path d="M4 21h16M6 21V10l6-6 6 6v11M10 21v-5h4v5M4 10h16"/>'},
     {id:"checklist", label:"সাইট চেকলিস্ট", kw:"checklist site daily চেকলিস্ট সাইট দৈনিক যাচাই নিরাপত্তা", icon:'<path d="M9 6h11M9 12h11M9 18h11M4 5l1.5 1.5L8 4M4 11l1.5 1.5L8 10M4 17l1.5 1.5L8 16"/>'},
     {id:"mustknow", label:"অবশ্যই জানুন", kw:"must know engineer knowledge অবশ্যই জানতে হবে ইঞ্জিনিয়ার জ্ঞান মূল বিষয় bnbc", icon:'<path d="M12 4l2.2 4.6L19 9.3l-3.5 3.4.8 4.9L12 15.3l-4.3 2.3.8-4.9L5 9.3l4.8-.7z"/>'},
+    {id:"rules", label:"গুরুত্বপূর্ণ রুলস", kw:"rules setback far ground coverage rajuk bnbc building approval parking fire safety earthquake septic soak pit boundary wall occupancy certificate রুলস নিয়ম সেটব্যাক এফএআর গ্রাউন্ড কভারেজ রাজউক অনুমোদন প্ল্যান পাস পার্কিং অগ্নি নিরাপত্তা ভূমিকম্প সেপটিক সোক পিট সীমানা প্রাচীর অকুপ্যান্সি রাস্তা উচ্চতা", icon:'<path d="M4 17L17 4l3 3L7 20H4zM13 8l3 3M10 11l3 3M7 14l3 3"/>'},
     {id:"qa", label:"ভাইভা প্রশ্ন", kw:"viva interview question quiz প্রশ্ন উত্তর ভাইভা ইন্টারভিউ কুইজ কংক্রিট রাস্তা সেচ এস্টিমেট bnbc ভূমিকম্প প্লাম্বিং স্যানিটারি ইলেকট্রিক্যাল ব্রিজ কালভার্ট autocad ড্রয়িং সেফটি পরিবেশ eia", icon:'<path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7M12 17h.01"/><circle cx="12" cy="12" r="9"/>'},
     {id:"ref", label:"সূত্র ও নোট", kw:"formula note সূত্র নোট গ্রেড বিম কলাম মাটি ফাউন্ডেশন সার্ভেয়িং রাস্তা সেচ এস্টিমেট পরীক্ষা ভাইভা bnbc ভূমিকম্প প্লাম্বিং স্যানিটারি ইলেকট্রিক্যাল শাটারিং ভারা সেফটি ppe ব্রিজ কালভার্ট ড্রেনেজ পরিবেশ eia ড্রয়িং autocad পাইল রিটেইনিং pwd aci", icon:'<path d="M5 4h14v16H5zM9 4v16M12 8h4M12 12h4M12 16h4"/>'}
   ];
   var nav = $("tools");
-  var LEARN_IDS = {siteeng:1, checklist:1, mustknow:1, qa:1, ref:1};
+  var LEARN_IDS = {siteeng:1, checklist:1, mustknow:1, rules:1, qa:1, ref:1};
   var GROUPS = {concrete:"হিসাবের টুল", siteeng:"সাইট, ভাইভা ও শেখা"};
   var favTools = storeGet("cc-favs", []);
   var recentTools = storeGet("cc-recent", []);
   var TOOL_EMOJI = {concrete:"🧱", pcc:"🧱", brick:"🧱", plaster:"🎨", steel:"🔩", beamsteel:"🏗️",
     tiles:"⬜", paint:"🎨", earth:"⛏️", truck:"🚚", road:"🛣️", stair:"🪜", tank:"🛢️", land:"🗺️",
-    cost:"💰", pricelist:"🏷️", convert:"⇅", siteeng:"🏗️", checklist:"✅", mustknow:"⭐", qa:"🎓", ref:"📐"};
+    cost:"💰", pricelist:"🏷️", convert:"⇅", siteeng:"🏗️", checklist:"✅", mustknow:"⭐", rules:"📏", qa:"🎓", ref:"📐"};
   function toolById(id){
     for (var i = 0; i < TOOLS.length; i++) if (TOOLS[i].id === id) return TOOLS[i];
     return null;
@@ -2044,6 +2391,98 @@
     });
     $("must-empty").style.display = shown ? "none" : "block";
   });
+  /* ---------- গুরুত্বপূর্ণ রুলস ---------- */
+  var RULES = [
+    {title:"১. সেটব্যাক রুল — জমির সীমানা থেকে ছাড়", imp:true,
+     summary:"সেটব্যাক মানে জমির সীমানা থেকে নির্দিষ্ট দূরত্ব ছেড়ে তারপর ভবন বসানো। ধরুন আপনার জমি ৪০ ফুট × ৬০ ফুট — পুরো ৪০×৬০ জুড়ে বাড়ি তোলা যাবে না; সামনে, পেছনে ও দুই পাশে ফাঁকা জায়গা ছাড়তে হবে, ভবন হবে মাঝখানের অংশে (উপরের ছবিটা দেখুন)।",
+     points:["কেন ছাড়তে হয়: আলো-বাতাস, আগুন লাগলে বের হওয়ার পথ, প্রতিবেশীর আলো-বাতাস, রাস্তা প্রশস্ত করার জায়গা","সামনের ছাড় সাধারণত সবচেয়ে বেশি, পেছনে মাঝারি, দুই পাশে তুলনামূলক কম — তবে আসল মাপ এলাকা, রাস্তা ও জমির আকার অনুযায়ী বদলায়","ছোট জমি আর বড় জমির ছাড় এক নয়; উঁচু ভবনে ছাড়ও বেশি লাগতে পারে","ছাড়া জায়গায় স্থায়ী নির্মাণ (ঘর, বারান্দা বাড়ানো) করা যায় না — অনুমোদনের বাইরে বানালে ভাঙার নির্দেশ আসতে পারে","কাজ শুরুর আগে সার্ভেয়ার দিয়ে সীমানা ও সেটব্যাক লাইন মাটিতে চিহ্নিত করে নিন"],
+     tool:"land", toolLabel:"জমির পরিমাণের হিসাব"},
+    {title:"২. FAR — মোট কত বর্গফুট বানানো যাবে", imp:true,
+     summary:"FAR (Floor Area Ratio) মানে জমির আকারের তুলনায় সব তলা মিলিয়ে মোট কতটা মেঝের জায়গা বানানো যাবে। সহজ সূত্র: মোট মেঝের ক্ষেত্রফল = জমির ক্ষেত্রফল × FAR।",
+     points:["উদাহরণ (শুধু বোঝার জন্য): জমি ৫ কাঠা = ৩,৬০০ বর্গফুট, FAR যদি ৩ হয়, সব তলা মিলিয়ে সর্বোচ্চ ৩,৬০০ × ৩ = ১০,৮০০ বর্গফুট","FAR বেশি মানে একই জমিতে বেশি তলা/বেশি ফ্ল্যাট; FAR কম মানে কম","FAR নির্ভর করে এলাকা, রাস্তার প্রস্থ ও জমির আকারের উপর — চওড়া রাস্তার পাশে সাধারণত FAR বেশি মেলে","সিঁড়ি, লিফট, পার্কিংয়ের মতো কিছু অংশ FAR হিসাবের বাইরে থাকতে পারে — বিধিমালা দেখে নিশ্চিত হতে হয়"],
+     tool:"land", toolLabel:"জমির পরিমাণের হিসাব"},
+    {title:"৩. গ্রাউন্ড কভারেজ — জমির কত অংশে ভবন", imp:true,
+     summary:"গ্রাউন্ড কভারেজ মানে জমির মোট জায়গার কত শতাংশ জুড়ে ভবনের ভিত্তি (পায়ের ছাপ) থাকতে পারবে। বাকি অংশ খোলা থাকবে — উঠান, গাছ, চলাচলের পথ।",
+     points:["উদাহরণ (শুধু বোঝার জন্য): জমি ৩,৬০০ বর্গফুট, কভারেজ ৬০% হলে ভবনের ভিত্তি সর্বোচ্চ ২,১৬০ বর্গফুট","সেটব্যাক আর কভারেজ একসঙ্গে কাজ করে: ছাড় দেওয়ার পর যে জায়গা থাকে, তার মধ্যেই কভারেজের সীমা মানতে হয়","খোলা জায়গা থাকলে বৃষ্টির পানি মাটিতে ঢোকে, গরম কমে, আগুনে বের হওয়া সহজ হয়","আসল শতাংশ এলাকা ও জমির আকার অনুযায়ী বদলায় — অনুমোদনের আগে কর্তৃপক্ষের তালিকা দেখুন"],
+     tool:"land", toolLabel:"জমির পরিমাণের হিসাব"},
+    {title:"৪. রাস্তার প্রস্থ ও ভবনের উচ্চতা", imp:true,
+     summary:"সহজ নিয়ম: সামনের রাস্তা যত চওড়া, ভবন তত উঁচু করা যায়; রাস্তা সরু হলে উঁচু ভবনের অনুমোদন মেলে না। কারণ সরু রাস্তায় আগুন লাগলে ফায়ার সার্ভিসের গাড়ি ঢুকতে পারে না, আলো-বাতাসও আটকে যায়।",
+     points:["জমি কেনার আগেই সামনের রাস্তার আসল প্রস্থ মেপে দেখুন — কাগজে যা আছে, বাস্তবে তা নাও থাকতে পারে","কোণার জমিতে (দুই দিকে রাস্তা) সাধারণত সুবিধা বেশি মেলে","উচ্চতা বাড়লে সেটব্যাক, পার্কিং ও অগ্নি নিরাপত্তার শর্তও কঠিন হয়","কয় তলা করা যাবে তা FAR, কভারেজ ও রাস্তা — তিনটা মিলিয়েই ঠিক হয়, একটা দিয়ে নয়"],
+     tool:"rules", toolLabel:"FAR ও কভারেজ আবার পড়ুন"},
+    {title:"৫. প্ল্যান অনুমোদন — ধাপে ধাপে", imp:true,
+     summary:"ভবন বানানোর আগে কর্তৃপক্ষের কাছ থেকে নকশা (প্ল্যান) পাস করিয়ে নেওয়াই প্ল্যান অনুমোদন। ঢাকায় RAJUK, অন্য শহরে সিটি কর্পোরেশন/পৌরসভা, গ্রামে ইউনিয়ন পরিষদ/উপজেলা কর্তৃপক্ষ। অনুমোদন ছাড়া নির্মাণ বেআইনি।",
+     points:["ধাপ ১: জমির কাগজ ঠিক করুন — দলিল, খতিয়ান, নামজারি (মিউটেশন), খাজনার রসিদ","ধাপ ২: লাইসেন্সপ্রাপ্ত আর্কিটেক্ট/ইঞ্জিনিয়ার দিয়ে নকশা করান — সেটব্যাক, FAR, কভারেজ মেনে","ধাপ ৩: মাটি পরীক্ষা (soil test) করিয়ে স্ট্রাকচারাল ডিজাইন BNBC মেনে করুন","ধাপ ৪: কর্তৃপক্ষে আবেদন ও ফি জমা; তারা নকশা যাচাই করে আপত্তি থাকলে সংশোধন চাইবে","ধাপ ৫: অনুমোদনপত্র পেলে সেই নকশা অনুযায়ীই কাজ করুন — মাঝপথে বদলালে আবার অনুমোদন লাগবে","অনুমোদন ছাড়া বা নকশার বাইরে বানালে জরিমানা, কাজ বন্ধ, এমনকি ভেঙে ফেলার নির্দেশও আসতে পারে"],
+     tool:"mustknow", toolLabel:"অবশ্যই জানুন — কোড ও বিধি"},
+    {title:"৬. পার্কিং রুল — গাড়ি রাখার জায়গা", imp:false,
+     summary:"ভবনের ফ্ল্যাট/দোকান/অফিসের সংখ্যা ও আকার অনুযায়ী নির্দিষ্ট সংখ্যক গাড়ি পার্কিং রাখতে হয়। রাস্তায় গাড়ি রেখে যানজট করা যাবে না বলেই এই নিয়ম।",
+     points:["আবাসিক ভবনে ফ্ল্যাটের আকার ও সংখ্যা, বাণিজ্যিক ভবনে মেঝের ক্ষেত্রফল অনুযায়ী পার্কিংয়ের সংখ্যা ঠিক হয়","পার্কিং সাধারণত নিচতলা/বেসমেন্টে রাখা হয়; গাড়ি ঢোকা-বের হওয়ার পথ ও ঘোরার জায়গাও লাগে","পার্কিংয়ের জায়গা পরে দোকান/ঘর বানিয়ে ফেলা নিয়মের বাইরে — অনুমোদন বাতিলের কারণ হতে পারে","আসল সংখ্যা এলাকা ও ভবনের ধরন অনুযায়ী বদলায়, নকশার সময়ই হিসাব করে নিন"],
+     tool:"cost", toolLabel:"খরচের হিসাব"},
+    {title:"৭. অগ্নি নিরাপত্তা (Fire Safety)", imp:true,
+     summary:"আগুন লাগলে মানুষ যেন নিরাপদে বের হতে পারে আর আগুন যেন ছড়াতে না পারে — এটাই অগ্নি নিরাপত্তার মূল কথা। উঁচু ও বড় ভবনে শর্ত বেশি কঠিন।",
+     points:["প্রশস্ত সিঁড়ি ও বের হওয়ার পথ সবসময় খোলা রাখুন — সিঁড়িতে মালামাল রাখা যাবে না","বড়/উঁচু ভবনে আলাদা ফায়ার সিঁড়ি (fire exit), ফায়ার ডোর ও অ্যালার্ম লাগতে পারে","অগ্নিনির্বাপক যন্ত্র (fire extinguisher) প্রতি তলায় রাখুন ও মেয়াদ দেখুন","বৈদ্যুতিক তার ও গ্যাস লাইন মানসম্মতভাবে করুন — বেশিরভাগ আগুন এখান থেকেই লাগে","ফায়ার সার্ভিসের গাড়ি যাতে পৌঁছাতে পারে, সেজন্যই রাস্তা ও সেটব্যাকের নিয়ম"],
+     tool:"checklist", toolLabel:"দৈনিক সাইট চেকলিস্ট"},
+    {title:"৮. ভূমিকম্পের রুল — BNBC মেনে ডিজাইন", imp:true,
+     summary:"বাংলাদেশ ভূমিকম্পের ঝুঁকিতে আছে, তাই ভবনের কাঠামো BNBC (Bangladesh National Building Code) মেনে ভূমিকম্প-সহনীয় করে ডিজাইন করা বাধ্যতামূলক। ইটের দেয়ালের উপর স্ল্যাব বসানো পুরনো পদ্ধতি উঁচু ভবনে নিরাপদ নয়।",
+     points:["BNBC অনুযায়ী দেশ ভূমিকম্প জোনে ভাগ করা — সিলেট সবচেয়ে ঝুঁকিপূর্ণ (জোন-৪), ঢাকা জোন-২; জোন অনুযায়ী ডিজাইনের শক্তি বদলায়","কলাম-বিমের জয়েন্টে ঘন টাই/স্টিরাপ, সঠিক ল্যাপ ও কভার — এগুলোই ভূমিকম্পে ভবন বাঁচায়","নিচতলা খোলা (সফট স্টোরি) রেখে উপরে ভারী ভবন বিপজ্জনক — ডিজাইনে বিশেষ ব্যবস্থা লাগে","মাটি পরীক্ষা ছাড়া ফাউন্ডেশন নয়; নরম মাটিতে পাইল/র‍্যাফট লাগতে পারে","রড-সিমেন্টের মান ও কিউরিং ঠিক না হলে ডিজাইন ভালো হলেও ভবন দুর্বল থাকে"],
+     tool:"ref", toolLabel:"সূত্র ও নোট — BNBC"},
+    {title:"৯. সেপটিক ট্যাংক ও সোক পিট", imp:false,
+     summary:"যেখানে পয়ঃনিষ্কাশনের মূল লাইন (স্যুয়ারেজ) নেই, সেখানে টয়লেটের বর্জ্য সেপটিক ট্যাংকে জমা হয়ে পচে, আর তরল অংশ সোক পিট দিয়ে মাটিতে শোষিত হয়। সরাসরি ড্রেন/খালে ফেলা নিয়মের বাইরে ও পরিবেশের জন্য ক্ষতিকর।",
+     points:["ব্যবহারকারীর সংখ্যা অনুযায়ী ট্যাংকের আকার ঠিক হয় — ছোট ট্যাংক তাড়াতাড়ি ভরে যায়","ট্যাংক পানির উৎস (নলকূপ) থেকে নিরাপদ দূরত্বে রাখুন, নইলে পানি দূষিত হবে","ঢাকনা মজবুত ও খোলা যায় এমন রাখুন, যাতে পরিষ্কার করা যায়; গ্যাস বের হওয়ার পাইপ (ভেন্ট) দিন","বৃষ্টির পানি ও রান্নাঘরের পানি সেপটিক ট্যাংকে না দিয়ে আলাদা ড্রেনে দিন"],
+     tool:"tank", toolLabel:"ট্যাংকের হিসাব"},
+    {title:"১০. সীমানা প্রাচীর (Boundary Wall)", imp:false,
+     summary:"নিজের জমির সীমানায় প্রাচীর দেওয়া যায়, কিন্তু তার উচ্চতা ও অবস্থানেও নিয়ম আছে। প্রাচীর যেন প্রতিবেশীর জমি/রাস্তায় না ঢোকে এবং চলাচল ও আলো-বাতাস আটকে না দেয়।",
+     points:["প্রাচীর বানানোর আগে সার্ভেয়ার দিয়ে সীমানা মেপে দুই পক্ষের সামনে চিহ্নিত করুন — সীমানা নিয়ে ঝগড়াই সবচেয়ে বেশি হয়","রাস্তার পাশের প্রাচীরের উচ্চতায় সাধারণত সীমা থাকে; গেট যেন রাস্তার উপর খুলে চলাচল না আটকায়","প্রাচীরের ফাউন্ডেশন নিজের জমির ভেতরে রাখুন, প্রতিবেশীর দিকে বাড়াবেন না","উঁচু প্রাচীরে কলাম/পিলার দিয়ে মজবুত করুন, নইলে ঝড়ে/মাটি নরম হলে ধসে পড়তে পারে"],
+     tool:"brick", toolLabel:"ইটের গাঁথুনির হিসাব"},
+    {title:"১১. অকুপ্যান্সি সার্টিফিকেট — কাজ শেষের প্রমাণ", imp:true,
+     summary:"ভবনের কাজ অনুমোদিত নকশা অনুযায়ী শেষ হলে কর্তৃপক্ষ পরিদর্শন করে যে সার্টিফিকেট দেয়, সেটাই অকুপ্যান্সি সার্টিফিকেট। এটা থাকলে বোঝা যায় ভবনটি নিয়ম মেনে বানানো ও বসবাসের উপযোগী।",
+     points:["কাজ শেষে কর্তৃপক্ষে আবেদন করলে তারা সাইটে এসে নকশার সঙ্গে মিলিয়ে দেখে","নকশার বাইরে বাড়তি তলা/ঘর থাকলে সার্টিফিকেট আটকে যেতে পারে, জরিমানা/ভাঙার নির্দেশও আসতে পারে","ফ্ল্যাট কেনা/বেচা, ব্যাংক ঋণ ও বিদ্যুৎ-পানির সংযোগে এই সার্টিফিকেট কাজে লাগে","তাই শুরু থেকেই অনুমোদিত নকশা অনুযায়ী কাজ করাই সবচেয়ে নিরাপদ পথ"],
+     tool:"siteeng", toolLabel:"সাইট ইঞ্জিনিয়ারের বিষয়"},
+    {title:"১২. আলো-বাতাস, সিঁড়ি ও লিফট", imp:false,
+     summary:"প্রতিটা ঘরে জানালা দিয়ে আলো-বাতাস আসতে হবে, সিঁড়ি হতে হবে ওঠা-নামার উপযোগী প্রশস্ত, আর উঁচু ভবনে লিফটের ব্যবস্থা রাখতে হয় — এগুলোও বিধিমালার অংশ।",
+     points:["ঘরের আকার অনুযায়ী জানালার ন্যূনতম আকার থাকে; বন্ধ ঘরে আলো-বাতাস না এলে স্বাস্থ্যের ক্ষতি","সিঁড়ির ধাপের উচ্চতা (রাইজার) ও প্রস্থ (ট্রেড) আরামদায়ক মাপে রাখুন, রেলিং অবশ্যই দিন","কয় তলার বেশি হলে লিফট বাধ্যতামূলক হয় — সেটা এলাকার বিধিমালা অনুযায়ী জেনে নিন","ছাদে পানির ট্যাংক ও নিচে রিজার্ভারসহ পানি সরবরাহের ব্যবস্থা নকশাতেই রাখুন"],
+     tool:"stair", toolLabel:"সিঁড়ির হিসাব"},
+    {title:"১৩. জমির কাগজ ও জোনিং — কেনার আগে যাচাই", imp:false,
+     summary:"জমি কিনলেই সেখানে যা খুশি বানানো যায় না। এলাকার মাস্টারপ্ল্যান/জোনিং অনুযায়ী ঠিক থাকে কোথায় আবাসিক, কোথায় বাণিজ্যিক, কোথায় শিল্প বা কৃষি জমি — ব্যবহার বদলাতে হলে অনুমতি লাগে।",
+     points:["কেনার আগে যাচাই করুন: দলিলের ধারাবাহিকতা, খতিয়ান, নামজারি, খাজনা, জমি খাস/অর্পিত কিনা","জমি জলাশয়, খাল বা সরকারি জায়গা দখল করে কিনা দেখুন — এতে অনুমোদন মিলবে না","রাস্তা, ড্রেন ও ভবিষ্যৎ প্রশস্তকরণের পরিকল্পনায় জমির অংশ পড়ে কিনা জেনে নিন","সন্দেহ থাকলে আইনজীবী ও সার্ভেয়ার দিয়ে যাচাই করে তবেই টাকা দিন"],
+     tool:"land", toolLabel:"জমির পরিমাণের হিসাব"}
+  ];
+  function renderRules(){
+    $("rules-list").innerHTML = RULES.map(function(m, i){
+      return '<div class="must-card' + (m.imp ? " imp" : "") + '" data-rule="' + i + '">' +
+        '<button class="must-head" type="button" aria-expanded="false"><span>' + esc(m.title) +
+        (m.imp ? '<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span>' : "") +
+        '</span><span class="chev">▾</span></button>' +
+        '<div class="must-body"><p>' + esc(m.summary) + "</p><ul>" +
+        m.points.map(function(pt){ return "<li>" + esc(pt) + "</li>"; }).join("") + "</ul>" +
+        '<div class="must-links"><button class="mini-btn" type="button" data-open="' + m.tool + '">' +
+        esc(m.toolLabel) + "</button></div></div></div>";
+    }).join("");
+    $("rules-list").querySelectorAll(".must-head").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var card = btn.parentElement;
+        var open = card.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+    });
+  }
+  renderRules();
+  $("rules-search").addEventListener("input", function(){
+    var q = this.value.trim().toLowerCase(), shown = 0;
+    $("rules-list").querySelectorAll(".must-card").forEach(function(card, i){
+      var m = RULES[i];
+      var hit = !q || (m.title + " " + m.summary + " " + m.points.join(" ")).toLowerCase().indexOf(q) !== -1;
+      card.style.display = hit ? "" : "none";
+      if (hit) shown++;
+    });
+    $("rules-empty").style.display = shown ? "none" : "block";
+  });
+  document.querySelectorAll("[data-goto]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var el = $(btn.getAttribute("data-goto"));
+      if (el) el.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+
   /* generic open-tool buttons (cost <-> price list, must-know links) */
   document.querySelectorAll("[data-open]").forEach(function(btn){
     btn.addEventListener("click", function(){
@@ -3088,6 +3527,10 @@
       if ((item.title + " " + item.summary + " " + item.points.join(" ")).toLowerCase().indexOf(q) !== -1)
         hits.push({type:"অবশ্যই জানুন", title:item.title, tool:"mustknow", idx:i});
     });
+    RULES.forEach(function(item, i){
+      if ((item.title + " " + item.summary + " " + item.points.join(" ")).toLowerCase().indexOf(q) !== -1)
+        hits.push({type:"রুলস", title:item.title, tool:"rules", idx:i});
+    });
     CHECKLIST.forEach(function(g){
       g.items.forEach(function(item){
         if ((g.group + " " + item).toLowerCase().indexOf(q) !== -1)
@@ -3143,6 +3586,15 @@
             mcard.classList.add("open");
             mcard.querySelector(".must-head").setAttribute("aria-expanded", "true");
             scrollToEl(mcard);
+          }
+        } else if (h.tool === "rules" && h.idx !== undefined){
+          $("rules-search").value = "";
+          $("rules-search").dispatchEvent(new Event("input"));
+          var rcard = $("rules-list").querySelectorAll(".must-card")[h.idx];
+          if (rcard){
+            rcard.classList.add("open");
+            rcard.querySelector(".must-head").setAttribute("aria-expanded", "true");
+            scrollToEl(rcard);
           }
         } else {
           scrollToEl($("panel-" + h.tool));
@@ -3596,6 +4048,102 @@
       copyText(lines.join("\n"), "চেকলিস্ট কপি হয়েছে");
     });
   });
+
+  /* ---------- in-app update check ----------
+     নতুন সংস্করণ প্রকাশের সময় ahasan-civilhub.github.io-তে version.json আপডেট
+     করতে হবে, যেমন: {"version":"6.1","apk":"https://ahasan-civilhub.github.io/civil-calculator.apk","notes":"নতুন যা আছে…"}
+     আর এই ফাইলে APP_VERSION বদলে নতুন সংস্করণ বসাতে হবে। */
+  var APP_VERSION = "6.1";
+  var UPDATE_INFO_URL = "https://ahasan-civilhub.github.io/version.json";
+  var DEFAULT_APK_URL = "https://ahasan-civilhub.github.io/civil-calculator.apk";
+  var updateDismissed = false;
+
+  if ($("app-version")) $("app-version").textContent = APP_VERSION;
+  if ($("hero-version")) $("hero-version").textContent = "v" + APP_VERSION;
+
+  function compareVersions(a, b){
+    var pa = String(a).split("."), pb = String(b).split(".");
+    var len = Math.max(pa.length, pb.length);
+    for (var i = 0; i < len; i++){
+      var na = parseInt(pa[i], 10) || 0, nb = parseInt(pb[i], 10) || 0;
+      if (na !== nb) return na > nb ? 1 : -1;
+    }
+    return 0;
+  }
+  function setUpdateStatus(text, kind){
+    var el = $("update-status");
+    if (!el) return;
+    el.textContent = text;
+    el.className = "update-status" + (kind ? " " + kind : "");
+  }
+  function showUpdateBanner(info){
+    var banner = $("update-banner"), link = $("update-banner-link");
+    if (!banner || !link) return;
+    var apk = (info && typeof info.apk === "string" && /^https:\/\//.test(info.apk))
+      ? info.apk : DEFAULT_APK_URL;
+    link.href = apk;
+    $("update-banner-title").textContent =
+      "🔔 নতুন আপডেট এসেছে (v" + info.version + ") — আপডেট করুন";
+    var notes = (info && typeof info.notes === "string") ? info.notes.trim() : "";
+    $("update-banner-sub").textContent = (notes ? "নতুন যা আছে: " + notes + " " : "") +
+      "চাপ দিলেই নতুন APK ডাউনলোড হবে। ডাউনলোড শেষে ফাইলটি খুলে install করলেই অ্যাপ আপডেট হয়ে যাবে।";
+    if (!updateDismissed) banner.hidden = false;
+  }
+  function checkForUpdate(manual){
+    var btn = $("update-check");
+    if (typeof fetch !== "function"){
+      if (manual){
+        setUpdateStatus("⚠️ এই ব্রাউজারে আপডেট চেক করা যাচ্ছে না। ahasan-civilhub.github.io খুলে নতুন APK ডাউনলোড করে নিন।", "warn");
+        showToast("আপডেট চেক করা যায়নি");
+      }
+      return;
+    }
+    if (manual && btn){ btn.disabled = true; btn.textContent = "⏳ আপডেট খোঁজা হচ্ছে…"; }
+    fetch(UPDATE_INFO_URL + "?t=" + Date.now(), { cache: "no-store" })
+      .then(function(res){
+        if (!res.ok) throw new Error("HTTP " + res.status);
+        return res.json();
+      })
+      .then(function(info){
+        if (!info || typeof info.version !== "string" || !info.version.trim())
+          throw new Error("bad version info");
+        info.version = info.version.trim().replace(/^v/i, "");
+        if (compareVersions(info.version, APP_VERSION) > 0){
+          if (manual) updateDismissed = false;
+          showUpdateBanner(info);
+          setUpdateStatus("🔔 নতুন আপডেট (v" + info.version + ") পাওয়া গেছে — অ্যাপের উপরের ব্যানারে চাপ দিয়ে আপডেট করুন। আপনার বর্তমান সংস্করণ v" + APP_VERSION + "।");
+          if (btn) btn.textContent = "🔄 আপডেট চেক করুন";
+          if (manual) showToast("নতুন আপডেট এসেছে (v" + info.version + ")");
+        } else {
+          var banner = $("update-banner");
+          if (banner) banner.hidden = true;
+          setUpdateStatus("✅ আপনার অ্যাপ আপ-টু-ডেট আছে — বর্তমান সংস্করণ v" + APP_VERSION + "।", "ok");
+          if (btn) btn.textContent = "✅ আপনার অ্যাপ আপ-টু-ডেট আছে";
+          if (manual) showToast("আপনার অ্যাপ আপ-টু-ডেট আছে");
+        }
+      })
+      .catch(function(){
+        /* অফলাইন বা version.json এখনো না থাকলে অ্যাপ খোলার সময় চুপ থাকবে;
+           নিজে চেক করলে বাংলায় কারণ জানানো হবে। */
+        if (manual){
+          setUpdateStatus("⚠️ আপডেট চেক করা যায়নি — ইন্টারনেট সংযোগ চালু আছে কিনা দেখে আবার চেষ্টা করুন।", "warn");
+          if (btn) btn.textContent = "🔄 আপডেট চেক করুন";
+          showToast("আপডেট চেক করা যায়নি — ইন্টারনেট দেখুন");
+        }
+      })
+      .then(function(){
+        if (btn) btn.disabled = false;
+      });
+  }
+  if ($("update-check"))
+    $("update-check").addEventListener("click", function(){ checkForUpdate(true); });
+  if ($("update-dismiss"))
+    $("update-dismiss").addEventListener("click", function(){
+      updateDismissed = true;
+      $("update-banner").hidden = true;
+      showToast("পরে আপডেট করতে নিচে “অ্যাপ সম্পর্কে” থেকে আপডেট চেক করুন");
+    });
+  checkForUpdate(false);
 
   /* ---------- share ---------- */
   $("share-app").addEventListener("click", function(){
