@@ -891,7 +891,7 @@
     .view-search{padding:0 14px;font-size:14px}
   }
 
-  /* ===== v6.6 premium app icon / logo (hard hat + building + calculator) ===== */
+  /* ===== v6.7 premium app icon / logo (hard hat + building + calculator) ===== */
   .hero-brand{display:flex;align-items:center;gap:15px;min-width:0;position:relative;z-index:1}
   .hero-title-wrap{min-width:0}
   .app-logo{display:block;flex:0 0 auto;width:64px;height:64px;border-radius:16px;filter:drop-shadow(0 10px 18px rgba(0,0,0,.32))}
@@ -906,7 +906,7 @@
     .theme-btn{flex:0 0 auto}
   }
 
-  /* ===== v6.6 updates: hero fit, what's new ===== */
+  /* ===== v6.7 updates: hero fit, what's new ===== */
   .whats-new{margin-top:16px;border:1.5px solid var(--line);border-radius:16px;padding:16px 18px;background:var(--surface2)}
   .whats-new h4{margin:0 0 8px;font-size:16px}
   .whats-new ul{margin:0;padding-left:20px;line-height:1.85;font-size:14.5px}
@@ -915,6 +915,33 @@
     .hero-brand h1{font-size:26px;white-space:nowrap}
     .theme-btn{align-self:flex-end;margin-top:10px;min-height:40px}
   }
+
+  /* ===== v6.7 premium polish + সহজ রাইজার ===== */
+  header.hero{border:1px solid rgba(255,209,140,.35)}
+  .menu-row{box-shadow:var(--shadow-sm)}
+  .tool-btn svg{background:var(--accent-soft);border-radius:12px;padding:6px;width:40px;height:40px}
+  .tool-btn.active svg{background:var(--surface)}
+  .result .row.big{border-color:var(--accent);background:linear-gradient(135deg,var(--accent-soft),var(--surface))}
+  .preset-row{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+  .preset-btn{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);
+    border-radius:999px;min-height:46px;padding:0 16px;font:inherit;font-weight:800;font-size:14.5px;cursor:pointer;box-shadow:var(--shadow-sm)}
+  .preset-btn:hover,.preset-btn.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-text)}
+  .preset-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .easy-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 16px}
+  @media (max-width:560px){.easy-steps{grid-template-columns:1fr}}
+  .easy-step{background:linear-gradient(180deg,var(--surface),var(--surface2));border:1.5px solid var(--line);
+    border-radius:16px;padding:13px 15px;font-size:14.5px;line-height:1.65;box-shadow:var(--shadow-sm)}
+  .easy-step b{display:flex;align-items:center;gap:8px;font-size:15.5px;margin-bottom:3px}
+  .easy-step .n{width:26px;height:26px;flex:0 0 auto;border-radius:50%;background:var(--grad);color:#fff;
+    display:inline-flex;align-items:center;justify-content:center;font-size:14px}
+  .stair-fig{border:1.5px solid var(--line);background:var(--surface);border-radius:18px;
+    padding:14px 10px 8px;margin:16px 0 0;box-shadow:var(--shadow-sm)}
+  .stair-fig svg{display:block;width:100%;max-width:620px;height:auto;margin:0 auto}
+  .stair-fig figcaption{color:var(--muted);font-size:13.5px;line-height:1.65;text-align:center;padding:6px 8px 8px}
+  .se-sec{background:linear-gradient(180deg,var(--surface),var(--surface2) 180%);border:1px solid var(--line);
+    border-radius:18px;padding:4px 16px 14px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
+  .se-sec>h3{margin-top:16px}
+  @media (prefers-reduced-motion:reduce){.preset-btn{transition:none}}
 </style>
 </head>
 <body data-view="home" data-group="calc">
@@ -930,7 +957,7 @@
       </div>
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">ডার্ক মোড</button>
     </div>
-    <div class="hero-credit"><span class="hc-seg">⭐ Premium · <span id="hero-version">v6.6</span></span><span class="hc-seg">Developed by Ahasan Ullah</span></div>
+    <div class="hero-credit"><span class="hc-seg">⭐ Premium · <span id="hero-version">v6.7</span></span><span class="hc-seg">Developed by Ahasan Ullah</span></div>
   </header>
 
   <div class="update-banner" id="update-banner" role="alert" hidden>
@@ -950,6 +977,7 @@
   </div>
   <div class="search-hints" aria-label="জনপ্রিয় খোঁজ">
     <span class="sh-label">দ্রুত খুঁজুন:</span>
+    <button class="hint-chip" type="button" data-hint="রাইজার">রাইজার</button>
     <button class="hint-chip" type="button" data-hint="রড">রড</button>
     <button class="hint-chip" type="button" data-hint="সেটব্যাক">সেটব্যাক</button>
     <button class="hint-chip" type="button" data-hint="কিউরিং">কিউরিং</button>
@@ -976,7 +1004,7 @@
 
     <div class="menu-group">কাজ করুন</div>
     <div class="menu-list">
-      <button class="menu-row js-cat" type="button" data-cat="calc"><span class="ct-ic ic-orange" aria-hidden="true">🧮</span><span class="mr-txt"><span class="ct-t">হিসাব</span><span class="ct-d">কংক্রিট, রড, ইট, খরচসহ ১৯টি হিসাবের টুল</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row js-cat" type="button" data-cat="calc"><span class="ct-ic ic-orange" aria-hidden="true">🧮</span><span class="mr-txt"><span class="ct-t">হিসাব</span><span class="ct-d">কংক্রিট, রড, ইট, খরচসহ ২৩টি হিসাবের টুল</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="checklist"><span class="ct-ic ic-green" aria-hidden="true">✅</span><span class="mr-txt"><span class="ct-t">সাইট চেকলিস্ট</span><span class="ct-d">প্রতিদিন সাইটে টিক দিয়ে যাচাই করুন</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="pricelist"><span class="ct-ic ic-plum" aria-hidden="true">🏷️</span><span class="mr-txt"><span class="ct-t">দাম / দর তালিকা</span><span class="ct-d">মালামালের নিজের বাজারের দর বসিয়ে রাখুন</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
     </div>
@@ -1012,6 +1040,8 @@
       <button class="sq-card" type="button" data-open="shuttering"><span class="sq-t">শাটারিং খোলা</span><span class="sq-v">কলামের পাশ ১৬–২৪ ঘণ্টা<br>স্ল্যাব প্রপ ৭–১৪ দিন</span><span class="sq-d">বিমের প্রপ ১৪–২১ দিন; তাড়াহুড়ো করলে ফাটল/বসে যাওয়ার ঝুঁকি</span></button>
       <button class="sq-card" type="button" data-open="steel"><span class="sq-t">রডের ওজন</span><span class="sq-v">ব্যাস² ÷ 162 কেজি/মিটার</span><span class="sq-d">১২ মিমি = ০.৮৮৯ কেজি/মিটার, ৪০ ফুটে প্রায় ১০.৮৪ কেজি</span></button>
       <button class="sq-card" type="button" data-open="concrete"><span class="sq-t">কংক্রিটের শুকনো আয়তন</span><span class="sq-v">ভেজা × 1.54</span><span class="sq-d">মসলায় × 1.33 · ১ বস্তা সিমেন্ট = ৫০ কেজি ≈ ১.২৫ cft</span></button>
+      <button class="sq-card" type="button" data-open="stair"><span class="sq-t">সিঁড়ির রাইজার-ট্রেড</span><span class="sq-v">রাইজার ৬–৭″ · ট্রেড ১০–১২″<br>2R + T ≈ ২৪–২৬″</span><span class="sq-d">তলার উচ্চতা বসালেই ধাপের সংখ্যা ও ছবিসহ হিসাব</span></button>
+      <button class="sq-card" type="button" data-open="slope"><span class="sq-t">ঢাল (ড্রেনেজ / র‍্যাম্প)</span><span class="sq-v">ড্রেনেজ ১–২%<br>র‍্যাম্প সর্বোচ্চ ১:১২</span><span class="sq-d">উচ্চতার পার্থক্য ও দূরত্ব দিলেই ঢাল %, অনুপাত ও কোণ</span></button>
       <button class="sq-card" type="button" data-open="convert"><span class="sq-t">জমি ও ব্রাস</span><span class="sq-v">১ কাঠা = ৭২০ sft<br>১ ব্রাস = ১০০ cft</span><span class="sq-d">১ শতাংশ = ৪৩৫.৬ sft · ১ বিঘা = ২০ কাঠা</span></button>
     </div>
     </div>
@@ -1193,19 +1223,44 @@
     <div class="actions"><button class="btn" data-copy="e-out" data-title="মাটি কাটার হিসাব">ফলাফল কপি করুন</button><button class="btn ghost" data-save="e-out" data-title="মাটি কাটার হিসাব">সাম্প্রতিকে যোগ করুন</button></div>
   </section>
 
-  <!-- Stair -->
+  <!-- Stair / riser (easy) -->
   <section class="panel" id="panel-stair">
-    <h2>সিঁড়ির হিসাব</h2>
-    <p class="sub">তলার উচ্চতা অনুযায়ী ধাপের সংখ্যা, রাইজার ও ট্রেডের মাপ বের করুন।</p>
+    <h2>🪜 সিঁড়ি — সহজ রাইজার হিসাব</h2>
+    <p class="sub">শুধু <strong>মেঝে থেকে মেঝে উচ্চতা</strong> বসান — ধাপের সংখ্যা, প্রতিটি রাইজার ও ট্রেডের মাপ, আরাম (2R+T), হেডরুম আর ছবিসহ পুরো হিসাব নিজে নিজে বের হবে।</p>
+    <div class="easy-steps">
+      <div class="easy-step"><b><span class="n">১</span>উচ্চতা মাপুন</b>নিচের মেঝে থেকে উপরের মেঝে পর্যন্ত ফুট + ইঞ্চিতে বসান।</div>
+      <div class="easy-step"><b><span class="n">২</span>ধরন বেছে নিন</b>বাসাবাড়ি, অফিস বা সার্ভিস — এক চাপেই ঠিক মাপ বসে যাবে।</div>
+      <div class="easy-step"><b><span class="n">৩</span>ফল দেখুন</b>ধাপ, রাইজার, ট্রেড আর ✅/⚠️ যাচাই নিচে ছবিসহ দেখুন।</div>
+    </div>
+    <div class="preset-row" role="group" aria-label="সিঁড়ির ধরন">
+      <button class="preset-btn" type="button" data-st-preset="6.5,10.5">🏠 বাসাবাড়ি (আরামদায়ক)</button>
+      <button class="preset-btn" type="button" data-st-preset="6,11">🏢 অফিস / বাণিজ্যিক</button>
+      <button class="preset-btn" type="button" data-st-preset="7,10">🪜 সার্ভিস / ছাদের সিঁড়ি</button>
+    </div>
     <div class="fields">
       <div class="field"><label for="st-hgt">মেঝে থেকে মেঝে উচ্চতা <span class="unit">(ফুট)</span></label><input id="st-hgt" type="number" inputmode="decimal" min="0" step="any" value="10"></div>
-      <div class="field"><label for="st-riser">রাইজার <span class="unit">(ইঞ্চি, চাওয়া মাপ)</span></label><input id="st-riser" type="number" inputmode="decimal" min="1" step="any" value="7"></div>
-      <div class="field"><label for="st-tread">ট্রেড <span class="unit">(ইঞ্চি)</span></label><input id="st-tread" type="number" inputmode="decimal" min="1" step="any" value="10"></div>
-      <div class="field"><label for="st-width">সিঁড়ির প্রস্থ <span class="unit">(ফুট)</span></label><input id="st-width" type="number" inputmode="decimal" min="0" step="any" value="3"></div>
+      <div class="field"><label for="st-hgt-in">বাড়তি ইঞ্চি <span class="unit">(ইঞ্চি, না থাকলে 0)</span></label><input id="st-hgt-in" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+      <div class="field"><label for="st-riser">চাওয়া রাইজার <span class="unit">(ইঞ্চি)</span></label><input id="st-riser" type="number" inputmode="decimal" min="1" step="any" value="6.5"></div>
+      <div class="field"><label for="st-tread">ট্রেড <span class="unit">(ইঞ্চি)</span></label><input id="st-tread" type="number" inputmode="decimal" min="1" step="any" value="10.5"></div>
+      <div class="field"><label for="st-flights">সিঁড়ির ধরন</label>
+        <select id="st-flights">
+          <option value="2" selected>দুই ধাপে (মাঝে ল্যান্ডিং)</option>
+          <option value="1">এক ধাপে (সোজা)</option>
+        </select>
+      </div>
+      <div class="field"><label for="st-width">সিঁড়ির প্রস্থ <span class="unit">(ফুট, এক পাশের)</span></label><input id="st-width" type="number" inputmode="decimal" min="0" step="any" value="3"></div>
+      <div class="field"><label for="st-open-dist">প্রথম ধাপ থেকে উপরের স্ল্যাবের কিনারা <span class="unit">(ফুট)</span></label><input id="st-open-dist" type="number" inputmode="decimal" min="0" step="any" value="4"></div>
+      <div class="field"><label for="st-slab-thk">উপরের স্ল্যাবের পুরুত্ব <span class="unit">(ইঞ্চি)</span></label><input id="st-slab-thk" type="number" inputmode="decimal" min="0" step="any" value="5"></div>
+      <div class="field"><label for="st-waist">ওয়েস্ট স্ল্যাবের পুরুত্ব <span class="unit">(ইঞ্চি)</span></label><input id="st-waist" type="number" inputmode="decimal" min="0" step="any" value="5"></div>
     </div>
+    <div class="actions"><button class="btn ghost" id="st-auto-tread" type="button">✨ আরামদায়ক ট্রেড নিজে বসান</button></div>
     <div class="result"><h3>ফলাফল</h3><div class="rows" id="st-out"></div></div>
-    <p class="note">আরামদায়ক সিঁড়ি: রাইজার ৬–৭ ইঞ্চি, ট্রেড ১০–১২ ইঞ্চি, আর 2×রাইজার + ট্রেড ≈ ২৪–২৬ ইঞ্চি (৬০০–৬৫০ মিমি) হলে ভালো। ঢাল সাধারণত ৩০°–৪০°-এর মধ্যে রাখা হয়।</p>
-    <div class="actions"><button class="btn" data-copy="st-out" data-title="সিঁড়ির হিসাব">ফলাফল কপি করুন</button><button class="btn ghost" data-save="st-out" data-title="সিঁড়ির হিসাব">সাম্প্রতিকে যোগ করুন</button></div>
+    <figure class="stair-fig">
+      <div id="st-diagram" role="img" aria-label="সিঁড়ির ধাপের ছবি: রাইজার, ট্রেড, মোট উচ্চতা ও লম্বা জায়গা"></div>
+      <figcaption>ছবিতে এক ধাপের (flight) আকার দেখানো হয়েছে। রাইজার = ধাপের উচ্চতা, ট্রেড = পা রাখার জায়গা। সব ধাপের রাইজার হুবহু সমান রাখতে হবে — প্রথম ও শেষ ধাপেও।</figcaption>
+    </figure>
+    <p class="note"><strong>আরামদায়ক মাপ:</strong> রাইজার ৬–৭ ইঞ্চি (১৫০–১৭৫ মিমি), ট্রেড ১০–১২ ইঞ্চি (২৫০–৩০০ মিমি), 2×রাইজার + ট্রেড ≈ ২৩.৫–২৬ ইঞ্চি (প্রায় ৬০০–৬৫০ মিমি), ঢাল প্রায় ৩০°–৪০°, মাথার উপরে ফাঁকা (হেডরুম) কমপক্ষে প্রায় ৬ ফুট ৮ ইঞ্চি — ভালো হয় ৭ ফুট। বাসাবাড়িতে সিঁড়ির প্রস্থ কমপক্ষে প্রায় ৩ ফুট।<br><strong>সূত্র:</strong> ধাপের সংখ্যা = মোট উচ্চতা ÷ চাওয়া রাইজার (কাছের পূর্ণ সংখ্যা); আসল রাইজার = মোট উচ্চতা ÷ ধাপের সংখ্যা। হেডরুম হিসাব: মোট উচ্চতা − স্ল্যাবের পুরুত্ব − স্ল্যাবের কিনারার নিচের ধাপের উচ্চতা (ঢালের রেখা ধরে)। কংক্রিট ও শাটারিং আনুমানিক — ওয়েস্ট স্ল্যাব, ধাপ ও ল্যান্ডিং ধরে; বিম থাকলে আলাদা যোগ হবে। চূড়ান্ত মাপ ড্রয়িং অনুযায়ী হবে, রেলিং অবশ্যই দিন।</p>
+    <div class="actions"><button class="btn" data-copy="st-out" data-title="সিঁড়ির রাইজার হিসাব">ফলাফল কপি করুন</button><button class="btn ghost" data-save="st-out" data-title="সিঁড়ির রাইজার হিসাব">সাম্প্রতিকে যোগ করুন</button></div>
   </section>
 
   <!-- Cost estimate -->
@@ -1217,8 +1272,10 @@
       <div class="field"><label for="co-qty">পরিমাণ</label><input id="co-qty" type="number" inputmode="decimal" min="0" step="any" placeholder="যেমন: 50"></div>
       <div class="field"><label for="co-unit">একক</label>
         <select id="co-unit">
-          <option>বস্তা</option><option>টি</option><option>কেজি</option><option>টন</option>
-          <option>ঘনফুট</option><option>বর্গফুট</option><option>ফুট</option><option>লিটার</option><option>বাক্স</option><option>দিন</option>
+          <option>বস্তা</option><option>টি</option><option>কেজি</option><option>টন</option><option>মণ</option>
+          <option>ঘনফুট</option><option>ঘনমিটার</option><option>ব্রাস</option><option>ট্রাক</option>
+          <option>বর্গফুট</option><option>বর্গমিটার</option><option>ফুট</option><option>মিটার</option>
+          <option>লিটার</option><option>গ্যালন</option><option>বাক্স</option><option>দিন</option>
         </select>
       </div>
       <div class="field full"><label for="co-rate">দর <span class="unit">(টাকা / একক)</span></label><input id="co-rate" type="number" inputmode="decimal" min="0" step="any" placeholder="যেমন: 550"></div>
@@ -1412,7 +1469,7 @@
       <div class="field"><label for="sh-rate">দর <span class="unit">(টাকা / বর্গফুট, থাকলে)</span></label><input id="sh-rate" type="number" inputmode="decimal" min="0" step="any" placeholder="যেমন: 45"></div>
     </div>
     <div class="result"><h3>ফলাফল</h3><div class="rows" id="sh-out"></div></div>
-    <p class="note">সূত্র: স্ল্যাব = দৈর্ঘ্য × প্রস্থ। বিম = (প্রস্থ + ২ × গভীরতা) × দৈর্ঘ্য। কলাম/ফুটিং = ২ × (দৈর্ঘ্য + প্রস্থ) × উচ্চতা। প্লাইউড শিট সাধারণত ৮×৪ ফুট = ৩২ বর্গফুট; কাটাকুটির অপচয় ধরতে কিছু বেশি রাখুন।<br><strong>শাটারিং খোলার সময় (সাধারণ নিয়ম):</strong> কলাম/বিমের পাশ ১৬–২৪ ঘণ্টা, স্ল্যাবের প্রপ ৭–১৪ দিন, বিমের প্রপ ১৪–২১ দিন (স্প্যান ও কংক্রিটের শক্তির ওপর নির্ভর করে)। ঢালাইয়ের আগে শাটারিংয়ে তেল/রিলিজ এজেন্ট দিন, জোড়া মিলিয়ে দেখুন যেন মসলা বেরিয়ে না যায়, আর প্রপ সোজা ও শক্ত মাটিতে বসান।</p>
+    <p class="note">সূত্র: স্ল্যাব = দৈর্ঘ্য × প্রস্থ। বিম = (প্রস্থ + ২ × গভীরতা) × দৈর্ঘ্য। কলাম/ফুটিং = ২ × (দৈর্ঘ্য + প্রস্থ) × উচ্চতা। প্লাইউড শিট সাধারণত ৮×৪ ফুট = ৩২ বর্গফুট; কাটাকুটির অপচয় ধরতে কিছু বেশি রাখুন। স্ল্যাবে শুধু নিচের তলা ধরা হয়েছে — ধারের (edge) শাটারিং আলাদা যোগ হবে। বিমে গভীরতা বলতে স্ল্যাবের নিচের অংশটুকু বসান।<br><strong>শাটারিং খোলার সময় (সাধারণ নিয়ম):</strong> কলাম/বিমের পাশ ১৬–২৪ ঘণ্টা, স্ল্যাবের প্রপ ৭–১৪ দিন, বিমের প্রপ ১৪–২১ দিন (স্প্যান ও কংক্রিটের শক্তির ওপর নির্ভর করে)। ঢালাইয়ের আগে শাটারিংয়ে তেল/রিলিজ এজেন্ট দিন, জোড়া মিলিয়ে দেখুন যেন মসলা বেরিয়ে না যায়, আর প্রপ সোজা ও শক্ত মাটিতে বসান।</p>
     <div class="actions"><button class="btn" data-copy="sh-out" data-title="শাটারিংয়ের হিসাব">ফলাফল কপি করুন</button><button class="btn ghost" data-save="sh-out" data-title="শাটারিংয়ের হিসাব">সাম্প্রতিকে যোগ করুন</button></div>
   </section>
 
@@ -1442,6 +1499,80 @@
     <div class="actions"><button class="btn" data-copy="lp-out" data-title="রডের ল্যাপ ও হুকের হিসাব">ফলাফল কপি করুন</button><button class="btn ghost" data-save="lp-out" data-title="রডের ল্যাপ ও হুকের হিসাব">সাম্প্রতিকে যোগ করুন</button></div>
   </section>
 
+  <!-- Slab bar count from spacing -->
+  <section class="panel" id="panel-slabbar">
+    <h2>স্ল্যাব রডের সংখ্যা</h2>
+    <p class="sub">স্ল্যাবের মাপ আর রডের স্পেসিং (ফাঁক) দিলে দুই দিকের রডের সংখ্যা, মোট দৈর্ঘ্য ও ওজন বের হবে।</p>
+    <div class="fields">
+      <div class="field"><label for="sb-len">স্ল্যাবের দৈর্ঘ্য <span class="unit">(ফুট)</span></label><input id="sb-len" type="number" inputmode="decimal" min="0" step="any" value="12"></div>
+      <div class="field"><label for="sb-wid">স্ল্যাবের প্রস্থ <span class="unit">(ফুট)</span></label><input id="sb-wid" type="number" inputmode="decimal" min="0" step="any" value="10"></div>
+      <div class="field"><label for="sb-main-sp">মেইন রডের স্পেসিং <span class="unit">(ইঞ্চি পরপর)</span></label><input id="sb-main-sp" type="number" inputmode="decimal" min="1" step="any" value="6"></div>
+      <div class="field"><label for="sb-main-dia">মেইন রডের ব্যাস <span class="unit">(মিমি)</span></label>
+        <select id="sb-main-dia"><option value="8">8 মিমি</option><option value="10">10 মিমি</option><option value="12" selected>12 মিমি</option><option value="16">16 মিমি</option></select>
+      </div>
+      <div class="field"><label for="sb-dist-sp">ডিস্ট্রিবিউশন রডের স্পেসিং <span class="unit">(ইঞ্চি পরপর)</span></label><input id="sb-dist-sp" type="number" inputmode="decimal" min="1" step="any" value="8"></div>
+      <div class="field"><label for="sb-dist-dia">ডিস্ট্রিবিউশন রডের ব্যাস <span class="unit">(মিমি)</span></label>
+        <select id="sb-dist-dia"><option value="8" selected>8 মিমি</option><option value="10">10 মিমি</option><option value="12">12 মিমি</option></select>
+      </div>
+      <div class="field"><label for="sb-cover">কভার <span class="unit">(ইঞ্চি, চারপাশে)</span></label><input id="sb-cover" type="number" inputmode="decimal" min="0" step="any" value="0.75"></div>
+      <div class="field"><label for="sb-waste">ল্যাপ, হুক ও অপচয় <span class="unit">(%)</span></label><input id="sb-waste" type="number" inputmode="decimal" min="0" step="any" value="10"></div>
+    </div>
+    <div class="result"><h3>ফলাফল</h3><div class="rows" id="sb-out"></div></div>
+    <p class="note">মেইন রড দৈর্ঘ্যের দিকে (ছোট স্প্যানের দিকে) বসানো ধরা হয়েছে। সংখ্যা = (মাপ − ২×কভার) ÷ স্পেসিং + ১। ক্র্যাংক/বেন্ট-আপ, অতিরিক্ত টপ রড ও বিমের ভিতরের অ্যাংকরেজ এখানে ধরা হয়নি — ল্যাপ/অপচয়ের শতকরা দিয়ে আনুমানিক ধরা হয়েছে। চূড়ান্ত হিসাব বার শিডিউল অনুযায়ী হবে।</p>
+    <div class="actions"><button class="btn" data-copy="sb-out" data-title="স্ল্যাব রডের সংখ্যার হিসাব">ফলাফল কপি করুন</button><button class="btn ghost" data-save="sb-out" data-title="স্ল্যাব রডের সংখ্যার হিসাব">সাম্প্রতিকে যোগ করুন</button></div>
+  </section>
+
+  <!-- Slope / gradient -->
+  <section class="panel" id="panel-slope">
+    <h2>ঢাল ও লেভেলের হিসাব</h2>
+    <p class="sub">উচ্চতার পার্থক্য আর অনুভূমিক দূরত্ব দিলে ঢাল শতকরায়, অনুপাতে (1:x) ও ডিগ্রিতে বের হবে — ড্রেন, র‍্যাম্প, ছাদ ও রাস্তার জন্য।</p>
+    <div class="fields">
+      <div class="field"><label for="sl-rise">উচ্চতার পার্থক্য <span class="unit">(ইঞ্চি)</span></label><input id="sl-rise" type="number" inputmode="decimal" min="0" step="any" value="6"></div>
+      <div class="field"><label for="sl-run">অনুভূমিক দূরত্ব <span class="unit">(ফুট)</span></label><input id="sl-run" type="number" inputmode="decimal" min="0" step="any" value="10"></div>
+    </div>
+    <div class="result"><h3>ফলাফল</h3><div class="rows" id="sl-out"></div></div>
+    <p class="note"><strong>মনে রাখার মতো ঢাল:</strong> বাথরুম/বারান্দার মেঝে ড্রেনের দিকে প্রায় ১–২% (প্রতি ফুটে প্রায় ⅛–¼ ইঞ্চি), ছাদের পানি সরাতে প্রায় ১–২%, হুইলচেয়ার র‍্যাম্প সর্বোচ্চ ১:১২ (৮.৩৩%), গাড়ির র‍্যাম্প সাধারণত ১:৮ থেকে ১:১০-এর বেশি খাড়া নয়। সূত্র: ঢাল % = উচ্চতার পার্থক্য ÷ অনুভূমিক দূরত্ব × ১০০ (দুটোই একই এককে)।</p>
+    <div class="actions"><button class="btn" data-copy="sl-out" data-title="ঢাল ও লেভেলের হিসাব">ফলাফল কপি করুন</button><button class="btn ghost" data-save="sl-out" data-title="ঢাল ও লেভেলের হিসাব">সাম্প্রতিকে যোগ করুন</button></div>
+  </section>
+
+  <!-- Floor screed + skirting -->
+  <section class="panel" id="panel-flooring">
+    <h2>মেঝের ঢালাই ও স্কার্টিং</h2>
+    <p class="sub">টাইলসের নিচের মসলার স্তর (স্ক্রিড/IPS) আর দেয়ালের গোড়ার স্কার্টিং — সিমেন্ট, বালি ও স্কার্টিংয়ের পরিমাণ একসঙ্গে।</p>
+    <div class="fields">
+      <div class="field"><label for="fl-len">ঘরের দৈর্ঘ্য <span class="unit">(ফুট)</span></label><input id="fl-len" type="number" inputmode="decimal" min="0" step="any" value="12"></div>
+      <div class="field"><label for="fl-wid">ঘরের প্রস্থ <span class="unit">(ফুট)</span></label><input id="fl-wid" type="number" inputmode="decimal" min="0" step="any" value="10"></div>
+      <div class="field"><label for="fl-thk">মসলার স্তরের পুরুত্ব <span class="unit">(ইঞ্চি)</span></label><input id="fl-thk" type="number" inputmode="decimal" min="0" step="any" value="1.5"></div>
+      <div class="field"><label for="fl-ratio">অনুপাত <span class="unit">(সিমেন্ট : বালি)</span></label>
+        <select id="fl-ratio"><option value="4" selected>1 : 4</option><option value="6">1 : 6</option><option value="3">1 : 3</option></select>
+      </div>
+      <div class="field"><label for="fl-skirt">স্কার্টিংয়ের উচ্চতা <span class="unit">(ইঞ্চি, 0 = স্কার্টিং নেই)</span></label><input id="fl-skirt" type="number" inputmode="decimal" min="0" step="any" value="4"></div>
+      <div class="field"><label for="fl-door">দরজার মোট প্রস্থ <span class="unit">(ফুট, বাদ যাবে)</span></label><input id="fl-door" type="number" inputmode="decimal" min="0" step="any" value="3"></div>
+    </div>
+    <div class="result"><h3>ফলাফল</h3><div class="rows" id="fl-out"></div></div>
+    <p class="note">শুকনো মসলার আয়তন = ভেজা আয়তন × ১.৩৩। স্কার্টিংয়ের দৈর্ঘ্য = ঘরের চারপাশের পরিসীমা − দরজার প্রস্থ। টাইলসের সংখ্যার জন্য “টাইলস” টুল ব্যবহার করুন; স্কার্টিংয়ের টাইলস কাটতে অপচয় বেশি ধরে রাখুন।</p>
+    <div class="actions"><button class="btn" data-copy="fl-out" data-title="মেঝের ঢালাই ও স্কার্টিংয়ের হিসাব">ফলাফল কপি করুন</button><button class="btn ghost" data-save="fl-out" data-title="মেঝের ঢালাই ও স্কার্টিংয়ের হিসাব">সাম্প্রতিকে যোগ করুন</button></div>
+  </section>
+
+  <!-- FAR & ground coverage -->
+  <section class="panel" id="panel-far">
+    <h2>FAR ও গ্রাউন্ড কভারেজ</h2>
+    <p class="sub">জমির পরিমাণ, অনুমোদিত FAR আর গ্রাউন্ড কভারেজ বসালে মোট কত বর্গফুট ও আনুমানিক কয় তলা বানানো যাবে তা বের হবে।</p>
+    <div class="fields">
+      <div class="field"><label for="fa-plot">জমির পরিমাণ</label><input id="fa-plot" type="number" inputmode="decimal" min="0" step="any" value="5"></div>
+      <div class="field"><label for="fa-unit">জমির একক</label>
+        <select id="fa-unit"><option value="720" selected>কাঠা</option><option value="435.6">শতাংশ</option><option value="1">বর্গফুট</option></select>
+      </div>
+      <div class="field"><label for="fa-far">অনুমোদিত FAR</label><input id="fa-far" type="number" inputmode="decimal" min="0" step="any" value="3"></div>
+      <div class="field"><label for="fa-cov">গ্রাউন্ড কভারেজ <span class="unit">(জমির %)</span></label><input id="fa-cov" type="number" inputmode="decimal" min="0" step="any" value="60"></div>
+      <div class="field"><label for="fa-floors">পরিকল্পিত তলা <span class="unit">(টি, ঐচ্ছিক)</span></label><input id="fa-floors" type="number" inputmode="numeric" min="0" step="1" value="6"></div>
+    </div>
+    <div class="result"><h3>ফলাফল</h3><div class="rows" id="fa-out"></div></div>
+    <p class="note">সূত্র: সর্বোচ্চ মোট ফ্লোর এরিয়া = জমি × FAR; নিচতলার সর্বোচ্চ ক্ষেত্রফল = জমি × গ্রাউন্ড কভারেজ %।</p>
+    <p class="disclaimer">⚠️ FAR ও কভারেজের আসল সংখ্যা এলাকা, রাস্তার প্রস্থ ও জমির আকার অনুযায়ী বদলায় — RAJUK / স্থানীয় কর্তৃপক্ষের বিধিমালা থেকে নিশ্চিত সংখ্যা বসান। সিঁড়ি, লিফট, পার্কিংসহ কিছু অংশ FAR-এর বাইরে থাকতে পারে; উচ্চতার সীমাও আলাদা থাকতে পারে। বিস্তারিত “গুরুত্বপূর্ণ রুলস”-এ পড়ুন।</p>
+    <div class="actions"><button class="btn" data-copy="fa-out" data-title="FAR ও গ্রাউন্ড কভারেজের হিসাব">ফলাফল কপি করুন</button><button class="btn ghost" data-save="fa-out" data-title="FAR ও গ্রাউন্ড কভারেজের হিসাব">সাম্প্রতিকে যোগ করুন</button><button class="btn ghost" type="button" data-open="rules">📏 রুলস পড়ুন</button></div>
+  </section>
+
   <section class="panel" id="panel-pricelist">
     <h2>মালামালের দর তালিকা</h2>
     <p class="sub">নিজের বাজারের দর বসিয়ে রাখুন — দরগুলো এই ফোন/ব্রাউজারেই সেভ হয়ে থাকবে। পরিমাণ বসিয়ে "খরচে যোগ" চাপলেই আইটেমটা খরচের হিসাবে চলে যাবে। নিচের দরগুলো শুধু নমুনা, নিজের এলাকার দর বসিয়ে নিন।</p>
@@ -1450,8 +1581,10 @@
       <div class="field"><label for="pr-name">নতুন আইটেমের নাম</label><input id="pr-name" type="text" placeholder="যেমন: রড ৬০ গ্রেড"></div>
       <div class="field"><label for="pr-unit">একক</label>
         <select id="pr-unit">
-          <option>বস্তা</option><option>টি</option><option>কেজি</option><option>টন</option>
-          <option>ঘনফুট</option><option>বর্গফুট</option><option>ফুট</option><option>লিটার</option><option>বাক্স</option><option>দিন</option>
+          <option>বস্তা</option><option>টি</option><option>কেজি</option><option>টন</option><option>মণ</option>
+          <option>ঘনফুট</option><option>ঘনমিটার</option><option>ব্রাস</option><option>ট্রাক</option>
+          <option>বর্গফুট</option><option>বর্গমিটার</option><option>ফুট</option><option>মিটার</option>
+          <option>লিটার</option><option>গ্যালন</option><option>বাক্স</option><option>দিন</option>
         </select>
       </div>
       <div class="field"><label for="pr-rate">দর <span class="unit">(টাকা / একক)</span></label><input id="pr-rate" type="number" inputmode="decimal" min="0" step="any" placeholder="যেমন: 98"></div>
@@ -1598,6 +1731,9 @@
       <button class="mini-btn" type="button" data-goto="se-labour">👷 শ্রমিক ব্যবস্থাপনা</button>
       <button class="mini-btn" type="button" data-goto="se-quality">🔍 মান যাচাই</button>
       <button class="mini-btn" type="button" data-goto="se-docs">🗂️ খাতাপত্র</button>
+      <button class="mini-btn" type="button" data-goto="se-stair">🪜 সিঁড়ি সেটিং-আউট</button>
+      <button class="mini-btn" type="button" data-goto="se-finish">🎨 ফিনিশিং ও MEP</button>
+      <button class="mini-btn" type="button" data-goto="se-water">💧 ওয়াটারপ্রুফিং ও ঢাল</button>
       <button class="mini-btn" type="button" data-goto="se-problems">🧩 সমস্যা ও সমাধান</button>
     </div>
 
@@ -1826,6 +1962,47 @@
       </ul>
     </div>
 
+    <div class="se-sec" id="se-stair">
+      <h3>🪜 সিঁড়ি সেটিং-আউট — ধাপ মেলানো<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <p>সিঁড়িতে সবচেয়ে বেশি ভুল হয় ধাপের মাপে। ঢালাইয়ের আগে মেঝে থেকে মেঝে উচ্চতা নিজে মেপে ধাপ ভাগ করে নিন।</p>
+      <ul class="se-list">
+        <li>মোট উচ্চতা মেপে রাইজারের সংখ্যা ঠিক করুন — <strong>সব রাইজার হুবহু সমান</strong>, প্রথম ও শেষ ধাপেও (মেঝের ফিনিশিংয়ের পুরুত্ব ধরতে ভুলবেন না)</li>
+        <li>রাইজার ৬–৭″, ট্রেড ১০–১২″, 2R + T ≈ ২৪–২৬″, মাথার উপরে ফাঁকা (হেডরুম) কমপক্ষে প্রায় ৬′৮″</li>
+        <li>শাটারিংয়ে চক দিয়ে প্রতিটি ধাপ এঁকে (setting out) তারপর রড বাঁধুন; ল্যান্ডিংয়ের লেভেল দুই পাশ থেকে মিলিয়ে দেখুন</li>
+        <li>ঢালাই নিচের ধাপ থেকে উপরের দিকে করুন, প্রতিটি ধাপ সমান করে শেষ করুন; রেলিংয়ের পোস্টের জায়গা আগে ঠিক রাখুন</li>
+      </ul>
+      <div class="actions"><button class="btn ghost" type="button" data-open="stair">🪜 রাইজার হিসাব করুন</button></div>
+    </div>
+
+    <div class="se-sec" id="se-finish">
+      <h3>🎨 ফিনিশিং ও প্লাম্বিং-ইলেকট্রিক (MEP) সমন্বয়</h3>
+      <p>কাঠামো শেষ হলেই কাজ শেষ নয় — ফিনিশিংয়েই ভবনের মান চোখে পড়ে, আর পাইপ-তারের কাজ আগে না গোছালে দেয়াল ভাঙতে হয়।</p>
+      <ul class="se-list plain">
+        <li><strong>ক্রম ঠিক রাখুন:</strong> পাইপ-তার বসানো (concealed) → প্লাস্টার → মেঝে/টাইলস → দরজা-জানালা → রঙ; রঙ সবার শেষে</li>
+        <li><strong>প্লাম্বিং:</strong> পাইপের ঢাল ড্রেনের দিকে, জোড়ায় লিক পরীক্ষা, ট্যাপ-শাওয়ারের উচ্চতা ড্রয়িং অনুযায়ী; পানি জমিয়ে (ponding) বাথরুম পরীক্ষা করুন</li>
+        <li><strong>ইলেকট্রিক:</strong> সুইচ-সকেটের উচ্চতা ও জায়গা ড্রয়িং অনুযায়ী, আর্থিং ঠিকমতো, তারের রঙের কোড মানা; চালু করার আগে মেগার টেস্ট</li>
+        <li><strong>টাইলস:</strong> লাইন-লেভেল সুতো ধরে, ফাঁক সমান, ঢাল ড্রেনের দিকে; ফাঁপা শব্দ হলে টাইলস তুলে আবার বসান</li>
+        <li><strong>রঙ:</strong> দেয়াল শুকনো ও পরিষ্কার, প্রাইমার আগে, দুই কোটের মাঝে সময় দিন; ভেজা দেয়ালে রঙ করলে উঠে যাবে</li>
+      </ul>
+      <div class="actions">
+        <button class="btn ghost" type="button" data-open="flooring">মেঝের ঢালাই ও স্কার্টিং</button>
+        <button class="btn ghost" type="button" data-open="tiles">টাইলসের হিসাব</button>
+        <button class="btn ghost" type="button" data-open="paint">রঙের হিসাব</button>
+      </div>
+    </div>
+
+    <div class="se-sec" id="se-water">
+      <h3>💧 ওয়াটারপ্রুফিং, ঢাল ও বর্ষার প্রস্তুতি</h3>
+      <p>পানি চোঁয়ানো ভবনের সবচেয়ে বিরক্তিকর ত্রুটি — প্রতিরোধ ঢালাই ও ফিনিশিংয়ের সময়ই করতে হয়, পরে মেরামত ব্যয়বহুল।</p>
+      <ul class="se-list plain">
+        <li><strong>ছাদ ও বাথরুমে ঢাল:</strong> পানি যেন ড্রেনের দিকে যায় — ঢাল প্রায় ১–২%, কোথাও পানি জমে থাকলে সেটাই লিকের শুরু</li>
+        <li><strong>ওয়াটারপ্রুফিং:</strong> ছাদ, বাথরুম ও বারান্দায় স্তর ঠিকমতো দিয়ে পানি জমিয়ে ২৪–৪৮ ঘণ্টা পরীক্ষা করুন; দেয়ালের গোড়ায় ড্যাম্প প্রুফ কোর্স (DPC) বাদ নয়</li>
+        <li><strong>পাইপের মুখ ও জোড়া:</strong> ছাদে পাইপ যেখানে ঢুকেছে সেখানেই বেশি লিক হয় — সিল ঠিকমতো করুন</li>
+        <li><strong>বর্ষার আগে:</strong> ছাদের কাজ, বাইরের প্লাস্টার ও ড্রেন পরিষ্কার শেষ করুন; সিমেন্ট-রড উঁচু ও ঢাকা জায়গায় রাখুন, গর্তে পানি জমলে পাম্পের ব্যবস্থা রাখুন</li>
+      </ul>
+      <div class="actions"><button class="btn ghost" type="button" data-open="slope">ঢালের হিসাব করুন</button></div>
+    </div>
+
     <div class="se-sec" id="se-problems">
       <h3>🧩 সাধারণ সমস্যা ও সমাধান<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
       <ul class="se-list plain">
@@ -1961,20 +2138,20 @@
     <div class="about-head"><svg class="app-logo" viewBox="0 0 64 64" role="img" aria-label="Civil Calculator লোগো" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg-bg-about" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a44"/><stop offset=".58" stop-color="#17557f"/><stop offset="1" stop-color="#0e3a5c"/></linearGradient><linearGradient id="lg-hat-about" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lg-bg-about)"/><rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><path d="M14 54V36h17v18Z" fill="#eaf3fa"/><path d="M17.5 36v-3h10v3Z" fill="#c9ddef"/><rect x="18" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="24.4" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="18" y="47" width="3.6" height="4" rx=".8" fill="#f97316"/><rect x="24.4" y="47" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="33" y="34" width="18" height="20" rx="3.5" fill="#ffffff"/><rect x="36.5" y="37.5" width="11" height="4" rx="1" fill="#f97316"/><circle cx="38.7" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="42" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="38.7" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="42" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="49.7" r="1.4" fill="#f97316"/><rect x="11" y="54.5" width="42" height="3" rx="1.5" fill="#ffb020"/><rect x="28.5" y="10" width="7" height="12" rx="3" fill="#ffcf5c"/><path d="M19 31c0-10 6-16 13-16s13 6 13 16Z" fill="url(#lg-hat-about)"/><path d="M24.5 27c.8-5.5 3.4-9 6.8-10.4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.4" stroke-linecap="round"/><rect x="14.5" y="30.5" width="35" height="5.5" rx="2.75" fill="#e85d04"/></svg><h3>অ্যাপ সম্পর্কে</h3></div>
     <div class="ab-rows">
       <div class="ab-row"><span class="k">অ্যাপ</span><span class="v">Civil Calculator (সিভিল ক্যালকুলেটর)</span></div>
-      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">6.6</span></div>
+      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">6.7</span></div>
       <div class="ab-row"><span class="k">Developed by</span><span class="v">Ahasan Ullah</span></div>
       <div class="ab-row"><span class="k">স্থায়ী লিংক</span><span class="v"><a class="share-link" style="display:inline;margin:0" href="https://ahasan-civilhub.github.io/" target="_blank" rel="noopener">ahasan-civilhub.github.io</a></span></div>
-      <div class="ab-row"><span class="k">যা আছে</span><span class="v">১৯টি হিসাবের টুল · ১০০ ভাইভা প্রশ্ন · ৫০ নোট কার্ড · সাইট চেকলিস্ট · রুলস · সাইট ইঞ্জিনিয়ার গাইড</span></div>
+      <div class="ab-row"><span class="k">যা আছে</span><span class="v">২৩টি হিসাবের টুল · ১০০ ভাইভা প্রশ্ন · ৫০ নোট কার্ড · সাইট চেকলিস্ট · রুলস · সাইট ইঞ্জিনিয়ার গাইড</span></div>
       <div class="ab-row"><span class="k">মান ও কোড</span><span class="v">BNBC 2020 · ACI 318 · IS 456 · ASTM · PWD</span></div>
     </div>
     <div class="whats-new">
-      <h4>🆕 নতুন যা আছে — v6.6</h4>
+      <h4>🆕 নতুন যা আছে — v6.7</h4>
       <ul>
-        <li>নতুন প্রিমিয়াম অ্যাপ আইকন ও লোগো — হার্ড হ্যাট, ভবন আর ক্যালকুলেটর একসঙ্গে</li>
-        <li>২টি নতুন হিসাবের টুল: <strong>শাটারিং</strong> ও <strong>রডের ল্যাপ ও হুক</strong> (মোট ১৯টি টুল)</li>
-        <li>হিসাবের সংখ্যা অটো-সেভ — অ্যাপ বন্ধ করে খুললেও আগের হিসাব থাকবে</li>
-        <li>ফোনের ব্যাক বাটন চাপলে এখন হোমে ফিরবে, অ্যাপ বন্ধ হবে না</li>
-        <li>হোমের উপরের অংশ আরও পরিষ্কার ও সাজানো</li>
+        <li>🪜 <strong>সহজ রাইজার হিসাব:</strong> শুধু তলার উচ্চতা (ফুট+ইঞ্চি) বসালেই ধাপ, রাইজার, ট্রেড, আরাম (2R+T), হেডরুম, ছবিসহ সব ফল</li>
+        <li>৪টি নতুন টুল: <strong>স্ল্যাব রডের সংখ্যা, ঢাল ও লেভেল, মেঝের ঢালাই ও স্কার্টিং, FAR ও কভারেজ</strong> (মোট ২৩টি টুল)</li>
+        <li>সব হিসাবের একক যাচাই ও ঠিক করা হয়েছে; একক বদলে চাপের একক (MPa, psi) যোগ হয়েছে</li>
+        <li>সাইট ইঞ্জিনিয়ারে নতুন বিষয়: সিঁড়ি সেটিং-আউট, ফিনিশিং ও প্লাম্বিং-ইলেকট্রিক সমন্বয়, ওয়াটারপ্রুফিং ও ঢাল</li>
+        <li>আরও প্রিমিয়াম, পরিষ্কার লুক</li>
       </ul>
     </div>
     <p>কোনো ভুল চোখে পড়লে বা নতুন টুল চাইলে শেয়ার বাটনে লিংকসহ মতামত পাঠিয়ে দিন — পরের সংস্করণে ঠিক করে দেওয়া হবে।</p>
@@ -2132,9 +2309,13 @@
     {id:"earth", label:"মাটি কাটা", kw:"earthwork soil excavation মাটি খনন ব্রাস ট্রাক", icon:'<path d="M3 18h18M5 18l3-6h8l3 6M8 12l2-5h4l2 5"/>'},
     {id:"truck", label:"ট্রাক / ব্রাস", kw:"truck brass sand aggregate বালি খোয়া ট্রাক ব্রাস মালামাল", icon:'<path d="M3 17h11V8H3zM14 11h4l3 3v3h-7M6 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17 20a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>'},
     {id:"road", label:"রাস্তা WBM", kw:"road wbm carpeting bitumen রাস্তা কার্পেটিং বিটুমিন পিচ", icon:'<path d="M6 21L10 3M18 21L14 3M12 18v-3M12 12V9M12 6V4"/>'},
-    {id:"stair", label:"সিঁড়ি", kw:"stair step সিঁড়ি ধাপ রাইজার ট্রেড", icon:'<path d="M3 20h5v-4h5v-4h5V8h3M3 20V8"/>'},
+    {id:"stair", label:"সিঁড়ি / রাইজার", kw:"stair step riser tread headroom landing সিঁড়ি ধাপ রাইজার ট্রেড হেডরুম ল্যান্ডিং", icon:'<path d="M3 20h5v-4h5v-4h5V8h3M3 20V8"/>'},
+    {id:"slope", label:"ঢাল ও লেভেল", kw:"slope gradient ramp drainage level ঢাল লেভেল র‍্যাম্প ড্রেনেজ ছাদ বাথরুম", icon:'<path d="M3 19h18M3 19L21 7M21 7v12"/>'},
     {id:"tank", label:"ট্যাংক", kw:"water tank septic tank পানির ট্যাংক সেপটিক ধারণক্ষমতা লিটার গ্যালন", icon:'<path d="M6 4h12v16H6zM6 9h12M9 14c1-1.4 2-1.4 3 0s2 1.4 3 0"/>'},
     {id:"land", label:"জমির পরিমাণ", kw:"land katha shotangsho bigha acre জমি কাঠা শতাংশ বিঘা একর গণ্ডা", icon:'<path d="M4 20V8l8-4 8 4v12M4 20h16M9 20v-6h6v6"/>'},
+    {id:"slabbar", label:"স্ল্যাব রডের সংখ্যা", kw:"slab bar spacing main distribution rod স্ল্যাব রড সংখ্যা স্পেসিং মেইন ডিস্ট্রিবিউশন", icon:'<path d="M4 5h16M4 10h16M4 15h16M4 20h16M8 3v18M16 3v18"/>'},
+    {id:"flooring", label:"মেঝে ও স্কার্টিং", kw:"floor screed skirting ips mosaic মেঝে ঢালাই স্কার্টিং স্ক্রিড", icon:'<path d="M3 18h18M5 18v-4h14v4M3 21h18"/>'},
+    {id:"far", label:"FAR ও কভারেজ", kw:"far ground coverage floor area rajuk এফএআর গ্রাউন্ড কভারেজ তলা ফ্লোর এরিয়া রাজউক", icon:'<path d="M5 21V8l7-4 7 4v13M5 21h14M9 21v-5h6v5M9 11h.01M15 11h.01"/>'},
     {id:"cost", label:"খরচের হিসাব", kw:"cost estimate budget খরচ বাজেট এস্টিমেট দর", icon:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>'},
     {id:"pricelist", label:"দর তালিকা", kw:"price list rate দর তালিকা মালামালের দাম রেট", icon:'<path d="M4 4h7l9 9-7 7-9-9zM8 8h.01"/>'},
     {id:"convert", label:"একক বদল", kw:"unit convert ফুট মিটার কাঠা শতাংশ বিঘা ব্রাস গ্যালন মণ", icon:'<path d="M7 4v13M7 4L4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/>'},
@@ -2153,7 +2334,7 @@
   var recentTools = storeGet("cc-recent", []);
   var TOOL_EMOJI = {concrete:"🧱", pcc:"🧱", brick:"🧱", plaster:"🎨", steel:"🔩", beamsteel:"🏗️",
     tiles:"⬜", paint:"🎨", earth:"⛏️", truck:"🚚", road:"🛣️", stair:"🪜", tank:"🛢️", land:"🗺️",
-    shuttering:"🪵", lap:"🔗", cost:"💰", pricelist:"🏷️", convert:"⇅", siteeng:"🏗️", checklist:"✅", mustknow:"⭐", rules:"📏", qa:"🎓", ref:"📐", help:"❓"};
+    shuttering:"🪵", lap:"🔗", slabbar:"🔩", slope:"📐", flooring:"⬜", far:"🏢", cost:"💰", pricelist:"🏷️", convert:"⇅", siteeng:"🏗️", checklist:"✅", mustknow:"⭐", rules:"📏", qa:"🎓", ref:"📐", help:"❓"};
   function toolById(id){
     for (var i = 0; i < TOOLS.length; i++) if (TOOLS[i].id === id) return TOOLS[i];
     return null;
@@ -2450,27 +2631,113 @@
     rows($("e-out"), list);
   }
 
-  /* ---------- stair ---------- */
-  function calcStair(){
-    var heightIn = num("st-hgt") * 12;
+  /* ---------- stair / riser (easy) ---------- */
+  function ftIn(inches){
+    var ft = Math.floor(inches / 12), inch = inches - ft * 12;
+    return fmt(ft, 0) + " ফুট" + (inch >= 0.05 ? " " + fmt(inch, 1) + " ইঞ্চি" : "");
+  }
+  function stairValues(){
+    var heightIn = num("st-hgt") * 12 + num("st-hgt-in");
     var wantRiser = Math.max(1, num("st-riser"));
     var tread = Math.max(1, num("st-tread"));
-    var risers = heightIn ? Math.ceil(heightIn / wantRiser) : 0;
-    var actualRiser = risers ? heightIn / risers : 0;
-    var treads = Math.max(0, risers - 1);
-    var runFt = treads * tread / 12;
-    var angle = actualRiser ? Math.atan(actualRiser / tread) * 180 / Math.PI : 0;
-    var comfort = 2 * actualRiser + tread;
-    var verdict = (comfort >= 23.5 && comfort <= 26) ? "আরামদায়ক" : "মাপটা আবার দেখুন";
-    rows($("st-out"), [
-      {k:"ধাপ (রাইজার) লাগবে", v:fmt(risers, 0), u:"টি", big:true},
-      {k:"প্রতিটি রাইজারের মাপ", v:fmt(actualRiser), u:"ইঞ্চি"},
-      {k:"ট্রেড লাগবে", v:fmt(treads, 0), u:"টি"},
-      {k:"সিঁড়ির মোট লম্বা জায়গা", v:fmt(runFt), u:"ফুট"},
-      {k:"সিঁড়ির ঢাল", v:fmt(angle, 1), u:"ডিগ্রি"},
-      {k:"2×রাইজার + ট্রেড", v:fmt(comfort, 1) + " ইঞ্চি", u:"— " + verdict}
-    ]);
+    var risers = 0;
+    if (heightIn > 0){
+      var lo = Math.max(1, Math.floor(heightIn / wantRiser)), hi = lo + 1;
+      risers = Math.abs(heightIn / lo - wantRiser) <= Math.abs(heightIn / hi - wantRiser) ? lo : hi;
+    }
+    return {heightIn:heightIn, tread:tread, risers:risers,
+      actualRiser: risers ? heightIn / risers : 0};
   }
+  function drawStair(v, flights, treadsFlight){
+    var box = $("st-diagram"); if (!box) return;
+    if (!v.risers){ box.innerHTML = ""; return; }
+    var steps = Math.min(treadsFlight, 24);
+    var W = 640, H = 300, x0 = 70, y0 = 245, x1 = 540, y1 = 55;
+    var dx = (x1 - x0) / steps, dy = (y0 - y1) / steps;
+    var d = "M" + x0 + " " + y0;
+    for (var i = 0; i < steps; i++){
+      d += " L" + (x0 + dx * i).toFixed(1) + " " + (y0 - dy * (i + 1)).toFixed(1) +
+           " L" + (x0 + dx * (i + 1)).toFixed(1) + " " + (y0 - dy * (i + 1)).toFixed(1);
+    }
+    box.innerHTML =
+      '<svg viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true">' +
+      '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + (x1 + 45) + '" y2="' + y0 + '" stroke="var(--line)" stroke-width="2"/>' +
+      '<path d="' + d + ' L' + (x1 + 45) + ' ' + (y0 - dy * steps) + '" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linejoin="round"/>' +
+      '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + x1 + '" y2="' + y1 + '" stroke="var(--gold)" stroke-width="2" stroke-dasharray="7 6"/>' +
+      '<line x1="45" y1="' + y0 + '" x2="45" y2="' + y1 + '" stroke="var(--muted)" stroke-width="2"/>' +
+      '<text x="38" y="' + ((y0 + y1) / 2) + '" text-anchor="middle" font-size="15" font-weight="700" fill="var(--muted)" transform="rotate(-90 38 ' + ((y0 + y1) / 2) + ')">মোট উচ্চতা ' + ftIn(v.heightIn) + '</text>' +
+      '<line x1="' + x0 + '" y1="272" x2="' + x1 + '" y2="272" stroke="var(--muted)" stroke-width="2"/>' +
+      '<text x="' + ((x0 + x1) / 2) + '" y="294" text-anchor="middle" font-size="15" font-weight="700" fill="var(--muted)">এক ধাপের লম্বা জায়গা (going) ' + ftIn(treadsFlight * v.tread) + '</text>' +
+      '<text x="' + (x0 + dx * 1.5) + '" y="' + (y0 - dy * 2 - 12) + '" font-size="16" font-weight="800" fill="var(--accent-text)">রাইজার ' + fmt(v.actualRiser, 2) + '″</text>' +
+      '<text x="' + (x0 + dx * 2.6) + '" y="' + (y0 - dy * 3 + 24) + '" font-size="16" font-weight="800" fill="var(--accent-text)">ট্রেড ' + fmt(v.tread, 1) + '″</text>' +
+      '<text x="' + (x1 - 6) + '" y="' + (y1 - 14) + '" text-anchor="end" font-size="15" font-weight="700" fill="var(--ink)">' +
+      (flights === 2 ? "ল্যান্ডিং" : "উপরের মেঝে") + '</text></svg>';
+  }
+  function calcStair(){
+    var v = stairValues();
+    var flights = parseInt($("st-flights").value, 10) === 1 ? 1 : 2;
+    var widthFt = num("st-width"), widthIn = widthFt * 12;
+    var waist = num("st-waist");
+    var openDistIn = num("st-open-dist") * 12;
+    var headroomIn = v.heightIn - num("st-slab-thk") - (v.tread ? openDistIn * v.actualRiser / v.tread : 0);
+    var n1 = flights === 2 ? Math.ceil(v.risers / 2) : v.risers;
+    var n2 = v.risers - n1;
+    var t1 = Math.max(0, n1 - 1), t2 = Math.max(0, n2 - 1);
+    var treads = t1 + t2, treadsFlight = Math.max(t1, t2);
+    var goingIn = treadsFlight * v.tread;
+    var totalLenIn = goingIn + (flights === 2 ? widthIn : 0);
+    var angle = v.actualRiser ? Math.atan(v.actualRiser / v.tread) * 180 / Math.PI : 0;
+    var comfort = 2 * v.actualRiser + v.tread;
+    var suggested = Math.min(12, Math.max(10, Math.round((24.5 - 2 * v.actualRiser) * 2) / 2));
+    function ok(cond){ return cond ? "✅ ঠিক আছে" : "⚠️ মাপটা দেখুন"; }
+    var incl1 = Math.sqrt(Math.pow(t1 * v.tread, 2) + Math.pow(n1 * v.actualRiser, 2));
+    var incl2 = Math.sqrt(Math.pow(t2 * v.tread, 2) + Math.pow(n2 * v.actualRiser, 2));
+    var concreteCft = widthIn ? ((incl1 + incl2) * widthIn * waist +
+      0.5 * v.actualRiser * v.tread * treads * widthIn +
+      (flights === 2 ? widthIn * widthIn * waist : 0)) / 1728 : 0;
+    var shutterSft = widthIn ? ((incl1 + incl2) * widthIn + v.risers * v.actualRiser * widthIn) / 144 : 0;
+    var list = [
+      {k:"মোট ধাপ (রাইজার) লাগবে", v:fmt(v.risers, 0), u:"টি", big:true},
+      {k:"প্রতিটি রাইজারের মাপ", v:fmt(v.actualRiser, 2) + " ইঞ্চি", u:"(" + fmt(v.actualRiser * 25.4, 0) + " মিমি) — " + ok(v.actualRiser >= 5.5 && v.actualRiser <= 7.5)},
+      {k:"ট্রেডের মাপ", v:fmt(v.tread, 1) + " ইঞ্চি", u:"(" + fmt(v.tread * 25.4, 0) + " মিমি) — " + ok(v.tread >= 9.5 && v.tread <= 12.5)},
+      {k:"আরাম: 2×রাইজার + ট্রেড", v:fmt(comfort, 1) + " ইঞ্চি", u:"— " + ok(comfort >= 23.5 && comfort <= 26)},
+      {k:"সিঁড়ির ঢাল", v:fmt(angle, 1), u:"ডিগ্রি — " + ok(angle >= 28 && angle <= 42)},
+      {k:"মোট উচ্চতা", v:ftIn(v.heightIn), u:"(" + fmt(v.heightIn * 25.4 / 1000, 2) + " মিটার)"}
+    ];
+    if (flights === 2){
+      list.push({k:"প্রথম ধাপে / দ্বিতীয় ধাপে রাইজার", v:fmt(n1, 0) + " / " + fmt(n2, 0), u:"টি"});
+      list.push({k:"ল্যান্ডিংসহ মোট লম্বা জায়গা", v:ftIn(totalLenIn), u:"(ল্যান্ডিং " + fmt(widthFt, 1) + " ফুট ধরে)"});
+      list.push({k:"সিঁড়িঘরের মোট প্রস্থ", v:fmt(widthFt * 2, 1), u:"ফুট (দুই পাশ মিলিয়ে)"});
+    } else {
+      list.push({k:"মোট লম্বা জায়গা (going)", v:ftIn(totalLenIn), u:""});
+    }
+    list.push({k:"ট্রেড (পা রাখার ধাপ) মোট", v:fmt(treads, 0), u:"টি" + (flights === 2 ? " + ল্যান্ডিং" : "")});
+    if (v.heightIn > 0)
+      list.push({k:"হেডরুম (স্ল্যাবের কিনারায়, হিসাব করা)", v:ftIn(Math.max(0, headroomIn)), u:"— " + (headroomIn >= 84 ? "✅ ঠিক আছে" : headroomIn >= 80 ? "⚠️ চলবে, ৭ ফুট ভালো" : "⚠️ কম — মাথায় লাগতে পারে")});
+    if (widthFt > 0){
+      list.push({k:"কংক্রিট (আনুমানিক)", v:fmt(concreteCft, 1), u:"ঘনফুট (cft)"});
+      list.push({k:"শাটারিং (আনুমানিক)", v:fmt(shutterSft, 0), u:"বর্গফুট"});
+    }
+    list.push({k:"পরামর্শ: আরামদায়ক ট্রেড", v:fmt(suggested, 1), u:"ইঞ্চি"});
+    rows($("st-out"), list);
+    drawStair(v, flights, Math.max(1, treadsFlight));
+  }
+  document.querySelectorAll("[data-st-preset]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var parts = btn.getAttribute("data-st-preset").split(",");
+      $("st-riser").value = parts[0]; $("st-tread").value = parts[1];
+      document.querySelectorAll("[data-st-preset]").forEach(function(b){ b.classList.toggle("active", b === btn); });
+      calcStair();
+      showToast("মাপ বসানো হয়েছে — ফলাফল দেখুন");
+    });
+  });
+  $("st-auto-tread").addEventListener("click", function(){
+    var v = stairValues();
+    if (!v.actualRiser) return;
+    $("st-tread").value = Math.min(12, Math.max(10, Math.round((24.5 - 2 * v.actualRiser) * 2) / 2));
+    calcStair();
+    showToast("আরামদায়ক ট্রেড বসানো হয়েছে");
+  });
 
 
   /* ---------- PCC / brick soling ---------- */
@@ -3090,6 +3357,12 @@
       {id:"seer", label:"সের", base:0.9331},
       {id:"pound", label:"পাউন্ড (lb)", base:0.453592},
       {id:"gram", label:"গ্রাম (g)", base:0.001}
+    ]},
+    {g:"চাপ ও শক্তি", items:[
+      {id:"mpa", label:"MPa (N/mm²)", base:1000},
+      {id:"kpa", label:"kPa", base:1},
+      {id:"psi", label:"psi", base:6.89476},
+      {id:"kgcm2", label:"kg/cm²", base:98.0665}
     ]}
   ];
   function fillUnits(sel){
@@ -3168,6 +3441,88 @@
     rows($("lp-out"), list);
   }
 
+  /* ---------- slab bar count from spacing ---------- */
+  function calcSlabBar(){
+    var L = num("sb-len") * 12, W = num("sb-wid") * 12, cover = num("sb-cover");
+    var mainSp = Math.max(1, num("sb-main-sp")), distSp = Math.max(1, num("sb-dist-sp"));
+    var mainDia = parseFloat($("sb-main-dia").value), distDia = parseFloat($("sb-dist-dia").value);
+    var mainCount = W > 2 * cover ? Math.floor((W - 2 * cover) / mainSp) + 1 : 0;
+    var distCount = L > 2 * cover ? Math.floor((L - 2 * cover) / distSp) + 1 : 0;
+    var mainLenFt = Math.max(0, L - 2 * cover) / 12, distLenFt = Math.max(0, W - 2 * cover) / 12;
+    var mainTotalFt = mainCount * mainLenFt, distTotalFt = distCount * distLenFt;
+    var mainKg = mainDia * mainDia / 162 * mainTotalFt * 0.3048;
+    var distKg = distDia * distDia / 162 * distTotalFt * 0.3048;
+    var totalKg = (mainKg + distKg) * (1 + num("sb-waste") / 100);
+    rows($("sb-out"), [
+      {k:"মোট রড (ল্যাপ/অপচয়সহ)", v:fmt(totalKg, 1), u:"কেজি", big:true},
+      {k:"মেইন রড (" + fmt(mainDia, 0) + " মিমি) লাগবে", v:fmt(mainCount, 0), u:"টি × " + fmt(mainLenFt, 1) + " ফুট"},
+      {k:"ডিস্ট্রিবিউশন রড (" + fmt(distDia, 0) + " মিমি) লাগবে", v:fmt(distCount, 0), u:"টি × " + fmt(distLenFt, 1) + " ফুট"},
+      {k:"মেইন রডের মোট দৈর্ঘ্য", v:fmt(mainTotalFt, 0), u:"ফুট (" + fmt(mainKg, 1) + " কেজি)"},
+      {k:"ডিস্ট্রিবিউশন রডের মোট দৈর্ঘ্য", v:fmt(distTotalFt, 0), u:"ফুট (" + fmt(distKg, 1) + " কেজি)"},
+      {k:"৪০ ফুটের রডে হিসাব (আনুমানিক)", v:fmt(Math.ceil(mainTotalFt / 40), 0) + " + " + fmt(Math.ceil(distTotalFt / 40), 0), u:"টি (মেইন + ডিস্ট্রিবিউশন)"}
+    ]);
+  }
+
+  /* ---------- slope / gradient ---------- */
+  function calcSlope(){
+    var riseIn = num("sl-rise"), runFt = num("sl-run"), runIn = runFt * 12;
+    var pct = runIn ? riseIn / runIn * 100 : 0;
+    var ratio = riseIn ? runIn / riseIn : 0;
+    var angle = runIn ? Math.atan(riseIn / runIn) * 180 / Math.PI : 0;
+    var verdict = pct === 0 ? "ঢাল নেই — পানি জমবে" :
+      pct < 1 ? "খুব কম ঢাল" : pct <= 2.5 ? "ড্রেনেজ/ছাদের জন্য ভালো" :
+      pct <= 8.33 ? "র‍্যাম্পের সীমার মধ্যে (১:১২ পর্যন্ত)" : "খাড়া — র‍্যাম্পের জন্য বেশি";
+    rows($("sl-out"), [
+      {k:"ঢাল", v:fmt(pct, 2), u:"%", big:true},
+      {k:"অনুপাতে", v:ratio ? "1 : " + fmt(ratio, 1) : "—", u:"(উচ্চতা : দূরত্ব)"},
+      {k:"ঢালের কোণ", v:fmt(angle, 2), u:"ডিগ্রি"},
+      {k:"প্রতি ফুটে উচ্চতার পার্থক্য", v:fmt(runFt ? riseIn / runFt : 0, 3), u:"ইঞ্চি/ফুট"},
+      {k:"ঢালু তলের দৈর্ঘ্য", v:fmt(Math.sqrt(runFt * runFt + Math.pow(riseIn / 12, 2)), 2), u:"ফুট"},
+      {k:"মন্তব্য", v:verdict, u:""}
+    ]);
+  }
+
+  /* ---------- floor screed + skirting ---------- */
+  function calcFlooring(){
+    var L = num("fl-len"), W = num("fl-wid"), area = L * W;
+    var wet = area * (num("fl-thk") / 12), dry = wet * 1.33;
+    var sandParts = parseFloat($("fl-ratio").value);
+    var cementCft = dry / (1 + sandParts);
+    var skirtLen = Math.max(0, 2 * (L + W) - num("fl-door"));
+    var skirtArea = skirtLen * (num("fl-skirt") / 12);
+    var list = [
+      {k:"সিমেন্ট", v:fmt(cementCft / 1.25), u:"বস্তা", big:true},
+      {k:"বালি", v:fmt(dry * sandParts / (1 + sandParts)), u:"ঘনফুট (cft)"},
+      {k:"মেঝের ক্ষেত্রফল", v:fmt(area, 0), u:"বর্গফুট"},
+      {k:"মসলার ভেজা আয়তন", v:fmt(wet), u:"ঘনফুট (cft)"}
+    ];
+    if (num("fl-skirt") > 0){
+      list.push({k:"স্কার্টিংয়ের দৈর্ঘ্য", v:fmt(skirtLen, 1), u:"ফুট (রানিং)"});
+      list.push({k:"স্কার্টিংয়ের ক্ষেত্রফল", v:fmt(skirtArea, 1), u:"বর্গফুট"});
+    }
+    rows($("fl-out"), list);
+  }
+
+  /* ---------- FAR & ground coverage ---------- */
+  function calcFar(){
+    var plotSft = num("fa-plot") * parseFloat($("fa-unit").value);
+    var far = num("fa-far"), cov = Math.min(100, num("fa-cov")), floors = num("fa-floors");
+    var footprint = plotSft * cov / 100, totalArea = plotSft * far;
+    var fullFloors = footprint ? totalArea / footprint : 0;
+    var list = [
+      {k:"সর্বোচ্চ মোট ফ্লোর এরিয়া", v:fmt(totalArea, 0), u:"বর্গফুট", big:true},
+      {k:"জমির পরিমাণ", v:fmt(plotSft, 0), u:"বর্গফুট (" + fmt(plotSft / 720, 2) + " কাঠা)"},
+      {k:"নিচতলার সর্বোচ্চ ক্ষেত্রফল", v:fmt(footprint, 0), u:"বর্গফুট"},
+      {k:"খোলা জায়গা (সেটব্যাকসহ)", v:fmt(plotSft - footprint, 0), u:"বর্গফুট"},
+      {k:"আনুমানিক পূর্ণ তলা", v:fmt(fullFloors, 1), u:"তলা (FAR ÷ কভারেজ)"}
+    ];
+    if (floors > 0){
+      list.push({k:fmt(floors, 0) + " তলা করলে প্রতি তলায় গড়ে", v:fmt(Math.min(footprint, totalArea / floors), 0), u:"বর্গফুট"});
+      list.push({k:fmt(floors, 0) + " তলায় সর্বোচ্চ মোট", v:fmt(Math.min(totalArea, footprint * floors), 0), u:"বর্গফুট"});
+    }
+    rows($("fa-out"), list);
+  }
+
   var CALCS = [
     {ids:["c-len","c-wid","c-thk","c-ratio"], fn:calcConcrete},
     {ids:["b-len","b-hgt","b-thk","b-ratio"], fn:calcBrick},
@@ -3176,7 +3531,11 @@
     {ids:["t-len","t-wid","t-size","t-per","t-waste"], fn:calcTiles},
     {ids:["pa-len","pa-hgt","pa-open","pa-coats","pa-cover","pa-price"], fn:calcPaint},
     {ids:["e-len","e-wid","e-dep","e-truck","e-rate"], fn:calcEarth},
-    {ids:["st-hgt","st-riser","st-tread","st-width"], fn:calcStair},
+    {ids:["st-hgt","st-hgt-in","st-riser","st-tread","st-flights","st-width","st-open-dist","st-slab-thk","st-waist"], fn:calcStair},
+    {ids:["sb-len","sb-wid","sb-main-sp","sb-main-dia","sb-dist-sp","sb-dist-dia","sb-cover","sb-waste"], fn:calcSlabBar},
+    {ids:["sl-rise","sl-run"], fn:calcSlope},
+    {ids:["fl-len","fl-wid","fl-thk","fl-ratio","fl-skirt","fl-door"], fn:calcFlooring},
+    {ids:["fa-plot","fa-unit","fa-far","fa-cov","fa-floors"], fn:calcFar},
     {ids:["pc-len","pc-wid","pc-thk","pc-ratio","pc-soling"], fn:calcPcc},
     {ids:["tk-type","tk-len","tk-wid","tk-dep","tk-persons","tk-per"], fn:calcTank},
     {ids:["bs-vol","bs-pct","bs-waste","bs-price"], fn:calcBeamSteel},
@@ -4242,7 +4601,11 @@
     earth:{what:"খাল, পুকুর বা ফাউন্ডেশনের গর্তে কত ঘনফুট/ব্রাস মাটি কাটতে হবে আর কয় ট্রাক লাগবে তা বের করে।",when:"মাটি কাটার ঠিকা, ট্রাক ভাড়া ও খরচ ধরতে।",ex:"১০×১০ ফুট গর্ত ৫ ফুট গভীর হলে মাটি ৫০০ ঘনফুট = ৫ ব্রাস।"},
     truck:{what:"বালি-খোয়া কত ঘনফুট লাগবে, কয় ট্রাক আসবে, ব্রাসে কত — আর ট্রাকের বডি মেপে মাল যাচাই করার হিসাব।",when:"মালামাল অর্ডার ও ট্রাক এলে মেপে গ্রহণ করতে — ঠকা এড়াতে।",ex:"ট্রাকের বডির দৈর্ঘ্য-প্রস্থ-উচ্চতা মেপে বসালেই বোঝা যাবে আসলে কত ঘনফুট মাল এসেছে।"},
     road:{what:"রাস্তার দৈর্ঘ্য-প্রস্থ অনুযায়ী WBM-এর খোয়া আর কার্পেটিংয়ের প্রিমিক্স ও বিটুমিনের আনুমানিক পরিমাণ বের করে।",when:"রাস্তার কাজের বাজেট ও মালের প্রাথমিক ধারণা নিতে।",ex:"রাস্তার মাপ ও স্তরের পুরুত্ব বসালেই খোয়া ও বিটুমিনের পরিমাণ পাবেন।"},
-    stair:{what:"তলার উচ্চতা অনুযায়ী সিঁড়ির ধাপের সংখ্যা, রাইজার (ধাপের উচ্চতা) ও ট্রেডের (ধাপের প্রস্থ) মাপ বের করে।",when:"সিঁড়ি ডিজাইন ও ঢালাইয়ের আগে মাপ ঠিক করতে।",ex:"মেঝে থেকে মেঝে ১০ ফুট হলে ৬ ইঞ্চি রাইজারে ধাপ হবে ২০টি।"},
+    stair:{what:"শুধু মেঝে থেকে মেঝে উচ্চতা বসালেই ধাপের সংখ্যা, রাইজার, ট্রেড, আরাম (2R+T), হেডরুম, ল্যান্ডিংসহ মোট জায়গা আর ছবি বের করে।",when:"সিঁড়ির মাপ ঠিক করতে, শাটারিং সেটিং-আউটের আগে, সিঁড়িঘরের জায়গা মেলাতে।",ex:"মেঝে থেকে মেঝে ১০ ফুট, বাসাবাড়ির মাপে (রাইজার ৬.৫″) ধাপ হবে ১৮টি, প্রতিটি রাইজার প্রায় ৬.৬৭ ইঞ্চি।"},
+    slabbar:{what:"স্ল্যাবের মাপ ও রডের স্পেসিং থেকে মেইন ও ডিস্ট্রিবিউশন রডের সংখ্যা, মোট দৈর্ঘ্য ও ওজন বের করে।",when:"স্ল্যাবের রড অর্ডার করতে, বাঁধাইয়ের আগে সংখ্যা মেলাতে।",ex:"১২×১০ ফুট স্ল্যাবে ৬ ইঞ্চি পরপর মেইন রড লাগবে প্রায় ২০টি।"},
+    slope:{what:"উচ্চতার পার্থক্য ও দূরত্ব থেকে ঢাল শতকরায়, অনুপাতে (1:x) ও ডিগ্রিতে বের করে।",when:"বাথরুম-ছাদের ড্রেনেজ ঢাল, র‍্যাম্প ও রাস্তার ঢাল যাচাই করতে।",ex:"১০ ফুটে ২ ইঞ্চি নামলে ঢাল প্রায় ১.৬৭% — ড্রেনেজের জন্য ভালো।"},
+    flooring:{what:"মেঝের মসলার স্তর (স্ক্রিড) ও স্কার্টিংয়ের সিমেন্ট-বালি ও পরিমাণ বের করে।",when:"টাইলস বসানোর আগে মাল অর্ডার ও ফিনিশিংয়ের খরচ ধরতে।",ex:"১২×১০ ফুট ঘরে ১.৫ ইঞ্চি স্ক্রিডে (1:4) সিমেন্ট লাগবে প্রায় ৩.২ বস্তা।"},
+    far:{what:"জমি, অনুমোদিত FAR ও গ্রাউন্ড কভারেজ থেকে মোট ফ্লোর এরিয়া, নিচতলার মাপ ও আনুমানিক তলা বের করে।",when:"জমি কেনা ও প্ল্যানের আগে কতটা বানানো যাবে বুঝতে।",ex:"৫ কাঠা জমি, FAR ৩ হলে মোট ফ্লোর এরিয়া সর্বোচ্চ ১০,৮০০ বর্গফুট।"},
     tank:{what:"পানির ট্যাংক বা সেপটিক ট্যাংকের ভেতরের মাপ থেকে ধারণক্ষমতা লিটার ও গ্যালনে বের করে।",when:"ট্যাংকের সাইজ ঠিক করতে, কতজনের জন্য যথেষ্ট বুঝতে।",ex:"৫×৪×৪ ফুট ট্যাংকে পানি ধরবে প্রায় ২,২৬৫ লিটার।"},
     land:{what:"জমির পরিমাণ কাঠা, শতাংশ, বিঘা, একর — সব এককে একসঙ্গে দেখায়; দৈর্ঘ্য-প্রস্থ দিলেও হিসাব হয়।",when:"জমি কেনা-বেচা, দলিলের মাপ বোঝা ও প্লটের হিসাব করতে।",ex:"১ কাঠা = ৭২০ বর্গফুট, ১ বিঘা = ২০ কাঠা।"},
     cost:{what:"আইটেম যোগ করলেই পরিমাণ × দর অনুযায়ী মোট খরচ নিজে নিজে যোগ হয় — পুরো কাজের বাজেট এক জায়গায়।",when:"বাড়ি বা যেকোনো কাজের এস্টিমেট ও বাজেট বানাতে।",ex:"সিমেন্ট ১০০ বস্তা × ৫৫০ টাকা বসালে ওই আইটেমে খরচ দেখাবে ৫৫,০০০ টাকা।"},
@@ -4377,7 +4740,7 @@
   var DL_SLUGS = {"c-out":"concrete","b-out":"brick","p-out":"plaster","s-out":"steel",
     "t-out":"tiles","pa-out":"paint","e-out":"earthwork","st-out":"stair","u-out":"unit-convert",
     "pc-out":"pcc-soling","tk-out":"tank","bs-out":"beam-column-steel","rd-out":"road-wbm-carpeting",
-    "tr-out":"truck-brass","ld-out":"land-measurement"};
+    "tr-out":"truck-brass","ld-out":"land-measurement","sb-out":"slab-bar-count","sl-out":"slope-level","fl-out":"flooring-skirting","fa-out":"far-coverage","sh-out":"shuttering","lp-out":"rod-lap-hook"};
   function dlDate(){
     var n = new Date();
     function p(x){ return (x < 10 ? "0" : "") + x; }
@@ -4617,6 +4980,16 @@
     return new Blob(chunks, {type:"application/pdf"});
   }
   function downloadBlob(blob, filename){
+    if (window.AndroidDownloader && window.AndroidDownloader.saveBase64) {
+      var reader = new FileReader();
+      reader.onload = function(){
+        var b64 = String(reader.result).split(",")[1] || "";
+        window.AndroidDownloader.saveBase64(filename, blob.type || "application/octet-stream", b64);
+      };
+      reader.onerror = function(){ showToast("ডাউনলোড হয়নি"); };
+      reader.readAsDataURL(blob);
+      return;
+    }
     try {
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
@@ -4682,7 +5055,7 @@
   var REQUIRED_POS = ["c-len","c-wid","c-thk","b-len","b-hgt","p-len","p-hgt","s-len","s-qty",
     "t-len","t-wid","t-per","pa-len","pa-hgt","pa-cover","e-len","e-wid","e-dep","e-truck",
     "st-hgt","st-riser","st-tread","tk-len","tk-wid","tk-dep","bs-vol","bs-pct",
-    "rd-len","rd-wid","tr-qty"];
+    "rd-len","rd-wid","tr-qty","sb-len","sb-wid","sb-main-sp","sb-dist-sp","sl-run","fl-len","fl-wid","fa-plot","fa-far","fa-cov"];
   function fieldLabel(inp){
     var f = inp.closest(".field"), lab = f ? f.querySelector("label") : null;
     return lab ? lab.textContent.replace(/\s+/g, " ").trim() : "এই ঘর";
@@ -4769,12 +5142,12 @@
 
   /* ---------- in-app update check ----------
      নতুন সংস্করণ প্রকাশের সময় ahasan-civilhub.github.io-তে version.json আপডেট
-     করতে হবে, যেমন: {"version":"6.6","apk":"https://ahasan-civilhub.github.io/civil-calculator.apk","notes":"নতুন যা আছে…"}
+     করতে হবে, যেমন: {"version":"6.7","apk":"https://ahasan-civilhub.github.io/civil-calculator.apk","notes":"নতুন যা আছে…"}
      আর এই ফাইলে APP_VERSION বদলে নতুন সংস্করণ বসাতে হবে।
      চেকের পথ: fetch (cache: no-store) → XMLHttpRequest → cache-bust URL দিয়ে আবার
      fetch ও XHR। একটা পথ ব্যর্থ হলেই পরেরটা নিজে নিজে চেষ্টা করে, তাই পুরোনো
      WebView বা ক্যাশের সমস্যায় আপডেট চেক আটকে থাকে না। */
-  var APP_VERSION = "6.6";
+  var APP_VERSION = "6.7";
   var UPDATE_INFO_URL = "https://ahasan-civilhub.github.io/version.json";
   var DEFAULT_APK_URL = "https://ahasan-civilhub.github.io/civil-calculator.apk";
   var UPDATE_CHECK_LABEL = "🔄 নতুন আপডেট আছে কিনা দেখুন";
@@ -4946,7 +5319,7 @@
   /* ---------- share ---------- */
   $("share-app").addEventListener("click", function(){
     var url = "https://ahasan-civilhub.github.io/";
-    var text = "সিভিল ক্যালকুলেটর — ১৯টি হিসাবের টুল (কংক্রিট, PCC-সোলিং, বিম-কলাম রড, ট্যাংক, রাস্তা WBM, ট্রাক-ব্রাস, জমির পরিমাণসহ), দৈনিক সাইট চেকলিস্ট, মালামালের দর তালিকা, \u201cঅবশ্যই জানতে হবে\u201d গাইড, ১০০টি ভাইভা প্রশ্ন-উত্তর (কুইজ মোডসহ), BNBC 2020সহ ৫০টি সূত্র ও নোট কার্ড এক অ্যাপেই।\n" + url + "\nলিংক খুলে Android APK ফাইলও ডাউনলোড করা যাবে।\nDeveloped by Ahasan Ullah";
+    var text = "সিভিল ক্যালকুলেটর — ২৩টি হিসাবের টুল (কংক্রিট, PCC-সোলিং, বিম-কলাম রড, ট্যাংক, রাস্তা WBM, ট্রাক-ব্রাস, জমির পরিমাণসহ), দৈনিক সাইট চেকলিস্ট, মালামালের দর তালিকা, \u201cঅবশ্যই জানতে হবে\u201d গাইড, ১০০টি ভাইভা প্রশ্ন-উত্তর (কুইজ মোডসহ), BNBC 2020সহ ৫০টি সূত্র ও নোট কার্ড এক অ্যাপেই।\n" + url + "\nলিংক খুলে Android APK ফাইলও ডাউনলোড করা যাবে।\nDeveloped by Ahasan Ullah";
     if (navigator.share){
       navigator.share({title:"সিভিল ক্যালকুলেটর", text:text, url:url}).catch(function(){});
     } else {
