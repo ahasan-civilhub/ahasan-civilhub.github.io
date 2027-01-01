@@ -1017,6 +1017,34 @@
   .rt-card td.v{font-weight:800;white-space:nowrap}
   .rt-src{color:var(--muted);font-size:12.5px;margin:8px 0 0;line-height:1.6}
   @media print{.cure-banner{display:none!important}}
+
+  /* ===== v7.4 bigger quiz (length choice, wrong-answer review) ===== */
+  .quiz-setup{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 14px;
+    padding-bottom:14px;border-bottom:1.5px dashed var(--line)}
+  .quiz-setup .qs-label{font-weight:800;font-size:14.5px}
+  .quiz-setup .qs-note{color:var(--muted);font-size:13.5px;font-weight:700;width:100%}
+  .quiz-len.active{border-color:var(--accent);background:var(--accent);color:#fff}
+  .quiz-result{margin-top:6px}
+  .quiz-result[hidden]{display:none}
+  .qr-score{display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--surface);
+    border:1.5px solid var(--line);border-radius:14px;padding:16px 18px}
+  .qr-pct{font-size:44px;font-weight:800;line-height:1;color:var(--accent-text)}
+  .qr-txt{flex:1 1 200px;line-height:1.7;font-size:15px}
+  .qr-wrong{margin-top:14px}
+  .qr-wrong h3{margin:0 0 10px;font-size:16.5px}
+  .qr-wrong details{background:var(--surface);border:1.5px solid var(--line);border-radius:12px;
+    padding:12px 14px;margin-bottom:9px}
+  .qr-wrong summary{cursor:pointer;font-weight:700;line-height:1.6;min-height:28px}
+  .qr-wrong .qr-a{margin-top:8px;line-height:1.8;font-size:14.5px;color:var(--ink)}
+  .qr-wrong .qr-cat{color:var(--muted);font-size:12.5px;font-weight:800}
+  .lap-fig{border:1.5px solid var(--line);background:var(--surface);border-radius:16px;
+    padding:14px;margin:0 0 14px;box-shadow:var(--shadow-sm)}
+  .lap-fig svg{display:block;width:100%;max-width:520px;height:auto;margin:0 auto}
+  .lap-fig figcaption{margin-top:10px;color:var(--muted);font-size:14px;line-height:1.7;text-align:center}
+  .lap-legend{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+  .lap-legend span{font-size:13.5px;font-weight:800;padding:5px 12px;border-radius:999px;border:1.5px solid}
+  .lap-legend .lg-ok{color:#177245;border-color:#1d9e5f;background:rgba(29,158,95,.12)}
+  .lap-legend .lg-no{color:#c0392b;border-color:#d64545;background:rgba(214,69,69,.10)}
 </style>
 </head>
 <body data-view="home" data-group="calc">
@@ -1032,7 +1060,7 @@
       </div>
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">ডার্ক মোড</button>
     </div>
-    <div class="hero-credit"><span class="hc-seg">সংস্করণ <span id="hero-version">v7.3</span></span><span class="hc-seg" id="net-status" role="status">📴 অফলাইনেও চলবে</span></div>
+    <div class="hero-credit"><span class="hc-seg">সংস্করণ <span id="hero-version">v7.4</span></span><span class="hc-seg" id="net-status" role="status">📴 অফলাইনেও চলবে</span></div>
   </header>
 
   <div class="update-banner" id="update-banner" role="alert" hidden>
@@ -1125,7 +1153,7 @@
       <button class="menu-row js-cat" type="button" data-cat="qa"><span class="ct-ic ic-gold" aria-hidden="true">🎓</span><span class="mr-txt"><span class="ct-t">ভাইভা</span><span class="ct-d">গুরুত্বপূর্ণ ২০০টি প্রশ্ন-উত্তর আর কুইজ মোডে প্রস্তুতি</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="ref"><span class="ct-ic ic-navy" aria-hidden="true">📐</span><span class="mr-txt"><span class="ct-t">নোট ও সূত্র</span><span class="ct-d">BNBC 2020সহ ৫০টি নোট কার্ড</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="rules"><span class="ct-ic ic-gold" aria-hidden="true">📏</span><span class="mr-txt"><span class="ct-t">রুলস</span><span class="ct-d">সেটব্যাক, কভার, ল্যাপ, স্পেসিং — কতটা ছাড় দিতে হয় টেবিলসহ</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
-      <button class="menu-row js-cat" type="button" data-cat="siteeng"><span class="ct-ic ic-teal" aria-hidden="true">🏗️</span><span class="mr-txt"><span class="ct-t">সাইট ইঞ্জিনিয়ার</span><span class="ct-d">প্রতিদিনের দায়িত্ব, রিপোর্ট, মান যাচাই</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row js-cat" type="button" data-cat="siteeng"><span class="ct-ic ic-teal" aria-hidden="true">🏗️</span><span class="mr-txt"><span class="ct-t">সাইট ইঞ্জিনিয়ার</span><span class="ct-d">১২ সোনালি নিয়ম, ঢালাই, ল্যাপিং, গাঁথুনি</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
     </div>
 
     <div class="menu-group">অ্যাপ</div>
@@ -1594,7 +1622,7 @@
       <div class="field"><label for="lp-qty">কয়টি ল্যাপ <span class="unit">(টি)</span></label><input id="lp-qty" type="number" inputmode="numeric" min="0" step="1" value="10"></div>
     </div>
     <div class="result"><h3>ফলাফল</h3><div class="rows" id="lp-out"></div></div>
-    <p class="note">d = রডের ব্যাস। সাধারণ নিয়মে টানে ল্যাপ 50d, চাপে 40d; স্টিরাপ/টাইয়ের হুক 10d (কমপক্ষে ৭৫ মিমি), ১৩৫° বাঁক ভালো।<br><strong>মনে রাখুন:</strong> একই জায়গায় সব রডের ল্যাপ দেবেন না — ল্যাপ ছড়িয়ে (stagger) দিন, এক সেকশনে অর্ধেকের বেশি রডে ল্যাপ নয়। কলামের ল্যাপ মাঝের অংশে রাখা ভালো, বিমের নিচের রডের ল্যাপ সাপোর্টের কাছে ও উপরের রডের ল্যাপ মাঝখানে এড়িয়ে চলুন। চূড়ান্ত মাপ ড্রয়িং ও ডিজাইন অনুযায়ী হবে।</p>
+    <p class="note">d = রডের ব্যাস। সাধারণ নিয়মে টানে ল্যাপ 50d, চাপে 40d; স্টিরাপ/টাইয়ের হুক 10d (কমপক্ষে ৭৫ মিমি), ১৩৫° বাঁক ভালো।<br><strong>মনে রাখুন:</strong> একই জায়গায় সব রডের ল্যাপ দেবেন না — ল্যাপ ছড়িয়ে (stagger) দিন, এক সেকশনে অর্ধেকের বেশি রডে ল্যাপ নয়। কলামের ল্যাপ মাঝের অংশে রাখা ভালো, জয়েন্টে নয়। বিমের নিচের রডের ল্যাপ মাঝখানে নয় (সাপোর্টের কাছাকাছি, জয়েন্টের বাইরে), উপরের রডের ল্যাপ সাপোর্টের উপরে নয় (মাঝখানের দিকে) — বিস্তারিত ছবি সাইট ইঞ্জিনিয়ার অংশের “ল্যাপিং জোন”-এ আছে। চূড়ান্ত মাপ ড্রয়িং ও ডিজাইন অনুযায়ী হবে।</p>
     <div class="actions"><button class="btn" data-copy="lp-out" data-title="রডের ল্যাপ ও হুকের হিসাব">ফলাফল কপি করুন</button><button class="btn ghost" data-save="lp-out" data-title="রডের ল্যাপ ও হুকের হিসাব">সাম্প্রতিকে যোগ করুন</button></div>
   </section>
 
@@ -1943,7 +1971,7 @@
     <p class="sub">একজন সিভিল ইঞ্জিনিয়ারের সবচেয়ে জানা দরকার যে বিষয়গুলো — ১০টি মূল ক্ষেত্র, সংক্ষেপে মূল কথা, আর প্রতিটির সঙ্গে অ্যাপের ভাইভা প্রশ্ন, নোট ও টুলের সরাসরি লিংক। কার্ডে চাপ দিলে বিস্তারিত খুলবে। নিচের বাটনে অন্য বিভাগের ⭐ সেরা অংশেও সরাসরি যাওয়া যাবে।</p>
     <div class="imp-tabs" aria-label="অন্য বিভাগের সবচেয়ে গুরুত্বপূর্ণ অংশ">
       <button class="imp-tab" type="button" data-open="rules">📏 রুলসের সেরা ৬টি</button>
-      <button class="imp-tab" type="button" data-open="siteeng">🏗️ সাইটের ৬ সোনালি নিয়ম</button>
+      <button class="imp-tab" type="button" data-open="siteeng">🏗️ সাইটের ১২ সোনালি নিয়ম</button>
       <button class="imp-tab" type="button" data-imp="qa">🎓 ভাইভার ⭐ প্রশ্ন</button>
       <button class="imp-tab" type="button" data-imp="ref">📐 নোটের ⭐ কার্ড</button>
       <button class="imp-tab" type="button" data-open="checklist">✅ দৈনিক চেকলিস্ট</button>
@@ -2107,7 +2135,7 @@
   <!-- Q&A -->
   <section class="panel" id="panel-qa">
     <h2>সিভিল ভাইভা প্রশ্ন-উত্তর</h2>
-    <p class="sub">১৬টি বিষয়ে গুরুত্বপূর্ণ ২০০টি প্রশ্ন — ⭐ চিহ্নিতগুলো সবচেয়ে গুরুত্বপূর্ণ, আগে ওগুলো পড়ুন। প্রশ্নে চাপ দিলে উত্তর ঠিক নিচেই খুলবে। কুইজ মোডে আগে নিজে ভাবুন, তারপর উত্তর মিলিয়ে দেখুন।</p>
+    <p class="sub">১৬টি বিষয়ে গুরুত্বপূর্ণ ২০০টি প্রশ্ন — ⭐ চিহ্নিতগুলো সবচেয়ে গুরুত্বপূর্ণ, আগে ওগুলো পড়ুন। প্রশ্নে চাপ দিলে উত্তর ঠিক নিচেই খুলবে। কুইজ মোডে ১০, ২০, ৫০ বা সব ২০০টি প্রশ্ন বেছে নিজেকে যাচাই করুন; শেষে ভুলগুলো আবার দেওয়া যাবে।</p>
     <div class="qa-toolbar" role="group" aria-label="মোড বেছে নিন">
       <button class="cat-chip mode-chip" id="qa-mode-list" type="button" aria-pressed="true">সব প্রশ্ন</button>
       <button class="cat-chip mode-chip" id="qa-mode-quiz" type="button" aria-pressed="false">কুইজ মোড</button>
@@ -2116,13 +2144,23 @@
     <input class="inner-search" id="qa-search" type="search" placeholder="প্রশ্ন খুঁজুন — যেমন: কিউরিং, স্লাম্প, ল্যাপ, CBR" aria-label="প্রশ্ন খুঁজুন">
     <div class="cat-chips" id="qa-cats" aria-label="বিষয় বেছে নিন"></div>
     <div class="quiz-box" id="quiz-box" hidden>
+      <div class="quiz-setup" role="group" aria-label="কুইজে কয়টি প্রশ্ন থাকবে">
+        <span class="qs-label">কয়টি প্রশ্ন?</span>
+        <button class="cat-chip quiz-len" type="button" data-quiz-len="10">১০টি</button>
+        <button class="cat-chip quiz-len" type="button" data-quiz-len="20">২০টি</button>
+        <button class="cat-chip quiz-len" type="button" data-quiz-len="50">৫০টি</button>
+        <button class="cat-chip quiz-len" type="button" data-quiz-len="0">সবগুলো</button>
+        <span class="qs-note" id="quiz-pool"></span>
+      </div>
       <div class="quiz-meta"><span id="quiz-pos"></span><span id="quiz-score"></span></div>
       <div class="quiz-progress" aria-hidden="true"><i id="quiz-bar" style="width:0%"></i></div>
       <span class="qa-cat" id="quiz-cat"></span>
       <p class="quiz-q" id="quiz-q"></p>
       <div class="quiz-a" id="quiz-a" hidden></div>
+      <div class="quiz-result" id="quiz-result" hidden></div>
       <div class="actions">
         <button class="btn" id="quiz-show" type="button">উত্তর দেখুন</button>
+        <button class="btn ghost" id="quiz-skip" type="button">বাদ দিন ›</button>
         <button class="btn ghost" id="quiz-known" type="button" hidden>✓ জানতাম</button>
         <button class="btn ghost" id="quiz-unknown" type="button" hidden>✕ জানতাম না</button>
         <button class="btn ghost" id="quiz-restart" type="button">আবার শুরু</button>
@@ -2146,32 +2184,64 @@
   <!-- Site engineer guide -->
   <section class="panel" id="panel-siteeng">
     <h2>সাইট ইঞ্জিনিয়ারের দরকারি বিষয়</h2>
-    <p class="sub">একজন সাইট ইঞ্জিনিয়ারের যা যা দরকার — প্রতিদিনের দায়িত্ব, লেআউট ও লেভেল যাচাই, ড্রয়িং পড়া, মালামালের হিসাব ও ইনডেন্ট, শ্রমিক ব্যবস্থাপনা, মান যাচাই, নিরাপত্তা, খাতাপত্র (DPR, মেজারমেন্ট বুক, কিউব রেজিস্টার), রিপোর্টিং আর সাধারণ সমস্যার সমাধান — সব সহজ ভাষায় এক জায়গায়।</p>
+    <p class="sub">একজন সাইট ইঞ্জিনিয়ারের যা যা দরকার — কাজ শুরুর প্রস্তুতি, প্রতিদিনের দায়িত্ব, লেআউট ও লেভেল, খনন-ফাউন্ডেশন, ড্রয়িং পড়া, মালামালের হিসাব ও ইনডেন্ট, ঢালাইয়ের দিনের ব্যবস্থাপনা, শ্রমিক, মান যাচাই, নিরাপত্তা, খাতাপত্র (DPR, মেজারমেন্ট বুক, কিউব রেজিস্টার), সময়-খরচ-বিল নিয়ন্ত্রণ, রিপোর্টিং আর সাধারণ সমস্যার সমাধান — সব সহজ ভাষায় এক জায়গায়।</p>
 
     <div class="top-imp">
-      <h3>⭐ সবচেয়ে গুরুত্বপূর্ণ — সাইট ইঞ্জিনিয়ারের ৬টি সোনালি নিয়ম</h3>
+      <h3>⭐ সবচেয়ে গুরুত্বপূর্ণ — সাইট ইঞ্জিনিয়ারের ১২টি সোনালি নিয়ম</h3>
       <ol>
         <li><strong>ড্রয়িং ছাড়া কাজ নয়:</strong> সর্বশেষ (সংশোধিত) ড্রয়িং হাতে নিয়ে মাপ মিলিয়ে তবেই কাজ শুরু।</li>
+        <li><strong>অনুমোদন ও সীমানা আগে:</strong> প্ল্যান পাস, জমির সীমানা ও সেটব্যাক যাচাই না করে খনন শুরু নয়।</li>
         <li><strong>ঢালাইয়ের আগে যাচাই:</strong> রড, কভার, ল্যাপ, শাটারিং — ঢালাই হয়ে গেলে ভুল শোধরানো যায় না।</li>
         <li><strong>মাপ ও লেভেল নিজে দেখুন:</strong> মিস্ত্রির কথায় নয়, টেপ আর লেভেল যন্ত্রে নিজে মেপে নিশ্চিত হোন।</li>
+        <li><strong>মাল যাচাই করে গ্রহণ:</strong> পরিমাণ ও মান মেপে-দেখে তবেই সই — খারাপ মাল সাইটে ঢুকলেই কাজে যাবে।</li>
+        <li><strong>কিউরিং বাদ নয়:</strong> ঢালাইয়ের পর কমপক্ষে ৭ দিন পানি — শক্তির অর্ধেকই এখানে।</li>
+        <li><strong>ঢেকে যাওয়া কাজ আগে মাপুন:</strong> রড, পাইপ, তার ঢেকে যাওয়ার আগে মাপ ও ছবি তুলে রাখুন — পরে প্রমাণ মিলবে না।</li>
+        <li><strong>পরিবর্তন লিখিত অনুমোদন ছাড়া নয়:</strong> মাপ বা ডিজাইন বদলাতে হলে ইঞ্জিনিয়ারের লিখিত নির্দেশ নিন, মুখের কথায় নয়।</li>
         <li><strong>সবকিছু লিখে রাখুন:</strong> DPR, মেজারমেন্ট বুক, কিউব ও মালামালের হিসাব — লেখা না থাকলে প্রমাণও থাকে না।</li>
+        <li><strong>আগামীকালের প্রস্তুতি আজ:</strong> মাল, শ্রমিক ও যন্ত্র আগের দিন গুছিয়ে রাখলে কাজ থামে না।</li>
         <li><strong>নিরাপত্তা সবার আগে:</strong> হেলমেট, বেল্ট, গর্তে বেড়া — কাজের চেয়ে মানুষের জীবন বড়।</li>
         <li><strong>সমস্যা লুকাবেন না:</strong> ভুল বা দেরি হলে সঙ্গে সঙ্গে উপরে জানান — ছোট সমস্যা তখনই ছোট থাকে।</li>
       </ol>
     </div>
 
     <div class="se-toc" aria-label="সাইট ইঞ্জিনিয়ার অংশের সূচি">
+      <button class="mini-btn" type="button" data-goto="se-prep">🧭 কাজ শুরুর প্রস্তুতি</button>
       <button class="mini-btn" type="button" data-goto="se-daily">🌅 প্রতিদিনের দায়িত্ব</button>
       <button class="mini-btn" type="button" data-goto="se-layout">📏 লেআউট ও লেভেল</button>
+      <button class="mini-btn" type="button" data-goto="se-foundation">🕳️ খনন ও ফাউন্ডেশন</button>
       <button class="mini-btn" type="button" data-goto="se-drawing">🗺️ ড্রয়িং পড়া</button>
       <button class="mini-btn" type="button" data-goto="se-indent">🧮 হিসাব ও ইনডেন্ট</button>
       <button class="mini-btn" type="button" data-goto="se-labour">👷 শ্রমিক ব্যবস্থাপনা</button>
       <button class="mini-btn" type="button" data-goto="se-quality">🔍 মান যাচাই</button>
+      <button class="mini-btn" type="button" data-goto="se-pour">🚧 ঢালাইয়ের দিন</button>
+      <button class="mini-btn" type="button" data-goto="se-column">🏛️ কলাম ঢালাই</button>
+      <button class="mini-btn" type="button" data-goto="se-beam">🔩 বিম ঢালাই</button>
+      <button class="mini-btn" type="button" data-goto="se-slab">🟫 স্ল্যাব ঢালাই</button>
+      <button class="mini-btn" type="button" data-goto="se-lap">🔗 ল্যাপিং জোন</button>
+      <button class="mini-btn" type="button" data-goto="se-masonry">🧱 গাঁথুনি ও দিনের কাজ</button>
       <button class="mini-btn" type="button" data-goto="se-docs">🗂️ খাতাপত্র</button>
+      <button class="mini-btn" type="button" data-goto="se-control">⏱️ সময়-খরচ-বিল</button>
       <button class="mini-btn" type="button" data-goto="se-stair">🪜 সিঁড়ি সেটিং-আউট</button>
       <button class="mini-btn" type="button" data-goto="se-finish">🎨 ফিনিশিং ও MEP</button>
       <button class="mini-btn" type="button" data-goto="se-water">💧 ওয়াটারপ্রুফিং ও ঢাল</button>
       <button class="mini-btn" type="button" data-goto="se-problems">🧩 সমস্যা ও সমাধান</button>
+    </div>
+
+    <div class="se-sec" id="se-prep">
+      <h3>🧭 কাজ শুরুর আগে সাইট প্রস্তুতি<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <p>ভালো শুরু মানেই অর্ধেক কাজ শেষ। খননের আগেই এই বিষয়গুলো গুছিয়ে নিন — পরে প্রতিটা ভুলের খরচ অনেক বেশি।</p>
+      <ul class="se-list">
+        <li>অনুমোদিত প্ল্যান ও সব ড্রয়িং হাতে আছে; জমির সীমানা, সেটব্যাক ও রাস্তার লেভেল মিলিয়ে দেখা হয়েছে</li>
+        <li>মাটি পরীক্ষার (soil test / SPT) রিপোর্ট দেখা হয়েছে — ফাউন্ডেশনের ধরন ও গভীরতা সেই অনুযায়ী</li>
+        <li>সাইটে বেড়া ও সতর্ক চিহ্ন; পথচারী ও প্রতিবেশীর নিরাপত্তার ব্যবস্থা</li>
+        <li>অস্থায়ী পানি ও বিদ্যুতের লাইন; মাল রাখার শুকনো গুদাম ও সিমেন্টের উঁচু প্ল্যাটফর্ম</li>
+        <li>বেঞ্চমার্ক (স্থায়ী লেভেল বিন্দু) ঠিক করে চিহ্নিত করা; গ্রিড লাইনের খুঁটি বসানো</li>
+        <li>পাশের ভবন ও রাস্তার আগের অবস্থার ছবি তুলে রাখা — পরে ফাটল/ক্ষতির দাবি এলে প্রমাণ থাকবে</li>
+        <li>কাজের সূচি (schedule), মালামালের ইনডেন্ট পরিকল্পনা ও দায়িত্ব ভাগ করে দেওয়া হয়েছে</li>
+        <li>প্রাথমিক চিকিৎসা বাক্স, অগ্নিনির্বাপক ও জরুরি ফোন নম্বর সাইটে টাঙানো আছে</li>
+      </ul>
+      <div class="actions"><button class="btn ghost" type="button" data-se-copy="কাজ শুরুর আগে সাইট প্রস্তুতি">চেকলিস্ট কপি করুন</button>
+      <button class="btn ghost" type="button" data-open="rules">📏 সেটব্যাক ও রুলস দেখুন</button></div>
     </div>
 
     <div class="se-sec" id="se-daily">
@@ -2196,6 +2266,20 @@
         <li>দেয়ালের লাইন সোজা কিনা প্লাম্ব বব/সুতো দিয়ে দেখুন; দরজা-জানালার জায়গা আগেই চিহ্নিত করুন</li>
         <li>মাপে গরমিল পেলে নিজে বদলাবেন না — ডিজাইন ইঞ্জিনিয়ারকে জানিয়ে লিখিত নির্দেশ নিন</li>
       </ul>
+    </div>
+
+    <div class="se-sec" id="se-foundation">
+      <h3>🕳️ খনন ও ফাউন্ডেশন — সাইটে গুরুত্বপূর্ণ বিষয়<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <ul class="se-list">
+        <li>খননের আগে মাটির নিচের লাইন (পানি, গ্যাস, বিদ্যুৎ, ড্রেন) কোথায় আছে জেনে নিন — কেটে ফেললে বিপদ ও জরিমানা</li>
+        <li>গভীর গর্তে শোরিং (পাশের মাটি ঠেকানো) ও বেড়া; খননের মাটি গর্তের ধার থেকে দূরে রাখুন, ধারে ভার রাখলে পাশ ধসে পড়ে</li>
+        <li>গর্তে পানি উঠলে পাম্পে বের করুন — কাদা-পানির উপর ফুটিং ঢালাই নয়; তলা শক্ত ও সমান কিনা যাচাই করুন</li>
+        <li>ড্রয়িং অনুযায়ী গভীরতা ও মাপ মিলিয়ে তারপর PCC বেস (সাধারণত ৩ ইঞ্চি); PCC-র লেভেল ঠিক রাখুন</li>
+        <li>ফুটিংয়ের রড, কভার (মাটির দিকে ৫০ মিমি) ও কলামের স্টার্টার রডের অবস্থান গ্রিড অনুযায়ী মিলিয়ে দেখুন</li>
+        <li>ব্যাকফিল (মাটি ভরাট) একবারে নয় — স্তরে স্তরে (প্রায় ৬ ইঞ্চি করে) পানি দিয়ে কমপ্যাক্ট করুন, নইলে পরে মেঝে বসে যাবে</li>
+        <li>ভূগর্ভস্থ পানির স্তর বেশি হলে ওয়াটারপ্রুফিং ও ড্যাম্প প্রুফের দিকে বিশেষ নজর দিন</li>
+      </ul>
+      <div class="actions"><button class="btn ghost" type="button" data-se-copy="খনন ও ফাউন্ডেশন যাচাই">চেকলিস্ট কপি করুন</button></div>
     </div>
 
     <div class="se-sec" id="se-drawing">
@@ -2254,6 +2338,219 @@
         <li><strong>প্লাম্বিং-ইলেকট্রিক:</strong> পাইপে লিক টেস্ট, তারের ইনসুলেশন ও আর্থিং যাচাই — ঢেকে ফেলার আগেই</li>
         <li>টেস্ট রিপোর্ট (কিউব, রড, সিমেন্ট) না দেখে পরের ধাপের কাজ/বিল ছাড়বেন না</li>
       </ul>
+    </div>
+
+    <div class="se-sec" id="se-pour">
+      <h3>🚧 ঢালাইয়ের দিন — যেভাবে সামলাবেন<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <p>ঢালাইয়ের দিনের ভুল শোধরানো সবচেয়ে কঠিন। আগের দিন প্রস্তুতি, ঢালাইয়ের সময় নজর, শেষে কিউরিংয়ের ব্যবস্থা — তিন ধাপেই মনোযোগ দিন।</p>
+      <ul class="se-list">
+        <li>আগের দিন: রড-শাটারিং যাচাই শেষ, মাল মজুত (সিমেন্ট, বালি, খোয়া, পানি), মিক্সার-ভাইব্রেটর পরীক্ষা, বাড়তি ভাইব্রেটর ও জেনারেটরের ব্যবস্থা</li>
+        <li>আবহাওয়া দেখুন — ভারী বৃষ্টির সম্ভাবনা থাকলে ঢালাই পেছান বা ঢাকার (তেরপল) ব্যবস্থা রাখুন</li>
+        <li>ঢালাই একটানা করুন; মাঝে লম্বা বিরতিতে কোল্ড জয়েন্ট হয় — জয়েন্ট দিতেই হলে ড্রয়িং/ইঞ্জিনিয়ারের নির্দেশমতো জায়গায় দিন</li>
+        <li>অনুপাত ঠিক রাখুন, বাড়তি পানি একদম নয়; প্রতি ব্যাচে মাপের বাক্স (ফার্মা) ব্যবহার করুন, আন্দাজে নয়</li>
+        <li>স্লাম্প মাপুন ও কিউব নমুনা নিন; ঢালাইয়ের সময়, জায়গা ও গ্রেড রেজিস্টারে লিখুন</li>
+        <li>ভাইব্রেটর ঠিকমতো চালান — কম হলে হানিকম্ব, বেশি হলে খোয়া নিচে বসে যায়; শাটারিং নড়ছে কিনা খেয়াল রাখুন</li>
+        <li>ঢালাই শেষে উপরিভাগ সমান করে ঢেকে দিন; প্রায় ২৪ ঘণ্টা পর থেকে কিউরিং শুরুর দায়িত্ব কাকে দিলেন লিখে রাখুন</li>
+      </ul>
+      <div class="actions"><button class="btn ghost" type="button" data-se-copy="ঢালাইয়ের দিনের চেকলিস্ট">চেকলিস্ট কপি করুন</button>
+      <button class="btn ghost" type="button" data-open="concrete">কংক্রিটের হিসাব</button>
+      <button class="btn ghost" type="button" data-open="curing">💧 কিউরিং রিমাইন্ডার</button></div>
+    </div>
+
+
+    <div class="se-sec" id="se-column">
+      <h3>🏛️ কলাম ঢালাই — বিস্তারিত চেকলিস্ট<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <p>কলাম ভবনের ভার বহন করে — এখানে হানিকম্ব, বাঁকা (খাড়া না থাকা) বা কভার কম হলে পুরো কাঠামো দুর্বল হয়। ঢালাইয়ের আগে, সময়ে ও পরে — তিন ধাপেই যাচাই করুন।</p>
+      <ul class="se-list">
+        <li><strong>আগে — জায়গা ও মাপ:</strong> গ্রিড লাইন অনুযায়ী কলামের কেন্দ্র ও মাপ ড্রয়িংমতো; নিচের কলামের সঙ্গে এক লাইনে আছে, সরে যায়নি</li>
+        <li><strong>আগে — রড:</strong> ব্যাস, সংখ্যা ও অবস্থান বার শিডিউলমতো; ল্যাপ তলার মাঝের অংশে (জয়েন্টে নয়), ল্যাপ দৈর্ঘ্য ঠিক, সব রডের ল্যাপ এক জায়গায় নয়</li>
+        <li><strong>আগে — টাই:</strong> টাইয়ের ব্যবধান ড্রয়িংমতো, জয়েন্টের কাছে ও দুই প্রান্তে ঘন টাই, ১৩৫° হুক ভিতরের দিকে বাঁকানো</li>
+        <li><strong>আগে — কভার:</strong> চারদিকে ৪০ মিমি কভার ব্লক বসানো; রড শাটারিং ছুঁয়ে নেই</li>
+        <li><strong>আগে — শাটারিং:</strong> দুই দিকেই প্লাম্ব (খাড়া) যাচাই, ঠেকনা/ব্রেসিং মজবুত, জোড়া টাইট যেন মসলা না ঝরে; ভিতর পরিষ্কার, আবর্জনা নেই</li>
+        <li><strong>আগে — জয়েন্টের মুখ:</strong> আগের ঢালাইয়ের উপরিভাগ খসখসে, পরিষ্কার ও ভেজানো; আলগা কংক্রিট/ধুলা নেই</li>
+        <li><strong>ঢালাইয়ের সময়:</strong> উপর থেকে বেশি উঁচু (প্রায় ১.৫ মিটারের বেশি) থেকে ফেলবেন না — চুট/বালতি নামিয়ে দিন, নইলে খোয়া আলাদা হয়ে হানিকম্ব হয়</li>
+        <li><strong>ঢালাইয়ের সময়:</strong> স্তরে স্তরে (প্রায় ৩০০–৪৫০ মিমি) ঢেলে প্রতিটি স্তরে ভাইব্রেটর; ভাইব্রেটর রড ও শাটারিংয়ে ঠেকাবেন না, বেশিক্ষণ এক জায়গায় ধরবেন না</li>
+        <li><strong>ঢালাইয়ের সময়:</strong> একটানা ঢালাই করুন, মাঝে লম্বা বিরতি নয়; শাটারিং ফুলে উঠছে বা মসলা ঝরছে কিনা খেয়াল রাখুন; উপরের লেভেল (বিমের তলা) চিহ্নমতো রাখুন</li>
+        <li><strong>পরে:</strong> পাশের শাটারিং ১৬–২৪ ঘণ্টার আগে নয়; খোলার পর ভেজা চট জড়িয়ে কমপক্ষে ৭ দিন কিউরিং; হানিকম্ব থাকলে আলগা অংশ ভেঙে ইঞ্জিনিয়ারের নির্দেশে মেরামত</li>
+      </ul>
+      <div class="actions"><button class="btn ghost" type="button" data-se-copy="কলাম ঢালাই চেকলিস্ট">চেকলিস্ট কপি করুন</button>
+      <button class="btn ghost" type="button" data-open="lap">🔗 ল্যাপের হিসাব</button>
+      <button class="btn ghost" type="button" data-open="stirrup">রিং/টাই কাটিং</button></div>
+    </div>
+
+    <div class="se-sec" id="se-beam">
+      <h3>🔩 বিম ঢালাই — বিস্তারিত চেকলিস্ট<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <p>বিমে সবচেয়ে বেশি ভুল হয় রডের অবস্থানে — নিচের রড মাঝখানে টানে, উপরের রড সাপোর্টে টানে। রড উল্টো বসলে বিম ফাটবেই।</p>
+      <ul class="se-list">
+        <li><strong>আগে — মাপ ও লেভেল:</strong> বিমের প্রস্থ, গভীরতা ও তলার লেভেল ড্রয়িংমতো; শাটারিংয়ের তলা সমান, প্রপ সোজা ও শক্ত ভিত্তিতে, স্প্যান বড় হলে মাঝখানে সামান্য ক্যাম্বার (ড্রয়িং অনুযায়ী)</li>
+        <li><strong>আগে — নিচের রড:</strong> ব্যাস, সংখ্যা ও স্তর ঠিক; মাঝখানে ল্যাপ নয়; প্রান্তে কলামের ভিতরে যথেষ্ট অ্যাংকরেজ/হুক ঢুকেছে</li>
+        <li><strong>আগে — উপরের রড:</strong> সাপোর্টের উপরের অতিরিক্ত (এক্সট্রা টপ) রড ড্রয়িংমতো লম্বা; সাপোর্টের উপরে ল্যাপ নয়</li>
+        <li><strong>আগে — স্টিরাপ:</strong> ব্যবধান ড্রয়িংমতো, সাপোর্টের কাছে ঘন; ১৩৫° হুক, হুকের মুখ ভিতরের দিকে; প্রথম স্টিরাপ কলামের মুখের কাছ থেকে শুরু</li>
+        <li><strong>আগে — কভার ও ফাঁক:</strong> তলা ও পাশে ২৫ মিমি কভার ব্লক; রডের স্তরের মাঝে ফাঁক যেন খোয়া ঢুকতে পারে; সাইড ফেস রড (গভীর বিমে) ড্রয়িংমতো</li>
+        <li><strong>আগে — জয়েন্ট:</strong> বিম-কলাম জয়েন্টে কলামের টাই চলমান আছে; পাইপ/স্লিভ থাকলে ড্রয়িংমতো জায়গায়, বিম কেটে নয়</li>
+        <li><strong>ঢালাইয়ের সময়:</strong> স্ল্যাবের সঙ্গে একসঙ্গে ঢালাই হলে বিম আগে ভরে তারপর স্ল্যাব; এক প্রান্ত থেকে অন্য প্রান্তে এগোন, মাঝখানে কোল্ড জয়েন্ট ফেলবেন না</li>
+        <li><strong>ঢালাইয়ের সময়:</strong> ভাইব্রেটর বিমের ভিতরে নামিয়ে কমপ্যাক্ট করুন, বিশেষ করে জয়েন্ট ও ঘন রডের জায়গায়; শাটারিংয়ের পাশ ফুলছে কিনা দেখুন</li>
+        <li><strong>পরে:</strong> পাশের শাটারিং ১৬–২৪ ঘণ্টা পর খোলা যায়, কিন্তু তলার প্রপ ১৪–২১ দিন (স্প্যান অনুযায়ী) রাখুন; ভেজা চটে কমপক্ষে ৭ দিন কিউরিং; প্রপ খোলার পর ফাটল/ঝুলে যাওয়া দেখলে সঙ্গে সঙ্গে জানান</li>
+      </ul>
+      <div class="actions"><button class="btn ghost" type="button" data-se-copy="বিম ঢালাই চেকলিস্ট">চেকলিস্ট কপি করুন</button>
+      <button class="btn ghost" type="button" data-open="beamsteel">বিম-কলাম রডের হিসাব</button>
+      <button class="btn ghost" type="button" data-open="shuttering">শাটারিংয়ের হিসাব</button></div>
+    </div>
+
+    <div class="se-sec" id="se-slab">
+      <h3>🟫 স্ল্যাব ঢালাই — যত্ন ও চেকলিস্ট<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <p>স্ল্যাবে ফাটলের প্রধান কারণ কিউরিং কম, রড পায়ের চাপে নিচে বসে যাওয়া আর পুরুত্ব কম হওয়া। এই তিনটিতেই সবচেয়ে বেশি নজর দিন।</p>
+      <ul class="se-list">
+        <li><strong>আগে — শাটারিং ও লেভেল:</strong> পুরো স্ল্যাবের লেভেল এক সমতলে, প্রপ সোজা ও টাইট, জোড়ায় ফাঁক নেই; বাথরুম/বারান্দায় ড্রেনের দিকে ঢাল ও নিচু (সানকেন) অংশ ড্রয়িংমতো</li>
+        <li><strong>আগে — রড:</strong> মেইন ও ডিস্ট্রিবিউশন রডের ব্যাস ও ব্যবধান ড্রয়িংমতো; সাপোর্টের উপরে এক্সট্রা টপ রড ও কোণায় ডায়াগোনাল রড (দ্বিমুখী স্ল্যাবে) বসানো হয়েছে</li>
+        <li><strong>আগে — কভার ও চেয়ার:</strong> নিচে ২০ মিমি কভার ব্লক; উপরের রড চেয়ার/স্পেসারে ঠিক উচ্চতায় — পায়ের চাপে বসে গেলে উপরের রড কাজ করে না</li>
+        <li><strong>আগে — খোলা জায়গা ও পাইপ:</strong> সিঁড়ি, ডাক্ট ও পাইপের ছিদ্রের চারপাশে বাড়তি রড; ইলেকট্রিক পাইপ ও ফ্যান হুক জায়গামতো, পাইপ যেন রডের জাল ভেঙে না দেয়</li>
+        <li><strong>ঢালাইয়ের সময়:</strong> এক দিক থেকে শুরু করে একটানা এগোন; পুরুত্ব মাপের কাঠি/লেভেল পিন দিয়ে বারবার যাচাই করুন — কোথাও পাতলা নয়</li>
+        <li><strong>ঢালাইয়ের সময়:</strong> রডের উপর সরাসরি হাঁটবেন না, তক্তা বিছিয়ে চলুন; ভাইব্রেটর/স্ক্রিড দিয়ে সমান করুন, বাড়তি পানি ছিটিয়ে মসৃণ করবেন না (উপরিভাগ দুর্বল হয়)</li>
+        <li><strong>ঢালাইয়ের পরপরই:</strong> রোদ-বাতাসে উপরিভাগ শুকিয়ে ফাটল (প্লাস্টিক শ্রিংকেজ) ধরতে পারে — ঢেকে রাখুন, পানি ছিটানোর সময় হলে শুরু করুন</li>
+        <li><strong>পরে — কিউরিং:</strong> প্রায় ২৪ ঘণ্টা পর বাঁধ দিয়ে পানি জমিয়ে (পন্ডিং) কমপক্ষে ৭ দিন, ভালো ১৪ দিন; পানি শুকিয়ে গেলে আবার ভরুন</li>
+        <li><strong>পরে — প্রপ ও ভার:</strong> স্ল্যাবের প্রপ ৭–১৪ দিন (স্প্যান অনুযায়ী) রাখুন; কিউরিং শেষের আগে স্ল্যাবে ভারী মাল জমা বা পরের তলার কাজের ভার চাপাবেন না</li>
+      </ul>
+      <div class="actions"><button class="btn ghost" type="button" data-se-copy="স্ল্যাব ঢালাই চেকলিস্ট">চেকলিস্ট কপি করুন</button>
+      <button class="btn ghost" type="button" data-open="slabbar">স্ল্যাব রডের সংখ্যা</button>
+      <button class="btn ghost" type="button" data-open="curing">💧 কিউরিং রিমাইন্ডার</button></div>
+    </div>
+
+    <div class="se-sec" id="se-lap">
+      <h3>🔗 ল্যাপিং জোন — কোথায় ল্যাপ দেওয়া যাবে, কোথায় নয়<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <p>মূল নীতি একটাই: <strong>যেখানে রডে টান সবচেয়ে বেশি, সেখানে ল্যাপ নয়।</strong> ল্যাপ দিতে হয় কম টানের জায়গায়। নিচের ছবিতে সবুজ = ল্যাপ দেওয়া যাবে, লাল = দেওয়া যাবে না। চূড়ান্ত জায়গা সবসময় ড্রয়িং ও ডিজাইন ইঞ্জিনিয়ারের নির্দেশ অনুযায়ী।</p>
+      <div class="lap-legend"><span class="lg-ok">✅ সবুজ জোনে ল্যাপ দেওয়া যাবে</span><span class="lg-no">✕ লাল জোনে ল্যাপ নয়</span></div>
+
+      <figure class="lap-fig">
+        <svg viewBox="0 0 460 360" role="img" aria-label="কলামে ল্যাপিং জোন: দুই প্রান্ত ও জয়েন্টের কাছে লাল জোনে ল্যাপ নয়, মাঝের সবুজ অংশে ল্যাপ দেওয়া যাবে">
+          <rect x="120" y="18" width="220" height="34" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"/>
+          <text x="230" y="41" text-anchor="middle" font-size="15" font-weight="700" fill="var(--muted)">বিম</text>
+          <rect x="195" y="52" width="70" height="60" fill="rgba(214,69,69,.20)" stroke="#d64545" stroke-width="1.5"/>
+          <rect x="195" y="112" width="70" height="136" fill="rgba(29,158,95,.20)" stroke="#1d9e5f" stroke-width="1.5"/>
+          <rect x="195" y="248" width="70" height="60" fill="rgba(214,69,69,.20)" stroke="#d64545" stroke-width="1.5"/>
+          <line x1="213" y1="58" x2="213" y2="302" stroke="var(--accent)" stroke-width="3"/>
+          <line x1="247" y1="58" x2="247" y2="302" stroke="var(--accent)" stroke-width="3"/>
+          <line x1="205" y1="150" x2="205" y2="212" stroke="#177245" stroke-width="4"/>
+          <line x1="255" y1="150" x2="255" y2="212" stroke="#177245" stroke-width="4"/>
+          <text x="230" y="140" text-anchor="middle" font-size="13" font-weight="800" fill="#177245">ল্যাপ</text>
+          <text x="282" y="88" font-size="14.5" font-weight="800" fill="#c0392b">✕ জয়েন্ট/প্রান্তে নয়</text>
+          <text x="282" y="186" font-size="14.5" font-weight="800" fill="#177245">✅ মাঝের অংশে ল্যাপ</text>
+          <text x="282" y="284" font-size="14.5" font-weight="800" fill="#c0392b">✕ নিচের প্রান্তে নয়</text>
+          <text x="178" y="88" text-anchor="end" font-size="13" font-weight="700" fill="var(--muted)">ঘন টাইয়ের জোন</text>
+          <rect x="120" y="308" width="220" height="34" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"/>
+          <text x="230" y="331" text-anchor="middle" font-size="15" font-weight="700" fill="var(--muted)">বিম / ফ্লোর</text>
+        </svg>
+        <figcaption><strong>কলাম:</strong> ল্যাপ তলার মাঝের অংশে। বিম-কলাম জয়েন্ট ও দুই প্রান্তের ঘন টাইয়ের (confinement) জোনে ল্যাপ নয় — ভূমিকম্পে ওই জায়গাতেই সবচেয়ে বেশি চাপ পড়ে। ল্যাপের জায়গায় টাই আরও ঘন বসান।</figcaption>
+      </figure>
+
+      <figure class="lap-fig">
+        <svg viewBox="0 0 460 330" role="img" aria-label="বিমে ল্যাপিং জোন: উপরের রডের ল্যাপ মাঝখানে, সাপোর্টের উপরে নয়; নিচের রডের ল্যাপ সাপোর্টের কাছে, মাঝখানে নয়">
+          <text x="70" y="26" font-size="15" font-weight="800" fill="var(--ink)">বিমের উপরের রড (টান সাপোর্টের উপরে)</text>
+          <rect x="70" y="38" width="320" height="54" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+          <rect x="70" y="38" width="90" height="27" fill="rgba(214,69,69,.20)"/>
+          <rect x="170" y="38" width="120" height="27" fill="rgba(29,158,95,.20)"/>
+          <rect x="300" y="38" width="90" height="27" fill="rgba(214,69,69,.20)"/>
+          <line x1="82" y1="52" x2="378" y2="52" stroke="var(--accent)" stroke-width="3"/>
+          <text x="115" y="57" text-anchor="middle" font-size="13" font-weight="800" fill="#c0392b">✕ নয়</text>
+          <text x="230" y="57" text-anchor="middle" font-size="13" font-weight="800" fill="#177245">✅ মাঝখানে ল্যাপ</text>
+          <text x="345" y="57" text-anchor="middle" font-size="13" font-weight="800" fill="#c0392b">✕ নয়</text>
+          <rect x="70" y="92" width="36" height="34" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"/>
+          <rect x="354" y="92" width="36" height="34" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"/>
+          <text x="88" y="142" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--muted)">কলাম</text>
+          <text x="372" y="142" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--muted)">কলাম</text>
+          <text x="70" y="176" font-size="15" font-weight="800" fill="var(--ink)">বিমের নিচের রড (টান মাঝখানে)</text>
+          <rect x="70" y="188" width="320" height="54" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+          <rect x="112" y="215" width="62" height="27" fill="rgba(29,158,95,.20)"/>
+          <rect x="184" y="215" width="92" height="27" fill="rgba(214,69,69,.20)"/>
+          <rect x="286" y="215" width="62" height="27" fill="rgba(29,158,95,.20)"/>
+          <line x1="82" y1="228" x2="378" y2="228" stroke="var(--accent)" stroke-width="3"/>
+          <text x="143" y="233" text-anchor="middle" font-size="12.5" font-weight="800" fill="#177245">✅ কাছে</text>
+          <text x="230" y="233" text-anchor="middle" font-size="13" font-weight="800" fill="#c0392b">✕ মাঝখানে নয়</text>
+          <text x="317" y="233" text-anchor="middle" font-size="12.5" font-weight="800" fill="#177245">✅ কাছে</text>
+          <rect x="70" y="242" width="36" height="34" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"/>
+          <rect x="354" y="242" width="36" height="34" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"/>
+          <text x="230" y="306" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--muted)">স্ল্যাবেও একই নীতি: নিচের রডের ল্যাপ মাঝখানে নয়, উপরের রডের ল্যাপ সাপোর্টে নয়</text>
+        </svg>
+        <figcaption><strong>বিম ও স্ল্যাব:</strong> উপরের রডে টান সাপোর্টের উপরে, তাই ল্যাপ মাঝখানের দিকে। নিচের রডে টান মাঝখানে, তাই ল্যাপ সাপোর্টের কাছাকাছি — কিন্তু কলাম/জয়েন্টের ভিতরে নয়।</figcaption>
+      </figure>
+
+      <figure class="lap-fig">
+        <svg viewBox="0 0 460 250" role="img" aria-label="ক্যান্টিলিভার স্ল্যাবে উপরের রডে ল্যাপ নয়, পুরো লম্বা রড ব্যবহার করতে হয়">
+          <rect x="40" y="30" width="46" height="180" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"/>
+          <polygon points="86,70 410,88 410,114 86,128" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+          <polygon points="86,70 410,88 410,100 86,84" fill="rgba(214,69,69,.20)"/>
+          <line x1="58" y1="80" x2="398" y2="95" stroke="#c0392b" stroke-width="4"/>
+          <text x="250" y="52" text-anchor="middle" font-size="15" font-weight="800" fill="#c0392b">✕ উপরের রডে ল্যাপ নয়</text>
+          <text x="250" y="152" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted)">ক্যান্টিলিভার স্ল্যাব (বারান্দা/ছাউনি)</text>
+          <text x="250" y="176" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--muted)">পুরো লম্বা রড, ভিতরে যথেষ্ট অ্যাংকরেজ</text>
+          <text x="63" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="var(--muted)">দেয়াল/বিম</text>
+        </svg>
+        <figcaption><strong>ক্যান্টিলিভার:</strong> উপরের রড পুরোটাই টানে থাকে, সবচেয়ে বেশি টান গোড়ায় (সাপোর্টে)। তাই উপরের রডে ল্যাপ না দিয়ে একটানা পুরো লম্বা রড ব্যবহার করুন।</figcaption>
+      </figure>
+
+      <div class="rt-card">
+        <h4>📋 সব সদস্যের ল্যাপিং জোন এক নজরে</h4>
+        <table>
+          <tr><th>সদস্য / রড</th><th>✅ ল্যাপ দেওয়া যাবে</th><th>✕ ল্যাপ দেওয়া যাবে না</th></tr>
+          <tr><td><strong>কলাম</strong></td><td>তলার মাঝের অংশে</td><td>বিম-কলাম জয়েন্টে ও দুই প্রান্তের ঘন টাইয়ের জোনে</td></tr>
+          <tr><td><strong>বিম — নিচের রড</strong></td><td>সাপোর্টের কাছাকাছি, জয়েন্টের বাইরে</td><td>স্প্যানের মাঝখানে, জয়েন্টের ভিতরে</td></tr>
+          <tr><td><strong>বিম — উপরের রড</strong></td><td>স্প্যানের মাঝখানের দিকে</td><td>সাপোর্ট/কলামের উপরে</td></tr>
+          <tr><td><strong>স্ল্যাব — নিচের মেইন রড</strong></td><td>সাপোর্টের কাছাকাছি</td><td>স্প্যানের মাঝখানে</td></tr>
+          <tr><td><strong>স্ল্যাব — উপরের রড</strong></td><td>স্প্যানের মাঝখানের দিকে</td><td>সাপোর্ট/বিমের উপরে</td></tr>
+          <tr><td><strong>ক্যান্টিলিভার — উপরের রড</strong></td><td>ল্যাপ না দেওয়াই নিয়ম</td><td>পুরো রডেই, বিশেষ করে গোড়ায়</td></tr>
+          <tr><td><strong>ফুটিং থেকে স্টার্টার রড</strong></td><td>ফুটিংয়ের উপরে, ছড়িয়ে (stagger)</td><td>সব রডের ল্যাপ একই তলায়</td></tr>
+          <tr><td><strong>দেয়াল — খাড়া রড</strong></td><td>তলার মাঝের অংশে, ছড়িয়ে</td><td>ফ্লোর/বিমের জয়েন্টের ঠিক উপরে সব একসঙ্গে</td></tr>
+          <tr><td><strong>সিঁড়ি</strong></td><td>ড্রয়িং অনুযায়ী কম টানের জায়গায়</td><td>ল্যান্ডিংয়ের বাঁকে ও ধাপের মাঝখানে আন্দাজে</td></tr>
+        </table>
+        <p class="rt-src">ভূমিকম্প-প্রতিরোধী (ductile) ফ্রেমে নিয়ম আরও কড়া: জয়েন্টের ভিতরে ও বিমের প্রান্তের হিঞ্জ জোনে (প্রায় 2×বিমের গভীরতা) টান-ল্যাপ দেওয়া হয় না — সেখানে ড্রয়িংয়ে যা আছে তাই মানতে হবে, নিজে জায়গা বদলানো যাবে না।</p>
+      </div>
+
+      <ul class="se-list plain">
+        <li><strong>ল্যাপের দৈর্ঘ্য:</strong> টানে প্রায় 50d, চাপে প্রায় 40d (d = রডের ব্যাস); দুই রডের ব্যাস আলাদা হলে ছোট ব্যাস ধরে হিসাব</li>
+        <li><strong>ছড়িয়ে দিন (stagger):</strong> একই সেকশনে অর্ধেকের বেশি রডের ল্যাপ এক জায়গায় নয়; পাশাপাশি ল্যাপের মাঝে যথেষ্ট দূরত্ব রাখুন</li>
+        <li><strong>রড গায়ে গায়ে:</strong> ল্যাপের দুই রড পাশাপাশি ঠেকিয়ে বাঁধুন, মাঝে ফাঁক বা ইটের টুকরো নয়; কভার ঠিক রাখুন</li>
+        <li><strong>ল্যাপে টাই/স্টিরাপ ঘন:</strong> কলামের ল্যাপের জায়গায় টাইয়ের ব্যবধান কমিয়ে দিন (ড্রয়িং অনুযায়ী)</li>
+        <li><strong>বাঁকের জায়গায় ল্যাপ নয়:</strong> হুক/বাঁকের উপর ল্যাপ দেবেন না, সোজা অংশে দিন</li>
+        <li><strong>বড় ব্যাসে ল্যাপ নয়:</strong> ৩৬ মিমির বড় রড ল্যাপে জোড়া দেওয়া হয় না — মেকানিক্যাল কাপলার ব্যবহার হয়, ইঞ্জিনিয়ারের নির্দেশে</li>
+        <li><strong>ওয়েল্ডিং নয়:</strong> ইঞ্জিনিয়ারের লিখিত নির্দেশ ও পরীক্ষা ছাড়া রড ওয়েল্ডিং করে জোড়া দেবেন না</li>
+      </ul>
+      <div class="actions"><button class="btn ghost" type="button" data-se-copy="ল্যাপিং জোনের নিয়ম">নিয়ম কপি করুন</button>
+      <button class="btn ghost" type="button" data-open="lap">🔗 ল্যাপ দৈর্ঘ্যের হিসাব</button></div>
+    </div>
+
+    <div class="se-sec" id="se-masonry">
+      <h3>🧱 গাঁথুনি (ইটের কাজ) — নিয়ম, যাচাই ও দিনে কতটুকু<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <p>ভালো গাঁথুনি মানে সোজা লাইন, সমান জয়েন্ট আর ঠিকমতো কিউরিং। তাড়াহুড়ো করে বেশি কাজ তুলতে গেলে দেয়াল বাঁকা হয়, জয়েন্ট ফাঁকা থাকে — পরে প্লাস্টারে ঢাকা পড়লেও ফাটল ধরে।</p>
+      <ul class="se-list">
+        <li><strong>ইট ভিজিয়ে নিন:</strong> গাঁথুনির আগে ইট পানিতে ভিজিয়ে রাখুন (শুকনো ইট মসলার পানি শুষে নেয়, জোড়া দুর্বল হয়); তবে গায়ে পানি ঝরঝরে থাকবে না</li>
+        <li><strong>মসলার অনুপাত:</strong> সাধারণ গাঁথুনিতে 1:6, প্লাস্টার/বিশেষ কাজে 1:4 (ড্রয়িং/নির্দেশ অনুযায়ী); মসলা বানানোর পর প্রায় ১–২ ঘণ্টার মধ্যে ব্যবহার, শুকিয়ে গেলে পানি মিশিয়ে আবার নয়</li>
+        <li><strong>জয়েন্ট সমান:</strong> মসলার জয়েন্ট প্রায় ১০ মিমি (৩/৮″) সমান রাখুন; জয়েন্ট পুরোপুরি মসলায় ভরা, ফাঁকা নয়; খাড়া জয়েন্ট এক লাইনে পড়বে না (বন্ড ঠিক রাখুন)</li>
+        <li><strong>বন্ড:</strong> ১০″ দেয়ালে ইংলিশ/ফ্লেমিশ বন্ড, ৫″ দেয়ালে স্ট্রেচার বন্ড; ইটের ফ্রগ (খাঁজ) উপরের দিকে</li>
+        <li><strong>লাইন ও লেভেল:</strong> সুতো ধরে প্রতিটি সারি সোজা, কোণায় প্লাম্ব বব দিয়ে খাড়া যাচাই; দেয়ালের মুখ সমতল কিনা লম্বা সোজা কাঠ/অ্যালুমিনিয়াম ধরে দেখুন</li>
+        <li><strong>একদিনে বেশি উঁচু নয়:</strong> একদিনে প্রায় ৪–৫ ফুটের বেশি গাঁথুনি তুলবেন না — কাঁচা মসলা চাপে বসে লাইন নষ্ট হয়; পরদিন আবার শুরু করুন</li>
+        <li><strong>কলাম/বিমের সঙ্গে জোড়া:</strong> দেয়াল কলামে ঠেকলে জায়গা পরিষ্কার ও ভিজিয়ে নিন; ড্রয়িংয়ে থাকলে টাই/ডাওয়েল রড মসলায় বসান; দেয়ালের মাথা বিমের তলায় মসলা দিয়ে ঠেসে ভরুন</li>
+        <li><strong>লিন্টেল:</strong> দরজা-জানালার উপরে লিন্টেলের দুই পাশে কমপক্ষে প্রায় ৬ ইঞ্চি (১৫০ মিমি) বেয়ারিং; লিন্টেল বসানোর পর উপরের গাঁথুনি ধীরে তুলুন</li>
+        <li><strong>পাইপ/তার কাটাকাটি:</strong> গাঁথুনি শেষে দেয়াল কেটে পাইপ বসালে ফাটলের ঝুঁকি — সম্ভব হলে গাঁথুনির সময়ই জায়গা ছেড়ে রাখুন; কাটলেও মসলা দিয়ে ভালো করে ভরুন</li>
+        <li><strong>কিউরিং:</strong> গাঁথুনির পর কমপক্ষে ৭ দিন দিনে ২–৩ বার পানি ছিটিয়ে ভিজিয়ে রাখুন; রোদে শুকিয়ে গেলে মসলা দুর্বল হয়</li>
+        <li><strong>ড্যাম্প রোধ:</strong> প্লিন্থ লেভেলে ড্যাম্প প্রুফ কোর্স (DPC) বাদ নয়; মাটির সংস্পর্শে থাকা গাঁথুনিতে লবণাক্ত/ভাঙা ইট নয়</li>
+      </ul>
+
+      <div class="rt-card">
+        <h4>⏱️ দিনে কতটুকু কাজ ঠিক? (১ মিস্ত্রি + ১ হেল্পার, আনুমানিক)</h4>
+        <table>
+          <tr><th>কাজ</th><th>দিনে আনুমানিক</th><th>মন্তব্য</th></tr>
+          <tr><td><strong>৫″ দেয়াল গাঁথুনি</strong></td><td class="v">৮০–১০০ বর্গফুট</td><td>প্রায় ৪০০–৫০০টি ইট</td></tr>
+          <tr><td><strong>১০″ দেয়াল গাঁথুনি</strong></td><td class="v">৪০–৫০ বর্গফুট</td><td>প্রায় ৪০০–৫০০টি ইট</td></tr>
+          <tr><td><strong>ভিতরের প্লাস্টার</strong></td><td class="v">৯০–১১০ বর্গফুট</td><td>দেয়াল সোজা থাকলে</td></tr>
+          <tr><td><strong>বাইরের প্লাস্টার (ভারা)</strong></td><td class="v">৭০–৯০ বর্গফুট</td><td>উচ্চতা বাড়লে কমে</td></tr>
+          <tr><td><strong>মেঝের টাইলস</strong></td><td class="v">৬০–৮০ বর্গফুট</td><td>কাটিং বেশি হলে কমে</td></tr>
+          <tr><td><strong>দেয়ালের টাইলস</strong></td><td class="v">৫০–৭০ বর্গফুট</td><td>বাথরুমে আরও কম</td></tr>
+        </table>
+        <p class="rt-src">এগুলো প্রচলিত আউটপুটের আনুমানিক ধারণা — মাল সরবরাহ, কাজের উচ্চতা, কাটাকাটি ও দরজা-জানালার সংখ্যা অনুযায়ী বদলায়। মাল-পানি-ভারা ঠিকমতো পৌঁছালে এই পরিমাণ কাজ মান ঠিক রেখেই সম্ভব; এর চেয়ে অনেক বেশি তুলতে চাপ দিলে জয়েন্ট ফাঁকা, লাইন বাঁকা ও কিউরিং বাদ পড়ে — সেই “বেশি কাজ” পরে মেরামতেই খরচ হয়। প্রতিদিন কাজ মেপে (বর্গফুট) খাতায় লিখুন; টানা কয়েকদিন অনেক কম হলে কারণ খুঁজুন — মালের অভাব, ভারা, নাকি তদারকি।</p>
+      </div>
+      <div class="actions"><button class="btn ghost" type="button" data-se-copy="গাঁথুনি যাচাই চেকলিস্ট">চেকলিস্ট কপি করুন</button>
+      <button class="btn ghost" type="button" data-open="brick">ইটের হিসাব</button>
+      <button class="btn ghost" type="button" data-open="plaster">প্লাস্টারের হিসাব</button></div>
     </div>
 
     <div class="se-sec">
@@ -2388,6 +2685,22 @@
       </ul>
     </div>
 
+    <div class="se-sec" id="se-control">
+      <h3>⏱️ সময়, খরচ ও বিল নিয়ন্ত্রণ<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <ul class="se-list plain">
+        <li><strong>সাপ্তাহিক অগ্রগতি মেলান:</strong> সূচি অনুযায়ী কতটা হওয়ার কথা, হয়েছে কতটা — পিছিয়ে থাকলে কারণ (মাল, শ্রমিক, বৃষ্টি, ড্রয়িং) ও ব্যবস্থা লিখুন</li>
+        <li><strong>অপচয় কমান:</strong> রডের কাটিং পরিকল্পনা করে কাটুন, সিমেন্টের বস্তা গুনে ব্যবহার করুন, বালি-খোয়া ঢেকে রাখুন — অপচয়ই লাভ খেয়ে ফেলে</li>
+        <li><strong>অতিরিক্ত কাজ (variation):</strong> ড্রয়িং/চুক্তির বাইরের কাজ লিখিত অনুমোদন ও দর ঠিক না করে শুরু নয় — পরে বিল পাওয়া যায় না</li>
+        <li><strong>রানিং বিল যাচাই:</strong> মেজারমেন্ট বুকের মাপের সঙ্গে মিলিয়ে, আগের বিলের পরিমাণ বাদ দিয়ে, কর্তন (রিটেনশন, অগ্রিম সমন্বয়) ঠিক আছে কিনা দেখে তবেই সই</li>
+        <li><strong>মালের হিসাব মেলান:</strong> কেনা মাল বনাম কাজে লাগা মাল — বড় গরমিল মানেই অপচয় বা ঘাটতি, কারণ খুঁজুন</li>
+        <li><strong>দেরির খরচ বোঝান:</strong> একদিন কাজ বন্ধ মানে শ্রমিক-যন্ত্রের ভাড়া ও সূচি পেছানো — মালিক/ঠিকাদারকে সংখ্যা দিয়ে জানান</li>
+      </ul>
+      <div class="actions">
+        <button class="btn ghost" type="button" data-open="boq">📋 BOQ ও বিলের হিসাব</button>
+        <button class="btn ghost" type="button" data-open="cost">খরচের হিসাব</button>
+      </div>
+    </div>
+
     <div class="se-sec">
       <h3>🗣️ যোগাযোগ ও রিপোর্টিং</h3>
       <ul class="se-list plain">
@@ -2492,7 +2805,7 @@
       <div class="help-step"><span class="hs-n">৪</span><div><h4>কপি, সেভ, PDF / Excel</h4><p>“ফলাফল কপি করুন” চাপলে হিসাব কপি হবে। “সাম্প্রতিকে যোগ করুন” চাপলে নিচের সাম্প্রতিক হিসাবে জমা হবে, সেখান থেকে PDF বা Excel ডাউনলোড করা যাবে।</p></div></div>
       <div class="help-step"><span class="hs-n">৫</span><div><h4>⭐ পছন্দ ও 🕘 সাম্প্রতিক</h4><p>যে টুল বেশি ব্যবহার করেন, তার কোণে থাকা ☆ চাপলেই হোমের “পছন্দের টুল”-এ থাকবে। সম্প্রতি ব্যবহার করা টুলও হোমে আসবে — এক চাপেই আবার খুলুন।</p></div></div>
       <div class="help-step"><span class="hs-n">৬</span><div><h4>নিচের বার দিয়ে ঘুরুন</h4><p>ফোনের নিচে সবসময় হোম, হিসাব, ভাইভা, নোট, শেয়ার বার থাকে — যেখানেই থাকুন, এক চাপে ফিরে যাওয়া যাবে। উপরে উঠতে ডানদিকের ↑ বাটন।</p></div></div>
-      <div class="help-step"><span class="hs-n">৭</span><div><h4>ভাইভা ও কুইজ</h4><p>ভাইভায় বিষয় বেছে প্রশ্নে চাপ দিলে উত্তর খুলবে। কুইজ মোডে উত্তর লুকানো থাকে — আগে নিজে ভাবুন, তারপর মিলিয়ে “জানতাম / জানতাম না” চাপুন, স্কোর জমা থাকবে।</p></div></div>
+      <div class="help-step"><span class="hs-n">৭</span><div><h4>ভাইভা ও কুইজ</h4><p>ভাইভায় বিষয় বেছে প্রশ্নে চাপ দিলে উত্তর খুলবে। কুইজ মোডে ১০, ২০, ৫০ বা সব ২০০টি প্রশ্ন বেছে নিন — উত্তর লুকানো থাকে, আগে নিজে ভাবুন, তারপর মিলিয়ে “জানতাম / জানতাম না” চাপুন। শেষে ভুল প্রশ্নগুলো উত্তরসহ দেখে শুধু ওগুলো আবার দেওয়া যাবে, স্কোরও জমা থাকবে।</p></div></div>
       <div class="help-step"><span class="hs-n">৮</span><div><h4>আপডেট ও শেয়ার</h4><p>নতুন সংস্করণ এলে অ্যাপের উপরে বড় কমলা ব্যানার উঠবে — “⬇️ এখনই আপডেট করুন” বাটনে এক চাপেই ডাউনলোড হবে, তারপর ফাইল খুলে Install চাপলেই হয়ে গেছে। বন্ধুকে পাঠাতে হোমের “শেয়ার ও আপডেট” বাটন ব্যবহার করুন।</p></div></div>
     </div>
 
@@ -2576,16 +2889,15 @@
     <div class="about-head"><svg class="app-logo" viewBox="0 0 64 64" role="img" aria-label="Civil Calculator লোগো" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg-bg-about" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a44"/><stop offset=".58" stop-color="#17557f"/><stop offset="1" stop-color="#0e3a5c"/></linearGradient><linearGradient id="lg-hat-about" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lg-bg-about)"/><rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><path d="M14 54V36h17v18Z" fill="#eaf3fa"/><path d="M17.5 36v-3h10v3Z" fill="#c9ddef"/><rect x="18" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="24.4" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="18" y="47" width="3.6" height="4" rx=".8" fill="#f97316"/><rect x="24.4" y="47" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="33" y="34" width="18" height="20" rx="3.5" fill="#ffffff"/><rect x="36.5" y="37.5" width="11" height="4" rx="1" fill="#f97316"/><circle cx="38.7" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="42" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="38.7" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="42" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="49.7" r="1.4" fill="#f97316"/><rect x="11" y="54.5" width="42" height="3" rx="1.5" fill="#ffb020"/><rect x="28.5" y="10" width="7" height="12" rx="3" fill="#ffcf5c"/><path d="M19 31c0-10 6-16 13-16s13 6 13 16Z" fill="url(#lg-hat-about)"/><path d="M24.5 27c.8-5.5 3.4-9 6.8-10.4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.4" stroke-linecap="round"/><rect x="14.5" y="30.5" width="35" height="5.5" rx="2.75" fill="#e85d04"/></svg><h3>অ্যাপ সম্পর্কে</h3></div>
     <div class="ab-rows">
       <div class="ab-row"><span class="k">অ্যাপ</span><span class="v">Civil Calculator (সিভিল ক্যালকুলেটর)</span></div>
-      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">7.3</span></div>
+      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">7.4</span></div>
       <div class="ab-row"><span class="k">Developed by</span><span class="v">Ahasan Ullah</span></div>
     </div>
     <div class="whats-new">
-      <h4>🆕 নতুন যা আছে — v7.3 (বড় আপডেট)</h4>
+      <h4>🆕 নতুন যা আছে — v7.4</h4>
       <ul>
-        <li>💧 <strong>কিউরিং রিমাইন্ডার:</strong> ঢালাইয়ের তারিখ লিখলেই প্রতিদিন পানি দেওয়ার কথা হোম পেজে মনে করিয়ে দেবে; পানি দেওয়া হলে টিক দিয়ে রেকর্ড রাখুন</li>
-        <li>📋 <strong>BOQ ও বিল:</strong> আইটেম, পরিমাণ, দর, সম্পন্ন কাজ আর কর্তনসহ পুরো রানিং বিলের হিসাব — কপি ও Excel (CSV) ডাউনলোডসহ, সব সেভ থাকবে</li>
-        <li>🎓 <strong>ভাইভা এখন গুরুত্বপূর্ণ ২০০টি:</strong> অপ্রয়োজনীয় প্রশ্ন বাদ, নতুন গুরুত্বপূর্ণ প্রশ্ন যোগ; ⭐ চিহ্নিতগুলো সবচেয়ে গুরুত্বপূর্ণ</li>
-        <li>📏 <strong>রুলসে ছাড় ও মাপের টেবিল:</strong> সেটব্যাক, কংক্রিট কভার, ল্যাপ, স্পেসিং, সিঁড়ি, শাটারিং খোলার সময় — BNBC/ACI/IS অনুযায়ী এক নজরে</li>
+        <li>🎓 <strong>বড় কুইজ:</strong> গুরুত্বপূর্ণ ২০০ ভাইভা থেকে ১০, ২০, ৫০ বা সবগুলো প্রশ্নের কুইজ বেছে নিন; শেষে স্কোরসহ ভুল প্রশ্নগুলোর উত্তর দেখে শুধু ওগুলো আবার দেওয়া যাবে</li>
+        <li>📄 <strong>সুন্দর রিপোর্ট PDF:</strong> লোগো, প্রকল্পের নাম, প্রস্তুতকারক ও তারিখসহ সাজানো হেডার — অফিসে জমা দেওয়ার মতো করে</li>
+        <li>🏗️ <strong>সাইটের গুরুত্বপূর্ণ বিষয় আরও বেশি:</strong> ১২টি সোনালি নিয়ম, কাজ শুরুর প্রস্তুতি, খনন-ফাউন্ডেশন, ঢালাইয়ের দিন, কলাম-বিম-স্ল্যাব ঢালাই চেকলিস্ট, ছবিসহ ল্যাপিং জোন, গাঁথুনির নিয়ম ও দিনে কতটুকু কাজ, আর সময়-খরচ-বিল নিয়ন্ত্রণ</li>
       </ul>
     </div>
     <p>কোনো ভুল চোখে পড়লে বা নতুন টুল চাইলে শেয়ার বাটনে লিংকসহ মতামত পাঠিয়ে দিন — পরের সংস্করণে ঠিক করে দেওয়া হবে।</p>
@@ -2797,7 +3109,7 @@
     {id:"cost", label:"খরচের হিসাব", kw:"cost estimate budget খরচ বাজেট এস্টিমেট দর", icon:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>'},
     {id:"pricelist", label:"দর তালিকা", kw:"price list rate দর তালিকা মালামালের দাম রেট", icon:'<path d="M4 4h7l9 9-7 7-9-9zM8 8h.01"/>'},
     {id:"convert", label:"একক বদল", kw:"unit convert ফুট মিটার কাঠা শতাংশ বিঘা ব্রাস গ্যালন মণ", icon:'<path d="M7 4v13M7 4L4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/>'},
-    {id:"siteeng", label:"সাইট ইঞ্জিনিয়ার", kw:"site engineer dpr daily progress report material receiving cube test slump curing measurement book mb toolbox safety layout level drawing indent labour quality documentation handover snag সাইট ইঞ্জিনিয়ার দৈনিক দায়িত্ব রিপোর্ট মালামাল গ্রহণ কিউব টেস্ট স্লাম্প কিউরিং মেজারমেন্ট বুক টুলবক্স ঢালাই যাচাই লেআউট লেভেল ড্রয়িং ইনডেন্ট শ্রমিক মান যাচাই খাতাপত্র হ্যান্ডওভার সমস্যা সমাধান", icon:'<path d="M4 21h16M6 21V10l6-6 6 6v11M10 21v-5h4v5M4 10h16"/>'},
+    {id:"siteeng", label:"সাইট ইঞ্জিনিয়ার", kw:"site engineer dpr daily progress report material receiving cube test slump curing measurement book mb toolbox safety layout level drawing indent labour quality documentation handover snag mobilization excavation foundation pour day cold joint variation running bill সাইট ইঞ্জিনিয়ার দৈনিক দায়িত্ব রিপোর্ট মালামাল গ্রহণ কিউব টেস্ট স্লাম্প কিউরিং মেজারমেন্ট বুক টুলবক্স ঢালাই যাচাই লেআউট লেভেল ড্রয়িং ইনডেন্ট শ্রমিক মান যাচাই খাতাপত্র হ্যান্ডওভার সমস্যা সমাধান কাজ শুরুর প্রস্তুতি খনন ফাউন্ডেশন ঢালাইয়ের দিন কোল্ড জয়েন্ট বিল যাচাই সময় খরচ নিয়ন্ত্রণ সোনালি নিয়ম কলাম ঢালাই বিম ঢালাই স্ল্যাব ঢালাই ল্যাপিং জোন কোথায় ল্যাপ গাঁথুনি ইটের কাজ মিস্ত্রি দিনে কতটুকু masonry brickwork output per day column beam slab casting lapping zone", icon:'<path d="M4 21h16M6 21V10l6-6 6 6v11M10 21v-5h4v5M4 10h16"/>'},
     {id:"checklist", label:"সাইট চেকলিস্ট", kw:"checklist site daily চেকলিস্ট সাইট দৈনিক যাচাই নিরাপত্তা", icon:'<path d="M9 6h11M9 12h11M9 18h11M4 5l1.5 1.5L8 4M4 11l1.5 1.5L8 10M4 17l1.5 1.5L8 16"/>'},
     {id:"sitenotes", label:"সাইট নোট", kw:"site note diary daily note save সাইট নোট ডায়েরি লিখে রাখুন সেভ", icon:'<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/>'},
     {id:"curing", label:"কিউরিং রিমাইন্ডার", kw:"curing reminder record water casting date schedule কিউরিং রিমাইন্ডার রেকর্ড পানি ঢালাই তারিখ মনে করিয়ে দিন", icon:'<path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.5-6.8 6-11z"/>'},
@@ -5473,8 +5785,25 @@
   });
   $("qa-search").addEventListener("input", filterQa);
 
-  /* ---------- quiz mode ---------- */
+  /* ---------- quiz mode (v7.4: 10/20/50/all from the 200 viva, wrong-answer review) ---------- */
   var quizItems = [], quizIdx = 0, quizKnown = 0, quizDone = 0, quizRecorded = false;
+  var quizWrong = [], quizStreak = 0, quizBestStreak = 0, quizLabel = "";
+  var quizLen = parseInt(storeGet("cc-quiz-len", "20"), 10);
+  if ([10, 20, 50, 0].indexOf(quizLen) === -1) quizLen = 20;
+  function syncQuizLen(){
+    document.querySelectorAll("[data-quiz-len]").forEach(function(chip){
+      var on = parseInt(chip.getAttribute("data-quiz-len"), 10) === quizLen;
+      chip.classList.toggle("active", on);
+      chip.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+  }
+  document.querySelectorAll("[data-quiz-len]").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      quizLen = parseInt(chip.getAttribute("data-quiz-len"), 10);
+      storeSet("cc-quiz-len", String(quizLen));
+      startQuiz();
+    });
+  });
   var quizHistory = storeGet("cc-quiz-history", []);
   function renderQuizHistory(){
     var box = $("quiz-history");
@@ -5509,9 +5838,21 @@
     }
     return arr;
   }
-  function startQuiz(){
-    quizItems = shuffle(qaFiltered().slice());
+  function startQuiz(poolOverride){
+    var pool = poolOverride ? poolOverride.slice() : qaFiltered().slice();
+    var poolTotal = pool.length;
+    quizItems = shuffle(pool);
+    if (!poolOverride && quizLen > 0) quizItems = quizItems.slice(0, quizLen);
+    quizLabel = poolOverride ? "ভুলগুলো আবার" : activeQaCat;
     quizIdx = 0; quizKnown = 0; quizDone = 0; quizRecorded = false;
+    quizWrong = []; quizStreak = 0; quizBestStreak = 0;
+    $("quiz-result").hidden = true;
+    $("quiz-result").innerHTML = "";
+    $("quiz-pool").textContent = !poolTotal ? "" : poolOverride
+      ? "আগের কুইজের ভুল " + poolTotal + "টি প্রশ্নই আবার দেওয়া হচ্ছে — এবার সবগুলো পারলেই শেষ।"
+      : "মোট " + poolTotal + "টি প্রশ্ন থেকে এলোমেলো " + quizItems.length +
+        "টি। উপরে বিষয় বেছে নিলে শুধু ওই বিষয়ের প্রশ্ন আসবে।";
+    syncQuizLen();
     showQuiz();
   }
   function showQuiz(){
@@ -5519,24 +5860,55 @@
     if (!quizItems.length){
       $("quiz-pos").textContent = ""; $("quiz-score").textContent = "";
       $("quiz-cat").textContent = ""; $("quiz-q").textContent = "এই বিষয়ে কোনো প্রশ্ন পাওয়া যায়নি।";
-      $("quiz-a").hidden = true; $("quiz-show").hidden = true;
+      $("quiz-a").hidden = true; $("quiz-show").hidden = true; $("quiz-skip").hidden = true;
       $("quiz-known").hidden = true; $("quiz-unknown").hidden = true;
+      $("quiz-result").hidden = true;
       $("quiz-bar").style.width = "0%";
       return;
     }
     if (quizIdx >= quizItems.length){
+      var pct = Math.round(quizKnown / quizItems.length * 100);
       $("quiz-pos").textContent = "শেষ!";
-      $("quiz-score").textContent = "জানতাম: " + quizKnown + " / " + quizItems.length;
+      $("quiz-score").textContent = "জানতাম: " + quizKnown + " / " + quizItems.length + " (" + pct + "%)";
       $("quiz-cat").textContent = "";
-      $("quiz-q").textContent = quizKnown === quizItems.length ? "দারুণ! সবগুলোই জানতেন।" :
-        "ভালো চেষ্টা! যেগুলো জানতেন না, সেগুলো তালিকা থেকে আবার পড়ে নিন।";
-      $("quiz-a").hidden = true; $("quiz-show").hidden = true;
+      $("quiz-q").textContent = "কুইজ শেষ — ফলাফল দেখুন";
+      $("quiz-a").hidden = true; $("quiz-show").hidden = true; $("quiz-skip").hidden = true;
       $("quiz-known").hidden = true; $("quiz-unknown").hidden = true;
       $("quiz-bar").style.width = "100%";
+      var grade = pct === 100 ? "দারুণ! সবগুলোই জানতেন।" :
+        pct >= 80 ? "খুব ভালো — ভাইভার জন্য প্রস্তুতি শক্ত হচ্ছে।" :
+        pct >= 60 ? "ভালো চেষ্টা — ভুলগুলো পড়ে আবার দিন।" :
+        pct >= 40 ? "আরেকটু পড়লেই হবে — ভুলগুলো আগে দেখে নিন।" :
+        "হাল ছাড়বেন না — নিচের ভুল প্রশ্নগুলোর উত্তর পড়ে আবার চেষ্টা করুন।";
+      var res = '<div class="qr-score"><div class="qr-pct">' + pct + '%</div>' +
+        '<div class="qr-txt"><strong>' + grade + '</strong><br>জানতাম ' + quizKnown + 'টি, জানতাম না ' +
+        quizWrong.length + 'টি (মোট ' + quizItems.length + 'টি)' +
+        (quizBestStreak >= 3 ? '<br>🔥 সবচেয়ে লম্বা ধারাবাহিক সঠিক: ' + quizBestStreak + 'টি' : '') +
+        '</div></div>';
+      if (quizWrong.length){
+        res += '<div class="qr-wrong"><h3>✕ যেগুলো জানতেন না (' + quizWrong.length +
+          'টি) — প্রশ্নে চাপ দিলে উত্তর খুলবে</h3>' +
+          quizWrong.map(function(it){
+            return '<details><summary>' + esc(it.q) + '</summary>' +
+              '<div class="qr-a"><span class="qr-cat">' + esc(it.cat) +
+              (it.imp ? ' · ⭐ গুরুত্বপূর্ণ' : '') + '</span>' + it.a + '</div></details>';
+          }).join("") + '</div>' +
+          '<div class="actions"><button class="btn" id="quiz-retry-wrong" type="button">✕ ভুল ' +
+          quizWrong.length + 'টি আবার দিন</button></div>';
+      }
+      res += '<div class="actions"><button class="btn' + (quizWrong.length ? ' ghost' : '') +
+        '" id="quiz-new" type="button">নতুন কুইজ</button></div>';
+      $("quiz-result").innerHTML = res;
+      $("quiz-result").hidden = false;
+      var wrongCopy = quizWrong.slice();
+      if ($("quiz-retry-wrong")) $("quiz-retry-wrong").addEventListener("click", function(){
+        startQuiz(wrongCopy);
+      });
+      $("quiz-new").addEventListener("click", function(){ startQuiz(); });
       if (!quizRecorded && quizItems.length){
         quizRecorded = true;
         quizHistory.unshift({
-          cat: activeQaCat,
+          cat: quizLabel || activeQaCat,
           known: quizKnown,
           total: quizItems.length,
           pct: Math.round(quizKnown / quizItems.length * 100),
@@ -5550,28 +5922,40 @@
     }
     var item = quizItems[quizIdx];
     $("quiz-pos").textContent = "প্রশ্ন " + (quizIdx + 1) + " / " + quizItems.length;
-    $("quiz-score").textContent = quizDone ? ("জানতাম: " + quizKnown + " / " + quizDone) : "";
+    $("quiz-score").textContent = quizDone
+      ? ("জানতাম: " + quizKnown + " / " + quizDone + " (" +
+         Math.round(quizKnown / quizDone * 100) + "%)" +
+         (quizStreak >= 3 ? "  🔥 " + quizStreak : ""))
+      : "";
     $("quiz-cat").textContent = item.cat + (item.imp ? "  ⭐ গুরুত্বপূর্ণ" : "");
     $("quiz-q").textContent = item.q;
     $("quiz-a").innerHTML = item.a;
     $("quiz-a").hidden = true;
-    $("quiz-show").hidden = false;
+    $("quiz-result").hidden = true;
+    $("quiz-show").hidden = false; $("quiz-skip").hidden = false;
     $("quiz-known").hidden = true; $("quiz-unknown").hidden = true;
     $("quiz-bar").style.width = (quizIdx / quizItems.length * 100) + "%";
   }
   $("quiz-show").addEventListener("click", function(){
     $("quiz-a").hidden = false;
-    $("quiz-show").hidden = true;
+    $("quiz-show").hidden = true; $("quiz-skip").hidden = true;
     $("quiz-known").hidden = false; $("quiz-unknown").hidden = false;
   });
   function quizAnswer(known){
-    if (known) quizKnown++;
+    if (known){
+      quizKnown++; quizStreak++;
+      if (quizStreak > quizBestStreak) quizBestStreak = quizStreak;
+    } else {
+      quizStreak = 0;
+      if (quizItems[quizIdx]) quizWrong.push(quizItems[quizIdx]);
+    }
     quizDone++; quizIdx++;
     showQuiz();
   }
   $("quiz-known").addEventListener("click", function(){ quizAnswer(true); });
   $("quiz-unknown").addEventListener("click", function(){ quizAnswer(false); });
-  $("quiz-restart").addEventListener("click", startQuiz);
+  $("quiz-skip").addEventListener("click", function(){ quizAnswer(false); });
+  $("quiz-restart").addEventListener("click", function(){ startQuiz(); });
   function setQaMode(mode){
     qaMode = mode;
     $("qa-mode-list").setAttribute("aria-pressed", mode === "list" ? "true" : "false");
@@ -5879,11 +6263,11 @@
     cost:{what:"আইটেম যোগ করলেই পরিমাণ × দর অনুযায়ী মোট খরচ নিজে নিজে যোগ হয় — পুরো কাজের বাজেট এক জায়গায়।",when:"বাড়ি বা যেকোনো কাজের এস্টিমেট ও বাজেট বানাতে।",ex:"সিমেন্ট ১০০ বস্তা × ৫৫০ টাকা বসালে ওই আইটেমে খরচ দেখাবে ৫৫,০০০ টাকা।"},
     pricelist:{what:"সিমেন্ট, রড, ইটসহ মালামালের নিজের বাজারের দর বসিয়ে রাখার তালিকা — দর সেভ হয়ে থাকে, সেখান থেকে সরাসরি খরচে যোগ করা যায়।",when:"খরচের হিসাবের আগে নিজের এলাকার দর ঠিক করে রাখতে।",ex:"রডের দর বদলালে এখানে নতুন দর বসিয়ে রাখুন — পরের হিসাবেও ওই দরই পাবেন।"},
     convert:{what:"ফুট-মিটার, কাঠা-শতাংশ, ব্রাস-ঘনফুটসহ দৈর্ঘ্য, ক্ষেত্রফল, জমি ও আয়তনের একক বদলে দেয়।",when:"ড্রয়িং বা দলিলের মাপ অন্য এককে বুঝতে, সাইটে মাপ মেলাতে।",ex:"১ মিটার = প্রায় ৩.২৮ ফুট; ১ ব্রাস = ১০০ ঘনফুট।"},
-    siteeng:{what:"সাইট ইঞ্জিনিয়ারের প্রতিদিনের দায়িত্ব, লেআউট-লেভেল, ড্রয়িং পড়া, ইনডেন্ট, মান যাচাই, খাতাপত্র আর সমস্যার সমাধান — সহজ ভাষায় সাজানো গাইড।",when:"সাইটে কাজ শেখা, প্রতিদিনের কাজ গোছানো আর ভাইভা-ইন্টারভিউর প্রস্তুতিতে।",ex:"উপরে “প্রতিদিনের দায়িত্ব” চাপ দিলে সকাল থেকে বিকালের কাজের তালিকা পাবেন।"},
+    siteeng:{what:"সাইট ইঞ্জিনিয়ারের ১২টি সোনালি নিয়ম, কাজ শুরুর প্রস্তুতি, প্রতিদিনের দায়িত্ব, লেআউট-লেভেল, খনন-ফাউন্ডেশন, ড্রয়িং পড়া, ইনডেন্ট, ঢালাইয়ের দিন, মান যাচাই, খাতাপত্র, সময়-খরচ-বিল নিয়ন্ত্রণ আর সমস্যার সমাধান — সহজ ভাষায় সাজানো গাইড।",when:"সাইটে কাজ শেখা, প্রতিদিনের কাজ গোছানো আর ভাইভা-ইন্টারভিউর প্রস্তুতিতে।",ex:"উপরে “প্রতিদিনের দায়িত্ব” চাপ দিলে সকাল থেকে বিকালের কাজের তালিকা পাবেন।"},
     checklist:{what:"প্রতিদিন সাইটে কাজ শুরুর আগে ও শেষে টিক দিয়ে যাচাই করার তালিকা — নিরাপত্তা, ঢালাই, কিউরিংসহ সব দরকারি বিষয়।",when:"প্রতিদিন সকালে ও কাজ শেষে — কিছু বাদ গেছে কিনা নিশ্চিত হতে।",ex:"ঢালাইয়ের দিন রড, কভার, শাটারিংয়ের টিকগুলো আগে মিলিয়ে নিন।"},
     mustknow:{what:"একজন সিভিল ইঞ্জিনিয়ারের সবচেয়ে জানা দরকার ১০টি মূল ক্ষেত্র — সংক্ষেপে মূল কথা আর সংশ্লিষ্ট প্রশ্ন-নোট-টুলের লিংকসহ।",when:"কী কী জানতেই হবে বুঝতে, পড়ার পরিকল্পনা সাজাতে।",ex:"⭐ চিহ্নিত কার্ডগুলো আগে পড়ুন — ওগুলোই সবচেয়ে গুরুত্বপূর্ণ।"},
     rules:{what:"বাড়ি বানানোর নিয়ম সহজ ভাষায় — সেটব্যাক, FAR, গ্রাউন্ড কভারেজ, রাস্তা ও উচ্চতা, পার্কিং, প্ল্যান অনুমোদন।",when:"জমি কেনা, প্ল্যান করা বা অনুমোদনের আগে নিয়ম বুঝতে।",ex:"সেটব্যাক মানে জমির সীমানা থেকে ছাড় দিয়ে ভবন বসানো — ছবিসহ বোঝানো আছে।"},
-    qa:{what:"১৬টি বিষয়ে গুরুত্বপূর্ণ ২০০টি ভাইভা প্রশ্ন-উত্তর (⭐ চিহ্নিতগুলো সবচেয়ে গুরুত্বপূর্ণ), সঙ্গে কুইজ মোড — উত্তর লুকিয়ে নিজেকে যাচাই করা যায়।",when:"ভাইভা, ইন্টারভিউ ও চাকরির পরীক্ষার প্রস্তুতিতে।",ex:"কুইজ মোডে প্রশ্ন দেখে আগে নিজে ভাবুন, তারপর উত্তর মিলিয়ে স্কোর দেখুন।"},
+    qa:{what:"১৬টি বিষয়ে গুরুত্বপূর্ণ ২০০টি ভাইভা প্রশ্ন-উত্তর (⭐ চিহ্নিতগুলো সবচেয়ে গুরুত্বপূর্ণ), সঙ্গে বড় কুইজ মোড — ১০, ২০, ৫০ বা সব ২০০টি প্রশ্ন বেছে উত্তর লুকিয়ে নিজেকে যাচাই করা যায়, শেষে ভুলগুলো আবার দেওয়া যায়।",when:"ভাইভা, ইন্টারভিউ ও চাকরির পরীক্ষার প্রস্তুতিতে।",ex:"কুইজ মোডে ২০টি বেছে প্রশ্ন দেখে আগে নিজে ভাবুন, তারপর উত্তর মিলিয়ে স্কোর দেখুন।"},
     ref:{what:"সূত্র ও নোটের ৫০টি কার্ড — BNBC 2020, ভূমিকম্প, প্লাম্বিং, ইলেকট্রিক্যাল, মাটি-ফাউন্ডেশনসহ সব মূল বিষয়।",when:"কোনো সূত্র বা নিয়ম দ্রুত দেখে নিতে, পড়াশোনা ও ভাইভার প্রস্তুতিতে।",ex:"উপরে খুঁজুন বাক্সে “কভার” লিখলেই কংক্রিট কভারের নোট আসবে।"},
     help:{what:"অ্যাপ ব্যবহারের সহজ গাইড আর সেটিংস — ডার্ক/লাইট মোড, লেখার আকার, ভাষার ব্যাখ্যা।",when:"কিছু বুঝতে অসুবিধা হলে, বা লেখা বড়-ছোট করতে চাইলে।",ex:"লেখা ছোট লাগলে নিচে সেটিংস থেকে “A+ বড়” চাপুন — পুরো অ্যাপের লেখা বড় হয়ে যাবে।"}
   };
@@ -6120,6 +6504,57 @@
     if (line) lines.push(line);
     return lines.length ? lines : [""];
   }
+  function rr(ctx, x, y, w, h, r){
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  /* app mark for the report header: hard hat over a building, on a navy tile */
+  function drawReportLogo(ctx, x, y, s){
+    var u = s / 64;
+    var g = ctx.createLinearGradient(x, y, x + s, y + s);
+    g.addColorStop(0, "#0b2a44"); g.addColorStop(0.58, "#17557f"); g.addColorStop(1, "#0e3a5c");
+    rr(ctx, x + 2 * u, y + 2 * u, 60 * u, 60 * u, 15 * u);
+    ctx.fillStyle = g; ctx.fill();
+    ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 1.5 * u; ctx.stroke();
+    ctx.fillStyle = "#eaf3fa";
+    ctx.fillRect(x + 14 * u, y + 36 * u, 17 * u, 18 * u);
+    ctx.fillStyle = "#174a6e";
+    ctx.fillRect(x + 18 * u, y + 40 * u, 3.6 * u, 4 * u);
+    ctx.fillRect(x + 24.4 * u, y + 40 * u, 3.6 * u, 4 * u);
+    ctx.fillStyle = "#f97316";
+    ctx.fillRect(x + 18 * u, y + 47 * u, 3.6 * u, 4 * u);
+    ctx.fillStyle = "#174a6e";
+    ctx.fillRect(x + 24.4 * u, y + 47 * u, 3.6 * u, 4 * u);
+    ctx.fillStyle = "#ffffff";
+    rr(ctx, x + 33 * u, y + 34 * u, 18 * u, 20 * u, 3.5 * u); ctx.fill();
+    ctx.fillStyle = "#f97316";
+    rr(ctx, x + 36.5 * u, y + 37.5 * u, 11 * u, 4 * u, 1 * u); ctx.fill();
+    ctx.fillStyle = "#174a6e";
+    [38.7, 42, 45.3].forEach(function(cx){
+      [45.5, 49.7].forEach(function(cy){
+        ctx.beginPath(); ctx.arc(x + cx * u, y + cy * u, 1.4 * u, 0, Math.PI * 2); ctx.fill();
+      });
+    });
+    ctx.fillStyle = "#ffb020";
+    rr(ctx, x + 11 * u, y + 54.5 * u, 42 * u, 3 * u, 1.5 * u); ctx.fill();
+    var hg = ctx.createLinearGradient(x, y + 10 * u, x, y + 36 * u);
+    hg.addColorStop(0, "#ffb020"); hg.addColorStop(1, "#f97316");
+    ctx.fillStyle = "#ffcf5c";
+    rr(ctx, x + 28.5 * u, y + 10 * u, 7 * u, 12 * u, 3 * u); ctx.fill();
+    ctx.fillStyle = hg;
+    ctx.beginPath();
+    ctx.moveTo(x + 19 * u, y + 31 * u);
+    ctx.bezierCurveTo(x + 19 * u, y + 21 * u, x + 25 * u, y + 15 * u, x + 32 * u, y + 15 * u);
+    ctx.bezierCurveTo(x + 39 * u, y + 15 * u, x + 45 * u, y + 21 * u, x + 45 * u, y + 31 * u);
+    ctx.closePath(); ctx.fill();
+    ctx.fillStyle = "#e85d04";
+    rr(ctx, x + 14.5 * u, y + 30.5 * u, 35 * u, 5.5 * u, 2.75 * u); ctx.fill();
+  }
   function drawReportPages(report){
     var W = 1240, H = 1754, M = 90, CW = W - M * 2;
     var FONT = '"Noto Sans Bengali","Hind Siliguri",sans-serif';
@@ -6147,12 +6582,25 @@
         blocks.push(b);
       });
     });
+    /* header metrics: brand row + title + date/project/prepared-by rows */
+    measure.font = "800 54px " + FONT;
+    var titleLines = wrapText(measure, report.title, CW).slice(0, 2);
+    var metaRaw = [["তারিখ", dlDateText()]];
+    if (projectName()) metaRaw.push(["প্রকল্প", projectName()]);
+    if (preparedBy()) metaRaw.push(["প্রস্তুতকারক", preparedBy()]);
+    var meta = metaRaw.map(function(e){
+      measure.font = "700 30px " + FONT;
+      var lw = measure.measureText(e[0] + ":").width;
+      measure.font = "400 30px " + FONT;
+      return {label:e[0] + ":", lw:lw, lines:wrapText(measure, e[1], CW - lw - 24)};
+    });
+    var metaH = meta.reduce(function(t, m){ return t + m.lines.length * 40; }, 0);
+    var headerH = 176 + titleLines.length * 66 + 16 + metaH + 36;
     /* paginate */
-    var headerExtra = (projectName() ? 42 : 0) + (preparedBy() ? 42 : 0);
-    var pages = [[]], y = 330 + headerExtra;
+    var pages = [[]], y = headerH + 58;
     blocks.forEach(function(b){
       if (y + b.h > H - 130 && pages[pages.length - 1].length){
-        pages.push([]); y = 150;
+        pages.push([]); y = 160;
       }
       pages[pages.length - 1].push({block:b, y:y});
       y += b.h;
@@ -6164,27 +6612,54 @@
       ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
       ctx.textBaseline = "top";
       if (pi === 0){
-        ctx.fillStyle = "#14304a"; ctx.fillRect(0, 0, W, 240 + headerExtra);
-        ctx.fillStyle = "#e85d04"; ctx.fillRect(0, 240 + headerExtra, W, 10);
-        ctx.fillStyle = "#ffffff"; ctx.font = "800 56px " + FONT;
-        wrapText(ctx, report.title, CW).slice(0, 2).forEach(function(l, i){
-          ctx.fillText(l, M, 52 + i * 68);
+        var hg2 = ctx.createLinearGradient(0, 0, W, headerH);
+        hg2.addColorStop(0, "#0b2a44"); hg2.addColorStop(0.58, "#17557f"); hg2.addColorStop(1, "#0e3a5c");
+        ctx.fillStyle = hg2; ctx.fillRect(0, 0, W, headerH);
+        ctx.strokeStyle = "rgba(255,255,255,.08)"; ctx.lineWidth = 2;
+        [190, 130, 74].forEach(function(r){
+          ctx.beginPath(); ctx.arc(W - 60, 30, r, 0, Math.PI * 2); ctx.stroke();
         });
-        ctx.fillStyle = "#cfe0ee"; ctx.font = "400 30px " + FONT;
-        var hy = 188;
-        ctx.fillText("তারিখ: " + dlDateText(), M, hy);
-        if (projectName()){ hy += 42; ctx.fillText("প্রকল্প: " + projectName(), M, hy); }
-        if (preparedBy()){ hy += 42; ctx.fillText("প্রস্তুতকারক: " + preparedBy(), M, hy); }
+        drawReportLogo(ctx, M, 44, 104);
+        ctx.fillStyle = "#ffb020"; ctx.font = "800 34px " + FONT;
+        ctx.fillText("CIVIL CALCULATOR", M + 130, 58);
+        ctx.fillStyle = "#cfe0ee"; ctx.font = "400 29px " + FONT;
+        ctx.fillText("সিভিল ক্যালকুলেটর · হিসাবের রিপোর্ট", M + 130, 104);
+        var ver = "v" + (typeof APP_VERSION !== "undefined" ? APP_VERSION : "");
+        ctx.font = "700 28px " + FONT;
+        var vw = ctx.measureText(ver).width + 44;
+        rr(ctx, W - M - vw, 52, vw, 52, 26);
+        ctx.fillStyle = "rgba(255,255,255,.12)"; ctx.fill();
+        ctx.strokeStyle = "rgba(255,255,255,.35)"; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = "#ffffff";
+        ctx.fillText(ver, W - M - vw + 22, 63);
+        ctx.font = "800 54px " + FONT;
+        titleLines.forEach(function(l, i){ ctx.fillText(l, M, 176 + i * 66); });
+        var hy = 176 + titleLines.length * 66 + 16;
+        meta.forEach(function(m){
+          ctx.fillStyle = "#ffb020"; ctx.font = "700 30px " + FONT;
+          ctx.fillText(m.label, M, hy);
+          ctx.fillStyle = "#eaf3fa"; ctx.font = "400 30px " + FONT;
+          m.lines.forEach(function(l, li){ ctx.fillText(l, M + m.lw + 24, hy + li * 40); });
+          hy += m.lines.length * 40;
+        });
+        ctx.fillStyle = "#ffb020"; ctx.fillRect(0, headerH, W, 5);
+        ctx.fillStyle = "#e85d04"; ctx.fillRect(0, headerH + 5, W, 9);
       } else {
+        drawReportLogo(ctx, M, 40, 56);
         ctx.fillStyle = "#14304a"; ctx.font = "700 32px " + FONT;
-        ctx.fillText(report.title, M, 62);
-        ctx.fillStyle = "#e85d04"; ctx.fillRect(M, 112, CW, 4);
+        ctx.fillText(wrapText(ctx, report.title, CW - 430).slice(0, 1)[0], M + 76, 52);
+        ctx.fillStyle = "#5b6b78"; ctx.font = "400 25px " + FONT;
+        var dt = dlDateText();
+        ctx.fillText(dt, W - M - ctx.measureText(dt).width, 56);
+        ctx.fillStyle = "#e85d04"; ctx.fillRect(M, 118, CW, 4);
       }
       pageBlocks.forEach(function(item){
         var b = item.block, by = item.y;
         if (b.type === "heading"){
-          ctx.fillStyle = "#e85d04"; ctx.font = "800 36px " + FONT;
-          ctx.fillText(b.text, M, by + 18);
+          ctx.fillStyle = "#e85d04";
+          rr(ctx, M, by + 16, 9, 42, 4); ctx.fill();
+          ctx.font = "800 36px " + FONT;
+          ctx.fillText(b.text, M + 26, by + 18);
           return;
         }
         if (b.head){ ctx.fillStyle = "#14304a"; ctx.fillRect(M, by, CW, b.h); }
@@ -6201,8 +6676,10 @@
           x += w;
         });
       });
+      ctx.fillStyle = "#d8e0e7"; ctx.fillRect(M, H - 112, CW, 2);
+      ctx.fillStyle = "#e85d04"; ctx.fillRect(M, H - 88, 14, 14);
       ctx.fillStyle = "#5b6b78"; ctx.font = "400 26px " + FONT;
-      ctx.fillText("Civil Calculator — Developed by Ahasan Ullah · ahasan-civilhub.github.io", M, H - 84);
+      ctx.fillText("Civil Calculator — Developed by Ahasan Ullah · ahasan-civilhub.github.io", M + 28, H - 88);
       var pg = "পৃষ্ঠা " + (pi + 1) + " / " + pages.length;
       ctx.fillText(pg, W - M - ctx.measureText(pg).width, H - 84);
       return canvas;
@@ -6832,12 +7309,12 @@
 
   /* ---------- in-app update check ----------
      নতুন সংস্করণ প্রকাশের সময় ahasan-civilhub.github.io-তে version.json আপডেট
-     করতে হবে, যেমন: {"version":"7.3","apk":"https://ahasan-civilhub.github.io/civil-calculator.apk","notes":"নতুন যা আছে…"}
+     করতে হবে, যেমন: {"version":"7.4","apk":"https://ahasan-civilhub.github.io/civil-calculator.apk","notes":"নতুন যা আছে…"}
      আর এই ফাইলে APP_VERSION বদলে নতুন সংস্করণ বসাতে হবে।
      চেকের পথ: fetch (cache: no-store) → XMLHttpRequest → cache-bust URL দিয়ে আবার
      fetch ও XHR। একটা পথ ব্যর্থ হলেই পরেরটা নিজে নিজে চেষ্টা করে, তাই পুরোনো
      WebView বা ক্যাশের সমস্যায় আপডেট চেক আটকে থাকে না। */
-  var APP_VERSION = "7.3";
+  var APP_VERSION = "7.4";
   var UPDATE_INFO_URL = "https://ahasan-civilhub.github.io/version.json";
   var DEFAULT_APK_URL = "https://ahasan-civilhub.github.io/civil-calculator.apk";
   var UPDATE_CHECK_LABEL = "🔄 নতুন আপডেট আছে কিনা দেখুন";
