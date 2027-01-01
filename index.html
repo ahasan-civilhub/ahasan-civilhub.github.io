@@ -973,6 +973,50 @@
   @media (prefers-reduced-motion:no-preference){
     .must-body,.qa-a,.ref-body,.learn-box.open .learn-body{animation:accIn .18s ease-out}
   }
+
+  /* ===== v7.3 curing reminder + BOQ/bill + rules tables ===== */
+  body:not([data-view="home"]) .cure-banner{display:none!important}
+  .cure-banner{display:flex;gap:12px;align-items:center;width:100%;text-align:left;cursor:pointer;
+    font:inherit;margin-top:16px;padding:14px 16px;border-radius:16px;
+    border:1.5px solid var(--gold);background:linear-gradient(160deg,var(--gold-soft),var(--surface) 80%);
+    color:var(--ink);box-shadow:var(--shadow-sm)}
+  .cure-banner .cb-ic{font-size:26px;line-height:1}
+  .cure-banner .cb-t{font-weight:800;font-size:16px}
+  .cure-banner .cb-d{color:var(--muted);font-size:13.5px;line-height:1.55}
+  .cure-banner .cb-chev{margin-left:auto;font-size:22px;color:var(--gold-text);font-weight:800}
+  .cure-card,.boq-item{border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;
+    margin-bottom:11px;background:var(--surface2)}
+  .cure-card.due{border-color:var(--gold);background:linear-gradient(160deg,var(--gold-soft),var(--surface2) 85%)}
+  .cure-head{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+  .cure-name{font-weight:800;font-size:16.5px}
+  .cure-badge{margin-left:auto;font-size:12.5px;font-weight:800;padding:3px 10px;border-radius:999px;
+    background:var(--accent-soft);color:var(--accent-text);white-space:nowrap}
+  .cure-badge.done{background:var(--surface);color:var(--good)}
+  .cure-badge.wait{background:var(--surface);color:var(--muted)}
+  .cure-meta{color:var(--muted);font-size:14px;line-height:1.75;margin-top:5px}
+  .cure-meta strong{color:var(--ink)}
+  .cure-bar{height:9px;border-radius:99px;background:var(--line);overflow:hidden;margin:9px 0 4px}
+  .cure-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#14919b,#1d9e5f)}
+  .cure-card .actions,.boq-item .actions{margin-top:10px}
+  .boq-item .nm{font-weight:800;font-size:16px}
+  .boq-item .dt{color:var(--muted);font-size:14px;line-height:1.7}
+  .boq-item .amt{font-weight:800;font-size:16.5px;margin-top:2px}
+  .boq-done-row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-top:9px;font-size:14px}
+  .boq-done-row input{width:120px;padding:9px 11px;border:1.5px solid var(--line);border-radius:10px;
+    font:inherit;background:var(--surface);color:var(--ink)}
+  .rules-tables{margin:18px 0 6px}
+  .rules-tables>h3{font-size:18px;margin:0 0 4px}
+  .rules-tables .rt-sub{color:var(--muted);font-size:13.5px;line-height:1.65;margin:0 0 12px}
+  .rt-card{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;
+    background:linear-gradient(180deg,var(--surface),var(--surface2) 190%)}
+  .rt-card h4{margin:2px 0 9px;font-size:15.5px}
+  .rt-card table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.55}
+  .rt-card th,.rt-card td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+  .rt-card tr:last-child td{border-bottom:none}
+  .rt-card th{color:var(--muted);font-size:12.5px;font-weight:800}
+  .rt-card td.v{font-weight:800;white-space:nowrap}
+  .rt-src{color:var(--muted);font-size:12.5px;margin:8px 0 0;line-height:1.6}
+  @media print{.cure-banner{display:none!important}}
 </style>
 </head>
 <body data-view="home" data-group="calc">
@@ -988,7 +1032,7 @@
       </div>
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">ডার্ক মোড</button>
     </div>
-    <div class="hero-credit"><span class="hc-seg">সংস্করণ <span id="hero-version">v7.2</span></span><span class="hc-seg" id="net-status" role="status">📴 অফলাইনেও চলবে</span></div>
+    <div class="hero-credit"><span class="hc-seg">সংস্করণ <span id="hero-version">v7.3</span></span><span class="hc-seg" id="net-status" role="status">📴 অফলাইনেও চলবে</span></div>
   </header>
 
   <div class="update-banner" id="update-banner" role="alert" hidden>
@@ -1022,6 +1066,13 @@
   </div>
   <p class="no-result" id="no-result">কিছু পাওয়া যায়নি। অন্য নামে খুঁজে দেখুন।</p>
   <div class="g-results" id="g-results" aria-live="polite"></div>
+
+  <button class="cure-banner" id="cure-banner" type="button" data-open="curing" style="display:none">
+    <span class="cb-ic" aria-hidden="true">💧</span>
+    <span><span class="cb-t" id="cure-banner-t">আজ কিউরিংয়ে পানি দিতে হবে</span><br>
+    <span class="cb-d" id="cure-banner-d"></span></span>
+    <span class="cb-chev" aria-hidden="true">›</span>
+  </button>
 
   <section class="quick-access" id="quick-access" aria-label="দ্রুত খুলুন">
     <div class="qa-head"><h3>⚡ দ্রুত খুলুন</h3><p>দরকারি জিনিস সামনেই — এক চাপেই খুলুন</p></div>
@@ -1061,17 +1112,19 @@
 
     <div class="menu-group">কাজ করুন</div>
     <div class="menu-list">
-      <button class="menu-row js-cat" type="button" data-cat="calc"><span class="ct-ic ic-orange" aria-hidden="true">🧮</span><span class="mr-txt"><span class="ct-t">হিসাব</span><span class="ct-d">কংক্রিট, রড, রিং, কিউব টেস্ট, বিলসহ ২৯টি হিসাবের টুল</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row js-cat" type="button" data-cat="calc"><span class="ct-ic ic-orange" aria-hidden="true">🧮</span><span class="mr-txt"><span class="ct-t">হিসাব</span><span class="ct-d">কংক্রিট, রড, রিং, কিউব টেস্ট, BOQ-বিলসহ ৩০টি হিসাবের টুল</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="checklist"><span class="ct-ic ic-green" aria-hidden="true">✅</span><span class="mr-txt"><span class="ct-t">সাইট চেকলিস্ট</span><span class="ct-d">প্রতিদিন সাইটে টিক দিয়ে যাচাই করুন</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row js-cat" type="button" data-cat="curing"><span class="ct-ic ic-teal" aria-hidden="true">💧</span><span class="mr-txt"><span class="ct-t">কিউরিং রিমাইন্ডার</span><span class="ct-d">ঢালাইয়ের তারিখ লিখলেই প্রতিদিন পানি দেওয়ার কথা মনে করিয়ে দেবে</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row js-cat" type="button" data-cat="boq"><span class="ct-ic ic-orange" aria-hidden="true">📋</span><span class="mr-txt"><span class="ct-t">BOQ ও বিল</span><span class="ct-d">আইটেম, পরিমাণ, দর, সম্পন্ন কাজ আর কর্তনসহ পুরো বিলের হিসাব</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="sitenotes"><span class="ct-ic ic-teal" aria-hidden="true">📝</span><span class="mr-txt"><span class="ct-t">সাইট নোট</span><span class="ct-d">সাইটের কথা লিখে রাখুন — এই ফোনেই সেভ থাকবে, অফলাইনেও</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="pricelist"><span class="ct-ic ic-plum" aria-hidden="true">🏷️</span><span class="mr-txt"><span class="ct-t">দাম / দর তালিকা</span><span class="ct-d">মালামালের নিজের বাজারের দর বসিয়ে রাখুন</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
     </div>
 
     <div class="menu-group">শিখুন</div>
     <div class="menu-list">
-      <button class="menu-row js-cat" type="button" data-cat="qa"><span class="ct-ic ic-gold" aria-hidden="true">🎓</span><span class="mr-txt"><span class="ct-t">ভাইভা</span><span class="ct-d">১০০টি প্রশ্ন-উত্তর আর কুইজ মোডে প্রস্তুতি</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row js-cat" type="button" data-cat="qa"><span class="ct-ic ic-gold" aria-hidden="true">🎓</span><span class="mr-txt"><span class="ct-t">ভাইভা</span><span class="ct-d">গুরুত্বপূর্ণ ২০০টি প্রশ্ন-উত্তর আর কুইজ মোডে প্রস্তুতি</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="ref"><span class="ct-ic ic-navy" aria-hidden="true">📐</span><span class="mr-txt"><span class="ct-t">নোট ও সূত্র</span><span class="ct-d">BNBC 2020সহ ৫০টি নোট কার্ড</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
-      <button class="menu-row js-cat" type="button" data-cat="rules"><span class="ct-ic ic-gold" aria-hidden="true">📏</span><span class="mr-txt"><span class="ct-t">রুলস</span><span class="ct-d">সেটব্যাক, FAR, পার্কিং — সহজ ভাষায় নিয়ম</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row js-cat" type="button" data-cat="rules"><span class="ct-ic ic-gold" aria-hidden="true">📏</span><span class="mr-txt"><span class="ct-t">রুলস</span><span class="ct-d">সেটব্যাক, কভার, ল্যাপ, স্পেসিং — কতটা ছাড় দিতে হয় টেবিলসহ</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="siteeng"><span class="ct-ic ic-teal" aria-hidden="true">🏗️</span><span class="mr-txt"><span class="ct-t">সাইট ইঞ্জিনিয়ার</span><span class="ct-d">প্রতিদিনের দায়িত্ব, রিপোর্ট, মান যাচাই</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
     </div>
 
@@ -1093,7 +1146,7 @@
     <div class="sq-grid">
       <button class="sq-card" type="button" data-open="beamsteel"><span class="sq-t">কংক্রিট কভার</span><span class="sq-v">স্ল্যাব ২০ · বিম ২৫<br>কলাম ৪০ · ফুটিং ৫০ মিমি</span><span class="sq-d">কভার ব্লক ঠিকমতো বসানো হয়েছে কিনা ঢালাইয়ের আগে দেখুন</span></button>
       <button class="sq-card" type="button" data-open="lap"><span class="sq-t">রডের ল্যাপ দৈর্ঘ্য</span><span class="sq-v">টানে 50d · চাপে 40d</span><span class="sq-d">d = রডের ব্যাস। যেমন ১২ মিমি রডে টানে ল্যাপ ৬০০ মিমি</span></button>
-      <button class="sq-card" type="button" data-open="checklist"><span class="sq-t">কিউরিং</span><span class="sq-v">কমপক্ষে ৭ দিন<br>ভালো ১৪ দিন</span><span class="sq-d">ঢালাইয়ের প্রায় ২৪ ঘণ্টা পর থেকে পানি দেওয়া শুরু</span></button>
+      <button class="sq-card" type="button" data-open="curing"><span class="sq-t">কিউরিং</span><span class="sq-v">কমপক্ষে ৭ দিন<br>ভালো ১৪ দিন</span><span class="sq-d">ঢালাইয়ের প্রায় ২৪ ঘণ্টা পর থেকে পানি দেওয়া শুরু</span></button>
       <button class="sq-card" type="button" data-open="concrete"><span class="sq-t">স্লাম্প ও পানি-সিমেন্ট</span><span class="sq-v">স্লাম্প ৭৫–১০০ মিমি<br>W/C ০.৪–০.৬</span><span class="sq-d">স্লাম্প বেশি মানে পানি বেশি — শক্তি কমবে, বাড়তি পানি নয়</span></button>
       <button class="sq-card" type="button" data-open="shuttering"><span class="sq-t">শাটারিং খোলা</span><span class="sq-v">কলামের পাশ ১৬–২৪ ঘণ্টা<br>স্ল্যাব প্রপ ৭–১৪ দিন</span><span class="sq-d">বিমের প্রপ ১৪–২১ দিন; তাড়াহুড়ো করলে ফাটল/বসে যাওয়ার ঝুঁকি</span></button>
       <button class="sq-card" type="button" data-open="steel"><span class="sq-t">রডের ওজন</span><span class="sq-v">ব্যাস² ÷ 162 কেজি/মিটার</span><span class="sq-d">১২ মিমি = ০.৮৮৯ কেজি/মিটার, ৪০ ফুটে প্রায় ১০.৮৪ কেজি</span></button>
@@ -1757,7 +1810,50 @@
     </div>
     <div class="result"><h3>ফলাফল</h3><div class="rows" id="bl-out"></div></div>
     <p class="note">হিসাব: এই বিলের পরিমাণ = মোট কাজের মূল্য − আগের বিলে পাওয়া; সিকিউরিটি ও ট্যাক্স এই বিলের পরিমাণের উপর শতকরা ধরা হয়েছে।<br><strong>মনে রাখুন:</strong> কর্তনের হার কাজ ও চুক্তিভেদে বদলায় — সরকারি কাজে AIT/VAT-এর হার ও সিকিউরিটির নিয়ম টেন্ডার/চুক্তির শর্ত অনুযায়ী হবে, বিল জমা দেওয়ার আগে মিলিয়ে নিন। সিকিউরিটির টাকা সাধারণত কাজ শেষ ও ত্রুটি-সংশোধনের মেয়াদ (defect liability period) পার হলে ফেরত পাওয়া যায়।</p>
-    <div class="actions"><button class="btn" data-copy="bl-out" data-title="বিল ও কর্তনের হিসাব">ফলাফল কপি করুন</button><button class="btn ghost" data-save="bl-out" data-title="বিল ও কর্তনের হিসাব">সাম্প্রতিকে যোগ করুন</button></div>
+    <div class="actions"><button class="btn" data-copy="bl-out" data-title="বিল ও কর্তনের হিসাব">ফলাফল কপি করুন</button><button class="btn ghost" data-save="bl-out" data-title="বিল ও কর্তনের হিসাব">সাম্প্রতিকে যোগ করুন</button><button class="btn ghost" type="button" data-open="boq">📋 BOQ থেকে পুরো বিল বানান</button></div>
+  </section>
+
+
+  <!-- BOQ & running bill -->
+  <section class="panel" id="panel-boq">
+    <h2>BOQ ও বিল 📋</h2>
+    <p class="sub">কাজের আইটেম, BOQ পরিমাণ আর দর বসান — মোট মূল্য নিজে নিজে যোগ হবে। কতটা কাজ সম্পন্ন হয়েছে বসালেই সম্পন্ন মূল্য, বাকি কাজ আর কর্তন কেটে এই বিলে হাতে কত পাবেন — সব একসঙ্গে। সবকিছু এই ফোনেই সেভ থাকবে।</p>
+    <div class="fields">
+      <div class="field"><label for="bq-project">প্রকল্প / কাজের নাম</label><input id="bq-project" type="text" placeholder="যেমন: ৫ তলা আবাসিক ভবন"></div>
+      <div class="field"><label for="bq-billno">বিল নম্বর</label><input id="bq-billno" type="text" placeholder="যেমন: রানিং বিল-৩"></div>
+    </div>
+    <h3 style="margin:18px 0 10px;font-size:16.5px">আইটেম যোগ করুন</h3>
+    <div class="fields">
+      <div class="field full"><label for="bq-name">আইটেমের নাম</label><input id="bq-name" type="text" placeholder="যেমন: RCC ঢালাই (1:1.5:3)"></div>
+      <div class="field"><label for="bq-qty">BOQ পরিমাণ</label><input id="bq-qty" type="number" inputmode="decimal" min="0" step="any" placeholder="যেমন: 1200"></div>
+      <div class="field"><label for="bq-unit">একক</label><select id="bq-unit"><option>ঘনফুট</option><option>বর্গফুট</option><option>কেজি</option><option>টন</option>
+          <option>টি</option><option>ফুট</option><option>মিটার</option><option>বস্তা</option>
+          <option>ব্রাস</option><option>ঘনমিটার</option><option>বর্গমিটার</option><option>লিটার</option>
+          <option>দিন</option><option>থোক (LS)</option></select></div>
+      <div class="field"><label for="bq-rate">দর <span class="unit">(টাকা / একক)</span></label><input id="bq-rate" type="number" inputmode="decimal" min="0" step="any" placeholder="যেমন: 450"></div>
+      <div class="field"><label for="bq-done">এ পর্যন্ত সম্পন্ন পরিমাণ <span class="unit">(ঐচ্ছিক)</span></label><input id="bq-done" type="number" inputmode="decimal" min="0" step="any" placeholder="যেমন: 800"></div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="bq-add" type="button">আইটেম যোগ করুন</button>
+      <button class="btn ghost" id="bq-sample" type="button">নমুনা BOQ বসান</button>
+    </div>
+    <div id="bq-list" style="margin-top:16px"></div>
+    <div class="result"><h3>BOQ সারসংক্ষেপ</h3><div class="rows" id="bq-out"></div></div>
+    <h3 style="margin:20px 0 10px;font-size:16.5px">কর্তন ও এই বিলের পেমেন্ট</h3>
+    <div class="fields">
+      <div class="field"><label for="bq-prev">আগের বিলে পাওয়া <span class="unit">(টাকা)</span></label><input id="bq-prev" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+      <div class="field"><label for="bq-sec">সিকিউরিটি / রিটেনশন <span class="unit">(%)</span></label><input id="bq-sec" type="number" inputmode="decimal" min="0" step="any" value="5"></div>
+      <div class="field"><label for="bq-tax">ট্যাক্স / ভ্যাট <span class="unit">(%)</span></label><input id="bq-tax" type="number" inputmode="decimal" min="0" step="any" value="5"></div>
+      <div class="field"><label for="bq-adv">অগ্রিম ফেরত কর্তন <span class="unit">(টাকা)</span></label><input id="bq-adv" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+      <div class="field"><label for="bq-other">অন্যান্য কর্তন <span class="unit">(টাকা)</span></label><input id="bq-other" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+    </div>
+    <div class="result"><h3>এই বিলে হাতে পাবেন</h3><div class="rows" id="bq-bill-out"></div></div>
+    <p class="note">হিসাব: সম্পন্ন মূল্য = সম্পন্ন পরিমাণ × দর; এই বিলের পরিমাণ = মোট সম্পন্ন মূল্য − আগের বিলে পাওয়া; সিকিউরিটি ও ট্যাক্স এই বিলের পরিমাণের উপর ধরা হয়েছে।<br><strong>মনে রাখুন:</strong> সরকারি কাজে দর সাধারণত PWD Schedule of Rates অনুযায়ী হয়, আর কর্তনের হার চুক্তি অনুযায়ী বদলায় — বিল জমা দেওয়ার আগে মেজারমেন্ট বুক (MB)-এর মাপের সঙ্গে মিলিয়ে নিন। নমুনা BOQ-র দর শুধু উদাহরণ, নিজের চুক্তির দর বসান।</p>
+    <div class="actions">
+      <button class="btn" id="bq-copy" type="button">BOQ ও বিল কপি করুন</button>
+      <button class="btn ghost" id="bq-csv" type="button">Excel ফাইল (CSV) ডাউনলোড</button>
+      <button class="btn ghost" id="bq-clear" type="button">সব মুছুন</button>
+    </div>
   </section>
 
   <section class="panel" id="panel-pricelist">
@@ -1815,6 +1911,32 @@
     <p class="note">লেখা নোট সঙ্গে সঙ্গে এই ফোনে সেভ হয়ে যায় — অ্যাপ বন্ধ করে আবার খুললেও থাকবে। অন্য ফোনে পাঠাতে “সব নোট কপি করুন” চেপে যেখানে খুশি পেস্ট করুন।</p>
   </section>
 
+
+  <!-- Curing reminder & record -->
+  <section class="panel" id="panel-curing">
+    <h2>কিউরিং রিমাইন্ডার ও রেকর্ড 💧</h2>
+    <p class="sub">ঢালাইয়ের তারিখ লিখে রাখুন — কিউরিং কবে শুরু, কবে শেষ, আজ কততম দিন, আর আজ পানি দিতে হবে কিনা অ্যাপই বলে দেবে। পানি দেওয়া হলে টিক দিয়ে রাখুন; হোম পেজেও মনে করিয়ে দেওয়া হবে। রেকর্ড এই ফোনেই সেভ থাকবে।</p>
+    <div id="cu-summary"></div>
+    <div class="fields">
+      <div class="field full"><label for="cu-name">সদস্য / জায়গার নাম</label><input id="cu-name" type="text" placeholder="যেমন: ২য় তলার স্ল্যাব, কলাম C3, ছাদের বিম"></div>
+      <div class="field"><label for="cu-date">ঢালাইয়ের তারিখ</label><input id="cu-date" type="date"></div>
+      <div class="field"><label for="cu-days">কিউরিং কতদিন</label>
+        <select id="cu-days">
+          <option value="7">৭ দিন (কমপক্ষে)</option>
+          <option value="10">১০ দিন</option>
+          <option value="14" selected>১৪ দিন (ভালো)</option>
+          <option value="21">২১ দিন</option>
+          <option value="28">২৮ দিন</option>
+        </select>
+      </div>
+      <div class="field full"><label for="cu-note">নোট <span class="unit">(ঐচ্ছিক)</span></label><input id="cu-note" type="text" placeholder="যেমন: দায়িত্বে রফিক, সকাল-বিকাল পানি"></div>
+    </div>
+    <div class="actions"><button class="btn" id="cu-add" type="button">💧 কিউরিং রেকর্ড যোগ করুন</button></div>
+    <div id="cu-list" style="margin-top:16px"></div>
+    <div class="actions"><button class="btn ghost" id="cu-copy" type="button">সব কিউরিং রেকর্ড কপি করুন</button></div>
+    <p class="note"><strong>নিয়ম:</strong> ঢালাইয়ের প্রায় ২৪ ঘণ্টা পর থেকে কিউরিং শুরু; সাধারণ RCC-তে কমপক্ষে ৭ দিন, ভালো হয় ১৪ দিন (ACI 318 / IS 456 অনুযায়ী আর্দ্র কিউরিং)। স্ল্যাবে পন্ডিং (বাঁধ দিয়ে পানি জমিয়ে), কলাম-বিমে ভেজা চট/বস্তা জড়িয়ে সারাদিন ভেজা রাখুন। গরম ও বাতাসে পানি দ্রুত শুকায় — তখন আরও ঘন ঘন পানি দিন।</p>
+  </section>
+
   <!-- Must know -->
   <section class="panel" id="panel-mustknow">
     <h2>⭐ সবচেয়ে গুরুত্বপূর্ণ</h2>
@@ -1834,7 +1956,7 @@
   <!-- Important rules -->
   <section class="panel" id="panel-rules">
     <h2>গুরুত্বপূর্ণ রুলস 📏</h2>
-    <p class="sub">বাড়ি বা ভবন বানানোর আগে যে নিয়মগুলো জানতেই হবে — সেটব্যাক, FAR, গ্রাউন্ড কভারেজ, রাস্তা ও উচ্চতা, পার্কিং, অগ্নি নিরাপত্তা, ভূমিকম্প, প্ল্যান অনুমোদন — সব সহজ ভাষায়, উদাহরণসহ। কার্ডে চাপ দিলে বিস্তারিত খুলবে।</p>
+    <p class="sub">বাড়ি বা ভবন বানানোর আগে যে নিয়মগুলো জানতেই হবে — সেটব্যাক, FAR, গ্রাউন্ড কভারেজ, রাস্তা ও উচ্চতা, পার্কিং, অগ্নি নিরাপত্তা, ভূমিকম্প, প্ল্যান অনুমোদন — সব সহজ ভাষায়, উদাহরণসহ। নিচে কতটা ছাড় দিতে হয় তার টেবিলও আছে। কার্ডে চাপ দিলে বিস্তারিত খুলবে।</p>
 
     <div class="top-imp">
       <h3>⭐ সবচেয়ে গুরুত্বপূর্ণ — আগে এই ৬টি মনে রাখুন</h3>
@@ -1866,7 +1988,117 @@
       <figcaption>সেটব্যাক মানে জমির চারপাশে ছাড়া ফাঁকা জায়গা। এই ফাঁক দিয়েই আলো-বাতাস আসে, আগুন লাগলে মানুষ বের হতে পারে, আর প্রতিবেশীর বাড়িও আলো পায়।</figcaption>
     </figure>
 
-    <input class="inner-search" id="rules-search" type="search" placeholder="রুলস খুঁজুন — যেমন: সেটব্যাক, FAR, পার্কিং, অনুমোদন" aria-label="গুরুত্বপূর্ণ রুলস খুঁজুন">
+
+    <div class="rules-tables" id="rules-tables">
+      <h3>📐 কতটা ছাড় দিতে হয় — এক নজরে টেবিল</h3>
+      <p class="rt-sub">সবচেয়ে বেশি জিজ্ঞাসা করা ছাড় ও মাপগুলো এক জায়গায়। কাঠামোর মাপ BNBC 2020, ACI 318 ও IS 456-এর প্রচলিত নিয়ম অনুযায়ী; জমির ছাড় (সেটব্যাক) এলাকা ও কর্তৃপক্ষ অনুযায়ী বদলায় — সেটা নিচে আলাদা করে বলা আছে।</p>
+
+      <div class="rt-card">
+        <h4>🏠 ১. সেটব্যাক — জমির সীমানা থেকে ছাড়</h4>
+        <table>
+          <tr><th>কোথায় ছাড়</th><th>প্রচলিত আনুমানিক ধারণা*</th><th>কীসের উপর নির্ভর করে</th></tr>
+          <tr><td>সামনে (রাস্তার দিকে)</td><td class="v">সবচেয়ে বেশি ছাড়</td><td>রাস্তার প্রস্থ, এলাকার জোন</td></tr>
+          <tr><td>পেছনে</td><td class="v">মাঝারি ছাড়</td><td>জমির আকার, ভবনের উচ্চতা</td></tr>
+          <tr><td>দুই পাশে</td><td class="v">তুলনামূলক কম ছাড়</td><td>জমির প্রস্থ, প্রতিবেশীর ভবন</td></tr>
+        </table>
+        <p class="rt-src">*সেটব্যাকের নির্দিষ্ট মাপ কোনো একক কোডে সবার জন্য এক নয় — RAJUK / সিটি কর্পোরেশন / পৌরসভার বিধিমালায় জমির আকার, রাস্তার প্রস্থ ও ভবনের ধরন অনুযায়ী তালিকা দেওয়া থাকে। ছোট জমিতে ছাড় কম, বড় জমি ও উঁচু ভবনে ছাড় বেশি। <strong>ডিজাইনের আগে অবশ্যই সংশ্লিষ্ট কর্তৃপক্ষের সর্বশেষ তালিকা থেকে নিজের জমির মাপ মিলিয়ে নিন</strong> — অনুমানের উপর ভবন বসালে অনুমোদন আটকে যাবে। ছাড়া জায়গায় স্থায়ী নির্মাণ করা যায় না।</p>
+      </div>
+
+      <div class="rt-card">
+        <h4>🧱 ২. কংক্রিট কভার — রড থেকে বাইরের পৃষ্ঠের দূরত্ব</h4>
+        <table>
+          <tr><th>সদস্য</th><th>কভার</th></tr>
+          <tr><td>স্ল্যাব</td><td class="v">২০ মিমি</td></tr>
+          <tr><td>বিম</td><td class="v">২৫ মিমি</td></tr>
+          <tr><td>কলাম</td><td class="v">৪০ মিমি</td></tr>
+          <tr><td>ফুটিং / মাটির সংস্পর্শে কংক্রিট</td><td class="v">৫০ মিমি (মাটিতে সরাসরি ঢালাই হলে আরও বেশি)</td></tr>
+          <tr><td>পানির ট্যাংক, পাইল ক্যাপ</td><td class="v">৪০–৫০ মিমি</td></tr>
+        </table>
+        <p class="rt-src">BNBC 2020 / ACI 318 / IS 456 অনুযায়ী প্রচলিত ন্যূনতম কভার। কভার কম হলে রডে মরিচা ধরে কংক্রিট ফেটে খসে পড়ে; বেশি হলে কার্যকর গভীরতা কমে শক্তি কমে। কভার ব্লক দিয়ে মাপ ঠিক রাখুন।</p>
+      </div>
+
+      <div class="rt-card">
+        <h4>🔗 ৩. রডের ল্যাপ, হুক ও জোড়া</h4>
+        <table>
+          <tr><th>বিষয়</th><th>মাপ</th></tr>
+          <tr><td>ল্যাপ — টানে (tension)</td><td class="v">50d</td></tr>
+          <tr><td>ল্যাপ — চাপে (compression)</td><td class="v">40d</td></tr>
+          <tr><td>সাধারণ হুকের বাড়তি দৈর্ঘ্য</td><td class="v">9d</td></tr>
+          <tr><td>স্টিরাপ/টাইয়ের 135° হুক</td><td class="v">কমপক্ষে 10d বা ৭৫ মিমি</td></tr>
+          <tr><td>কলামের ল্যাপের জায়গা</td><td class="v">তলার মাঝামাঝি অংশে; বিম-কলাম জয়েন্টে নয়</td></tr>
+        </table>
+        <p class="rt-src">d = রডের ব্যাস (মিমি)। যেমন ১২ মিমি রডে টানে ল্যাপ = ৫০×১২ = ৬০০ মিমি। IS 456 / ACI 318 অনুযায়ী ডেভেলপমেন্ট দৈর্ঘ্যের হিসাব থেকে এই প্রচলিত মাপ আসে; বড় ব্যাস ও উচ্চ গ্রেডে হিসাব করে নেওয়া উচিত। একই সেকশনে সব রডের ল্যাপ এক জায়গায় দেবেন না — ছড়িয়ে (stagger) দিন।</p>
+      </div>
+
+      <div class="rt-card">
+        <h4>📏 ৪. রডের স্পেসিং (ফাঁক)</h4>
+        <table>
+          <tr><th>বিষয়</th><th>মাপ</th></tr>
+          <tr><td>দুই রডের ন্যূনতম ফাঁক</td><td class="v">রডের ব্যাস, ২৫ মিমি, বা খোয়ার সর্বোচ্চ মাপের ১.৩৩ গুণ — যেটা বড়</td></tr>
+          <tr><td>স্ল্যাবের মেইন রডের সর্বোচ্চ ফাঁক</td><td class="v">৩ × স্ল্যাবের পুরুত্ব বা ৩০০ মিমি — যেটা ছোট</td></tr>
+          <tr><td>স্ল্যাবের ডিস্ট্রিবিউশন রডের সর্বোচ্চ ফাঁক</td><td class="v">৫ × পুরুত্ব বা ৪৫০ মিমি — যেটা ছোট</td></tr>
+          <tr><td>বিমের স্টিরাপের সর্বোচ্চ ফাঁক</td><td class="v">0.75d বা ৩০০ মিমি — যেটা ছোট</td></tr>
+          <tr><td>কলামের টাইয়ের সর্বোচ্চ ফাঁক</td><td class="v">কলামের ছোট মাপ, ১৬ × মূল রডের ব্যাস, ৪৮ × টাইয়ের ব্যাস, ৩০০ মিমি — যেটা সবচেয়ে ছোট</td></tr>
+        </table>
+        <p class="rt-src">ACI 318 / IS 456-এর প্রচলিত স্পেসিং নিয়ম। ফাঁক খুব কম হলে কংক্রিট ঢুকতে পারে না (হানিকম্ব হয়); ফাঁক বেশি হলে ফাটল নিয়ন্ত্রণ থাকে না। ভূমিকম্প-প্রতিরোধী ডিজাইনে (BNBC) জয়েন্টের কাছে টাই/স্টিরাপ আরও ঘন দিতে হয় — ড্রয়িং অনুযায়ী করুন।</p>
+      </div>
+
+      <div class="rt-card">
+        <h4>🏗️ ৫. সদস্যের প্রচলিত ন্যূনতম মাপ (আন্দাজ)</h4>
+        <table>
+          <tr><th>সদস্য</th><th>মাপ</th></tr>
+          <tr><td>কলাম</td><td class="v">কমপক্ষে ২৫০×২৫০ মিমি; ভূমিকম্প এলাকায় ৩০০ মিমি প্রচলিত</td></tr>
+          <tr><td>বিমের প্রস্থ</td><td class="v">২০০–২৫০ মিমি থেকে শুরু</td></tr>
+          <tr><td>বিমের গভীরতা (আন্দাজ)</td><td class="v">স্প্যানের প্রায় ১/১২ থেকে ১/১৫</td></tr>
+          <tr><td>স্ল্যাবের পুরুত্ব</td><td class="v">সাধারণত ১০০–১৫০ মিমি</td></tr>
+          <tr><td>দেয়াল</td><td class="v">বাইরের ২৫০ মিমি (১০″), ভেতরের ১২৫ মিমি (৫″)</td></tr>
+        </table>
+        <p class="rt-src">এগুলো প্রাথমিক ধারণার মাপ মাত্র — চূড়ান্ত মাপ লোড, স্প্যান ও BNBC অনুযায়ী স্ট্রাকচারাল ডিজাইন থেকে আসবে। আন্দাজে কলাম-বিম ছোট করা বিপজ্জনক।</p>
+      </div>
+
+      <div class="rt-card">
+        <h4>🪜 ৬. সিঁড়ির মাপ</h4>
+        <table>
+          <tr><th>বিষয়</th><th>মাপ</th></tr>
+          <tr><td>রাইজার (ধাপের উচ্চতা)</td><td class="v">১৫০–১৯০ মিমি (৬–৭.৫″)</td></tr>
+          <tr><td>ট্রেড (ধাপের প্রস্থ)</td><td class="v">২৫০–৩০০ মিমি (১০–১২″)</td></tr>
+          <tr><td>আরামের সূত্র</td><td class="v">2R + T ≈ ৬০০–৬৫০ মিমি</td></tr>
+          <tr><td>সিঁড়ির প্রস্থ</td><td class="v">বাসাবাড়িতে কমপক্ষে প্রায় ৯০০ মিমি</td></tr>
+          <tr><td>হেডরুম (মাথার উপর ফাঁক)</td><td class="v">কমপক্ষে প্রায় ২.১ মিটার</td></tr>
+          <tr><td>রেলিংয়ের উচ্চতা</td><td class="v">প্রায় ৯০০ মিমি</td></tr>
+        </table>
+        <p class="rt-src">BNBC-র প্রচলিত সিঁড়ির মাপ। সব ধাপের রাইজার সমান রাখুন — একটা ধাপ উঁচু-নিচু হলেই হোঁচট খাওয়ার ঝুঁকি। হিসাবের জন্য “সিঁড়ি / রাইজার” টুলটি ব্যবহার করুন।</p>
+      </div>
+
+      <div class="rt-card">
+        <h4>💧 ৭. কিউরিং ও শাটারিং খোলার সময়</h4>
+        <table>
+          <tr><th>কাজ</th><th>সময়</th></tr>
+          <tr><td>কিউরিং শুরু</td><td class="v">ঢালাইয়ের প্রায় ২৪ ঘণ্টা পর</td></tr>
+          <tr><td>কিউরিং চলবে</td><td class="v">কমপক্ষে ৭ দিন, ভালো ১৪ দিন</td></tr>
+          <tr><td>কলাম/দেয়ালের পাশের শাটারিং</td><td class="v">১৬–২৪ ঘণ্টা</td></tr>
+          <tr><td>স্ল্যাবের নিচের শাটারিং (প্রপ রেখে)</td><td class="v">প্রায় ৩ দিন</td></tr>
+          <tr><td>স্ল্যাবের প্রপ</td><td class="v">৭–১৪ দিন (স্প্যান অনুযায়ী)</td></tr>
+          <tr><td>বিমের প্রপ</td><td class="v">১৪–২১ দিন (স্প্যান অনুযায়ী)</td></tr>
+        </table>
+        <p class="rt-src">IS 456 / ACI 318-এর প্রচলিত সময়। তাড়াতাড়ি প্রপ খুললে স্ল্যাব-বিমে ফাটল ও বসে যাওয়ার ঝুঁকি থাকে। প্রতিদিনের কিউরিং মনে রাখতে “কিউরিং রিমাইন্ডার” টুলটি ব্যবহার করুন।</p>
+      </div>
+
+      <div class="rt-card">
+        <h4>🚪 ৮. ঘরের উচ্চতা, আলো-বাতাস ও অন্যান্য ছাড়</h4>
+        <table>
+          <tr><th>বিষয়</th><th>প্রচলিত মাপ</th></tr>
+          <tr><td>ঘরের সিলিং উচ্চতা</td><td class="v">প্রায় ৩ মিটার (৯.৫–১০ ফুট)</td></tr>
+          <tr><td>জানালার ক্ষেত্রফল</td><td class="v">মেঝের ক্ষেত্রফলের প্রায় ১০–১৫% বা বেশি</td></tr>
+          <tr><td>সেপটিক ট্যাংক / সোক পিট</td><td class="v">পানির উৎস (নলকূপ) থেকে যতটা সম্ভব দূরে; ভবনের ভিত্তি থেকে দূরত্ব রেখে</td></tr>
+          <tr><td>সীমানা প্রাচীর</td><td class="v">উচ্চতা এলাকার নিয়ম অনুযায়ী; অনুমোদন লাগতে পারে</td></tr>
+          <tr><td>ড্রেন পাইপের ঢাল</td><td class="v">সাধারণত ১–২% (প্রতি ফুটে প্রায় ১/৪″)</td></tr>
+        </table>
+        <p class="rt-src">BNBC-র আলো-বাতাস ও স্যানিটারি নিয়মের প্রচলিত ধারণা। সেপটিক ও সোক পিটের নির্দিষ্ট দূরত্ব স্থানীয় কর্তৃপক্ষ ও BNBC অনুযায়ী যাচাই করুন — পানির উৎস দূষণ রোধই মূল উদ্দেশ্য।</p>
+      </div>
+    </div>
+
+    <input class="inner-search" id="rules-search" type="search" placeholder="রুলস খুঁজুন — যেমন: সেটব্যাক, কভার, ল্যাপ, স্পেসিং, পার্কিং" aria-label="গুরুত্বপূর্ণ রুলস খুঁজুন">
     <div id="rules-list"></div>
     <p class="empty" id="rules-empty" style="display:none">কিছু পাওয়া যায়নি। অন্য শব্দে খুঁজে দেখুন।</p>
     <div class="disclaimer">⚠️ <strong>সতর্কতা:</strong> এখানে নিয়মগুলো সহজ ভাষায় বোঝানো হয়েছে মাত্র। সেটব্যাক, FAR, কভারেজ, উচ্চতা ও পার্কিংয়ের আসল সংখ্যা এলাকা (RAJUK / সিটি কর্পোরেশন / পৌরসভা / ইউনিয়ন), রাস্তার প্রস্থ, জমির আকার ও ভবনের ধরন অনুযায়ী বদলায়। ডিজাইন ও অনুমোদনের আগে অবশ্যই সংশ্লিষ্ট কর্তৃপক্ষের সর্বশেষ বিধিমালা ও BNBC দেখে লাইসেন্সপ্রাপ্ত ইঞ্জিনিয়ার/আর্কিটেক্ট দিয়ে যাচাই করিয়ে নিন।</div>
@@ -1875,7 +2107,7 @@
   <!-- Q&A -->
   <section class="panel" id="panel-qa">
     <h2>সিভিল ভাইভা প্রশ্ন-উত্তর</h2>
-    <p class="sub">১৬টি বিষয়ে ১০০টি প্রশ্ন। প্রশ্নে চাপ দিলে উত্তর ঠিক নিচেই খুলবে। কুইজ মোডে আগে নিজে ভাবুন, তারপর উত্তর মিলিয়ে দেখুন।</p>
+    <p class="sub">১৬টি বিষয়ে গুরুত্বপূর্ণ ২০০টি প্রশ্ন — ⭐ চিহ্নিতগুলো সবচেয়ে গুরুত্বপূর্ণ, আগে ওগুলো পড়ুন। প্রশ্নে চাপ দিলে উত্তর ঠিক নিচেই খুলবে। কুইজ মোডে আগে নিজে ভাবুন, তারপর উত্তর মিলিয়ে দেখুন।</p>
     <div class="qa-toolbar" role="group" aria-label="মোড বেছে নিন">
       <button class="cat-chip mode-chip" id="qa-mode-list" type="button" aria-pressed="true">সব প্রশ্ন</button>
       <button class="cat-chip mode-chip" id="qa-mode-quiz" type="button" aria-pressed="false">কুইজ মোড</button>
@@ -2344,14 +2576,16 @@
     <div class="about-head"><svg class="app-logo" viewBox="0 0 64 64" role="img" aria-label="Civil Calculator লোগো" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg-bg-about" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a44"/><stop offset=".58" stop-color="#17557f"/><stop offset="1" stop-color="#0e3a5c"/></linearGradient><linearGradient id="lg-hat-about" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lg-bg-about)"/><rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><path d="M14 54V36h17v18Z" fill="#eaf3fa"/><path d="M17.5 36v-3h10v3Z" fill="#c9ddef"/><rect x="18" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="24.4" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="18" y="47" width="3.6" height="4" rx=".8" fill="#f97316"/><rect x="24.4" y="47" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="33" y="34" width="18" height="20" rx="3.5" fill="#ffffff"/><rect x="36.5" y="37.5" width="11" height="4" rx="1" fill="#f97316"/><circle cx="38.7" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="42" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="38.7" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="42" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="49.7" r="1.4" fill="#f97316"/><rect x="11" y="54.5" width="42" height="3" rx="1.5" fill="#ffb020"/><rect x="28.5" y="10" width="7" height="12" rx="3" fill="#ffcf5c"/><path d="M19 31c0-10 6-16 13-16s13 6 13 16Z" fill="url(#lg-hat-about)"/><path d="M24.5 27c.8-5.5 3.4-9 6.8-10.4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.4" stroke-linecap="round"/><rect x="14.5" y="30.5" width="35" height="5.5" rx="2.75" fill="#e85d04"/></svg><h3>অ্যাপ সম্পর্কে</h3></div>
     <div class="ab-rows">
       <div class="ab-row"><span class="k">অ্যাপ</span><span class="v">Civil Calculator (সিভিল ক্যালকুলেটর)</span></div>
-      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">7.2</span></div>
+      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">7.3</span></div>
       <div class="ab-row"><span class="k">Developed by</span><span class="v">Ahasan Ullah</span></div>
     </div>
     <div class="whats-new">
-      <h4>🆕 নতুন যা আছে — v7.2</h4>
+      <h4>🆕 নতুন যা আছে — v7.3 (বড় আপডেট)</h4>
       <ul>
-        <li>🎓 <strong>প্রশ্নে চাপ দিলে পেজ আর নড়বে না:</strong> ভাইভা, নোট ও রুলসে উত্তর এখন প্রশ্নের ঠিক নিচেই খুলবে — উপরে চলে যাওয়া বা নিচে নেমে খোঁজার ঝামেলা শেষ</li>
-        <li>🧹 অপ্রয়োজনীয় ও একই জিনিস দুইবার থাকা অংশ বাদ দিয়ে অ্যাপ হালকা করা হয়েছে</li>
+        <li>💧 <strong>কিউরিং রিমাইন্ডার:</strong> ঢালাইয়ের তারিখ লিখলেই প্রতিদিন পানি দেওয়ার কথা হোম পেজে মনে করিয়ে দেবে; পানি দেওয়া হলে টিক দিয়ে রেকর্ড রাখুন</li>
+        <li>📋 <strong>BOQ ও বিল:</strong> আইটেম, পরিমাণ, দর, সম্পন্ন কাজ আর কর্তনসহ পুরো রানিং বিলের হিসাব — কপি ও Excel (CSV) ডাউনলোডসহ, সব সেভ থাকবে</li>
+        <li>🎓 <strong>ভাইভা এখন গুরুত্বপূর্ণ ২০০টি:</strong> অপ্রয়োজনীয় প্রশ্ন বাদ, নতুন গুরুত্বপূর্ণ প্রশ্ন যোগ; ⭐ চিহ্নিতগুলো সবচেয়ে গুরুত্বপূর্ণ</li>
+        <li>📏 <strong>রুলসে ছাড় ও মাপের টেবিল:</strong> সেটব্যাক, কংক্রিট কভার, ল্যাপ, স্পেসিং, সিঁড়ি, শাটারিং খোলার সময় — BNBC/ACI/IS অনুযায়ী এক নজরে</li>
       </ul>
     </div>
     <p>কোনো ভুল চোখে পড়লে বা নতুন টুল চাইলে শেয়ার বাটনে লিংকসহ মতামত পাঠিয়ে দিন — পরের সংস্করণে ঠিক করে দেওয়া হবে।</p>
@@ -2559,27 +2793,29 @@
     {id:"cube", label:"কিউব টেস্ট", kw:"cube test compressive strength cylinder mpa psi lab কিউব টেস্ট শক্তি সিলিন্ডার ল্যাব পাস ফেল", icon:'<path d="M5 9l7-4 7 4v9l-7 4-7-4zM5 9l7 4 7-4M12 13v9"/>'},
     {id:"level", label:"লেভেল / RL", kw:"level rl benchmark hi back sight fore sight staff survey লেভেল আরএল বেঞ্চমার্ক স্টাফ সার্ভে উচ্চতা", icon:'<path d="M4 20h16M12 20V9M7 9h10l-2-4H9zM12 5V3"/>'},
     {id:"bill", label:"বিল ও কর্তন", kw:"bill running bill deduction security retention vat tax ait payment বিল কর্তন সিকিউরিটি রিটেনশন ভ্যাট ট্যাক্স পেমেন্ট ঠিকাদার", icon:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h4"/>'},
+    {id:"boq", label:"BOQ ও বিল", kw:"boq bill of quantities running bill estimate item rate deduction payment বিল অব কোয়ান্টিটিস রানিং বিল আইটেম দর সম্পন্ন কাজ কর্তন পেমেন্ট এস্টিমেট", icon:'<path d="M6 3h12v18H6zM9 8h6M9 12h6M9 16h4M4 7H2M4 12H2M4 17H2"/>'},
     {id:"cost", label:"খরচের হিসাব", kw:"cost estimate budget খরচ বাজেট এস্টিমেট দর", icon:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>'},
     {id:"pricelist", label:"দর তালিকা", kw:"price list rate দর তালিকা মালামালের দাম রেট", icon:'<path d="M4 4h7l9 9-7 7-9-9zM8 8h.01"/>'},
     {id:"convert", label:"একক বদল", kw:"unit convert ফুট মিটার কাঠা শতাংশ বিঘা ব্রাস গ্যালন মণ", icon:'<path d="M7 4v13M7 4L4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/>'},
     {id:"siteeng", label:"সাইট ইঞ্জিনিয়ার", kw:"site engineer dpr daily progress report material receiving cube test slump curing measurement book mb toolbox safety layout level drawing indent labour quality documentation handover snag সাইট ইঞ্জিনিয়ার দৈনিক দায়িত্ব রিপোর্ট মালামাল গ্রহণ কিউব টেস্ট স্লাম্প কিউরিং মেজারমেন্ট বুক টুলবক্স ঢালাই যাচাই লেআউট লেভেল ড্রয়িং ইনডেন্ট শ্রমিক মান যাচাই খাতাপত্র হ্যান্ডওভার সমস্যা সমাধান", icon:'<path d="M4 21h16M6 21V10l6-6 6 6v11M10 21v-5h4v5M4 10h16"/>'},
     {id:"checklist", label:"সাইট চেকলিস্ট", kw:"checklist site daily চেকলিস্ট সাইট দৈনিক যাচাই নিরাপত্তা", icon:'<path d="M9 6h11M9 12h11M9 18h11M4 5l1.5 1.5L8 4M4 11l1.5 1.5L8 10M4 17l1.5 1.5L8 16"/>'},
     {id:"sitenotes", label:"সাইট নোট", kw:"site note diary daily note save সাইট নোট ডায়েরি লিখে রাখুন সেভ", icon:'<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/>'},
+    {id:"curing", label:"কিউরিং রিমাইন্ডার", kw:"curing reminder record water casting date schedule কিউরিং রিমাইন্ডার রেকর্ড পানি ঢালাই তারিখ মনে করিয়ে দিন", icon:'<path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.5-6.8 6-11z"/>'},
     {id:"mustknow", label:"⭐ সবচেয়ে গুরুত্বপূর্ণ", kw:"must know important engineer knowledge সবচেয়ে গুরুত্বপূর্ণ অবশ্যই জানতে হবে ইঞ্জিনিয়ার জ্ঞান মূল বিষয় আগে জানুন bnbc", icon:'<path d="M12 4l2.2 4.6L19 9.3l-3.5 3.4.8 4.9L12 15.3l-4.3 2.3.8-4.9L5 9.3l4.8-.7z"/>'},
-    {id:"rules", label:"গুরুত্বপূর্ণ রুলস", kw:"rules setback far ground coverage rajuk bnbc building approval parking fire safety earthquake septic soak pit boundary wall occupancy certificate রুলস নিয়ম সেটব্যাক এফএআর গ্রাউন্ড কভারেজ রাজউক অনুমোদন প্ল্যান পাস পার্কিং অগ্নি নিরাপত্তা ভূমিকম্প সেপটিক সোক পিট সীমানা প্রাচীর অকুপ্যান্সি রাস্তা উচ্চতা", icon:'<path d="M4 17L17 4l3 3L7 20H4zM13 8l3 3M10 11l3 3M7 14l3 3"/>'},
+    {id:"rules", label:"গুরুত্বপূর্ণ রুলস", kw:"rules setback far ground coverage rajuk bnbc building approval parking fire safety earthquake septic soak pit boundary wall occupancy certificate রুলস নিয়ম সেটব্যাক ছাড় কভার ল্যাপ স্পেসিং হুক স্টিরাপ টাই সিঁড়ি রাইজার এফএআর গ্রাউন্ড কভারেজ রাজউক অনুমোদন প্ল্যান পাস পার্কিং অগ্নি নিরাপত্তা ভূমিকম্প সেপটিক সোক পিট সীমানা প্রাচীর অকুপ্যান্সি রাস্তা উচ্চতা bnbc aci is 456", icon:'<path d="M4 17L17 4l3 3L7 20H4zM13 8l3 3M10 11l3 3M7 14l3 3"/>'},
     {id:"qa", label:"ভাইভা প্রশ্ন", kw:"viva interview question quiz প্রশ্ন উত্তর ভাইভা ইন্টারভিউ কুইজ কংক্রিট রাস্তা সেচ এস্টিমেট bnbc ভূমিকম্প প্লাম্বিং স্যানিটারি ইলেকট্রিক্যাল ব্রিজ কালভার্ট autocad ড্রয়িং সেফটি পরিবেশ eia", icon:'<path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7M12 17h.01"/><circle cx="12" cy="12" r="9"/>'},
     {id:"help", label:"সাহায্য ও সেটিংস", kw:"help settings guide how to use dark mode font size language সাহায্য সেটিংস গাইড কীভাবে ব্যবহার ডার্ক মোড লেখা বড় ছোট ভাষা জানুন", icon:'<path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7M12 17h.01"/><circle cx="12" cy="12" r="9"/>'},
     {id:"ref", label:"সূত্র ও নোট", kw:"formula note সূত্র নোট গ্রেড বিম কলাম মাটি ফাউন্ডেশন সার্ভেয়িং রাস্তা সেচ এস্টিমেট পরীক্ষা ভাইভা bnbc ভূমিকম্প প্লাম্বিং স্যানিটারি ইলেকট্রিক্যাল শাটারিং ভারা সেফটি ppe ব্রিজ কালভার্ট ড্রেনেজ পরিবেশ eia ড্রয়িং autocad পাইল রিটেইনিং pwd aci", icon:'<path d="M5 4h14v16H5zM9 4v16M12 8h4M12 12h4M12 16h4"/>'}
   ];
   var nav = $("tools");
-  var LEARN_IDS = {siteeng:1, checklist:1, sitenotes:1, mustknow:1, rules:1, qa:1, ref:1, help:1};
+  var LEARN_IDS = {siteeng:1, checklist:1, sitenotes:1, curing:1, mustknow:1, rules:1, qa:1, ref:1, help:1};
   var GROUPS = {concrete:"হিসাবের টুল", siteeng:"সাইট, ভাইভা ও শেখা"};
   var favTools = storeGet("cc-favs", []);
   var recentTools = storeGet("cc-recent", []);
   var usageCount = storeGet("cc-usage", {});
   var TOOL_EMOJI = {concrete:"🧱", pcc:"🧱", brick:"🧱", plaster:"🎨", steel:"🔩", beamsteel:"🏗️",
     tiles:"⬜", paint:"🎨", earth:"⛏️", truck:"🚚", road:"🛣️", stair:"🪜", tank:"🛢️", land:"🗺️",
-    shuttering:"🪵", lap:"🔗", slabbar:"🔩", slope:"📐", flooring:"⬜", far:"🏢", pile:"🕳️", retaining:"🧱", stirrup:"⭕", cube:"🧊", level:"📏", bill:"🧾", sitenotes:"📝", cost:"💰", pricelist:"🏷️", convert:"⇅", siteeng:"🏗️", checklist:"✅", mustknow:"⭐", rules:"📏", qa:"🎓", ref:"📐", help:"❓"};
+    shuttering:"🪵", lap:"🔗", slabbar:"🔩", slope:"📐", flooring:"⬜", far:"🏢", pile:"🕳️", retaining:"🧱", stirrup:"⭕", cube:"🧊", level:"📏", bill:"🧾", boq:"📋", curing:"💧", sitenotes:"📝", cost:"💰", pricelist:"🏷️", convert:"⇅", siteeng:"🏗️", checklist:"✅", mustknow:"⭐", rules:"📏", qa:"🎓", ref:"📐", help:"❓"};
   function toolById(id){
     for (var i = 0; i < TOOLS.length; i++) if (TOOLS[i].id === id) return TOOLS[i];
     return null;
@@ -4097,12 +4333,6 @@
   {
     "cat": "ইট/মসলা",
     "imp": false,
-    "q": "ফ্রগ (frog) কী? কেন থাকে?",
-    "a": "<p>ইটের এক পিঠে ছোট গর্ত/খাঁজই ফ্রগ। এতে মসলা ঢুকে ইটের সঙ্গে বন্ড শক্ত হয় এবং ইটের ওজনও কিছুটা কমে। গাঁথুনিতে ফ্রগ উপরের দিকে রাখা হয়।</p>"
-  },
-  {
-    "cat": "ইট/মসলা",
-    "imp": false,
     "q": "এফ্লোরেসেন্স (efflorescence) কী?",
     "a": "<p>দেয়ালে সাদা লবণের আস্তরণ পড়া। ইট/বালি/পানিতে লবণ থাকলে হয়। প্রতিকার: ভালো ইট-বালি, পরিষ্কার পানি, দেয়ালে আর্দ্রতা ঢোকা বন্ধ করা।</p>"
   },
@@ -4189,12 +4419,6 @@
     "imp": false,
     "q": "কনট্যুর লাইন কী? কাছাকাছি কনট্যুর মানে কী?",
     "a": "<p>সমান উচ্চতার বিন্দু যোগ করা রেখাই কনট্যুর। কনট্যুর কাছাকাছি হলে ঢাল <strong>খাড়া</strong>, দূরে দূরে হলে ঢাল হালকা।</p>"
-  },
-  {
-    "cat": "সার্ভেয়িং",
-    "imp": false,
-    "q": "চেইন সার্ভেয়িংয়ে অফসেট কী?",
-    "a": "<p>চেইন লাইন থেকে পাশের বস্তু/সীমানার লম্ব দূরত্ব মেপে নেওয়াই অফসেট। এতে জমির আকার ও অবস্থান প্লট করা যায়।</p>"
   },
   {
     "cat": "সার্ভেয়িং",
@@ -4585,6 +4809,618 @@
     "imp": false,
     "q": "নির্মাণ সাইটে ধুলা ও বর্জ্য নিয়ন্ত্রণ কেন দরকার?",
     "a": "<p>ধুলায় শ্রমিক ও আশপাশের মানুষের শ্বাসকষ্ট হয়, বর্জ্য ড্রেন বন্ধ করে জলাবদ্ধতা বাড়ায়। পানি ছিটিয়ে ধুলা কমানো, বর্জ্য নির্দিষ্ট জায়গায় ফেলা ও ট্রাক ঢেকে মাল বহন করা — এগুলো BNBC ও পরিবেশ নিয়মের অংশ।</p>"
+  },
+  {
+    "cat": "কংক্রিট",
+    "imp": true,
+    "q": "OPC ও PCC সিমেন্টের পার্থক্য কী? কোনটা কোথায় ব্যবহার হয়?",
+    "a": "<p><strong>OPC</strong> (Ordinary Portland Cement) খাঁটি পোর্টল্যান্ড সিমেন্ট — দ্রুত শক্তি পায়, RCC ও গুরুত্বপূর্ণ ঢালাইয়ে ভালো। <strong>PCC</strong> (Portland Composite Cement)-এ ফ্লাই অ্যাশ/স্ল্যাগ মেশানো থাকে — সাধারণ গাঁথুনি-প্লাস্টার ও সাধারণ ঢালাইয়ে চলে, তাপ কম ওঠে। বাংলাদেশে বাজারের বেশিরভাগ সিমেন্টই PCC।</p>"
+  },
+  {
+    "cat": "কংক্রিট",
+    "imp": true,
+    "q": "সিমেন্টের গ্রেড 43 ও 53 মানে কী?",
+    "a": "<p>২৮ দিনে সিমেন্ট-মসলার কিউবের ন্যূনতম চাপ-শক্তি — 43 গ্রেড মানে <strong>43 MPa</strong>, 53 গ্রেড মানে <strong>53 MPa</strong>। গ্রেড বেশি হলে প্রাথমিক শক্তি দ্রুত আসে; তবে কংক্রিটের শক্তি শুধু সিমেন্টের গ্রেডে নয়, অনুপাত ও W/C-র উপরও নির্ভর করে।</p>"
+  },
+  {
+    "cat": "কংক্রিট",
+    "imp": false,
+    "q": "সিমেন্ট পরীক্ষা (টেস্ট) কোনগুলো করা হয়?",
+    "a": "<ul><li><strong>ফাইননেস:</strong> গুঁড়া কতটা মিহি</li><li><strong>ভিকাট (Vicat):</strong> প্রাথমিক ও চূড়ান্ত জমাট বাঁধার সময়</li><li><strong>সাউন্ডনেস:</strong> আয়তন বদলের প্রবণতা</li><li><strong>চাপ-শক্তি:</strong> মসলা কিউব ভেঙে</li></ul>"
+  },
+  {
+    "cat": "কংক্রিট",
+    "imp": true,
+    "q": "মিক্স ডিজাইন ও নামমাত্র অনুপাতের (nominal mix) পার্থক্য কী?",
+    "a": "<p><strong>নামমাত্র অনুপাত</strong> (যেমন 1:1.5:3) অভিজ্ঞতাভিত্তিক নির্দিষ্ট অনুপাত — ছোট ও সাধারণ কাজে চলে। <strong>মিক্স ডিজাইন</strong>-এ মালামাল পরীক্ষা করে নির্দিষ্ট শক্তি ও টেকসইতার জন্য অনুপাত হিসাব করা হয় — বড় ও গুরুত্বপূর্ণ কাজে (উঁচু ভবন, ব্রিজ) মিক্স ডিজাইনই নিয়ম।</p>"
+  },
+  {
+    "cat": "কংক্রিট",
+    "imp": true,
+    "q": "ভাইব্রেশন কেন করা হয়? বেশি ভাইব্রেশন হলে কী হয়?",
+    "a": "<p>ভাইব্রেশনে কংক্রিটের ভেতরের বাতাস বের হয়ে ঘন হয়, রডের চারপাশে ঠিকমতো বসে — হানিকম্ব কমে, শক্তি বাড়ে। কিন্তু <strong>বেশি ভাইব্রেশন</strong> হলে খোয়া নিচে বসে সেগ্রিগেশন হয়। সাধারণত এক জায়গায় ৫–১৫ সেকেন্ডই যথেষ্ট, বুদবুদ ওঠা বন্ধ হলেই তুলে নিতে হয়।</p>"
+  },
+  {
+    "cat": "কংক্রিট",
+    "imp": false,
+    "q": "কোল্ড জয়েন্ট (cold joint) কী? এড়াবেন কীভাবে?",
+    "a": "<p>আগের ঢালাই জমাট বাঁধতে শুরু করার পর নতুন ঢালাই দিলে দুই স্তরের মাঝে দুর্বল জোড়া তৈরি হয় — এটাই কোল্ড জয়েন্ট। এড়াতে ঢালাই একটানা চালানো, পর্যাপ্ত মাল ও শ্রমিক আগে থেকে ঠিক রাখা, আর বাধ্য হলে জয়েন্টের জায়গা ইঞ্জিনিয়ারের নির্দেশমতো রেখে পৃষ্ঠ খসখসে করে পরিষ্কার করে নিতে হয়।</p>"
+  },
+  {
+    "cat": "কংক্রিট",
+    "imp": false,
+    "q": "রেডি-মিক্স কংক্রিট ব্যবহারে কী সতর্কতা দরকার?",
+    "a": "<p>মিক্সিংয়ের পর নির্দিষ্ট সময়ের মধ্যে ঢালাই শেষ করতে হয় (দেরি হলে স্লাম্প কমে ও শক্তি ক্ষতিগ্রস্ত হয়); সাইটে পানি মেশানো যাবে না; ডেলিভারি চালানে গ্রেড, পরিমাণ ও সময় মিলিয়ে স্লাম্প টেস্ট করে গ্রহণ করতে হয়।</p>"
+  },
+  {
+    "cat": "RCC/বিম-কলাম",
+    "imp": true,
+    "q": "কলামের ন্যূনতম মাপ কত? কেন এর চেয়ে ছোট করা যায় না?",
+    "a": "<p>প্রচলিতভাবে কমপক্ষে <strong>২৫০×২৫০ মিমি</strong>, ভূমিকম্প এলাকায় ৩০০ মিমি ধরা হয়। খুব সরু কলামে রডের জট, কভার ও টাই ঠিকমতো বসে না, বাকলিংয়ের ঝুঁকি বাড়ে — তাই ডিজাইনে ন্যূনতম মাপ মানা হয়।</p>"
+  },
+  {
+    "cat": "RCC/বিম-কলাম",
+    "imp": false,
+    "q": "ক্যান্টিলিভার (cantilever) বিম/স্ল্যাব কী? মূল রড কোথায় থাকে?",
+    "a": "<p>এক প্রান্ত আটকানো, অন্য প্রান্ত মুক্ত — বারান্দা ও ছাউনিতে দেখা যায়। এতে টান পড়ে <strong>উপরে</strong>, তাই মূল রড থাকে উপরের দিকে। উল্টো বসালে ফাটল ও ভেঙে পড়ার ঝুঁকি থাকে।</p>"
+  },
+  {
+    "cat": "RCC/বিম-কলাম",
+    "imp": true,
+    "q": "কলামে ল্যাপ কোথায় দেওয়া উচিত নয়? কেন?",
+    "a": "<p>বিম-কলাম <strong>জয়েন্টের কাছে</strong> ল্যাপ দেওয়া উচিত নয়, কারণ ভূমিকম্পে ওই জায়গায় সবচেয়ে বেশি চাপ পড়ে। ল্যাপ দিতে হয় তলার <strong>মাঝামাঝি অংশে</strong>, আর সব রডের ল্যাপ এক জায়গায় না দিয়ে ছড়িয়ে দিতে হয়।</p>"
+  },
+  {
+    "cat": "RCC/বিম-কলাম",
+    "imp": false,
+    "q": "ডিফ্লেকশন (deflection) কী? বেশি হলে সমস্যা কী?",
+    "a": "<p>লোডে বিম/স্ল্যাবের নিচের দিকে বেঁকে যাওয়া। বেশি ডিফ্লেকশন হলে দরজা-জানালা আটকে যায়, প্লাস্টার-টাইলসে ফাটল ধরে, পানি জমে। ডিজাইনে স্প্যান অনুযায়ী ডিফ্লেকশনের সীমা মানা হয়।</p>"
+  },
+  {
+    "cat": "RCC/বিম-কলাম",
+    "imp": true,
+    "q": "শিয়ার ফেইলিওর কেন বিপজ্জনক?",
+    "a": "<p>শিয়ার ভাঙন হঠাৎ ও ভঙ্গুর (brittle) — সতর্ক সংকেত ছাড়াই বিম ভেঙে পড়তে পারে। তাই বিমে স্টিরাপ দিয়ে শিয়ার শক্তি নিশ্চিত করা হয়, বিশেষ করে সাপোর্টের কাছে স্টিরাপ ঘন দেওয়া হয়।</p>"
+  },
+  {
+    "cat": "RCC/বিম-কলাম",
+    "imp": false,
+    "q": "ফ্ল্যাট স্ল্যাব কী? কোথায় ব্যবহার হয়?",
+    "a": "<p>বিম ছাড়া সরাসরি কলামের উপর বসানো স্ল্যাব। ছাদের নিচে জায়গা বেশি পাওয়া যায় বলে বাণিজ্যিক ভবন ও পার্কিংয়ে ব্যবহার হয়; তবে কলামের মাথায় পাঞ্চিং শিয়ারের জন্য বিশেষ ডিজাইন লাগে।</p>"
+  },
+  {
+    "cat": "RCC/বিম-কলাম",
+    "imp": true,
+    "q": "“স্ট্রং কলাম–উইক বিম” নীতি কী?",
+    "a": "<p>ভূমিকম্পে ক্ষতি হলে আগে বিমে হোক, কলাম যেন টিকে থাকে — এই নীতি। কলাম ভেঙে গেলে পুরো ভবন ধসে পড়ে, কিন্তু বিম ক্ষতিগ্রস্ত হলেও ভবন দাঁড়িয়ে থাকার সুযোগ থাকে। BNBC-র ভূমিকম্প ডিজাইনের মূল ধারণা এটাই।</p>"
+  },
+  {
+    "cat": "রড/স্টিল",
+    "imp": true,
+    "q": "TMT রড কী? সাধারণ রডের চেয়ে ভালো কেন?",
+    "a": "<p>TMT (Thermo-Mechanically Treated) রডের বাইরের স্তর শক্ত, ভেতরটা নরম ও নমনীয় — তাই শক্তি বেশি, আবার ভূমিকম্পে বাঁকতে পারে ভাঙে না। বাংলাদেশে এখন বেশিরভাগ রডই TMT, সাধারণত 60 গ্রেডের।</p>"
+  },
+  {
+    "cat": "রড/স্টিল",
+    "imp": true,
+    "q": "রডের টেনশন টেস্টে কী কী দেখা হয়?",
+    "a": "<p>ইয়িল্ড স্ট্রেংথ (গ্রেড অনুযায়ী আছে কিনা), আল্টিমেট স্ট্রেংথ ও প্রসারণ (elongation — ভাঙার আগে কতটা লম্বা হয়)। প্রসারণ কম হলে রড ভঙ্গুর, ভূমিকম্পে ঝুঁকিপূর্ণ।</p>"
+  },
+  {
+    "cat": "রড/স্টিল",
+    "imp": false,
+    "q": "স্টিরাপের হুক 135° কেন করা হয়?",
+    "a": "<p>135° হুক কংক্রিটের ভেতরে আটকে থাকে, ভূমিকম্পের ধাক্কায় খুলে যায় না। 90° হুক খুলে যাওয়ার ঝুঁকি থাকে বলে ভূমিকম্প-প্রতিরোধী ডিজাইনে 135° হুকই নিয়ম, হুকের দৈর্ঘ্য কমপক্ষে 10d বা ৭৫ মিমি।</p>"
+  },
+  {
+    "cat": "রড/স্টিল",
+    "imp": false,
+    "q": "রড বাঁকানোর সময় কী খেয়াল রাখতে হয়?",
+    "a": "<p>ঠান্ডা অবস্থায় যন্ত্র দিয়ে ধীরে বাঁকাতে হয়; গরম করে বাঁকালে শক্তি নষ্ট হয়। বাঁকের ব্যাস খুব ছোট হলে রডে ফাটল ধরতে পারে। একবার বাঁকানো রড সোজা করে আবার ব্যবহার করা উচিত নয়।</p>"
+  },
+  {
+    "cat": "রড/স্টিল",
+    "imp": true,
+    "q": "দুই রডের ন্যূনতম ফাঁক (spacing) কত রাখতে হয়?",
+    "a": "<p>রডের ব্যাস, ২৫ মিমি, বা খোয়ার সর্বোচ্চ মাপের ১.৩৩ গুণ — <strong>যেটা বড়</strong>। ফাঁক কম হলে কংক্রিট রডের মাঝে ঢুকতে পারে না, হানিকম্ব হয় ও বন্ড নষ্ট হয়।</p>"
+  },
+  {
+    "cat": "রড/স্টিল",
+    "imp": false,
+    "q": "রড ওয়েল্ডিং করে জোড়া দেওয়া যায় কি?",
+    "a": "<p>সাধারণ RCC-তে ল্যাপই প্রচলিত। ওয়েল্ডিং করলে তাপে রডের শক্তি বদলে যেতে পারে, তাই ইঞ্জিনিয়ারের নির্দেশ ও পরীক্ষা ছাড়া ওয়েল্ডিং জোড়া দেওয়া উচিত নয়; বড় ব্যাসে মেকানিক্যাল কাপলার ব্যবহার হয়।</p>"
+  },
+  {
+    "cat": "রড/স্টিল",
+    "imp": true,
+    "q": "বার শিডিউল থেকে রডের পরিমাণ বের করার ধাপ কী?",
+    "a": "<p>ড্রয়িং থেকে প্রতিটি রডের ব্যাস, আকৃতি, কাটিং দৈর্ঘ্য (ল্যাপ-হুকসহ) ও সংখ্যা তালিকা করা হয়; তারপর ব্যাস অনুযায়ী মোট দৈর্ঘ্য × একক ওজন (ব্যাস²÷162) দিয়ে কেজি/টন বের করা হয়।</p>"
+  },
+  {
+    "cat": "ইট/মসলা",
+    "imp": true,
+    "q": "ইটের শ্রেণি (class) কীভাবে ভাগ করা হয়?",
+    "a": "<p>শক্তি ও মান অনুযায়ী — প্রথম শ্রেণির ইট সবচেয়ে শক্ত, আকার-আকৃতি ঠিক, পানি শোষণ কম। লোডবেয়ারিং দেয়ালে প্রথম শ্রেণি, সাধারণ পার্টিশনে নিম্ন শ্রেণি চলতে পারে। ঝামা (অতিরিক্ত পোড়া) ইট খোয়া হিসেবে ব্যবহার হয়।</p>"
+  },
+  {
+    "cat": "ইট/মসলা",
+    "imp": false,
+    "q": "ইংলিশ বন্ড ও ফ্লেমিশ বন্ডের পার্থক্য কী?",
+    "a": "<p><strong>ইংলিশ বন্ডে</strong> এক স্তরে সব স্ট্রেচার (লম্বালম্বি), পরের স্তরে সব হেডার (আড়াআড়ি) — শক্ত বেশি। <strong>ফ্লেমিশ বন্ডে</strong> একই স্তরে স্ট্রেচার-হেডার পালাক্রমে — দেখতে সুন্দর। দুটোতেই উল্লম্ব জোড়া এক লাইনে পড়া যাবে না।</p>"
+  },
+  {
+    "cat": "ইট/মসলা",
+    "imp": true,
+    "q": "DPC (ড্যাম্প প্রুফ কোর্স) কী? কেন দেওয়া হয়?",
+    "a": "<p>প্লিন্থ লেভেলে দেয়ালে পানি-রোধী স্তর (সাধারণত সিমেন্ট মসলা/বিটুমিনসহ)। মাটির আর্দ্রতা কৈশিক টানে দেয়াল বেয়ে উপরে উঠে প্লাস্টার-রঙ নষ্ট করে — DPC সেই পানি আটকায়।</p>"
+  },
+  {
+    "cat": "ইট/মসলা",
+    "imp": false,
+    "q": "লিন্টেল কী? বিয়ারিং কত রাখতে হয়?",
+    "a": "<p>দরজা-জানালার উপরের ভার বহনকারী ছোট বিম। দুই পাশে দেয়ালের উপর সাধারণত কমপক্ষে <strong>১৫০–২০০ মিমি</strong> করে বসানো (বিয়ারিং) রাখতে হয়, যাতে ভার দেয়ালে ছড়িয়ে যায়।</p>"
+  },
+  {
+    "cat": "ইট/মসলা",
+    "imp": true,
+    "q": "মসলায় বালি কেন দেওয়া হয়? বালিতে কাদা থাকলে কী হয়?",
+    "a": "<p>বালি মসলার আয়তন বাড়ায়, সংকোচন ও ফাটল কমায়। বালিতে কাদা/মাটি বেশি থাকলে মসলার শক্তি ও বন্ড কমে যায় — তাই পরিষ্কার, ধোয়া বালি ব্যবহার করতে হয়; দরকারে সিল্ট টেস্ট করা হয়।</p>"
+  },
+  {
+    "cat": "ইট/মসলা",
+    "imp": false,
+    "q": "গাঁথুনির জোড়ার (joint) পুরুত্ব কত রাখা হয়?",
+    "a": "<p>সাধারণত <strong>১০–১২ মিমি</strong>। জোড়া খুব মোটা হলে দেয়াল দুর্বল হয় ও মসলা বেশি লাগে; খুব পাতলা হলে ইট ঠিকমতো বসে না। সব জোড়ায় মসলা পুরোপুরি ভরা থাকতে হবে।</p>"
+  },
+  {
+    "cat": "মাটি/ফাউন্ডেশন",
+    "imp": true,
+    "q": "সয়েল টেস্ট (মাটি পরীক্ষা) কেন জরুরি?",
+    "a": "<p>মাটির ভারবহন ক্ষমতা, স্তর, পানির স্তর ও বসে যাওয়ার প্রবণতা না জেনে ফাউন্ডেশন ডিজাইন করা যায় না। ভুল ধারণায় ফাউন্ডেশন করলে ভবন বসে যাওয়া, ফাটল, এমনকি ধসের ঝুঁকি থাকে। BNBC অনুযায়ী গুরুত্বপূর্ণ ভবনে মাটি পরীক্ষা আবশ্যক।</p>"
+  },
+  {
+    "cat": "মাটি/ফাউন্ডেশন",
+    "imp": true,
+    "q": "ভূগর্ভস্থ পানির স্তর (water table) উঁচু হলে কী সমস্যা হয়?",
+    "a": "<p>খননে পানি ওঠে, মাটির ভারবহন ক্ষমতা কমে, ফাউন্ডেশনে ঊর্ধ্বমুখী চাপ (uplift) পড়তে পারে। পানি সেচে ফেলা (dewatering), ওয়াটারপ্রুফিং ও ডিজাইনে পানির চাপ ধরা — এসব ব্যবস্থা লাগে।</p>"
+  },
+  {
+    "cat": "মাটি/ফাউন্ডেশন",
+    "imp": false,
+    "q": "কমপ্যাকশন (compaction) কী? প্রক্টর টেস্ট কেন করা হয়?",
+    "a": "<p>মাটি চেপে ঘন করে শক্তি বাড়ানো ও বসে যাওয়া কমানো। প্রক্টর টেস্টে মাটির সর্বোচ্চ শুকনো ঘনত্ব ও উপযুক্ত আর্দ্রতা বের করা হয়; সাইটে কমপ্যাকশন সেই মানের কত শতাংশ হয়েছে যাচাই করা হয় (রাস্তা ও ভরাটে খুব গুরুত্বপূর্ণ)।</p>"
+  },
+  {
+    "cat": "মাটি/ফাউন্ডেশন",
+    "imp": false,
+    "q": "নেগেটিভ স্কিন ফ্রিকশন কী?",
+    "a": "<p>পাইলের চারপাশের নরম মাটি বসে গেলে মাটি পাইলকে নিচের দিকে টানে — বাড়তি ভার। নরম কাদামাটিতে ভরাট জমিতে এই বিষয় ডিজাইনে ধরতে হয়।</p>"
+  },
+  {
+    "cat": "মাটি/ফাউন্ডেশন",
+    "imp": true,
+    "q": "ফুটিং কত গভীরে বসাতে হয়?",
+    "a": "<p>শক্ত মাটির স্তরে, উপরের নরম/ভরাট মাটি ও আবহাওয়ার প্রভাবের নিচে। প্রচলিতভাবে কমপক্ষে প্রায় <strong>১–১.৫ মিটার</strong> গভীরে ধরা হয়, তবে চূড়ান্ত গভীরতা মাটি পরীক্ষা ও ডিজাইন অনুযায়ী হবে।</p>"
+  },
+  {
+    "cat": "মাটি/ফাউন্ডেশন",
+    "imp": false,
+    "q": "শোরিং (shoring) কী? কখন লাগে?",
+    "a": "<p>গভীর খননের পাশের মাটি ধসে পড়া ঠেকাতে দেওয়া অস্থায়ী ঠেকা/কাঠামো। গভীর বেজমেন্ট, পাশে ভবন বা রাস্তা থাকলে শোরিং ছাড়া খনন বিপজ্জনক ও নিয়মবিরুদ্ধ।</p>"
+  },
+  {
+    "cat": "মাটি/ফাউন্ডেশন",
+    "imp": true,
+    "q": "লিকুইফ্যাকশন (liquefaction) কী?",
+    "a": "<p>ভূমিকম্পের ঝাঁকুনিতে পানিসম্পৃক্ত বালুমাটি হঠাৎ তরলের মতো আচরণ করে ভারবহন ক্ষমতা হারায় — ভবন হেলে/বসে যেতে পারে। নদীতীর ও ভরাট বালুমাটিতে এই ঝুঁকি বেশি; মাটি পরীক্ষায় যাচাই করতে হয়।</p>"
+  },
+  {
+    "cat": "সার্ভেয়িং",
+    "imp": true,
+    "q": "সেটিং আউট (setting out) কী? ভুল হলে কী হয়?",
+    "a": "<p>ড্রয়িংয়ের মাপ মাটিতে চিহ্নিত করা — কলাম/দেয়ালের অবস্থান, সীমানা ও লেভেল। ভুল হলে পুরো ভবন সরে যায়, সেটব্যাক লঙ্ঘন হয়, এমনকি প্রতিবেশীর জমিতে নির্মাণ হয়ে যেতে পারে। কাজ শুরুর আগে যাচাই করা সবচেয়ে জরুরি ধাপগুলোর একটি।</p>"
+  },
+  {
+    "cat": "সার্ভেয়িং",
+    "imp": false,
+    "q": "টোটাল স্টেশন দিয়ে কী কী মাপা যায়?",
+    "a": "<p>দূরত্ব, কোণ ও উচ্চতা একসঙ্গে মেপে পয়েন্টের স্থানাঙ্ক (coordinate) বের করা যায়। লেআউট, টপোগ্রাফিক সার্ভে ও নির্মাণ যাচাইয়ে এখন এটাই প্রধান যন্ত্র।</p>"
+  },
+  {
+    "cat": "সার্ভেয়িং",
+    "imp": false,
+    "q": "GPS/RTK সার্ভে কোথায় কাজে লাগে?",
+    "a": "<p>বড় এলাকার জমি, রাস্তা ও প্রকল্পের পয়েন্টের সঠিক অবস্থান বের করতে। RTK পদ্ধতিতে সেন্টিমিটার পর্যায়ের নির্ভুলতা পাওয়া যায়; তবে ঘন ভবন ও গাছের নিচে সিগন্যাল দুর্বল হতে পারে।</p>"
+  },
+  {
+    "cat": "সার্ভেয়িং",
+    "imp": true,
+    "q": "লেভেল যন্ত্র বসানোর সময় কী কী যাচাই করতে হয়?",
+    "a": "<p>ট্রাইপড শক্ত করে বসানো, বাবল মাঝখানে এনে যন্ত্র লেভেল করা, বেঞ্চমার্কে রিডিং মিলিয়ে দেখা, আর কাজ শেষে আবার বেঞ্চমার্কে ফিরে closing error যাচাই করা।</p>"
+  },
+  {
+    "cat": "সার্ভেয়িং",
+    "imp": false,
+    "q": "মৌজা ম্যাপ ও খতিয়ান কী কাজে লাগে?",
+    "a": "<p>জমির সীমানা, দাগ নম্বর ও মালিকানার রেকর্ড যাচাইয়ে। জমি কেনা ও প্ল্যান অনুমোদনের আগে ম্যাপের সঙ্গে মাঠের মাপ মিলিয়ে নিতে হয়।</p>"
+  },
+  {
+    "cat": "সার্ভেয়িং",
+    "imp": true,
+    "q": "ক্লোজড ট্রাভার্সে ভুল (misclosure) যাচাই কেন করা হয়?",
+    "a": "<p>শুরু ও শেষ পয়েন্ট একই হলে মাপের মোট ভুল ধরা পড়ে। ভুল সীমার বেশি হলে আবার মাপতে হয় — নইলে পুরো লেআউট সরে যাবে।</p>"
+  },
+  {
+    "cat": "রাস্তা/হাইওয়ে",
+    "imp": true,
+    "q": "সাবগ্রেড (subgrade) কী? কেন গুরুত্বপূর্ণ?",
+    "a": "<p>রাস্তার সব স্তরের নিচের প্রস্তুত মাটির স্তর। সাবগ্রেড দুর্বল হলে উপরের সব স্তর ঠিক থাকলেও রাস্তা বসে ও ফাটে। তাই কমপ্যাকশন ও CBR যাচাই করে সাবগ্রেড তৈরি করতে হয়।</p>"
+  },
+  {
+    "cat": "রাস্তা/হাইওয়ে",
+    "imp": true,
+    "q": "WBM (Water Bound Macadam) কী?",
+    "a": "<p>খোয়া বিছিয়ে পানি দিয়ে রোলার চালিয়ে জমাট করা রাস্তার ভিত্তি স্তর। বাংলাদেশের গ্রামীণ ও জেলা সড়কে বহুল ব্যবহৃত; এর উপর কার্পেটিং/বিটুমিনের স্তর দেওয়া হয়।</p>"
+  },
+  {
+    "cat": "রাস্তা/হাইওয়ে",
+    "imp": false,
+    "q": "প্রাইম কোট ও ট্যাক কোটের পার্থক্য কী?",
+    "a": "<p><strong>প্রাইম কোট</strong> দানাদার ভিত্তির (WBM) উপর বিটুমিন ছিটিয়ে দেওয়া হয় যাতে উপরের স্তর আটকে থাকে ও পানি না ঢোকে। <strong>ট্যাক কোট</strong> পুরনো বিটুমিন পৃষ্ঠের উপর নতুন স্তর বসানোর আগে আঠালো স্তর হিসেবে দেওয়া হয়।</p>"
+  },
+  {
+    "cat": "রাস্তা/হাইওয়ে",
+    "imp": false,
+    "q": "মার্শাল টেস্ট কেন করা হয়?",
+    "a": "<p>বিটুমিন মিশ্রণের (অ্যাসফল্ট) স্থিতিশীলতা ও প্রবাহ মেপে মিশ্রণে বিটুমিনের উপযুক্ত পরিমাণ ঠিক করতে। বিটুমিন কম হলে রাস্তা ভাঙে, বেশি হলে গরমে নরম হয়ে চাকার দাগ পড়ে।</p>"
+  },
+  {
+    "cat": "রাস্তা/হাইওয়ে",
+    "imp": true,
+    "q": "রাস্তায় ড্রেনেজ কেন এত গুরুত্বপূর্ণ?",
+    "a": "<p>পানি জমলে সাবগ্রেড নরম হয়ে রাস্তা বসে যায়, গর্ত হয়। ক্যাম্বার দিয়ে পানি পাশে সরানো ও পাশে ড্রেন রাখা — রাস্তা টেকসই করার প্রথম শর্ত।</p>"
+  },
+  {
+    "cat": "রাস্তা/হাইওয়ে",
+    "imp": false,
+    "q": "অ্যাসফল্ট বিছানোর সময় তাপমাত্রা কেন খেয়াল রাখতে হয়?",
+    "a": "<p>মিশ্রণ ঠান্ডা হয়ে গেলে ঠিকমতো কমপ্যাক্ট হয় না, স্তর দুর্বল ও ছিদ্রযুক্ত থাকে। তাই প্ল্যান্ট থেকে সাইটে আনা ও রোলার চালানোর সময় তাপমাত্রা নির্দিষ্ট সীমায় রাখতে হয়।</p>"
+  },
+  {
+    "cat": "রাস্তা/হাইওয়ে",
+    "imp": true,
+    "q": "রাস্তার প্রস্থ অনুযায়ী শ্রেণি ও ROW কী?",
+    "a": "<p>ROW (Right of Way) হলো রাস্তার জন্য সংরক্ষিত মোট জমির প্রস্থ — যান চলাচলের অংশ, শোল্ডার ও ড্রেনসহ। ROW-এর ভেতরে স্থাপনা বানানো যায় না; ভবনের সেটব্যাক ও অনুমোদনে রাস্তার প্রস্থ গুরুত্বপূর্ণ ভূমিকা রাখে।</p>"
+  },
+  {
+    "cat": "পানি/সেচ",
+    "imp": false,
+    "q": "খাল লাইনিং (canal lining) কেন করা হয়?",
+    "a": "<p>খালের তলা ও পাশে কংক্রিট/ইটের আস্তর দিলে পানি চুইয়ে নষ্ট কম হয়, আগাছা কম জন্মে, পানির প্রবাহ দ্রুত হয়। সেচের পানি সাশ্রয়ে লাইনিং কার্যকর।</p>"
+  },
+  {
+    "cat": "পানি/সেচ",
+    "imp": true,
+    "q": "লবণাক্ততা (salinity) উপকূলীয় এলাকায় কী সমস্যা করে?",
+    "a": "<p>মাটি ও পানিতে লবণ বাড়লে ফসল হয় না, খাবার পানির সংকট হয়, আর কংক্রিট-রডে মরিচা ত্বরান্বিত হয়। উপকূলে নির্মাণে লবণ-প্রতিরোধী ব্যবস্থা (বেশি কভার, ভালো মানের কংক্রিট) নিতে হয়।</p>"
+  },
+  {
+    "cat": "পানি/সেচ",
+    "imp": false,
+    "q": "পাম্পের হেড (head) বলতে কী বোঝায়?",
+    "a": "<p>পাম্প পানিকে মোট কত উচ্চতায় তুলতে পারে — স্থির উচ্চতা ও পাইপের ঘর্ষণজনিত ক্ষতি মিলিয়ে। হেড ও পানির পরিমাণ (discharge) দেখেই পাম্প বেছে নিতে হয়।</p>"
+  },
+  {
+    "cat": "পানি/সেচ",
+    "imp": true,
+    "q": "রেইনওয়াটার হারভেস্টিং কী? কেন দরকার?",
+    "a": "<p>ছাদের বৃষ্টির পানি সংগ্রহ করে সংরক্ষণ বা মাটির নিচে পাঠানো (recharge)। ভূগর্ভস্থ পানির স্তর নামতে থাকায় ঢাকাসহ বড় শহরে এটি ক্রমেই গুরুত্বপূর্ণ; অনেক ক্ষেত্রে অনুমোদনের শর্তও থাকে।</p>"
+  },
+  {
+    "cat": "পানি/সেচ",
+    "imp": false,
+    "q": "স্লুইস গেট কী কাজ করে?",
+    "a": "<p>বাঁধ/খালের মুখে পানির প্রবাহ নিয়ন্ত্রণ করে — জোয়ারে লবণ পানি ঢোকা আটকায়, বর্ষায় অতিরিক্ত পানি বের করে দেয়। উপকূলীয় পোল্ডার এলাকায় স্লুইস গেট অপরিহার্য।</p>"
+  },
+  {
+    "cat": "পানি/সেচ",
+    "imp": true,
+    "q": "ভূগর্ভস্থ পানির স্তর নেমে গেলে কী হয়?",
+    "a": "<p>নলকূপে পানি ওঠে না, সেচ ও খাবার পানির খরচ বাড়ে, মাটি বসে যাওয়ার ঝুঁকিও থাকে। অতিরিক্ত উত্তোলন কমানো ও বৃষ্টির পানি রিচার্জ করাই সমাধান।</p>"
+  },
+  {
+    "cat": "এস্টিমেটিং",
+    "imp": true,
+    "q": "PWD Schedule of Rates কী?",
+    "a": "<p>সরকারি কাজের আইটেমভিত্তিক দরের সরকারি তালিকা। সরকারি এস্টিমেট ও টেন্ডারের ভিত্তি এই রেট; এলাকা ও সময় অনুযায়ী হালনাগাদ হয়। বেসরকারি কাজে বাজারের দর ব্যবহার হয়।</p>"
+  },
+  {
+    "cat": "এস্টিমেটিং",
+    "imp": true,
+    "q": "সেন্টার লাইন পদ্ধতিতে পরিমাণ বের করা হয় কীভাবে?",
+    "a": "<p>দেয়াল/ভিত্তির কেন্দ্ররেখার মোট দৈর্ঘ্য × প্রস্থ × উচ্চতা দিয়ে আয়তন বের করা হয়; কোণার অংশ দ্বিগুণ ধরা এড়াতে সংশোধন করতে হয়। দীর্ঘ দেয়ালের কাজে এই পদ্ধতি দ্রুত।</p>"
+  },
+  {
+    "cat": "এস্টিমেটিং",
+    "imp": true,
+    "q": "অপচয় (wastage) কত শতাংশ ধরা হয়?",
+    "a": "<p>আইটেমভেদে বদলায় — প্রচলিতভাবে ইটে প্রায় ৫%, টাইলসে ১০%, রডে কাটিং অপচয়সহ কয়েক শতাংশ ধরা হয়। অপচয় না ধরলে মাল কম পড়ে ও কাজ আটকে যায়।</p>"
+  },
+  {
+    "cat": "এস্টিমেটিং",
+    "imp": true,
+    "q": "রানিং বিল ও ফাইনাল বিলের পার্থক্য কী?",
+    "a": "<p>কাজ চলাকালে সম্পন্ন অংশের জন্য ধাপে ধাপে <strong>রানিং বিল</strong> দেওয়া হয়; কাজ শেষ ও মাপ চূড়ান্ত হলে <strong>ফাইনাল বিলে</strong> সব হিসাব মেলানো হয়। আগের বিলে পাওয়া টাকা প্রতিবার বাদ দিয়ে এই বিলের পরিমাণ বের হয়।</p>"
+  },
+  {
+    "cat": "এস্টিমেটিং",
+    "imp": true,
+    "q": "সিকিউরিটি মানি / রিটেনশন কেন কাটা হয়? কখন ফেরত পাওয়া যায়?",
+    "a": "<p>ঠিকাদার কাজ ঠিকমতো শেষ ও ত্রুটি সারাবেন — এই নিশ্চয়তার জন্য বিল থেকে শতকরা হারে কেটে রাখা হয়। সাধারণত কাজ শেষ ও ত্রুটি-সংশোধনের মেয়াদ (defect liability period) পার হলে ফেরত পাওয়া যায়।</p>"
+  },
+  {
+    "cat": "এস্টিমেটিং",
+    "imp": false,
+    "q": "DPP/DPR বলতে কী বোঝায়?",
+    "a": "<p>সরকারি প্রকল্পের বিস্তারিত প্রস্তাব/প্রতিবেদন — কাজের বিবরণ, এস্টিমেট, সময়সূচি ও যৌক্তিকতাসহ। অনুমোদনের ভিত্তি এই দলিল।</p>"
+  },
+  {
+    "cat": "এস্টিমেটিং",
+    "imp": false,
+    "q": "পরিমাণ বের করার সময় ডিডাকশন (বাদ) কোথায় দিতে হয়?",
+    "a": "<p>দরজা-জানালার খোলা অংশ গাঁথুনি-প্লাস্টার থেকে, বিম-কলামের জায়গা স্ল্যাব থেকে — যেখানে কাজ আসলে হয়নি সেখানে বাদ দিতে হয়, নইলে পরিমাণ ও বিল বেশি দেখাবে।</p>"
+  },
+  {
+    "cat": "নির্মাণ ব্যবস্থাপনা",
+    "imp": true,
+    "q": "DPR (দৈনিক অগ্রগতি রিপোর্ট)-এ কী কী থাকতে হয়?",
+    "a": "<p>তারিখ, আজকের কাজের বিবরণ ও পরিমাণ, শ্রমিক সংখ্যা, আসা মালামাল, যন্ত্রপাতি, আবহাওয়া, সমস্যা ও আগামীকালের পরিকল্পনা। বিল ও বিরোধ মেটাতে DPR গুরুত্বপূর্ণ প্রমাণ।</p>"
+  },
+  {
+    "cat": "নির্মাণ ব্যবস্থাপনা",
+    "imp": true,
+    "q": "ম্যাটেরিয়াল টেস্ট রিপোর্ট ছাড়া ঢালাই করা উচিত নয় কেন?",
+    "a": "<p>সিমেন্ট, রড, খোয়ার মান না জানলে কংক্রিটের শক্তি নিশ্চিত করা যায় না। রিপোর্ট খারাপ এলে মাল বদলানো যায়; ঢালাইয়ের পর ধরা পড়লে ভাঙা ছাড়া উপায় থাকে না।</p>"
+  },
+  {
+    "cat": "নির্মাণ ব্যবস্থাপনা",
+    "imp": false,
+    "q": "টুলবক্স মিটিং কী?",
+    "a": "<p>কাজ শুরুর আগে শ্রমিকদের নিয়ে সংক্ষিপ্ত নিরাপত্তা আলোচনা — আজকের কাজের ঝুঁকি, PPE ও সতর্কতা মনে করিয়ে দেওয়া। দুর্ঘটনা কমাতে খুব কার্যকর অভ্যাস।</p>"
+  },
+  {
+    "cat": "নির্মাণ ব্যবস্থাপনা",
+    "imp": true,
+    "q": "ডিফেক্ট লায়াবিলিটি পিরিয়ড কী?",
+    "a": "<p>কাজ হস্তান্তরের পর নির্দিষ্ট মেয়াদ (সাধারণত ৬–১২ মাস), যার মধ্যে ত্রুটি দেখা দিলে ঠিকাদার নিজ খরচে সারিয়ে দিতে বাধ্য থাকেন। এই মেয়াদ শেষে রিটেনশনের টাকা ফেরত হয়।</p>"
+  },
+  {
+    "cat": "নির্মাণ ব্যবস্থাপনা",
+    "imp": false,
+    "q": "হ্যান্ডওভারের সময় কী কী দিতে হয়?",
+    "a": "<p>সম্পন্ন কাজের মাপ ও বিল, অ্যাজ-বিল্ট ড্রয়িং (যেভাবে বানানো হয়েছে), টেস্ট রিপোর্ট, ওয়ারেন্টি কাগজ ও চাবি। ত্রুটির তালিকা (snag list) মিলিয়ে সই করে হস্তান্তর করতে হয়।</p>"
+  },
+  {
+    "cat": "নির্মাণ ব্যবস্থাপনা",
+    "imp": true,
+    "q": "সাইটে মালামাল গ্রহণের সময় কী যাচাই করতে হয়?",
+    "a": "<p>পরিমাণ (ট্রাক মেপে/ওজন করে), মান (চোখে দেখা ও দরকারে টেস্ট), চালান/রসিদ মেলানো। যাচাই ছাড়া সই করলে কম/খারাপ মালের দায় সাইটের উপর পড়ে।</p>"
+  },
+  {
+    "cat": "BNBC/ভূমিকম্প",
+    "imp": true,
+    "q": "ডাক্টিলিটি (ductility) কী? ভূমিকম্পে কেন জরুরি?",
+    "a": "<p>ভাঙার আগে বাঁকতে ও শক্তি শোষণ করার ক্ষমতা। ডাক্টাইল কাঠামো ভূমিকম্পে ফাটল ধরলেও হঠাৎ ধসে পড়ে না — মানুষ বের হওয়ার সময় পায়। সঠিক টাই/স্টিরাপ ও ল্যাপের জায়গাই ডাক্টিলিটি নিশ্চিত করে।</p>"
+  },
+  {
+    "cat": "BNBC/ভূমিকম্প",
+    "imp": true,
+    "q": "বিম-কলাম জয়েন্টে টাই ঘন দেওয়া হয় কেন?",
+    "a": "<p>জয়েন্ট ভূমিকম্পে সবচেয়ে বেশি চাপ পায়। ঘন টাই কংক্রিটকে আটকে রাখে (confinement), মূল রড বাকলিং ঠেকায় ও জয়েন্ট ভেঙে যাওয়া রোধ করে।</p>"
+  },
+  {
+    "cat": "BNBC/ভূমিকম্প",
+    "imp": false,
+    "q": "BNBC 2020-তে আগের তুলনায় বড় পরিবর্তন কী?",
+    "a": "<p>ভূমিকম্প জোন ও ডিজাইন পদ্ধতি হালনাগাদ, অগ্নি নিরাপত্তা, শক্তি সাশ্রয় ও প্রতিবন্ধী-বান্ধব ব্যবস্থায় জোর দেওয়া হয়েছে। নতুন ডিজাইনে BNBC 2020 মানাই নিয়ম।</p>"
+  },
+  {
+    "cat": "BNBC/ভূমিকম্প",
+    "imp": true,
+    "q": "অগ্নি সিঁড়ি (fire stair) কেন আলাদা ও ধোঁয়ামুক্ত রাখতে হয়?",
+    "a": "<p>আগুন লাগলে মূল সিঁড়ি ধোঁয়ায় ভরে যেতে পারে। আলাদা, আগুন-প্রতিরোধী দরজাসহ সিঁড়ি দিয়ে মানুষ নিরাপদে নামতে পারে। উঁচু ভবনে এটি BNBC-র বাধ্যতামূলক শর্ত।</p>"
+  },
+  {
+    "cat": "BNBC/ভূমিকম্প",
+    "imp": false,
+    "q": "ভবনের অনিয়মিত আকৃতি (irregularity) ভূমিকম্পে ঝুঁকি বাড়ায় কেন?",
+    "a": "<p>L-আকৃতি, হঠাৎ তলা কমে যাওয়া বা একপাশে ভারী অংশ থাকলে ভূমিকম্পের বল অসমানভাবে পড়ে মোচড় (torsion) তৈরি হয়। নিয়মিত, প্রতিসম আকৃতির ভবন ভূমিকম্পে তুলনামূলক নিরাপদ।</p>"
+  },
+  {
+    "cat": "BNBC/ভূমিকম্প",
+    "imp": true,
+    "q": "পাউন্ডিং (pounding) কী? পাশাপাশি ভবনে ছাড় কেন দরকার?",
+    "a": "<p>ভূমিকম্পে পাশাপাশি দুই ভবন দুলে একে অপরকে ধাক্কা দেওয়া। তাই দুই ভবনের মাঝে নির্দিষ্ট ফাঁক (seismic gap) রাখতে হয়, যা সেটব্যাকেরও একটি কারণ।</p>"
+  },
+  {
+    "cat": "প্লাম্বিং/স্যানিটারি",
+    "imp": true,
+    "q": "পানির ট্যাংকের সাইজ কীভাবে ঠিক করা হয়?",
+    "a": "<p>ব্যবহারকারীর সংখ্যা × মাথাপিছু দৈনিক চাহিদা (প্রচলিতভাবে প্রায় ১৩৫ লিটার/জন/দিন ধরা হয়) অনুযায়ী। ছাদের ট্যাংক ও নিচের রিজার্ভার মিলিয়ে হিসাব করতে হয়।</p>"
+  },
+  {
+    "cat": "প্লাম্বিং/স্যানিটারি",
+    "imp": false,
+    "q": "UPVC ও PPR পাইপ কোথায় ব্যবহার হয়?",
+    "a": "<p><strong>UPVC</strong> সাধারণত ড্রেন/স্যুয়ারেজ লাইনে, <strong>PPR</strong> পানির সরবরাহ লাইনে (গরম পানিতেও চলে)। ভুল জায়গায় ভুল পাইপ দিলে লিক ও ফাটলের ঝুঁকি থাকে।</p>"
+  },
+  {
+    "cat": "প্লাম্বিং/স্যানিটারি",
+    "imp": false,
+    "q": "ওয়াটার হ্যামার কী?",
+    "a": "<p>কল হঠাৎ বন্ধ করলে পানির চাপের ধাক্কায় পাইপে শব্দ ও কম্পন হয় — জোড়া ঢিলা হয়ে লিক হতে পারে। ভালো মানের ফিটিংস ও সঠিক পাইপ সাইজে এটি কমে।</p>"
+  },
+  {
+    "cat": "প্লাম্বিং/স্যানিটারি",
+    "imp": true,
+    "q": "সোক পিট নলকূপ থেকে দূরে রাখতে হয় কেন?",
+    "a": "<p>সোক পিটের নোংরা পানি মাটি চুইয়ে ভূগর্ভস্থ পানিতে মিশে নলকূপের পানি দূষিত করতে পারে। তাই পানির উৎস থেকে যতটা সম্ভব দূরে ও নিচু দিকে বসাতে হয়।</p>"
+  },
+  {
+    "cat": "প্লাম্বিং/স্যানিটারি",
+    "imp": false,
+    "q": "পাইপ লাইনে প্রেশার টেস্ট কেন করা হয়?",
+    "a": "<p>দেয়াল/মেঝে ঢেকে ফেলার আগে পানির চাপ দিয়ে লিক আছে কিনা যাচাই করতে। পরে লিক ধরা পড়লে ভাঙচুর ছাড়া সারানো যায় না।</p>"
+  },
+  {
+    "cat": "প্লাম্বিং/স্যানিটারি",
+    "imp": true,
+    "q": "বৃষ্টির পানির ড্রেন ও স্যুয়ারেজ লাইন আলাদা রাখতে হয় কেন?",
+    "a": "<p>একসঙ্গে থাকলে বর্ষায় স্যুয়ারেজ উপচে দুর্গন্ধ ও দূষণ ছড়ায়, সেপটিক ট্যাংকও অতিরিক্ত পানিতে কাজ করে না। আলাদা লাইনই নিয়ম।</p>"
+  },
+  {
+    "cat": "ইলেকট্রিক্যাল",
+    "imp": true,
+    "q": "বাসার বৈদ্যুতিক লোড হিসাব কীভাবে করা হয়?",
+    "a": "<p>লাইট, ফ্যান, ফ্রিজ, এসিসহ সব যন্ত্রের ওয়াট যোগ করে মোট লোড বের করা হয়; তার উপর ভিত্তি করে মেইন তার, MCB ও মিটারের ক্ষমতা ঠিক করা হয়। লোডের চেয়ে ছোট তার দিলে গরম হয়ে আগুনের ঝুঁকি থাকে।</p>"
+  },
+  {
+    "cat": "ইলেকট্রিক্যাল",
+    "imp": true,
+    "q": "MCB-এর সাইজ (অ্যাম্পিয়ার) কী দেখে ঠিক করা হয়?",
+    "a": "<p>ওই সার্কিটের লোড কারেন্ট ও তারের ক্ষমতা দেখে। MCB তারের চেয়ে বড় হলে তার গরম হলেও MCB ট্রিপ করবে না — আগুনের ঝুঁকি। তাই MCB সবসময় তারকে রক্ষা করার মতো সাইজের হতে হয়।</p>"
+  },
+  {
+    "cat": "ইলেকট্রিক্যাল",
+    "imp": false,
+    "q": "কনডুইট পাইপ কেন ব্যবহার করা হয়?",
+    "a": "<p>দেয়ালের ভেতরে তারকে আঘাত, আর্দ্রতা ও ইঁদুর থেকে রক্ষা করতে এবং পরে তার বদলানো সহজ করতে। ঢালাই/গাঁথুনির সময়ই কনডুইট বসিয়ে রাখতে হয়।</p>"
+  },
+  {
+    "cat": "ইলেকট্রিক্যাল",
+    "imp": false,
+    "q": "IPS ও জেনারেটরের পার্থক্য কী?",
+    "a": "<p><strong>IPS</strong> ব্যাটারি থেকে সীমিত সময় ব্যাকআপ দেয় — লাইট-ফ্যানের জন্য ভালো। <strong>জেনারেটর</strong> জ্বালানি দিয়ে বেশি লোড ও দীর্ঘ সময় চালাতে পারে, তবে শব্দ ও খরচ বেশি।</p>"
+  },
+  {
+    "cat": "ইলেকট্রিক্যাল",
+    "imp": false,
+    "q": "ছাদে সোলার প্যানেল বসালে কী খেয়াল রাখতে হয়?",
+    "a": "<p>দক্ষিণমুখী ও ছায়ামুক্ত জায়গা, প্যানেলের ভার ছাদ বহন করতে পারে কিনা, পানি জমা ও লিকের ঝুঁকি, আর আর্থিং। কাঠামোর উপর অতিরিক্ত ভার ডিজাইনে ধরতে হয়।</p>"
+  },
+  {
+    "cat": "ব্রিজ/কালভার্ট",
+    "imp": true,
+    "q": "প্রি-স্ট্রেসড গার্ডার কী? কেন ব্যবহার হয়?",
+    "a": "<p>কংক্রিটে আগেই চাপ দিয়ে রাখা গার্ডার — লম্বা স্প্যানে সাধারণ RCC-র চেয়ে কম গভীরতায় বেশি ভার বহন করে। বড় ব্রিজে প্রি-স্ট্রেসড গার্ডারই প্রচলিত।</p>"
+  },
+  {
+    "cat": "ব্রিজ/কালভার্ট",
+    "imp": false,
+    "q": "কালভার্টের সাইজ কীভাবে ঠিক করা হয়?",
+    "a": "<p>খাল/নালার পানির প্রবাহ (হাইড্রলজি হিসাব), বন্যার উচ্চতা ও রাস্তার লেভেল দেখে। ছোট কালভার্ট দিলে বর্ষায় পানি আটকে রাস্তা ও আশপাশ ডুবে যায়।</p>"
+  },
+  {
+    "cat": "ব্রিজ/কালভার্ট",
+    "imp": true,
+    "q": "ব্রিজে লোড টেস্ট কেন করা হয়?",
+    "a": "<p>চালু করার আগে নির্দিষ্ট ভার দিয়ে ডিফ্লেকশন মেপে ডিজাইন অনুযায়ী আচরণ করছে কিনা যাচাই করতে। বড় ব্রিজে এটি নিরাপত্তার গুরুত্বপূর্ণ ধাপ।</p>"
+  },
+  {
+    "cat": "ব্রিজ/কালভার্ট",
+    "imp": false,
+    "q": "রিভার ট্রেনিং (river training) কী?",
+    "a": "<p>নদীর প্রবাহ নিয়ন্ত্রণে গাইড বাঁধ, স্পার, রিভেটমেন্ট ইত্যাদি দিয়ে পাড় ভাঙন ও স্কাউর কমানোর ব্যবস্থা। ব্রিজের পিয়ার ও অ্যাপ্রোচ রক্ষায় দরকার হয়।</p>"
+  },
+  {
+    "cat": "ব্রিজ/কালভার্ট",
+    "imp": true,
+    "q": "পিয়ার ও অ্যাবাটমেন্টের পার্থক্য কী?",
+    "a": "<p><strong>পিয়ার</strong> ব্রিজের মাঝখানের স্তম্ভ, <strong>অ্যাবাটমেন্ট</strong> দুই প্রান্তের ভারবহনকারী কাঠামো যা মাটির চাপও ধরে রাখে। দুটোর ভিত্তিই স্কাউর বিবেচনায় গভীর করতে হয়।</p>"
+  },
+  {
+    "cat": "ব্রিজ/কালভার্ট",
+    "imp": false,
+    "q": "ব্রিজের ডেকে ড্রেনেজ কেন দরকার?",
+    "a": "<p>ডেকে পানি জমলে যান চলাচল ঝুঁকিপূর্ণ হয় ও কংক্রিট-রড ক্ষতিগ্রস্ত হয়। ঢাল ও ড্রেন হোল দিয়ে পানি সরিয়ে দেওয়া হয়।</p>"
+  },
+  {
+    "cat": "ড্রয়িং/AutoCAD",
+    "imp": true,
+    "q": "স্ট্রাকচারাল ড্রয়িং পড়ার সময় প্রথমে কী দেখবেন?",
+    "a": "<p>গ্রিড লাইন ও কলামের অবস্থান, তারপর বিম-স্ল্যাবের মাপ, রডের বিবরণ (ব্যাস, সংখ্যা, স্পেসিং), কভার ও নোট। আর্কিটেকচারাল ড্রয়িংয়ের সঙ্গে মিলিয়ে দেখা জরুরি — অমিল থাকলে কাজ শুরুর আগেই জানাতে হয়।</p>"
+  },
+  {
+    "cat": "ড্রয়িং/AutoCAD",
+    "imp": false,
+    "q": "গ্রিড লাইন কী কাজে লাগে?",
+    "a": "<p>কলামের সারি চিহ্নিত করার রেফারেন্স লাইন (যেমন A, B, C ও 1, 2, 3)। সাইটে লেআউট ও প্রতিটি সদস্যের অবস্থান বোঝাতে গ্রিডই মূল ভিত্তি।</p>"
+  },
+  {
+    "cat": "ড্রয়িং/AutoCAD",
+    "imp": false,
+    "q": "ড্রয়িংয়ে সেকশন লাইন কী বোঝায়?",
+    "a": "<p>কোন জায়গা দিয়ে কেটে সেকশন ভিউ দেখানো হয়েছে এবং কোন দিকে তাকিয়ে দেখা হচ্ছে। সেকশন না বুঝলে উচ্চতা ও স্তরের মাপ ভুল হতে পারে।</p>"
+  },
+  {
+    "cat": "ড্রয়িং/AutoCAD",
+    "imp": true,
+    "q": "অ্যাজ-বিল্ট ড্রয়িং কী? কেন দরকার?",
+    "a": "<p>কাজ শেষে যেভাবে আসলে বানানো হয়েছে তার ড্রয়িং। পরে মেরামত, সম্প্রসারণ বা পাইপ-তার খুঁজতে অ্যাজ-বিল্ট ড্রয়িংই ভরসা; হ্যান্ডওভারে এটি দেওয়ার নিয়ম।</p>"
+  },
+  {
+    "cat": "ড্রয়িং/AutoCAD",
+    "imp": false,
+    "q": "AutoCAD-এ ব্লক (block) কেন ব্যবহার করা হয়?",
+    "a": "<p>দরজা, জানালা, ফিক্সচারের মতো বারবার ব্যবহৃত অংশ একবার বানিয়ে বারবার বসাতে। ফাইল হালকা থাকে ও বদলাতে হলে এক জায়গায় বদলালেই সব জায়গায় বদলে যায়।</p>"
+  },
+  {
+    "cat": "ড্রয়িং/AutoCAD",
+    "imp": true,
+    "q": "ড্রয়িং রিভিশন হলে সাইটে কী করতে হয়?",
+    "a": "<p>নতুন রিভিশন নম্বর মিলিয়ে পুরনো ড্রয়িং বাতিল করে আলাদা রাখতে হয়, যাতে ভুল ড্রয়িংয়ে কাজ না হয়। কোন রিভিশনে কাজ হয়েছে তা রেকর্ডে লিখে রাখতে হয়।</p>"
+  },
+  {
+    "cat": "সেফটি/পরিবেশ",
+    "imp": true,
+    "q": "উঁচুতে কাজে (height work) মূল সতর্কতা কী?",
+    "a": "<p>সেফটি বেল্ট/হারনেস শক্ত জায়গায় বাঁধা, ভারা ও প্ল্যাটফর্ম যাচাই, ধারে গার্ড রেল, নিচে সতর্ক এলাকা। বাংলাদেশে নির্মাণ দুর্ঘটনার বড় অংশই উপর থেকে পড়া।</p>"
+  },
+  {
+    "cat": "সেফটি/পরিবেশ",
+    "imp": true,
+    "q": "সাইটে ইলেকট্রিক শক এড়াতে কী করতে হয়?",
+    "a": "<p>খোলা তার ও ভেজা হাতে সুইচ না ধরা, আর্থিং ঠিক রাখা, ক্ষতিগ্রস্ত তার বদলানো, RCCB ব্যবহার। অস্থায়ী সংযোগ অভিজ্ঞ ইলেকট্রিশিয়ান দিয়ে করাতে হয়।</p>"
+  },
+  {
+    "cat": "সেফটি/পরিবেশ",
+    "imp": false,
+    "q": "আগুন নির্বাপক (fire extinguisher) সাইটে কোথায় রাখতে হয়?",
+    "a": "<p>ওয়েল্ডিং এলাকা, জ্বালানি ও রঙের গুদাম, অফিসের কাছে — সহজে পাওয়া যায় এমন জায়গায়, মেয়াদ যাচাই করে। শ্রমিকদের ব্যবহার শেখানোও জরুরি।</p>"
+  },
+  {
+    "cat": "সেফটি/পরিবেশ",
+    "imp": false,
+    "q": "গরমে হিট স্ট্রোক এড়াতে শ্রমিকদের জন্য কী ব্যবস্থা দরকার?",
+    "a": "<p>পর্যাপ্ত খাবার পানি, ছায়ায় বিশ্রাম, দুপুরের প্রচণ্ড রোদে ভারী কাজ কমানো। মাথা ঘোরা/বমি হলে সঙ্গে সঙ্গে ছায়ায় নিয়ে পানি ও চিকিৎসার ব্যবস্থা করতে হয়।</p>"
+  },
+  {
+    "cat": "সেফটি/পরিবেশ",
+    "imp": false,
+    "q": "নির্মাণ বর্জ্য কোথায় ফেলতে হয়?",
+    "a": "<p>নির্দিষ্ট জায়গায় জমা করে অনুমোদিত স্থানে ফেলতে হয়; ড্রেন, খাল বা রাস্তায় ফেলা নিয়মবিরুদ্ধ ও জরিমানাযোগ্য। ইট-কংক্রিটের ভাঙা অংশ ভরাটে পুনর্ব্যবহার করা যায়।</p>"
+  },
+  {
+    "cat": "সেফটি/পরিবেশ",
+    "imp": true,
+    "q": "সাইটের চারপাশে বেড়া ও সতর্ক চিহ্ন কেন দরকার?",
+    "a": "<p>পথচারী ও শিশুদের দুর্ঘটনা থেকে বাঁচাতে, উপর থেকে মাল পড়ার ঝুঁকি জানাতে। রাস্তার পাশে কাজ হলে ট্রাফিক সতর্কতাও দিতে হয় — এটি BNBC ও স্থানীয় নিয়মের অংশ।</p>"
+  },
+  {
+    "cat": "সেফটি/পরিবেশ",
+    "imp": false,
+    "q": "শব্দ দূষণ কমাতে সাইটে কী করা যায়?",
+    "a": "<p>রাতে ভারী যন্ত্র না চালানো, যন্ত্রের রক্ষণাবেক্ষণ, আবাসিক এলাকায় কাজের সময় মেনে চলা। পরিবেশ ছাড়পত্রের শর্তেও শব্দের সীমা থাকে।</p>"
   }
 ];
   var qaList = $("qa-list"), qaCats = $("qa-cats");
@@ -5037,6 +5873,8 @@
     cube:{what:"ল্যাবের ভাঙা লোড (kN) থেকে কংক্রিটের শক্তি MPa ও psi-তে বের করে, গ্রেড অনুযায়ী পাস/ফেলের ধারণা দেয়।",when:"ঢালাইয়ের ৭ ও ২৮ দিনে কিউব/সিলিন্ডার রিপোর্ট এলে যাচাই করতে।",ex:"M20-এর কিউবে ৫০০ kN লোড মানে শক্তি প্রায় ২২.২ MPa — গ্রেডের উপরে।"},
     level:{what:"বেঞ্চমার্ক ও স্টাফ রিডিং থেকে যন্ত্রের উচ্চতা (HI), পয়েন্টের RL আর চাওয়া লেভেল বসাতে কত রিডিং লাগবে বের করে।",when:"স্ল্যাব-কলামের লেভেল, রাস্তার গ্রেড, ফাউন্ডেশনের গভীরতা মেলাতে।",ex:"BM ১০০ ফুট, BS ৪.৫ ফুট হলে HI = ১০৪.৫ ফুট; FS ৬.২৫ হলে পয়েন্টের RL ৯৮.২৫ ফুট।"},
     bill:{what:"রানিং বিলে আগের পাওনা, সিকিউরিটি, ট্যাক্স-ভ্যাট ও অন্যান্য কর্তন কেটে হাতে কত পাবেন বের করে।",when:"ঠিকাদারি বিল জমা দেওয়ার আগে ও পেমেন্ট মেলাতে।",ex:"এই বিল ৬,০০,০০০ টাকা, সিকিউরিটি ৫% ও ট্যাক্স ৫% কাটলে হাতে পাবেন ৫,৪০,০০০ টাকা।"},
+    boq:{what:"কাজের প্রতিটি আইটেমের পরিমাণ, একক ও দর বসিয়ে পুরো BOQ বানানো যায়; কতটা কাজ সম্পন্ন হয়েছে বসালে সম্পন্ন মূল্য, বাকি কাজ আর কর্তন কেটে এই বিলে হাতে কত পাবেন — সব একসঙ্গে বের হয়। সব এই ফোনেই সেভ থাকে।",when:"টেন্ডার/এস্টিমেট বানাতে, রানিং বিল জমা দেওয়ার আগে, পেমেন্ট মেলাতে।",ex:"RCC ঢালাই ১,২০০ ঘনফুট × ৪৫০ টাকা, সম্পন্ন ৮০০ ঘনফুট বসালে সম্পন্ন মূল্য দেখাবে ৩,৬০,০০০ টাকা।"},
+    curing:{what:"ঢালাইয়ের তারিখ ও সদস্যের নাম লিখে রাখলে কিউরিং শুরুর ও শেষের তারিখ, আজ কততম দিন আর আজ পানি দিতে হবে কিনা — সব বলে দেয়। পানি দেওয়া হলে টিক দিয়ে রাখা যায়, হোম পেজেও মনে করিয়ে দেয়।",when:"প্রতিটি ঢালাইয়ের পরপরই — স্ল্যাব, বিম, কলাম, ফুটিং সবকিছুর কিউরিং ভুলে না যেতে।",ex:"আজ ছাদের স্ল্যাব ঢালাই হলে নাম ও তারিখ বসান — কাল থেকে ১৪ দিন প্রতিদিন হোমে মনে করিয়ে দেবে পানি দেওয়ার কথা।"},
     sitenotes:{what:"সাইটের কথা, মাপ ও নির্দেশ তারিখ-সময়সহ লিখে রাখার জায়গা — নোট এই ফোনেই সেভ থাকে, ইন্টারনেট ছাড়াও পাওয়া যায়।",when:"প্রতিদিন সাইটে কাজ, মাল আসা, নির্দেশ — সব লিখে রাখতে।",ex:"“আজ C3 কলামের ঢালাই শেষ” লিখে সেভ করলেই তারিখসহ জমা থাকবে; পরে কপি করে পাঠানো যাবে।"},
     cost:{what:"আইটেম যোগ করলেই পরিমাণ × দর অনুযায়ী মোট খরচ নিজে নিজে যোগ হয় — পুরো কাজের বাজেট এক জায়গায়।",when:"বাড়ি বা যেকোনো কাজের এস্টিমেট ও বাজেট বানাতে।",ex:"সিমেন্ট ১০০ বস্তা × ৫৫০ টাকা বসালে ওই আইটেমে খরচ দেখাবে ৫৫,০০০ টাকা।"},
     pricelist:{what:"সিমেন্ট, রড, ইটসহ মালামালের নিজের বাজারের দর বসিয়ে রাখার তালিকা — দর সেভ হয়ে থাকে, সেখান থেকে সরাসরি খরচে যোগ করা যায়।",when:"খরচের হিসাবের আগে নিজের এলাকার দর ঠিক করে রাখতে।",ex:"রডের দর বদলালে এখানে নতুন দর বসিয়ে রাখুন — পরের হিসাবেও ওই দরই পাবেন।"},
@@ -5045,7 +5883,7 @@
     checklist:{what:"প্রতিদিন সাইটে কাজ শুরুর আগে ও শেষে টিক দিয়ে যাচাই করার তালিকা — নিরাপত্তা, ঢালাই, কিউরিংসহ সব দরকারি বিষয়।",when:"প্রতিদিন সকালে ও কাজ শেষে — কিছু বাদ গেছে কিনা নিশ্চিত হতে।",ex:"ঢালাইয়ের দিন রড, কভার, শাটারিংয়ের টিকগুলো আগে মিলিয়ে নিন।"},
     mustknow:{what:"একজন সিভিল ইঞ্জিনিয়ারের সবচেয়ে জানা দরকার ১০টি মূল ক্ষেত্র — সংক্ষেপে মূল কথা আর সংশ্লিষ্ট প্রশ্ন-নোট-টুলের লিংকসহ।",when:"কী কী জানতেই হবে বুঝতে, পড়ার পরিকল্পনা সাজাতে।",ex:"⭐ চিহ্নিত কার্ডগুলো আগে পড়ুন — ওগুলোই সবচেয়ে গুরুত্বপূর্ণ।"},
     rules:{what:"বাড়ি বানানোর নিয়ম সহজ ভাষায় — সেটব্যাক, FAR, গ্রাউন্ড কভারেজ, রাস্তা ও উচ্চতা, পার্কিং, প্ল্যান অনুমোদন।",when:"জমি কেনা, প্ল্যান করা বা অনুমোদনের আগে নিয়ম বুঝতে।",ex:"সেটব্যাক মানে জমির সীমানা থেকে ছাড় দিয়ে ভবন বসানো — ছবিসহ বোঝানো আছে।"},
-    qa:{what:"১৬টি বিষয়ে ১০০টি ভাইভা প্রশ্ন-উত্তর, সঙ্গে কুইজ মোড — উত্তর লুকিয়ে নিজেকে যাচাই করা যায়।",when:"ভাইভা, ইন্টারভিউ ও চাকরির পরীক্ষার প্রস্তুতিতে।",ex:"কুইজ মোডে প্রশ্ন দেখে আগে নিজে ভাবুন, তারপর উত্তর মিলিয়ে স্কোর দেখুন।"},
+    qa:{what:"১৬টি বিষয়ে গুরুত্বপূর্ণ ২০০টি ভাইভা প্রশ্ন-উত্তর (⭐ চিহ্নিতগুলো সবচেয়ে গুরুত্বপূর্ণ), সঙ্গে কুইজ মোড — উত্তর লুকিয়ে নিজেকে যাচাই করা যায়।",when:"ভাইভা, ইন্টারভিউ ও চাকরির পরীক্ষার প্রস্তুতিতে।",ex:"কুইজ মোডে প্রশ্ন দেখে আগে নিজে ভাবুন, তারপর উত্তর মিলিয়ে স্কোর দেখুন।"},
     ref:{what:"সূত্র ও নোটের ৫০টি কার্ড — BNBC 2020, ভূমিকম্প, প্লাম্বিং, ইলেকট্রিক্যাল, মাটি-ফাউন্ডেশনসহ সব মূল বিষয়।",when:"কোনো সূত্র বা নিয়ম দ্রুত দেখে নিতে, পড়াশোনা ও ভাইভার প্রস্তুতিতে।",ex:"উপরে খুঁজুন বাক্সে “কভার” লিখলেই কংক্রিট কভারের নোট আসবে।"},
     help:{what:"অ্যাপ ব্যবহারের সহজ গাইড আর সেটিংস — ডার্ক/লাইট মোড, লেখার আকার, ভাষার ব্যাখ্যা।",when:"কিছু বুঝতে অসুবিধা হলে, বা লেখা বড়-ছোট করতে চাইলে।",ex:"লেখা ছোট লাগলে নিচে সেটিংস থেকে “A+ বড়” চাপুন — পুরো অ্যাপের লেখা বড় হয়ে যাবে।"}
   };
@@ -5633,6 +6471,354 @@
   });
   renderNotes();
 
+
+  /* ---------- কিউরিং রিমাইন্ডার ও রেকর্ড (v7.3, এই ফোনেই সেভ) ---------- */
+  var cureRecs = storeGet("cc-curing", []);
+  if (!Array.isArray(cureRecs)) cureRecs = [];
+  function pad2(n){ return (n < 10 ? "0" : "") + n; }
+  function dateStr(d){ return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+  function parseDate(str){
+    var p = String(str || "").split("-");
+    if (p.length !== 3) return null;
+    var d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+    return isNaN(d.getTime()) ? null : d;
+  }
+  function addDays(d, n){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
+  function dayDiff(a, b){ return Math.round((a - b) / 86400000); }
+  function fmtDateBn(d){
+    return d.toLocaleDateString("bn-BD", {weekday:"short", day:"numeric", month:"long", year:"numeric"});
+  }
+  function cureInfo(rec){
+    var cast = parseDate(rec.cast);
+    if (!cast) return null;
+    var days = Math.max(1, parseInt(rec.days, 10) || 14);
+    var start = addDays(cast, 1), end = addDays(start, days - 1);
+    var now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    var state = today < start ? "wait" : (today > end ? "done" : "active");
+    var dayNo = state === "active" ? dayDiff(today, start) + 1 : (state === "done" ? days : 0);
+    var watered = Array.isArray(rec.watered) ? rec.watered : [];
+    return {cast:cast, start:start, end:end, days:days, state:state, dayNo:dayNo,
+      left: state === "active" ? dayDiff(end, today) : 0,
+      startsIn: state === "wait" ? dayDiff(start, today) : 0,
+      wateredToday: watered.indexOf(dateStr(today)) !== -1,
+      wateredCount: watered.length};
+  }
+  function saveCure(){ storeSet("cc-curing", cureRecs); }
+  function renderCuring(){
+    var box = $("cu-list"), sum = $("cu-summary");
+    var infos = cureRecs.map(function(rec, i){ return {rec:rec, i:i, info:cureInfo(rec)}; })
+      .filter(function(x){ return x.info; });
+    var due = infos.filter(function(x){ return x.info.state === "active" && !x.info.wateredToday; });
+    var active = infos.filter(function(x){ return x.info.state === "active"; });
+    /* home reminder banner */
+    var banner = $("cure-banner");
+    if (banner){
+      if (due.length){
+        banner.style.display = "";
+        $("cure-banner-t").textContent = "💧 আজ " + due.length + " জায়গায় কিউরিংয়ে পানি দিতে হবে";
+        $("cure-banner-d").textContent = due.map(function(x){
+          return x.rec.name + " (দিন " + x.info.dayNo + "/" + x.info.days + ")";
+        }).join(" · ") + " — চাপ দিয়ে টিক দিন";
+      } else banner.style.display = "none";
+    }
+    if (sum){
+      sum.innerHTML = infos.length ?
+        '<div class="result" style="margin-bottom:16px"><h3>আজকের অবস্থা</h3><div class="rows">' +
+        '<div class="row big"><span class="k">' + (due.length ? "আজ পানি দিতে হবে" : "আজকের পানি দেওয়া শেষ ✅") +
+        '</span><span class="v">' + due.length + ' <small>জায়গায়</small></span></div>' +
+        '<div class="row"><span class="k">চলমান কিউরিং</span><span class="v">' + active.length + ' <small>টি</small></span></div>' +
+        '<div class="row"><span class="k">মোট রেকর্ড</span><span class="v">' + infos.length + ' <small>টি</small></span></div>' +
+        '</div></div>' : "";
+    }
+    if (!box) return;
+    if (!infos.length){
+      box.innerHTML = '<p class="empty">এখনো কোনো কিউরিং রেকর্ড নেই। ঢালাই শেষ হলেই উপরে সদস্যের নাম ও তারিখ বসিয়ে যোগ করুন — তারপর থেকে অ্যাপই প্রতিদিন মনে করিয়ে দেবে।</p>';
+      return;
+    }
+    var order = {active:0, wait:1, done:2};
+    infos.sort(function(a, b){
+      var oa = order[a.info.state] - (a.info.state === "active" && !a.info.wateredToday ? 0.5 : 0);
+      var ob = order[b.info.state] - (b.info.state === "active" && !b.info.wateredToday ? 0.5 : 0);
+      return oa - ob || a.info.end - b.info.end;
+    });
+    box.innerHTML = infos.map(function(x){
+      var rec = x.rec, inf = x.info;
+      var badge = inf.state === "done" ? '<span class="cure-badge done">✅ কিউরিং শেষ</span>' :
+        inf.state === "wait" ? '<span class="cure-badge wait">⏳ ' + (inf.startsIn === 1 ? "কাল থেকে শুরু" : inf.startsIn + " দিন পর শুরু") + '</span>' :
+        inf.wateredToday ? '<span class="cure-badge done">✅ আজ পানি দেওয়া হয়েছে</span>' :
+        '<span class="cure-badge">💧 আজ পানি দিন</span>';
+      var pct = Math.min(100, Math.round(inf.dayNo / inf.days * 100));
+      var meta = "ঢালাই: <strong>" + esc(fmtDateBn(inf.cast)) + "</strong><br>" +
+        "কিউরিং: <strong>" + esc(fmtDateBn(inf.start)) + "</strong> থেকে <strong>" + esc(fmtDateBn(inf.end)) + "</strong> (" + inf.days + " দিন)<br>" +
+        (inf.state === "active" ? "আজ <strong>দিন " + inf.dayNo + "/" + inf.days + "</strong>" +
+          (inf.left > 0 ? " · আর <strong>" + inf.left + " দিন</strong> বাকি" : " · <strong>আজই শেষ দিন</strong>") + "<br>" : "") +
+        "পানি দেওয়ার টিক: <strong>" + inf.wateredCount + " দিন</strong>" +
+        (rec.note ? "<br>নোট: " + esc(rec.note) : "");
+      var waterBtn = inf.state === "active" ?
+        '<button class="btn small" type="button" data-cu-water="' + x.i + '">' +
+        (inf.wateredToday ? "↩️ আজকের টিক তুলুন" : "💧 আজ পানি দিয়েছি ✓") + '</button>' : "";
+      return '<div class="cure-card' + (inf.state === "active" && !inf.wateredToday ? " due" : "") + '">' +
+        '<div class="cure-head"><span class="cure-name">💧 ' + esc(rec.name) + '</span>' + badge + '</div>' +
+        '<div class="cure-meta">' + meta + '</div>' +
+        '<div class="cure-bar" aria-hidden="true"><i style="width:' + pct + '%"></i></div>' +
+        '<div class="actions">' + waterBtn +
+        '<button class="btn ghost small" type="button" data-cu-copy="' + x.i + '">কপি করুন</button>' +
+        '<button class="btn ghost small" type="button" data-cu-del="' + x.i + '">মুছুন</button></div></div>';
+    }).join("");
+    box.querySelectorAll("[data-cu-water]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var rec = cureRecs[parseInt(b.getAttribute("data-cu-water"), 10)];
+        if (!rec) return;
+        if (!Array.isArray(rec.watered)) rec.watered = [];
+        var t = dateStr(new Date()), at = rec.watered.indexOf(t);
+        if (at === -1){ rec.watered.push(t); showToast("✅ আজকের পানি দেওয়ার টিক হয়েছে"); }
+        else { rec.watered.splice(at, 1); showToast("আজকের টিক তোলা হয়েছে"); }
+        saveCure(); renderCuring();
+      });
+    });
+    box.querySelectorAll("[data-cu-copy]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var rec = cureRecs[parseInt(b.getAttribute("data-cu-copy"), 10)];
+        if (rec) copyText(cureText(rec), "কিউরিং রেকর্ড কপি হয়েছে");
+      });
+    });
+    box.querySelectorAll("[data-cu-del]").forEach(function(b){
+      b.addEventListener("click", function(){
+        if (b.getAttribute("data-armed") !== "1"){
+          b.setAttribute("data-armed", "1"); b.textContent = "নিশ্চিত? আবার চাপুন";
+          setTimeout(function(){ b.removeAttribute("data-armed"); b.textContent = "মুছুন"; }, 4000);
+          return;
+        }
+        cureRecs.splice(parseInt(b.getAttribute("data-cu-del"), 10), 1);
+        saveCure(); renderCuring(); showToast("রেকর্ড মোছা হয়েছে");
+      });
+    });
+  }
+  function cureText(rec){
+    var inf = cureInfo(rec);
+    if (!inf) return rec.name;
+    var lines = ["কিউরিং রেকর্ড — " + rec.name,
+      "ঢালাইয়ের তারিখ: " + fmtDateBn(inf.cast),
+      "কিউরিং শুরু: " + fmtDateBn(inf.start),
+      "কিউরিং শেষ: " + fmtDateBn(inf.end) + " (" + inf.days + " দিন)",
+      "পানি দেওয়ার টিক: " + inf.wateredCount + " দিন" +
+        (Array.isArray(rec.watered) && rec.watered.length ? " (" + rec.watered.join(", ") + ")" : "")];
+    if (rec.note) lines.push("নোট: " + rec.note);
+    return lines.join("\n");
+  }
+  if ($("cu-date")) $("cu-date").value = dateStr(new Date());
+  if ($("cu-add")) $("cu-add").addEventListener("click", function(){
+    var name = $("cu-name").value.trim();
+    var cast = $("cu-date").value;
+    if (!name){ showToast("আগে সদস্য / জায়গার নাম লিখুন"); $("cu-name").focus(); return; }
+    if (!parseDate(cast)){ showToast("ঢালাইয়ের তারিখ বেছে নিন"); $("cu-date").focus(); return; }
+    cureRecs.unshift({name:name, cast:cast, days:parseInt($("cu-days").value, 10) || 14,
+      note:$("cu-note").value.trim(), watered:[]});
+    saveCure();
+    $("cu-name").value = ""; $("cu-note").value = "";
+    $("cu-name").dispatchEvent(new Event("input"));
+    $("cu-note").dispatchEvent(new Event("input"));
+    renderCuring();
+    showToast("✅ কিউরিং রেকর্ড যোগ হয়েছে — হোমে মনে করিয়ে দেওয়া হবে");
+  });
+  if ($("cu-copy")) $("cu-copy").addEventListener("click", function(){
+    if (!cureRecs.length){ showToast("কপি করার মতো রেকর্ড নেই"); return; }
+    copyText(cureRecs.map(cureText).join("\n\n"), "সব কিউরিং রেকর্ড কপি হয়েছে");
+  });
+  renderCuring();
+
+  /* ---------- BOQ ও বিল (v7.3, এই ফোনেই সেভ) ---------- */
+  var boqState = storeGet("cc-boq", null);
+  if (!boqState || !Array.isArray(boqState.items))
+    boqState = {project:"", billno:"", items:[], prev:0, sec:5, tax:5, adv:0, other:0};
+  function saveBoq(){ storeSet("cc-boq", boqState); }
+  function boqTotals(){
+    var total = 0, doneAmt = 0;
+    boqState.items.forEach(function(it){
+      total += it.qty * it.rate;
+      doneAmt += Math.min(it.done || 0, it.qty) * it.rate;
+    });
+    return {total:total, doneAmt:doneAmt};
+  }
+  function renderBoq(){
+    var list = $("bq-list");
+    if (!boqState.items.length){
+      list.innerHTML = '<p class="empty">এখনো কোনো আইটেম নেই। উপরে নাম, পরিমাণ আর দর বসিয়ে "আইটেম যোগ করুন" চাপুন — অথবা "নমুনা BOQ বসান" দিয়ে শুরু করুন।</p>';
+    } else {
+      list.innerHTML = boqState.items.map(function(it, i){
+        var amt = it.qty * it.rate, dAmt = Math.min(it.done || 0, it.qty) * it.rate;
+        var pct = it.qty > 0 ? Math.round(Math.min(it.done || 0, it.qty) / it.qty * 100) : 0;
+        return '<div class="boq-item"><div class="nm">' + (i + 1) + '. ' + esc(it.name) + '</div>' +
+          '<div class="dt">BOQ: ' + fmt(it.qty) + ' ' + esc(it.unit) + ' × ৳ ' + fmt(it.rate, 0) +
+          ' &nbsp;·&nbsp; সম্পন্ন: ' + fmt(Math.min(it.done || 0, it.qty)) + ' ' + esc(it.unit) +
+          ' (' + pct + '%) = ৳ ' + fmt(dAmt, 0) + '</div>' +
+          '<div class="amt">মোট মূল্য: ৳ ' + fmt(amt, 0) + '</div>' +
+          '<div class="boq-done-row"><label>সম্পন্ন পরিমাণ (' + esc(it.unit) + '): ' +
+          '<input type="number" inputmode="decimal" min="0" step="any" value="' + (it.done || 0) +
+          '" data-bq-done="' + i + '" aria-label="সম্পন্ন পরিমাণ"></label>' +
+          '<button class="btn ghost small" type="button" data-bq-del="' + i + '">মুছুন</button></div></div>';
+      }).join("");
+      list.querySelectorAll("[data-bq-done]").forEach(function(inp){
+        inp.addEventListener("change", function(){
+          var it = boqState.items[parseInt(inp.getAttribute("data-bq-done"), 10)];
+          if (!it) return;
+          var v = parseFloat(bnDigits(inp.value));
+          it.done = isFinite(v) && v > 0 ? v : 0;
+          saveBoq(); renderBoq();
+          showToast("সম্পন্ন পরিমাণ আপডেট হয়েছে");
+        });
+      });
+      list.querySelectorAll("[data-bq-del]").forEach(function(b){
+        b.addEventListener("click", function(){
+          if (b.getAttribute("data-armed") !== "1"){
+            b.setAttribute("data-armed", "1"); b.textContent = "নিশ্চিত? আবার চাপুন";
+            setTimeout(function(){ b.removeAttribute("data-armed"); b.textContent = "মুছুন"; }, 4000);
+            return;
+          }
+          boqState.items.splice(parseInt(b.getAttribute("data-bq-del"), 10), 1);
+          saveBoq(); renderBoq(); showToast("আইটেম মোছা হয়েছে");
+        });
+      });
+    }
+    calcBoqBill();
+  }
+  function calcBoqBill(){
+    var t = boqTotals();
+    var pct = t.total > 0 ? t.doneAmt / t.total * 100 : 0;
+    rows($("bq-out"), [
+      {k:"মোট BOQ মূল্য", v:"৳ " + fmt(t.total, 0), u:"টাকা", big:true},
+      {k:"এ পর্যন্ত সম্পন্ন মূল্য", v:"৳ " + fmt(t.doneAmt, 0), u:"টাকা (" + fmt(pct, 1) + "%)"},
+      {k:"বাকি কাজের মূল্য", v:"৳ " + fmt(Math.max(0, t.total - t.doneAmt), 0), u:"টাকা"},
+      {k:"আইটেম সংখ্যা", v:fmt(boqState.items.length, 0), u:"টি"}
+    ]);
+    var current = Math.max(0, t.doneAmt - (boqState.prev || 0));
+    var sec = current * (boqState.sec || 0) / 100;
+    var tax = current * (boqState.tax || 0) / 100;
+    var net = current - sec - tax - (boqState.adv || 0) - (boqState.other || 0);
+    rows($("bq-bill-out"), [
+      {k:"হাতে পাবেন (নিট পেমেন্ট)", v:"৳ " + fmt(net, 0), u:"টাকা", big:true},
+      {k:"এই বিলের পরিমাণ", v:"৳ " + fmt(current, 0), u:"টাকা"},
+      {k:"সিকিউরিটি কর্তন (" + fmt(boqState.sec || 0, 1) + "%)", v:"− ৳ " + fmt(sec, 0), u:"টাকা"},
+      {k:"ট্যাক্স/ভ্যাট কর্তন (" + fmt(boqState.tax || 0, 1) + "%)", v:"− ৳ " + fmt(tax, 0), u:"টাকা"},
+      {k:"অগ্রিম + অন্যান্য কর্তন", v:"− ৳ " + fmt((boqState.adv || 0) + (boqState.other || 0), 0), u:"টাকা"}
+    ]);
+    return {t:t, current:current, sec:sec, tax:tax, net:net};
+  }
+  function syncBoqInputs(){
+    if ($("bq-project")) $("bq-project").value = boqState.project || "";
+    if ($("bq-billno")) $("bq-billno").value = boqState.billno || "";
+    if ($("bq-prev")) $("bq-prev").value = boqState.prev || 0;
+    if ($("bq-sec")) $("bq-sec").value = boqState.sec;
+    if ($("bq-tax")) $("bq-tax").value = boqState.tax;
+    if ($("bq-adv")) $("bq-adv").value = boqState.adv || 0;
+    if ($("bq-other")) $("bq-other").value = boqState.other || 0;
+  }
+  [["bq-project","project",0],["bq-billno","billno",0],
+   ["bq-prev","prev",1],["bq-sec","sec",1],["bq-tax","tax",1],
+   ["bq-adv","adv",1],["bq-other","other",1]].forEach(function(m){
+    var el = $(m[0]);
+    if (!el) return;
+    el.addEventListener("input", function(){
+      boqState[m[1]] = m[2] ? num(m[0]) : el.value.trim();
+      saveBoq();
+      if (m[2]) calcBoqBill();
+    });
+  });
+  if ($("bq-add")) $("bq-add").addEventListener("click", function(){
+    var name = $("bq-name").value.trim();
+    var qty = num("bq-qty"), rate = num("bq-rate");
+    if (!name || !qty || !rate){ showToast("নাম, BOQ পরিমাণ আর দর — তিনটাই বসান"); return; }
+    boqState.items.push({name:name, qty:qty, unit:$("bq-unit").value, rate:rate, done:num("bq-done")});
+    saveBoq();
+    $("bq-name").value = ""; $("bq-qty").value = ""; $("bq-rate").value = ""; $("bq-done").value = "";
+    ["bq-name","bq-qty","bq-rate","bq-done"].forEach(function(id){
+      $(id).dispatchEvent(new Event("input"));
+    });
+    renderBoq();
+    showToast("✅ আইটেম যোগ হয়েছে");
+  });
+  if ($("bq-sample")) $("bq-sample").addEventListener("click", function(){
+    boqState.items = [
+      {name:"মাটি কাটা (ফাউন্ডেশন)", qty:8000, unit:"ঘনফুট", rate:25, done:8000},
+      {name:"RCC ঢালাই (1:1.5:3)", qty:1200, unit:"ঘনফুট", rate:450, done:800},
+      {name:"রড সরবরাহ ও বাঁধাই", qty:8500, unit:"কেজি", rate:105, done:6000},
+      {name:"ইটের গাঁথুনি (১০″ দেয়াল)", qty:2500, unit:"বর্গফুট", rate:180, done:1200},
+      {name:"প্লাস্টার (১২ মিমি, 1:6)", qty:6000, unit:"বর্গফুট", rate:55, done:0}
+    ];
+    saveBoq(); renderBoq();
+    showToast("নমুনা BOQ বসানো হয়েছে — দর বদলে নিজের চুক্তির দর বসান");
+  });
+  if ($("bq-clear")) $("bq-clear").addEventListener("click", function(){
+    var b = $("bq-clear");
+    if (b.getAttribute("data-armed") !== "1"){
+      b.setAttribute("data-armed", "1"); b.textContent = "নিশ্চিত? সব মুছে যাবে — আবার চাপুন";
+      setTimeout(function(){ b.removeAttribute("data-armed"); b.textContent = "সব মুছুন"; }, 4000);
+      return;
+    }
+    boqState = {project:"", billno:"", items:[], prev:0, sec:5, tax:5, adv:0, other:0};
+    saveBoq(); syncBoqInputs(); renderBoq();
+    b.removeAttribute("data-armed"); b.textContent = "সব মুছুন";
+    showToast("BOQ মোছা হয়েছে");
+  });
+  function boqText(){
+    var r = calcBoqBill();
+    var lines = ["BOQ ও বিল"];
+    if (boqState.project) lines.push("প্রকল্প: " + boqState.project);
+    if (boqState.billno) lines.push("বিল: " + boqState.billno);
+    lines.push("তারিখ: " + todayText(), "");
+    boqState.items.forEach(function(it, i){
+      lines.push((i + 1) + ". " + it.name + " — BOQ " + fmt(it.qty) + " " + it.unit +
+        " × ৳ " + fmt(it.rate, 0) + " = ৳ " + fmt(it.qty * it.rate, 0) +
+        " | সম্পন্ন " + fmt(Math.min(it.done || 0, it.qty)) + " " + it.unit +
+        " = ৳ " + fmt(Math.min(it.done || 0, it.qty) * it.rate, 0));
+    });
+    lines.push("", "মোট BOQ মূল্য: ৳ " + fmt(r.t.total, 0),
+      "সম্পন্ন মূল্য: ৳ " + fmt(r.t.doneAmt, 0),
+      "আগের বিলে পাওয়া: ৳ " + fmt(boqState.prev || 0, 0),
+      "এই বিলের পরিমাণ: ৳ " + fmt(r.current, 0),
+      "সিকিউরিটি কর্তন: − ৳ " + fmt(r.sec, 0),
+      "ট্যাক্স/ভ্যাট কর্তন: − ৳ " + fmt(r.tax, 0),
+      "অগ্রিম + অন্যান্য: − ৳ " + fmt((boqState.adv || 0) + (boqState.other || 0), 0),
+      "হাতে পাবেন: ৳ " + fmt(r.net, 0));
+    return lines.join("\n");
+  }
+  if ($("bq-copy")) $("bq-copy").addEventListener("click", function(){
+    if (!boqState.items.length){ showToast("আগে আইটেম যোগ করুন"); return; }
+    copyText(boqText(), "BOQ ও বিল কপি হয়েছে");
+  });
+  if ($("bq-csv")) $("bq-csv").addEventListener("click", function(){
+    if (!boqState.items.length){ showToast("আগে আইটেম যোগ করুন"); return; }
+    var r = calcBoqBill();
+    function cell(v){ return '"' + String(v).replace(/"/g, '""') + '"'; }
+    var rowsCsv = [["BOQ ও বিল"], ["প্রকল্প", boqState.project || ""], ["বিল", boqState.billno || ""],
+      ["তারিখ", todayText()], [],
+      ["ক্রম", "আইটেম", "একক", "BOQ পরিমাণ", "দর (টাকা)", "মোট মূল্য (টাকা)", "সম্পন্ন পরিমাণ", "সম্পন্ন মূল্য (টাকা)"]];
+    boqState.items.forEach(function(it, i){
+      rowsCsv.push([i + 1, it.name, it.unit, it.qty, it.rate, it.qty * it.rate,
+        Math.min(it.done || 0, it.qty), Math.min(it.done || 0, it.qty) * it.rate]);
+    });
+    rowsCsv.push([], ["মোট BOQ মূল্য (টাকা)", r.t.total],
+      ["সম্পন্ন মূল্য (টাকা)", r.t.doneAmt],
+      ["আগের বিলে পাওয়া (টাকা)", boqState.prev || 0],
+      ["এই বিলের পরিমাণ (টাকা)", r.current],
+      ["সিকিউরিটি কর্তন (টাকা)", -r.sec],
+      ["ট্যাক্স/ভ্যাট কর্তন (টাকা)", -r.tax],
+      ["অগ্রিম + অন্যান্য কর্তন (টাকা)", -((boqState.adv || 0) + (boqState.other || 0))],
+      ["হাতে পাবেন (টাকা)", r.net]);
+    var csv = "\ufeff" + rowsCsv.map(function(row){ return row.map(cell).join(","); }).join("\r\n");
+    try {
+      var blob = new Blob([csv], {type:"text/csv;charset=utf-8"});
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "boq-bill.csv";
+      document.body.appendChild(a); a.click();
+      setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 800);
+      showToast("Excel ফাইল (CSV) ডাউনলোড হচ্ছে");
+    } catch(e){ copyText(boqText(), "ডাউনলোড হয়নি — BOQ কপি করে দেওয়া হলো"); }
+  });
+  syncBoqInputs();
+  renderBoq();
+
   /* ---------- অফলাইন সূচক ---------- */
   function syncNetStatus(announce){
     var el = $("net-status");
@@ -5646,12 +6832,12 @@
 
   /* ---------- in-app update check ----------
      নতুন সংস্করণ প্রকাশের সময় ahasan-civilhub.github.io-তে version.json আপডেট
-     করতে হবে, যেমন: {"version":"7.2","apk":"https://ahasan-civilhub.github.io/civil-calculator.apk","notes":"নতুন যা আছে…"}
+     করতে হবে, যেমন: {"version":"7.3","apk":"https://ahasan-civilhub.github.io/civil-calculator.apk","notes":"নতুন যা আছে…"}
      আর এই ফাইলে APP_VERSION বদলে নতুন সংস্করণ বসাতে হবে।
      চেকের পথ: fetch (cache: no-store) → XMLHttpRequest → cache-bust URL দিয়ে আবার
      fetch ও XHR। একটা পথ ব্যর্থ হলেই পরেরটা নিজে নিজে চেষ্টা করে, তাই পুরোনো
      WebView বা ক্যাশের সমস্যায় আপডেট চেক আটকে থাকে না। */
-  var APP_VERSION = "7.2";
+  var APP_VERSION = "7.3";
   var UPDATE_INFO_URL = "https://ahasan-civilhub.github.io/version.json";
   var DEFAULT_APK_URL = "https://ahasan-civilhub.github.io/civil-calculator.apk";
   var UPDATE_CHECK_LABEL = "🔄 নতুন আপডেট আছে কিনা দেখুন";
@@ -5835,7 +7021,7 @@
   /* ---------- share ---------- */
   $("share-app").addEventListener("click", function(){
     var url = "https://ahasan-civilhub.github.io/";
-    var text = "সিভিল ক্যালকুলেটর — ২৩টি হিসাবের টুল (কংক্রিট, PCC-সোলিং, বিম-কলাম রড, ট্যাংক, রাস্তা WBM, ট্রাক-ব্রাস, জমির পরিমাণসহ), দৈনিক সাইট চেকলিস্ট, মালামালের দর তালিকা, \u201cঅবশ্যই জানতে হবে\u201d গাইড, ১০০টি ভাইভা প্রশ্ন-উত্তর (কুইজ মোডসহ), BNBC 2020সহ ৫০টি সূত্র ও নোট কার্ড এক অ্যাপেই।\n" + url + "\nলিংক খুলে Android APK ফাইলও ডাউনলোড করা যাবে।\nDeveloped by Ahasan Ullah";
+    var text = "সিভিল ক্যালকুলেটর — ৩০টি হিসাবের টুল (কংক্রিট, রড, BOQ-বিল, ট্যাংক, রাস্তা, জমির পরিমাণসহ), কিউরিং রিমাইন্ডার, দৈনিক সাইট চেকলিস্ট, মালামালের দর তালিকা, ছাড় ও মাপের রুলস টেবিল, গুরুত্বপূর্ণ ২০০টি ভাইভা প্রশ্ন-উত্তর (কুইজ মোডসহ), BNBC 2020সহ ৫০টি সূত্র ও নোট কার্ড এক অ্যাপেই।\n" + url + "\nলিংক খুলে Android APK ফাইলও ডাউনলোড করা যাবে।\nDeveloped by Ahasan Ullah";
     if (navigator.share){
       navigator.share({title:"সিভিল ক্যালকুলেটর", text:text, url:url}).catch(function(){});
     } else {
