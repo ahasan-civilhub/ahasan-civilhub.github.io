@@ -957,7 +957,7 @@
       </div>
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">ডার্ক মোড</button>
     </div>
-    <div class="hero-credit"><span class="hc-seg">⭐ Premium · <span id="hero-version">v6.7</span></span><span class="hc-seg">Developed by Ahasan Ullah</span></div>
+    <div class="hero-credit"><span class="hc-seg">⭐ Premium · <span id="hero-version">v6.8</span></span><span class="hc-seg" id="net-status" role="status">📴 অফলাইনেও চলবে</span><span class="hc-seg">Developed by Ahasan Ullah</span></div>
   </header>
 
   <div class="update-banner" id="update-banner" role="alert" hidden>
@@ -1004,8 +1004,9 @@
 
     <div class="menu-group">কাজ করুন</div>
     <div class="menu-list">
-      <button class="menu-row js-cat" type="button" data-cat="calc"><span class="ct-ic ic-orange" aria-hidden="true">🧮</span><span class="mr-txt"><span class="ct-t">হিসাব</span><span class="ct-d">কংক্রিট, রড, ইট, খরচসহ ২৩টি হিসাবের টুল</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row js-cat" type="button" data-cat="calc"><span class="ct-ic ic-orange" aria-hidden="true">🧮</span><span class="mr-txt"><span class="ct-t">হিসাব</span><span class="ct-d">কংক্রিট, রড, ইট, পাইল, খরচসহ ২৫টি হিসাবের টুল</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="checklist"><span class="ct-ic ic-green" aria-hidden="true">✅</span><span class="mr-txt"><span class="ct-t">সাইট চেকলিস্ট</span><span class="ct-d">প্রতিদিন সাইটে টিক দিয়ে যাচাই করুন</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row js-cat" type="button" data-cat="sitenotes"><span class="ct-ic ic-teal" aria-hidden="true">📝</span><span class="mr-txt"><span class="ct-t">সাইট নোট</span><span class="ct-d">সাইটের কথা লিখে রাখুন — এই ফোনেই সেভ থাকবে, অফলাইনেও</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="pricelist"><span class="ct-ic ic-plum" aria-hidden="true">🏷️</span><span class="mr-txt"><span class="ct-t">দাম / দর তালিকা</span><span class="ct-d">মালামালের নিজের বাজারের দর বসিয়ে রাখুন</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
     </div>
 
@@ -1573,6 +1574,64 @@
     <div class="actions"><button class="btn" data-copy="fa-out" data-title="FAR ও গ্রাউন্ড কভারেজের হিসাব">ফলাফল কপি করুন</button><button class="btn ghost" data-save="fa-out" data-title="FAR ও গ্রাউন্ড কভারেজের হিসাব">সাম্প্রতিকে যোগ করুন</button><button class="btn ghost" type="button" data-open="rules">📏 রুলস পড়ুন</button></div>
   </section>
 
+
+  <!-- Pile -->
+  <section class="panel" id="panel-pile">
+    <h2>পাইলের হিসাব</h2>
+    <p class="sub">কাস্ট-ইন-সিটু পাইলের ব্যাস, দৈর্ঘ্য ও সংখ্যা বসালে কংক্রিট, সিমেন্ট-বালি-খোয়া আর আনুমানিক রডের পরিমাণ বের হবে।</p>
+    <div class="fields">
+      <div class="field"><label for="pi-dia">পাইলের ব্যাস <span class="unit">(ইঞ্চি)</span></label>
+        <select id="pi-dia">
+          <option value="16">16 ইঞ্চি (400 মিমি)</option>
+          <option value="18">18 ইঞ্চি (450 মিমি)</option>
+          <option value="20" selected>20 ইঞ্চি (500 মিমি)</option>
+          <option value="24">24 ইঞ্চি (600 মিমি)</option>
+          <option value="30">30 ইঞ্চি (750 মিমি)</option>
+          <option value="36">36 ইঞ্চি (900 মিমি)</option>
+        </select>
+      </div>
+      <div class="field"><label for="pi-len">পাইলের দৈর্ঘ্য <span class="unit">(ফুট)</span></label><input id="pi-len" type="number" inputmode="decimal" min="0" step="any" value="50"></div>
+      <div class="field"><label for="pi-qty">পাইলের সংখ্যা <span class="unit">(টি)</span></label><input id="pi-qty" type="number" inputmode="numeric" min="0" step="1" value="10"></div>
+      <div class="field"><label for="pi-ratio">কংক্রিটের অনুপাত</label>
+        <select id="pi-ratio">
+          <option value="1,1.5,3" selected>1 : 1.5 : 3 (M20)</option>
+          <option value="1,2,4">1 : 2 : 4 (M15)</option>
+          <option value="1,1,2">1 : 1 : 2 (M25)</option>
+        </select>
+      </div>
+      <div class="field"><label for="pi-steel">রড <span class="unit">(কংক্রিটের আয়তনের %)</span></label><input id="pi-steel" type="number" inputmode="decimal" min="0" step="any" value="0.8"></div>
+      <div class="field"><label for="pi-waste">অপচয় / বাড়তি ঢালাই <span class="unit">(%)</span></label><input id="pi-waste" type="number" inputmode="decimal" min="0" step="any" value="10"></div>
+    </div>
+    <div class="result"><h3>ফলাফল</h3><div class="rows" id="pi-out"></div></div>
+    <p class="note">সূত্র: এক পাইলের কংক্রিট = (π/৪) × ব্যাস² × দৈর্ঘ্য। শুকনো আয়তন = ভেজা × ১.৫৪; ১ বস্তা সিমেন্ট ≈ ১.২৫ ঘনফুট। রডের ওজন = আয়তন × শতকরা × ৭৮৫০ কেজি/ঘনমিটার ধরে আনুমানিক।<br><strong>মনে রাখুন:</strong> পাইলের কেন্দ্র থেকে কেন্দ্রের দূরত্ব সাধারণত ব্যাসের ২.৫–৩ গুণের কম নয়; কভার কমপক্ষে ৫০–৭৫ মিমি। ঢালাই ট্রেমি পাইপে একটানা করতে হয়, মাঝে থামালে দুর্বল জোড়া পড়ে। পাইলের সংখ্যা, দৈর্ঘ্য ও ধারণক্ষমতা মাটি পরীক্ষা (soil test) ও ডিজাইন অনুযায়ী হবে — এই হিসাব শুধু মালামালের পরিমাণের জন্য।</p>
+    <div class="actions"><button class="btn" data-copy="pi-out" data-title="পাইলের হিসাব">ফলাফল কপি করুন</button><button class="btn ghost" data-save="pi-out" data-title="পাইলের হিসাব">সাম্প্রতিকে যোগ করুন</button></div>
+  </section>
+
+  <!-- Retaining wall -->
+  <section class="panel" id="panel-retaining">
+    <h2>রিটেইনিং ওয়ালের হিসাব</h2>
+    <p class="sub">মাটি ধরে রাখার দেয়ালের মাপ বসালে দেয়াল (stem) ও ভিত্তির (footing) কংক্রিট, সিমেন্ট-বালি-খোয়া আর মাটির চাপের আনুমানিক ধারণা বের হবে।</p>
+    <div class="fields">
+      <div class="field"><label for="rw-len">দেয়ালের দৈর্ঘ্য <span class="unit">(ফুট)</span></label><input id="rw-len" type="number" inputmode="decimal" min="0" step="any" value="30"></div>
+      <div class="field"><label for="rw-hgt">দেয়ালের উচ্চতা <span class="unit">(ফুট, ভিত্তির উপর থেকে)</span></label><input id="rw-hgt" type="number" inputmode="decimal" min="0" step="any" value="8"></div>
+      <div class="field"><label for="rw-top">উপরের পুরুত্ব <span class="unit">(ইঞ্চি)</span></label><input id="rw-top" type="number" inputmode="decimal" min="0" step="any" value="10"></div>
+      <div class="field"><label for="rw-base">নিচের পুরুত্ব <span class="unit">(ইঞ্চি)</span></label><input id="rw-base" type="number" inputmode="decimal" min="0" step="any" value="16"></div>
+      <div class="field"><label for="rw-fw">ভিত্তির প্রস্থ <span class="unit">(ফুট)</span></label><input id="rw-fw" type="number" inputmode="decimal" min="0" step="any" value="5"></div>
+      <div class="field"><label for="rw-ft">ভিত্তির পুরুত্ব <span class="unit">(ইঞ্চি)</span></label><input id="rw-ft" type="number" inputmode="decimal" min="0" step="any" value="18"></div>
+      <div class="field"><label for="rw-ratio">কংক্রিটের অনুপাত</label>
+        <select id="rw-ratio">
+          <option value="1,1.5,3" selected>1 : 1.5 : 3 (M20)</option>
+          <option value="1,2,4">1 : 2 : 4 (M15)</option>
+          <option value="1,1,2">1 : 1 : 2 (M25)</option>
+        </select>
+      </div>
+      <div class="field"><label for="rw-soil">মাটির ওজন <span class="unit">(পাউন্ড / ঘনফুট)</span></label><input id="rw-soil" type="number" inputmode="decimal" min="0" step="any" value="120"></div>
+    </div>
+    <div class="result"><h3>ফলাফল</h3><div class="rows" id="rw-out"></div></div>
+    <p class="note">দেয়ালের আয়তন = গড় পুরুত্ব × উচ্চতা × দৈর্ঘ্য; ভিত্তি = প্রস্থ × পুরুত্ব × দৈর্ঘ্য। মাটির চাপ ধরা হয়েছে Ka = ⅓ (φ ≈ ৩০°) ধরে: প্রতি ফুট দেয়ালে ধাক্কা = ½ × Ka × মাটির ওজন × উচ্চতা²।<br><strong>জরুরি:</strong> রিটেইনিং ওয়ালের আসল নকশা (উল্টে যাওয়া ও পিছলে যাওয়া যাচাই, রডের পরিমাণ) অবশ্যই ইঞ্জিনিয়ার দিয়ে করাতে হবে — এই হিসাব মালামালের আনুমানিক পরিমাণের জন্য। দেয়ালের পেছনে পানি জমলে চাপ অনেক বেড়ে যায়, তাই পেছনে খোয়া/বালির স্তর ও উইপ হোল (পানি বের হওয়ার ছিদ্র) রাখতেই হবে।</p>
+    <div class="actions"><button class="btn" data-copy="rw-out" data-title="রিটেইনিং ওয়ালের হিসাব">ফলাফল কপি করুন</button><button class="btn ghost" data-save="rw-out" data-title="রিটেইনিং ওয়ালের হিসাব">সাম্প্রতিকে যোগ করুন</button></div>
+  </section>
+
   <section class="panel" id="panel-pricelist">
     <h2>মালামালের দর তালিকা</h2>
     <p class="sub">নিজের বাজারের দর বসিয়ে রাখুন — দরগুলো এই ফোন/ব্রাউজারেই সেভ হয়ে থাকবে। পরিমাণ বসিয়ে "খরচে যোগ" চাপলেই আইটেমটা খরচের হিসাবে চলে যাবে। নিচের দরগুলো শুধু নমুনা, নিজের এলাকার দর বসিয়ে নিন।</p>
@@ -1608,6 +1667,24 @@
       <button class="btn" id="check-copy" type="button">চেকলিস্ট কপি করুন</button>
       <button class="btn ghost" id="check-reset" type="button">সব টিক মুছুন</button>
     </div>
+  </section>
+
+
+  <!-- Site notes -->
+  <section class="panel" id="panel-sitenotes">
+    <h2>সাইট নোট</h2>
+    <p class="sub">সাইটের কথা, মাপ, নির্দেশ — লিখে সেভ করে রাখুন। নোট এই ফোন/ব্রাউজারেই থাকবে, ইন্টারনেট ছাড়াও পাবেন।</p>
+    <div class="fields">
+      <div class="field full"><label for="sn-text">নতুন নোট</label>
+        <textarea id="sn-text" rows="3" placeholder="যেমন: আজ কলাম C3-এর ঢালাই শেষ, কিউরিং শুরু কাল সকালে। রড এসেছে ২ টন, বাকি ১ টন শনিবার।"></textarea>
+      </div>
+    </div>
+    <div class="actions">
+      <button class="btn" id="sn-add" type="button">📝 নোট সেভ করুন</button>
+      <button class="btn ghost" id="sn-copy" type="button">সব নোট কপি করুন</button>
+    </div>
+    <div id="sn-list" style="margin-top:16px"></div>
+    <p class="note">লেখা নোট সঙ্গে সঙ্গে এই ফোনে সেভ হয়ে যায় — অ্যাপ বন্ধ করে আবার খুললেও থাকবে। অন্য ফোনে পাঠাতে “সব নোট কপি করুন” চেপে যেখানে খুশি পেস্ট করুন।</p>
   </section>
 
   <!-- Must know -->
@@ -2093,6 +2170,7 @@
         <li><strong>কিছু খুঁজে পাচ্ছেন না?</strong> উপরে সার্চে অন্য নামে লিখুন — যেমন “লোহা”র বদলে “রড”, “নিয়ম”এর বদলে “রুলস”। জনপ্রিয় খোঁজের চিপগুলোও চাপা যায়।</li>
         <li><strong>হিসাব মিলছে না?</strong> মাপের একক দেখুন — ফুট, ইঞ্চি, মিটার ঠিক বসানো হয়েছে কিনা। প্রতিটি টুলের নিচে সূত্র ও নোট দেওয়া আছে।</li>
         <li><strong>দাম পুরনো দেখাচ্ছে?</strong> “দাম / দর তালিকা” বাটনে গিয়ে নিজের এলাকার বাজারদর বসিয়ে নিন — সেভ হয়ে থাকবে।</li>
+        <li><strong>ইন্টারনেট ছাড়া চলবে?</strong> হ্যাঁ — অ্যাপ একবার ফোনে থাকলে সব হিসাব, ভাইভা, নোট ও সাইট নোট অফলাইনেই চলবে। শুধু নতুন আপডেট দেখতে ইন্টারনেট লাগবে। উপরে “📴 অফলাইনেও চলবে” লেখাটাই তার সূচক।</li>
         <li><strong>আগের হিসাবের সংখ্যা থাকবে তো?</strong> হ্যাঁ — বসানো সংখ্যা এই ফোনেই অটো-সেভ থাকে। মুছতে চাইলে উপরে সেটিংসে “সব হিসাবের সংখ্যা মুছুন” চাপুন।</li>
         <li><strong>আপডেট এসেছে কিনা বুঝবেন কীভাবে?</strong> নতুন সংস্করণ এলে অ্যাপের উপরে বড় কমলা ব্যানার উঠবে — এক চাপেই আপডেট করা যাবে। নিজে দেখতে নিচের “অ্যাপ সম্পর্কে” অংশে “নতুন আপডেট আছে কিনা দেখুন” চাপুন, বা সরাসরি “⬇️ এখনই আপডেট করুন” বাটনে চাপ দিন।</li>
       </ul>
@@ -2138,21 +2216,20 @@
     <div class="about-head"><svg class="app-logo" viewBox="0 0 64 64" role="img" aria-label="Civil Calculator লোগো" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg-bg-about" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a44"/><stop offset=".58" stop-color="#17557f"/><stop offset="1" stop-color="#0e3a5c"/></linearGradient><linearGradient id="lg-hat-about" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lg-bg-about)"/><rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><path d="M14 54V36h17v18Z" fill="#eaf3fa"/><path d="M17.5 36v-3h10v3Z" fill="#c9ddef"/><rect x="18" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="24.4" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="18" y="47" width="3.6" height="4" rx=".8" fill="#f97316"/><rect x="24.4" y="47" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="33" y="34" width="18" height="20" rx="3.5" fill="#ffffff"/><rect x="36.5" y="37.5" width="11" height="4" rx="1" fill="#f97316"/><circle cx="38.7" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="42" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="38.7" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="42" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="49.7" r="1.4" fill="#f97316"/><rect x="11" y="54.5" width="42" height="3" rx="1.5" fill="#ffb020"/><rect x="28.5" y="10" width="7" height="12" rx="3" fill="#ffcf5c"/><path d="M19 31c0-10 6-16 13-16s13 6 13 16Z" fill="url(#lg-hat-about)"/><path d="M24.5 27c.8-5.5 3.4-9 6.8-10.4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.4" stroke-linecap="round"/><rect x="14.5" y="30.5" width="35" height="5.5" rx="2.75" fill="#e85d04"/></svg><h3>অ্যাপ সম্পর্কে</h3></div>
     <div class="ab-rows">
       <div class="ab-row"><span class="k">অ্যাপ</span><span class="v">Civil Calculator (সিভিল ক্যালকুলেটর)</span></div>
-      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">6.7</span></div>
+      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">6.8</span></div>
       <div class="ab-row"><span class="k">Developed by</span><span class="v">Ahasan Ullah</span></div>
       <div class="ab-row"><span class="k">স্থায়ী লিংক</span><span class="v"><a class="share-link" style="display:inline;margin:0" href="https://ahasan-civilhub.github.io/" target="_blank" rel="noopener">ahasan-civilhub.github.io</a></span></div>
-      <div class="ab-row"><span class="k">যা আছে</span><span class="v">২৩টি হিসাবের টুল · ১০০ ভাইভা প্রশ্ন · ৫০ নোট কার্ড · সাইট চেকলিস্ট · রুলস · সাইট ইঞ্জিনিয়ার গাইড</span></div>
+      <div class="ab-row"><span class="k">যা আছে</span><span class="v">২৫টি হিসাবের টুল · সাইট নোট · ১০০ ভাইভা প্রশ্ন · ৫০ নোট কার্ড · সাইট চেকলিস্ট · রুলস · সাইট ইঞ্জিনিয়ার গাইড</span></div>
       <div class="ab-row"><span class="k">মান ও কোড</span><span class="v">BNBC 2020 · ACI 318 · IS 456 · ASTM · PWD</span></div>
     </div>
     <div class="whats-new">
-      <h4>🆕 নতুন যা আছে — v6.7</h4>
+      <h4>🆕 নতুন যা আছে — v6.8</h4>
       <ul>
-        <li>🪜 <strong>সহজ রাইজার হিসাব:</strong> শুধু তলার উচ্চতা (ফুট+ইঞ্চি) বসালেই ধাপ, রাইজার, ট্রেড, আরাম (2R+T), হেডরুম, ছবিসহ সব ফল</li>
-        <li>৪টি নতুন টুল: <strong>স্ল্যাব রডের সংখ্যা, ঢাল ও লেভেল, মেঝের ঢালাই ও স্কার্টিং, FAR ও কভারেজ</strong> (মোট ২৩টি টুল)</li>
-        <li>সব হিসাবের একক যাচাই ও ঠিক করা হয়েছে; একক বদলে চাপের একক (MPa, psi) যোগ হয়েছে</li>
-        <li>সাইট ইঞ্জিনিয়ারে নতুন বিষয়: সিঁড়ি সেটিং-আউট, ফিনিশিং ও প্লাম্বিং-ইলেকট্রিক সমন্বয়, ওয়াটারপ্রুফিং ও ঢাল</li>
-        <li>আরও প্রিমিয়াম, পরিষ্কার লুক</li>
-      </ul>
+        <li>২টি নতুন টুল: <strong>পাইলের হিসাব</strong> ও <strong>রিটেইনিং ওয়ালের হিসাব</strong> (মোট ২৫টি টুল)</li>
+        <li>📝 <strong>সাইট নোট:</strong> সাইটের কথা তারিখসহ লিখে রাখুন — এই ফোনেই সেভ থাকবে</li>
+        <li>📴 <strong>অফলাইনেও চলবে:</strong> ইন্টারনেট না থাকলেও সব হিসাব, ভাইভা, নোট চলবে — উপরে সূচক দেখাবে</li>
+        <li>সহজ রাইজার হিসাব, FAR ও কভারেজসহ আগের সব সুবিধা আগের মতোই</li>
+</ul>
     </div>
     <p>কোনো ভুল চোখে পড়লে বা নতুন টুল চাইলে শেয়ার বাটনে লিংকসহ মতামত পাঠিয়ে দিন — পরের সংস্করণে ঠিক করে দেওয়া হবে।</p>
     <div class="update-box">
@@ -2316,11 +2393,14 @@
     {id:"slabbar", label:"স্ল্যাব রডের সংখ্যা", kw:"slab bar spacing main distribution rod স্ল্যাব রড সংখ্যা স্পেসিং মেইন ডিস্ট্রিবিউশন", icon:'<path d="M4 5h16M4 10h16M4 15h16M4 20h16M8 3v18M16 3v18"/>'},
     {id:"flooring", label:"মেঝে ও স্কার্টিং", kw:"floor screed skirting ips mosaic মেঝে ঢালাই স্কার্টিং স্ক্রিড", icon:'<path d="M3 18h18M5 18v-4h14v4M3 21h18"/>'},
     {id:"far", label:"FAR ও কভারেজ", kw:"far ground coverage floor area rajuk এফএআর গ্রাউন্ড কভারেজ তলা ফ্লোর এরিয়া রাজউক", icon:'<path d="M5 21V8l7-4 7 4v13M5 21h14M9 21v-5h6v5M9 11h.01M15 11h.01"/>'},
+    {id:"pile", label:"পাইলের হিসাব", kw:"pile foundation cast in situ boring পাইল ফাউন্ডেশন বোরিং গভীর ভিত্তি", icon:'<path d="M8 3h8M10 3v14l2 4 2-4V3M4 8h4M16 8h4M4 13h4M16 13h4"/>'},
+    {id:"retaining", label:"রিটেইনিং ওয়াল", kw:"retaining wall earth pressure weep hole রিটেইনিং ওয়াল মাটির চাপ দেয়াল উইপ হোল", icon:'<path d="M6 21V6l4 0v15M3 21h18M10 10h9M10 14h7M10 18h5"/>'},
     {id:"cost", label:"খরচের হিসাব", kw:"cost estimate budget খরচ বাজেট এস্টিমেট দর", icon:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>'},
     {id:"pricelist", label:"দর তালিকা", kw:"price list rate দর তালিকা মালামালের দাম রেট", icon:'<path d="M4 4h7l9 9-7 7-9-9zM8 8h.01"/>'},
     {id:"convert", label:"একক বদল", kw:"unit convert ফুট মিটার কাঠা শতাংশ বিঘা ব্রাস গ্যালন মণ", icon:'<path d="M7 4v13M7 4L4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/>'},
     {id:"siteeng", label:"সাইট ইঞ্জিনিয়ার", kw:"site engineer dpr daily progress report material receiving cube test slump curing measurement book mb toolbox safety layout level drawing indent labour quality documentation handover snag সাইট ইঞ্জিনিয়ার দৈনিক দায়িত্ব রিপোর্ট মালামাল গ্রহণ কিউব টেস্ট স্লাম্প কিউরিং মেজারমেন্ট বুক টুলবক্স ঢালাই যাচাই লেআউট লেভেল ড্রয়িং ইনডেন্ট শ্রমিক মান যাচাই খাতাপত্র হ্যান্ডওভার সমস্যা সমাধান", icon:'<path d="M4 21h16M6 21V10l6-6 6 6v11M10 21v-5h4v5M4 10h16"/>'},
     {id:"checklist", label:"সাইট চেকলিস্ট", kw:"checklist site daily চেকলিস্ট সাইট দৈনিক যাচাই নিরাপত্তা", icon:'<path d="M9 6h11M9 12h11M9 18h11M4 5l1.5 1.5L8 4M4 11l1.5 1.5L8 10M4 17l1.5 1.5L8 16"/>'},
+    {id:"sitenotes", label:"সাইট নোট", kw:"site note diary daily note save সাইট নোট ডায়েরি লিখে রাখুন সেভ", icon:'<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/>'},
     {id:"mustknow", label:"⭐ সবচেয়ে গুরুত্বপূর্ণ", kw:"must know important engineer knowledge সবচেয়ে গুরুত্বপূর্ণ অবশ্যই জানতে হবে ইঞ্জিনিয়ার জ্ঞান মূল বিষয় আগে জানুন bnbc", icon:'<path d="M12 4l2.2 4.6L19 9.3l-3.5 3.4.8 4.9L12 15.3l-4.3 2.3.8-4.9L5 9.3l4.8-.7z"/>'},
     {id:"rules", label:"গুরুত্বপূর্ণ রুলস", kw:"rules setback far ground coverage rajuk bnbc building approval parking fire safety earthquake septic soak pit boundary wall occupancy certificate রুলস নিয়ম সেটব্যাক এফএআর গ্রাউন্ড কভারেজ রাজউক অনুমোদন প্ল্যান পাস পার্কিং অগ্নি নিরাপত্তা ভূমিকম্প সেপটিক সোক পিট সীমানা প্রাচীর অকুপ্যান্সি রাস্তা উচ্চতা", icon:'<path d="M4 17L17 4l3 3L7 20H4zM13 8l3 3M10 11l3 3M7 14l3 3"/>'},
     {id:"qa", label:"ভাইভা প্রশ্ন", kw:"viva interview question quiz প্রশ্ন উত্তর ভাইভা ইন্টারভিউ কুইজ কংক্রিট রাস্তা সেচ এস্টিমেট bnbc ভূমিকম্প প্লাম্বিং স্যানিটারি ইলেকট্রিক্যাল ব্রিজ কালভার্ট autocad ড্রয়িং সেফটি পরিবেশ eia", icon:'<path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7M12 17h.01"/><circle cx="12" cy="12" r="9"/>'},
@@ -2328,13 +2408,13 @@
     {id:"ref", label:"সূত্র ও নোট", kw:"formula note সূত্র নোট গ্রেড বিম কলাম মাটি ফাউন্ডেশন সার্ভেয়িং রাস্তা সেচ এস্টিমেট পরীক্ষা ভাইভা bnbc ভূমিকম্প প্লাম্বিং স্যানিটারি ইলেকট্রিক্যাল শাটারিং ভারা সেফটি ppe ব্রিজ কালভার্ট ড্রেনেজ পরিবেশ eia ড্রয়িং autocad পাইল রিটেইনিং pwd aci", icon:'<path d="M5 4h14v16H5zM9 4v16M12 8h4M12 12h4M12 16h4"/>'}
   ];
   var nav = $("tools");
-  var LEARN_IDS = {siteeng:1, checklist:1, mustknow:1, rules:1, qa:1, ref:1, help:1};
+  var LEARN_IDS = {siteeng:1, checklist:1, sitenotes:1, mustknow:1, rules:1, qa:1, ref:1, help:1};
   var GROUPS = {concrete:"হিসাবের টুল", siteeng:"সাইট, ভাইভা ও শেখা"};
   var favTools = storeGet("cc-favs", []);
   var recentTools = storeGet("cc-recent", []);
   var TOOL_EMOJI = {concrete:"🧱", pcc:"🧱", brick:"🧱", plaster:"🎨", steel:"🔩", beamsteel:"🏗️",
     tiles:"⬜", paint:"🎨", earth:"⛏️", truck:"🚚", road:"🛣️", stair:"🪜", tank:"🛢️", land:"🗺️",
-    shuttering:"🪵", lap:"🔗", slabbar:"🔩", slope:"📐", flooring:"⬜", far:"🏢", cost:"💰", pricelist:"🏷️", convert:"⇅", siteeng:"🏗️", checklist:"✅", mustknow:"⭐", rules:"📏", qa:"🎓", ref:"📐", help:"❓"};
+    shuttering:"🪵", lap:"🔗", slabbar:"🔩", slope:"📐", flooring:"⬜", far:"🏢", pile:"🕳️", retaining:"🧱", sitenotes:"📝", cost:"💰", pricelist:"🏷️", convert:"⇅", siteeng:"🏗️", checklist:"✅", mustknow:"⭐", rules:"📏", qa:"🎓", ref:"📐", help:"❓"};
   function toolById(id){
     for (var i = 0; i < TOOLS.length; i++) if (TOOLS[i].id === id) return TOOLS[i];
     return null;
@@ -3523,6 +3603,58 @@
     rows($("fa-out"), list);
   }
 
+
+  /* ---------- pile ---------- */
+  function mixParts(id){
+    var p = $(id).value.split(",").map(function(x){ return parseFloat(x) || 0; });
+    return {c:p[0], s:p[1], a:p[2], sum:p[0] + p[1] + p[2]};
+  }
+  function calcPile(){
+    var diaFt = num("pi-dia") / 12, len = num("pi-len"), qty = num("pi-qty");
+    var mix = mixParts("pi-ratio"), steelPct = num("pi-steel"), waste = num("pi-waste");
+    var one = Math.PI / 4 * diaFt * diaFt * len;
+    var wet = one * qty * (1 + waste / 100);
+    var dry = wet * 1.54;
+    var cement = mix.sum ? dry * mix.c / mix.sum / 1.25 : 0;
+    var sand = mix.sum ? dry * mix.s / mix.sum : 0;
+    var agg = mix.sum ? dry * mix.a / mix.sum : 0;
+    var steelKg = one * qty * 0.0283168 * (steelPct / 100) * 7850;
+    rows($("pi-out"), [
+      {k:"মোট কংক্রিট (অপচয়সহ)", v:fmt(wet, 1), u:"ঘনফুট (" + fmt(wet * 0.0283168, 2) + " ঘনমিটার)", big:true},
+      {k:"এক পাইলে কংক্রিট", v:fmt(one, 1), u:"ঘনফুট"},
+      {k:"সিমেন্ট", v:fmt(cement, 1), u:"বস্তা (৫০ কেজি)"},
+      {k:"বালি", v:fmt(sand, 1), u:"ঘনফুট (" + fmt(sand / 100, 2) + " ব্রাস)"},
+      {k:"খোয়া / পাথর", v:fmt(agg, 1), u:"ঘনফুট (" + fmt(agg / 100, 2) + " ব্রাস)"},
+      {k:"রড (আনুমানিক)", v:fmt(steelKg, 0), u:"কেজি (" + fmt(steelKg / 1000, 2) + " টন)"},
+      {k:"পাইলের মোট দৈর্ঘ্য", v:fmt(len * qty, 0), u:"ফুট"}
+    ]);
+  }
+
+  /* ---------- retaining wall ---------- */
+  function calcRetaining(){
+    var len = num("rw-len"), h = num("rw-hgt");
+    var topFt = num("rw-top") / 12, baseFt = num("rw-base") / 12;
+    var fw = num("rw-fw"), ftFt = num("rw-ft") / 12;
+    var mix = mixParts("rw-ratio"), soil = num("rw-soil") || 120;
+    var stem = (topFt + baseFt) / 2 * h * len;
+    var footing = fw * ftFt * len;
+    var wet = stem + footing, dry = wet * 1.54;
+    var cement = mix.sum ? dry * mix.c / mix.sum / 1.25 : 0;
+    var sand = mix.sum ? dry * mix.s / mix.sum : 0;
+    var agg = mix.sum ? dry * mix.a / mix.sum : 0;
+    var thrust = 0.5 * (1 / 3) * soil * h * h;
+    rows($("rw-out"), [
+      {k:"মোট কংক্রিট", v:fmt(wet, 1), u:"ঘনফুট (" + fmt(wet * 0.0283168, 2) + " ঘনমিটার)", big:true},
+      {k:"দেয়ালের (stem) কংক্রিট", v:fmt(stem, 1), u:"ঘনফুট"},
+      {k:"ভিত্তির কংক্রিট", v:fmt(footing, 1), u:"ঘনফুট"},
+      {k:"সিমেন্ট", v:fmt(cement, 1), u:"বস্তা (৫০ কেজি)"},
+      {k:"বালি", v:fmt(sand, 1), u:"ঘনফুট (" + fmt(sand / 100, 2) + " ব্রাস)"},
+      {k:"খোয়া / পাথর", v:fmt(agg, 1), u:"ঘনফুট (" + fmt(agg / 100, 2) + " ব্রাস)"},
+      {k:"মাটির ধাক্কা (আনুমানিক)", v:fmt(thrust, 0), u:"পাউন্ড / ফুট দেয়াল"},
+      {k:"মাটির ধাক্কা মোট", v:fmt(thrust * len / 2240, 1), u:"টন (পুরো দেয়ালে)"}
+    ]);
+  }
+
   var CALCS = [
     {ids:["c-len","c-wid","c-thk","c-ratio"], fn:calcConcrete},
     {ids:["b-len","b-hgt","b-thk","b-ratio"], fn:calcBrick},
@@ -3544,7 +3676,9 @@
     {ids:["ld-val","ld-unit","ld-len","ld-wid"], fn:calcLand},
     {ids:["u-val","u-from","u-to"], fn:calcConvert},
     {ids:["sh-type","sh-len","sh-wid","sh-hgt","sh-rate"], fn:calcShutter},
-    {ids:["lp-dia","lp-type","lp-qty"], fn:calcLap}
+    {ids:["lp-dia","lp-type","lp-qty"], fn:calcLap},
+    {ids:["pi-dia","pi-len","pi-qty","pi-ratio","pi-steel","pi-waste"], fn:calcPile},
+    {ids:["rw-len","rw-hgt","rw-top","rw-base","rw-fw","rw-ft","rw-ratio","rw-soil"], fn:calcRetaining}
   ];
   CALCS.forEach(function(c){
     c.ids.forEach(function(id){
@@ -4608,6 +4742,9 @@
     far:{what:"জমি, অনুমোদিত FAR ও গ্রাউন্ড কভারেজ থেকে মোট ফ্লোর এরিয়া, নিচতলার মাপ ও আনুমানিক তলা বের করে।",when:"জমি কেনা ও প্ল্যানের আগে কতটা বানানো যাবে বুঝতে।",ex:"৫ কাঠা জমি, FAR ৩ হলে মোট ফ্লোর এরিয়া সর্বোচ্চ ১০,৮০০ বর্গফুট।"},
     tank:{what:"পানির ট্যাংক বা সেপটিক ট্যাংকের ভেতরের মাপ থেকে ধারণক্ষমতা লিটার ও গ্যালনে বের করে।",when:"ট্যাংকের সাইজ ঠিক করতে, কতজনের জন্য যথেষ্ট বুঝতে।",ex:"৫×৪×৪ ফুট ট্যাংকে পানি ধরবে প্রায় ২,২৬৫ লিটার।"},
     land:{what:"জমির পরিমাণ কাঠা, শতাংশ, বিঘা, একর — সব এককে একসঙ্গে দেখায়; দৈর্ঘ্য-প্রস্থ দিলেও হিসাব হয়।",when:"জমি কেনা-বেচা, দলিলের মাপ বোঝা ও প্লটের হিসাব করতে।",ex:"১ কাঠা = ৭২০ বর্গফুট, ১ বিঘা = ২০ কাঠা।"},
+    pile:{what:"পাইলের ব্যাস, দৈর্ঘ্য ও সংখ্যা থেকে মোট কংক্রিট, সিমেন্ট-বালি-খোয়া আর আনুমানিক রডের পরিমাণ বের করে।",when:"পাইল ঢালাইয়ের আগে মাল অর্ডার ও বাজেট ধরতে।",ex:"২০ ইঞ্চি ব্যাস, ৫০ ফুট লম্বা ১০টি পাইলে কংক্রিট লাগবে অপচয়সহ প্রায় ১,২০০ ঘনফুট।"},
+    retaining:{what:"রিটেইনিং ওয়ালের দেয়াল ও ভিত্তির কংক্রিট, সিমেন্ট-বালি-খোয়া আর মাটির চাপের আনুমানিক ধারণা বের করে।",when:"মাটি ধরে রাখার দেয়ালের মাল ও বাজেটের প্রাথমিক হিসাব করতে — নকশা ইঞ্জিনিয়ার দিয়ে করাতে হবে।",ex:"৩০ ফুট লম্বা, ৮ ফুট উঁচু দেয়ালে কংক্রিট লাগবে প্রায় ৪৮৫ ঘনফুট।"},
+    sitenotes:{what:"সাইটের কথা, মাপ ও নির্দেশ তারিখ-সময়সহ লিখে রাখার জায়গা — নোট এই ফোনেই সেভ থাকে, ইন্টারনেট ছাড়াও পাওয়া যায়।",when:"প্রতিদিন সাইটে কাজ, মাল আসা, নির্দেশ — সব লিখে রাখতে।",ex:"“আজ C3 কলামের ঢালাই শেষ” লিখে সেভ করলেই তারিখসহ জমা থাকবে; পরে কপি করে পাঠানো যাবে।"},
     cost:{what:"আইটেম যোগ করলেই পরিমাণ × দর অনুযায়ী মোট খরচ নিজে নিজে যোগ হয় — পুরো কাজের বাজেট এক জায়গায়।",when:"বাড়ি বা যেকোনো কাজের এস্টিমেট ও বাজেট বানাতে।",ex:"সিমেন্ট ১০০ বস্তা × ৫৫০ টাকা বসালে ওই আইটেমে খরচ দেখাবে ৫৫,০০০ টাকা।"},
     pricelist:{what:"সিমেন্ট, রড, ইটসহ মালামালের নিজের বাজারের দর বসিয়ে রাখার তালিকা — দর সেভ হয়ে থাকে, সেখান থেকে সরাসরি খরচে যোগ করা যায়।",when:"খরচের হিসাবের আগে নিজের এলাকার দর ঠিক করে রাখতে।",ex:"রডের দর বদলালে এখানে নতুন দর বসিয়ে রাখুন — পরের হিসাবেও ওই দরই পাবেন।"},
     convert:{what:"ফুট-মিটার, কাঠা-শতাংশ, ব্রাস-ঘনফুটসহ দৈর্ঘ্য, ক্ষেত্রফল, জমি ও আয়তনের একক বদলে দেয়।",when:"ড্রয়িং বা দলিলের মাপ অন্য এককে বুঝতে, সাইটে মাপ মেলাতে।",ex:"১ মিটার = প্রায় ৩.২৮ ফুট; ১ ব্রাস = ১০০ ঘনফুট।"},
@@ -5140,14 +5277,85 @@
     });
   });
 
+
+  /* ---------- সাইট নোট (এই ফোনেই সেভ) ---------- */
+  var siteNotes = storeGet("cc-sitenotes", []);
+  if (!Array.isArray(siteNotes)) siteNotes = [];
+  function noteWhen(t){
+    var d = new Date(t);
+    return d.toLocaleDateString("bn-BD", {day:"numeric", month:"long", year:"numeric"}) +
+      " · " + d.toLocaleTimeString("bn-BD", {hour:"numeric", minute:"2-digit"});
+  }
+  function renderNotes(){
+    var box = $("sn-list");
+    if (!siteNotes.length){
+      box.innerHTML = '<p class="empty">এখনো কোনো নোট নেই। উপরে লিখে “নোট সেভ করুন” চাপুন — সাইটের কথা এখানেই জমা থাকবে।</p>';
+      return;
+    }
+    box.innerHTML = siteNotes.map(function(n, i){
+      return '<div class="hist-item"><div class="ht"><span>📝 নোট</span><time>' + esc(noteWhen(n.t)) +
+        '</time></div><pre>' + esc(n.text) + '</pre>' +
+        '<div class="actions" style="margin-top:8px">' +
+        '<button class="btn ghost small" type="button" data-note-copy="' + i + '">কপি করুন</button>' +
+        '<button class="btn ghost small" type="button" data-note-del="' + i + '">মুছুন</button></div></div>';
+    }).join("");
+    box.querySelectorAll("[data-note-copy]").forEach(function(b){
+      b.addEventListener("click", function(){
+        var n = siteNotes[parseInt(b.getAttribute("data-note-copy"), 10)];
+        if (n) copyText(noteWhen(n.t) + "\n" + n.text, "নোট কপি হয়েছে");
+      });
+    });
+    box.querySelectorAll("[data-note-del]").forEach(function(b){
+      b.addEventListener("click", function(){
+        if (b.getAttribute("data-armed") !== "1"){
+          b.setAttribute("data-armed", "1");
+          b.textContent = "নিশ্চিত? আবার চাপুন";
+          setTimeout(function(){ b.removeAttribute("data-armed"); b.textContent = "মুছুন"; }, 4000);
+          return;
+        }
+        siteNotes.splice(parseInt(b.getAttribute("data-note-del"), 10), 1);
+        storeSet("cc-sitenotes", siteNotes);
+        renderNotes();
+        showToast("নোট মোছা হয়েছে");
+      });
+    });
+  }
+  $("sn-add").addEventListener("click", function(){
+    var ta = $("sn-text"), text = ta.value.trim();
+    if (!text){ showToast("আগে নোট লিখুন"); ta.focus(); return; }
+    siteNotes.unshift({t: Date.now(), text: text});
+    storeSet("cc-sitenotes", siteNotes);
+    ta.value = "";
+    ta.dispatchEvent(new Event("input"));
+    renderNotes();
+    showToast("✅ নোট সেভ হয়েছে");
+  });
+  $("sn-copy").addEventListener("click", function(){
+    if (!siteNotes.length){ showToast("কপি করার মতো নোট নেই"); return; }
+    copyText(siteNotes.map(function(n){ return noteWhen(n.t) + "\n" + n.text; }).join("\n\n"),
+      "সব নোট কপি হয়েছে");
+  });
+  renderNotes();
+
+  /* ---------- অফলাইন সূচক ---------- */
+  function syncNetStatus(announce){
+    var el = $("net-status");
+    var online = navigator.onLine !== false;
+    if (el) el.textContent = online ? "📴 অফলাইনেও চলবে" : "📴 অফলাইন — সব হিসাব চলবে";
+    if (announce) showToast(online ? "🌐 ইন্টারনেট ফিরেছে" : "📴 অফলাইন — সব হিসাব ও নোট চলবে");
+  }
+  window.addEventListener("online", function(){ syncNetStatus(true); });
+  window.addEventListener("offline", function(){ syncNetStatus(true); });
+  syncNetStatus(false);
+
   /* ---------- in-app update check ----------
      নতুন সংস্করণ প্রকাশের সময় ahasan-civilhub.github.io-তে version.json আপডেট
-     করতে হবে, যেমন: {"version":"6.7","apk":"https://ahasan-civilhub.github.io/civil-calculator.apk","notes":"নতুন যা আছে…"}
+     করতে হবে, যেমন: {"version":"6.8","apk":"https://ahasan-civilhub.github.io/civil-calculator.apk","notes":"নতুন যা আছে…"}
      আর এই ফাইলে APP_VERSION বদলে নতুন সংস্করণ বসাতে হবে।
      চেকের পথ: fetch (cache: no-store) → XMLHttpRequest → cache-bust URL দিয়ে আবার
      fetch ও XHR। একটা পথ ব্যর্থ হলেই পরেরটা নিজে নিজে চেষ্টা করে, তাই পুরোনো
      WebView বা ক্যাশের সমস্যায় আপডেট চেক আটকে থাকে না। */
-  var APP_VERSION = "6.7";
+  var APP_VERSION = "6.8";
   var UPDATE_INFO_URL = "https://ahasan-civilhub.github.io/version.json";
   var DEFAULT_APK_URL = "https://ahasan-civilhub.github.io/civil-calculator.apk";
   var UPDATE_CHECK_LABEL = "🔄 নতুন আপডেট আছে কিনা দেখুন";
