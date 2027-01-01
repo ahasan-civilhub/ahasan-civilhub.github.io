@@ -1063,7 +1063,7 @@
       </div>
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">ডার্ক মোড</button>
     </div>
-    <div class="hero-credit"><span class="hc-seg">সংস্করণ <span id="hero-version">v7.7</span></span><span class="hc-seg" id="net-status" role="status">📴 অফলাইনেও চলবে</span></div>
+    <div class="hero-credit"><span class="hc-seg">সংস্করণ <span id="hero-version">v7.8</span></span><span class="hc-seg" id="net-status" role="status">📴 অফলাইনেও চলবে</span></div>
   </header>
 
   <div class="update-banner" id="update-banner" role="alert" hidden>
@@ -1159,7 +1159,7 @@
 
     <div class="menu-group">শিখুন</div>
     <div class="menu-list">
-      <button class="menu-row js-cat" type="button" data-cat="qa"><span class="ct-ic ic-gold" aria-hidden="true">🎓</span><span class="mr-txt"><span class="ct-t">ভাইভা</span><span class="ct-d">গুরুত্বপূর্ণ ২০৬টি প্রশ্ন-উত্তর আর কুইজ মোডে প্রস্তুতি</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row js-cat" type="button" data-cat="qa"><span class="ct-ic ic-gold" aria-hidden="true">🎓</span><span class="mr-txt"><span class="ct-t">ভাইভা</span><span class="ct-d">সবচেয়ে দরকারি ৩০০টি প্রশ্ন-উত্তর — ফুল মিনিং ও বেসিকসহ, কুইজ মোডে প্রস্তুতি</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="ref"><span class="ct-ic ic-navy" aria-hidden="true">📐</span><span class="mr-txt"><span class="ct-t">নোট ও সূত্র</span><span class="ct-d">BNBC 2020সহ ৮২টি নোট কার্ড</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="rules"><span class="ct-ic ic-gold" aria-hidden="true">📏</span><span class="mr-txt"><span class="ct-t">রুলস</span><span class="ct-d">সেটব্যাক, কভার, ল্যাপ, স্পেসিং — কতটা ছাড় দিতে হয় টেবিলসহ</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="siteeng"><span class="ct-ic ic-teal" aria-hidden="true">🏗️</span><span class="mr-txt"><span class="ct-t">সাইট ইঞ্জিনিয়ার</span><span class="ct-d">১২ সোনালি নিয়ম, ঢালাই, ল্যাপিং, গাঁথুনি</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
@@ -1427,7 +1427,7 @@
   <!-- Converter -->
   <section class="panel" id="panel-convert">
     <h2>একক রূপান্তর</h2>
-    <p class="sub">দৈর্ঘ্য, ক্ষেত্রফল, জমির মাপ ও আয়তনের একক বদলান।</p>
+    <p class="sub">দৈর্ঘ্য, ক্ষেত্রফল, জমির মাপ ও আয়তনের একক বদলান — ফলাফলের সঙ্গে ধাপে ধাপে হিসাবও দেখাবে (যেমন মিটার→সেমি, ফুট→মিটার)।</p>
     <div class="fields">
       <div class="field full"><label for="u-val">পরিমাণ</label><input id="u-val" type="number" inputmode="decimal" step="any" value="1"></div>
       <div class="field"><label for="u-from">থেকে</label><select id="u-from"></select></div>
@@ -1435,6 +1435,26 @@
     </div>
     <div class="actions"><button class="btn ghost" id="u-swap" type="button">⇅ উল্টে দিন</button></div>
     <div class="result"><h3>ফলাফল</h3><div class="rows" id="u-out"></div></div>
+    <h3>ধাপে ধাপে রূপান্তর — সবচেয়ে দরকারিগুলো</h3>
+    <p class="note">নিয়ম একটাই: <strong>বড় একক থেকে ছোট এককে গুণ, ছোট থেকে বড়তে ভাগ।</strong> উপরে যেকোনো দুটি একক বেছে নিলে ধাপ ১ (1 একক = কত) ও ধাপ ২ (গুণ করে ফল) দেখিয়ে দেবে। নিচে মুখস্থ রাখার মতো সাধারণ রূপান্তরগুলো উদাহরণসহ:</p>
+    <div class="table-wrap"><table class="chart"><thead><tr><th>রূপান্তর</th><th>নিয়ম</th><th>উদাহরণ (ধাপসহ)</th></tr></thead><tbody>
+    <tr><td>মিটার → সেন্টিমিটার</td><td>× 100</td><td>2.5 m = 2.5 × 100 = <strong>250 cm</strong></td></tr>
+    <tr><td>সেন্টিমিটার → মিটার</td><td>÷ 100</td><td>250 cm = 250 ÷ 100 = <strong>2.5 m</strong></td></tr>
+    <tr><td>মিটার → মিলিমিটার</td><td>× 1000</td><td>0.25 m = 0.25 × 1000 = <strong>250 mm</strong></td></tr>
+    <tr><td>ফুট → মিটার</td><td>× 0.3048</td><td>10 ft = 10 × 0.3048 = <strong>3.048 m</strong></td></tr>
+    <tr><td>মিটার → ফুট</td><td>÷ 0.3048 (বা × 3.28084)</td><td>3 m = 3 ÷ 0.3048 = <strong>9.84 ft</strong></td></tr>
+    <tr><td>ফুট → ইঞ্চি</td><td>× 12</td><td>5.5 ft = 5.5 × 12 = <strong>66 in</strong> (5 ft 6 in)</td></tr>
+    <tr><td>ইঞ্চি → মিলিমিটার</td><td>× 25.4</td><td>6 in = 6 × 25.4 = <strong>152.4 mm</strong></td></tr>
+    <tr><td>ইঞ্চি → সেন্টিমিটার</td><td>× 2.54</td><td>10 in = 10 × 2.54 = <strong>25.4 cm</strong></td></tr>
+    <tr><td>বর্গফুট → বর্গমিটার</td><td>× 0.092903</td><td>100 sft = 100 × 0.092903 = <strong>9.29 m²</strong></td></tr>
+    <tr><td>বর্গমিটার → বর্গফুট</td><td>× 10.7639</td><td>10 m² = 10 × 10.7639 = <strong>107.64 sft</strong></td></tr>
+    <tr><td>ঘনমিটার → ঘনফুট</td><td>× 35.3147</td><td>2 m³ = 2 × 35.3147 = <strong>70.63 cft</strong></td></tr>
+    <tr><td>ঘনফুট → ঘনমিটার</td><td>× 0.0283168</td><td>100 cft = 100 × 0.0283168 = <strong>2.83 m³</strong></td></tr>
+    <tr><td>কাঠা → বর্গফুট</td><td>× 720</td><td>3 কাঠা = 3 × 720 = <strong>2160 sft</strong></td></tr>
+    <tr><td>শতাংশ → বর্গফুট</td><td>× 435.6</td><td>5 শতাংশ = 5 × 435.6 = <strong>2178 sft</strong></td></tr>
+    <tr><td>কেজি → টন</td><td>÷ 1000</td><td>2500 kg = 2500 ÷ 1000 = <strong>2.5 টন</strong></td></tr>
+    <tr><td>লিটার → ঘনফুট</td><td>÷ 28.3168</td><td>1000 L = 1000 ÷ 28.3168 = <strong>35.31 cft</strong></td></tr>
+    </tbody></table></div>
     <p class="note">১ কাঠা = ৭২০ বর্গফুট = ২০ গণ্ডা, ১ শতাংশ = ৪৩৫.৬ বর্গফুট, ১ বিঘা = ২০ কাঠা, ১ ব্রাস = ১০০ ঘনফুট ধরা হয়েছে। জমির পুরো হিসাব একসঙ্গে দেখতে "জমির পরিমাণ" টুলটি ব্যবহার করুন।</p>
     <div class="actions"><button class="btn" data-copy="u-out" data-title="একক রূপান্তর">ফলাফল কপি করুন</button><button class="btn ghost" data-save="u-out" data-title="একক রূপান্তর">সাম্প্রতিকে যোগ করুন</button></div>
   </section>
@@ -2144,13 +2164,13 @@
   <!-- Q&A -->
   <section class="panel" id="panel-qa">
     <h2>সিভিল ভাইভা প্রশ্ন-উত্তর</h2>
-    <p class="sub">১৬টি বিষয়ে গুরুত্বপূর্ণ ২০৬টি প্রশ্ন — ⭐ চিহ্নিতগুলো সবচেয়ে গুরুত্বপূর্ণ, আগে ওগুলো পড়ুন। প্রশ্নে চাপ দিলে উত্তর ঠিক নিচেই খুলবে। কুইজ মোডে ১০, ২০, ৫০ বা সব ২০৬টি প্রশ্ন বেছে নিজেকে যাচাই করুন; শেষে ভুলগুলো আবার দেওয়া যাবে।</p>
+    <p class="sub">১৮টি বিষয়ে সবচেয়ে দরকারি ৩০০টি প্রশ্ন — কম দরকারিগুলো বাদ দিয়ে ফুল মিনিং, বেসিক ধারণা আর ছবিসহ শিয়ার-মোমেন্ট থিওরি যোগ করা হয়েছে। ⭐ চিহ্নিতগুলো সবচেয়ে গুরুত্বপূর্ণ, আগে ওগুলো পড়ুন। প্রশ্নে চাপ দিলে উত্তর ঠিক নিচেই খুলবে। কুইজ মোডে ১০, ২০, ৫০ বা সব ৩০০টি প্রশ্ন বেছে নিজেকে যাচাই করুন; শেষে ভুলগুলো আবার দেওয়া যাবে।</p>
     <div class="qa-toolbar" role="group" aria-label="মোড বেছে নিন">
       <button class="cat-chip mode-chip" id="qa-mode-list" type="button" aria-pressed="true">সব প্রশ্ন</button>
       <button class="cat-chip mode-chip" id="qa-mode-quiz" type="button" aria-pressed="false">কুইজ মোড</button>
       <span class="qa-count" id="qa-count"></span>
     </div>
-    <input class="inner-search" id="qa-search" type="search" placeholder="প্রশ্ন খুঁজুন — যেমন: কিউরিং, স্লাম্প, ল্যাপ, CBR" aria-label="প্রশ্ন খুঁজুন">
+    <input class="inner-search" id="qa-search" type="search" placeholder="প্রশ্ন খুঁজুন — যেমন: কিউরিং, স্লাম্প, ল্যাপ, CBR, ফুল মিনিং" aria-label="প্রশ্ন খুঁজুন">
     <div class="cat-chips" id="qa-cats" aria-label="বিষয় বেছে নিন"></div>
     <div class="quiz-box" id="quiz-box" hidden>
       <div class="quiz-setup" role="group" aria-label="কুইজে কয়টি প্রশ্ন থাকবে">
@@ -2828,7 +2848,7 @@
       <div class="help-step"><span class="hs-n">৪</span><div><h4>কপি, সেভ, PDF / Excel</h4><p>“ফলাফল কপি করুন” চাপলে হিসাব কপি হবে। “সাম্প্রতিকে যোগ করুন” চাপলে নিচের সাম্প্রতিক হিসাবে জমা হবে, সেখান থেকে PDF বা Excel ডাউনলোড করা যাবে।</p></div></div>
       <div class="help-step"><span class="hs-n">৫</span><div><h4>⭐ পছন্দ ও 🕘 সাম্প্রতিক</h4><p>যে টুল বেশি ব্যবহার করেন, তার কোণে থাকা ☆ চাপলেই হোমের “পছন্দের টুল”-এ থাকবে। সম্প্রতি ব্যবহার করা টুলও হোমে আসবে — এক চাপেই আবার খুলুন।</p></div></div>
       <div class="help-step"><span class="hs-n">৬</span><div><h4>নিচের বার দিয়ে ঘুরুন</h4><p>ফোনের নিচে সবসময় হোম, হিসাব, ভাইভা, নোট, শেয়ার বার থাকে — যেখানেই থাকুন, এক চাপে ফিরে যাওয়া যাবে। উপরে উঠতে ডানদিকের ↑ বাটন।</p></div></div>
-      <div class="help-step"><span class="hs-n">৭</span><div><h4>ভাইভা ও কুইজ</h4><p>ভাইভায় বিষয় বেছে প্রশ্নে চাপ দিলে উত্তর খুলবে। কুইজ মোডে ১০, ২০, ৫০ বা সব ২০৬টি প্রশ্ন বেছে নিন — উত্তর লুকানো থাকে, আগে নিজে ভাবুন, তারপর মিলিয়ে “জানতাম / জানতাম না” চাপুন। শেষে ভুল প্রশ্নগুলো উত্তরসহ দেখে শুধু ওগুলো আবার দেওয়া যাবে, স্কোরও জমা থাকবে।</p></div></div>
+      <div class="help-step"><span class="hs-n">৭</span><div><h4>ভাইভা ও কুইজ</h4><p>ভাইভায় বিষয় বেছে প্রশ্নে চাপ দিলে উত্তর খুলবে। কুইজ মোডে ১০, ২০, ৫০ বা সব ৩০০টি প্রশ্ন বেছে নিন — উত্তর লুকানো থাকে, আগে নিজে ভাবুন, তারপর মিলিয়ে “জানতাম / জানতাম না” চাপুন। শেষে ভুল প্রশ্নগুলো উত্তরসহ দেখে শুধু ওগুলো আবার দেওয়া যাবে, স্কোরও জমা থাকবে।</p></div></div>
       <div class="help-step"><span class="hs-n">৮</span><div><h4>আপডেট ও শেয়ার</h4><p>নতুন সংস্করণ এলে অ্যাপের উপরে বড় কমলা ব্যানার উঠবে — “⬇️ এখনই আপডেট করুন” বাটনে এক চাপেই ডাউনলোড হবে, তারপর ফাইল খুলে Install চাপলেই হয়ে গেছে। বন্ধুকে পাঠাতে হোমের “শেয়ার ও আপডেট” বাটন ব্যবহার করুন।</p></div></div>
     </div>
 
@@ -2912,11 +2932,19 @@
     <div class="about-head"><svg class="app-logo" viewBox="0 0 64 64" role="img" aria-label="Civil Calculator লোগো" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg-bg-about" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a44"/><stop offset=".58" stop-color="#17557f"/><stop offset="1" stop-color="#0e3a5c"/></linearGradient><linearGradient id="lg-hat-about" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lg-bg-about)"/><rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><path d="M14 54V36h17v18Z" fill="#eaf3fa"/><path d="M17.5 36v-3h10v3Z" fill="#c9ddef"/><rect x="18" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="24.4" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="18" y="47" width="3.6" height="4" rx=".8" fill="#f97316"/><rect x="24.4" y="47" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="33" y="34" width="18" height="20" rx="3.5" fill="#ffffff"/><rect x="36.5" y="37.5" width="11" height="4" rx="1" fill="#f97316"/><circle cx="38.7" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="42" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="38.7" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="42" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="49.7" r="1.4" fill="#f97316"/><rect x="11" y="54.5" width="42" height="3" rx="1.5" fill="#ffb020"/><rect x="28.5" y="10" width="7" height="12" rx="3" fill="#ffcf5c"/><path d="M19 31c0-10 6-16 13-16s13 6 13 16Z" fill="url(#lg-hat-about)"/><path d="M24.5 27c.8-5.5 3.4-9 6.8-10.4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.4" stroke-linecap="round"/><rect x="14.5" y="30.5" width="35" height="5.5" rx="2.75" fill="#e85d04"/></svg><h3>অ্যাপ সম্পর্কে</h3></div>
     <div class="ab-rows">
       <div class="ab-row"><span class="k">অ্যাপ</span><span class="v">Civil Calculator (সিভিল ক্যালকুলেটর)</span></div>
-      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">7.7</span></div>
+      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">7.8</span></div>
       <div class="ab-row"><span class="k">Developed by</span><span class="v">Ahasan Ullah</span></div>
     </div>
     <div class="whats-new">
-      <h4>🆕 নতুন যা আছে — v7.7</h4>
+      <h4>🆕 নতুন যা আছে — v7.8</h4>
+      <ul>
+        <li>🎓 <strong>ভাইভা এখন ৩০০টি:</strong> কম দরকারি ও ডুপ্লিকেট প্রশ্ন বাদ দিয়ে শুধু সবচেয়ে দরকারিগুলো রাখা হয়েছে</li>
+        <li>🔤 <strong>ফুল মিনিং:</strong> RCC, BNBC, BOQ, SPT, CBR, MCBসহ সব দরকারি সংক্ষেপের পূর্ণ রূপ — আলাদা বিষয়ে</li>
+        <li>🧱 <strong>বেস্ট বেসিক:</strong> স্ট্রেস-স্ট্রেইন, লোড, সাপোর্ট, বাকলিংসহ মূল ধারণার প্রশ্ন</li>
+        <li>🔁 <strong>একক রূপান্তরে ধাপ:</strong> মিটার→সেন্টিমিটার, ফুট→মিটারসহ সব রূপান্তরে ধাপ ১-২ হিসাব ও উদাহরণের টেবিল</li>
+        <li>📐 <strong>শিয়ার-মোমেন্ট থিওরি ছবিসহ:</strong> UDL/পয়েন্ট লোড/ক্যান্টিলিভার/ফিক্সড বিমের SFD-BMD, হগিং-স্যাগিং ও 45° শিয়ার ফাটলের ডায়াগ্রাম</li>
+      </ul>
+      <h4>আগের সংস্করণে যা ছিল — v7.7</h4>
       <ul>
         <li>⭐ <strong>শিয়ার ফোর্স ও বেন্ডিং মোমেন্ট:</strong> কাকে বলে, সব ধরনের মোমেন্ট (পজিটিভ, নেগেটিভ, ফিক্সড-এন্ড, ক্যান্টিলিভার, কন্ট্রাফ্লেক্সার), SFD-BMD পড়ার নিয়ম আর হাতে-কলমে হিসাবের উদাহরণ — বড় ছবিসহ</li>
         <li>🔗 <strong>ল্যাপিং দেওয়ার নিয়ম:</strong> কোথায় ল্যাপ দেবেন, কোথায় নয়, ব্যাস অনুযায়ী ল্যাপের দৈর্ঘ্যের টেবিল, ছড়িয়ে (stagger) দেওয়ার ছবি আর সাইট চেকলিস্ট</li>
@@ -4267,10 +4295,13 @@
       rows($("u-out"), [{k:"খেয়াল করুন", v:"একই ধরনের একক বেছে নিন", u:"", big:true}]);
       return;
     }
-    var result = val * from.unit.base / to.unit.base;
+    var factor = from.unit.base / to.unit.base;
+    var result = val * factor;
     rows($("u-out"), [
       {k:fmt(val, 4) + " " + from.unit.label, v:fmt(result, 4), u:to.unit.label, big:true},
-      {k:"উল্টো হিসাব: 1 " + to.unit.label, v:fmt(to.unit.base / from.unit.base, 4), u:from.unit.label}
+      {k:"ধাপ ১: 1 " + from.unit.label + " =", v:fmt(factor, 6), u:to.unit.label},
+      {k:"ধাপ ২: " + fmt(val, 4) + " × " + fmt(factor, 6) + " =", v:fmt(result, 4), u:to.unit.label},
+      {k:"যাচাই (উল্টো): 1 " + to.unit.label + " =", v:fmt(to.unit.base / from.unit.base, 6), u:from.unit.label}
     ]);
   }
   $("u-swap").addEventListener("click", function(){
@@ -4681,12 +4712,6 @@
   {
     "cat": "ইট/মসলা",
     "imp": false,
-    "q": "এফ্লোরেসেন্স (efflorescence) কী?",
-    "a": "<p>দেয়ালে সাদা লবণের আস্তরণ পড়া। ইট/বালি/পানিতে লবণ থাকলে হয়। প্রতিকার: ভালো ইট-বালি, পরিষ্কার পানি, দেয়ালে আর্দ্রতা ঢোকা বন্ধ করা।</p>"
-  },
-  {
-    "cat": "ইট/মসলা",
-    "imp": false,
     "q": "প্লাস্টারের পুরুত্ব কত রাখা হয়?",
     "a": "<p>ভেতরের দেয়ালে সাধারণত <strong>১২ মিমি</strong>, বাইরে ১৫–২০ মিমি। একবারে বেশি পুরু প্লাস্টার করলে ঝরে পড়তে পারে — প্রয়োজনে দুই কোটে করতে হয়।</p>"
   },
@@ -4749,12 +4774,6 @@
     "imp": true,
     "q": "বেঞ্চমার্ক (benchmark) কী?",
     "a": "<p>জানা উচ্চতা (RL)-এর স্থায়ী নির্দেশক বিন্দু, যেখান থেকে লেভেলিং শুরু ও শেষে মিলিয়ে দেখা হয়। কাজ শেষে আবার BM-এ ফিরে closing মেলানো ভালো অভ্যাস।</p>"
-  },
-  {
-    "cat": "সার্ভেয়িং",
-    "imp": false,
-    "q": "থিওডোলাইট ও টোটাল স্টেশনের পার্থক্য কী?",
-    "a": "<p>থিওডোলাইট দিয়ে অনুভূমিক ও উল্লম্ব <strong>কোণ</strong> মাপা হয়। টোটাল স্টেশনে কোণের সঙ্গে <strong>দূরত্বও</strong> ইলেকট্রনিকভাবে মাপা যায় এবং ডিজিটাল রেকর্ড থাকে — তাই কাজ দ্রুত ও নির্ভুল হয়।</p>"
   },
   {
     "cat": "সার্ভেয়িং",
@@ -4885,12 +4904,6 @@
   {
     "cat": "পানি/সেচ",
     "imp": false,
-    "q": "ড্রিপ ও স্প্রিংকলার সেচের পার্থক্য কী?",
-    "a": "<p><strong>ড্রিপ:</strong> ফোঁটা ফোঁটা করে গাছের গোড়ায় পানি — পানি সবচেয়ে কম লাগে। <strong>স্প্রিংকলার:</strong> বৃষ্টির মতো ছিটিয়ে পানি দেওয়া হয়। দুটোই খাল সেচের চেয়ে পানি বাঁচায়।</p>"
-  },
-  {
-    "cat": "পানি/সেচ",
-    "imp": false,
     "q": "বাঁধ (embankment) ভাঙার প্রধান কারণ কী?",
     "a": "<p>পানি উপচে পড়া (overtopping), ভিতর দিয়ে পানি চুইয়ে মাটি ধুয়ে যাওয়া (piping), ঢাল ধসে পড়া ও ইঁদুরের গর্ত। নিয়মিত পরিদর্শন ও রক্ষণাবেক্ষণ জরুরি।</p>"
   },
@@ -4899,12 +4912,6 @@
     "imp": true,
     "q": "খালের ঢাল (slope) ঠিক রাখা কেন জরুরি?",
     "a": "<p>ঢাল বেশি হলে পানির বেগ বেড়ে খালের পাড়/তলা ক্ষয় হয়; ঢাল কম হলে পলি জমে খাল ভরে যায়। তাই ডিজাইন অনুযায়ী ঢাল রাখতে হয়।</p>"
-  },
-  {
-    "cat": "পানি/সেচ",
-    "imp": false,
-    "q": "FRL বলতে কী বোঝায়?",
-    "a": "<p>FRL = Full Reservoir Level — জলাধারে স্বাভাবিকভাবে যতটা পর্যন্ত পানি ধরে রাখা হয় সেই স্তর। এর উপরে বন্যার জন্য বাড়তি জায়গা ও ফ্রিবোর্ড থাকে।</p>"
   },
   {
     "cat": "এস্টিমেটিং",
@@ -5093,12 +5100,6 @@
     "a": "<p>তাপমাত্রা বদলালে কংক্রিট/স্টিল লম্বায় বাড়ে-কমে, গাড়ির ভারে গার্ডার বাঁকেও। বেয়ারিং ও এক্সপানশন জয়েন্ট এই নড়াচড়ার জায়গা দেয় — না থাকলে কাঠামোতে ফাটল ও অতিরিক্ত চাপ তৈরি হয়।</p>"
   },
   {
-    "cat": "ব্রিজ/কালভার্ট",
-    "imp": false,
-    "q": "অ্যাপ্রোচ রোড ও গাইড বাঁধ (guide bund) কী?",
-    "a": "<p><strong>অ্যাপ্রোচ রোড:</strong> ব্রিজে ওঠা-নামার ঢালু রাস্তা। <strong>গাইড বাঁধ:</strong> নদীর পানিকে ব্রিজের মুখ দিয়ে সোজা পথে চালিত করার বাঁধ, যাতে স্রোত অ্যাবাটমেন্টের পেছনে ঢুকে ক্ষতি না করে।</p>"
-  },
-  {
     "cat": "ড্রয়িং/AutoCAD",
     "imp": true,
     "q": "প্ল্যান, সেকশন ও এলিভেশনের পার্থক্য কী?",
@@ -5109,12 +5110,6 @@
     "imp": true,
     "q": "ড্রয়িংয়ের স্কেল 1:100 মানে কী?",
     "a": "<p>ড্রয়িংয়ে ১ একক = বাস্তবে ১০০ একক। অর্থাৎ কাগজে ১ সেমি মানে বাস্তবে ১০০ সেমি = ১ মিটার। স্কেল দেখে মাপ বের করার চেয়ে ড্রয়িংয়ে লেখা মাপ (dimension) মানাই নিয়ম — ছাপায় স্কেল বদলে যেতে পারে।</p>"
-  },
-  {
-    "cat": "ড্রয়িং/AutoCAD",
-    "imp": false,
-    "q": "AutoCAD-এর সবচেয়ে কাজের শর্টকাট কোনগুলো?",
-    "a": "<p><strong>L</strong> Line, <strong>C</strong> Circle, <strong>REC</strong> Rectangle, <strong>O</strong> Offset, <strong>TR</strong> Trim, <strong>EX</strong> Extend, <strong>CO</strong> Copy, <strong>M</strong> Move, <strong>MI</strong> Mirror, <strong>RO</strong> Rotate, <strong>SC</strong> Scale, <strong>DLI</strong> Dimension, <strong>LA</strong> Layer। বিস্তারিত তালিকা সূত্র ও নোটের ড্রয়িং ও AutoCAD অংশে আছে।</p>"
   },
   {
     "cat": "ড্রয়িং/AutoCAD",
@@ -5151,12 +5146,6 @@
     "imp": false,
     "q": "গভীর গর্তে (excavation) কাজের ঝুঁকি কী?",
     "a": "<p>পাশের মাটি ধসে শ্রমিক চাপা পড়া সবচেয়ে বড় ঝুঁকি। গভীর হলে ঢাল কেটে বা শোরিং (ঠেকা) দিয়ে কাজ করতে হয়, গর্তের ধারে মাটি/মাল জমা রাখা যাবে না, আর চারপাশে বেড়া ও সতর্ক চিহ্ন দিতে হয়।</p>"
-  },
-  {
-    "cat": "সেফটি/পরিবেশ",
-    "imp": false,
-    "q": "নির্মাণ সাইটে ধুলা ও বর্জ্য নিয়ন্ত্রণ কেন দরকার?",
-    "a": "<p>ধুলায় শ্রমিক ও আশপাশের মানুষের শ্বাসকষ্ট হয়, বর্জ্য ড্রেন বন্ধ করে জলাবদ্ধতা বাড়ায়। পানি ছিটিয়ে ধুলা কমানো, বর্জ্য নির্দিষ্ট জায়গায় ফেলা ও ট্রাক ঢেকে মাল বহন করা — এগুলো BNBC ও পরিবেশ নিয়মের অংশ।</p>"
   },
   {
     "cat": "কংক্রিট",
@@ -5376,12 +5365,6 @@
   },
   {
     "cat": "সার্ভেয়িং",
-    "imp": false,
-    "q": "GPS/RTK সার্ভে কোথায় কাজে লাগে?",
-    "a": "<p>বড় এলাকার জমি, রাস্তা ও প্রকল্পের পয়েন্টের সঠিক অবস্থান বের করতে। RTK পদ্ধতিতে সেন্টিমিটার পর্যায়ের নির্ভুলতা পাওয়া যায়; তবে ঘন ভবন ও গাছের নিচে সিগন্যাল দুর্বল হতে পারে।</p>"
-  },
-  {
-    "cat": "সার্ভেয়িং",
     "imp": true,
     "q": "লেভেল যন্ত্র বসানোর সময় কী কী যাচাই করতে হয়?",
     "a": "<p>ট্রাইপড শক্ত করে বসানো, বাবল মাঝখানে এনে যন্ত্র লেভেল করা, বেঞ্চমার্কে রিডিং মিলিয়ে দেখা, আর কাজ শেষে আবার বেঞ্চমার্কে ফিরে closing error যাচাই করা।</p>"
@@ -5418,12 +5401,6 @@
   },
   {
     "cat": "রাস্তা/হাইওয়ে",
-    "imp": false,
-    "q": "মার্শাল টেস্ট কেন করা হয়?",
-    "a": "<p>বিটুমিন মিশ্রণের (অ্যাসফল্ট) স্থিতিশীলতা ও প্রবাহ মেপে মিশ্রণে বিটুমিনের উপযুক্ত পরিমাণ ঠিক করতে। বিটুমিন কম হলে রাস্তা ভাঙে, বেশি হলে গরমে নরম হয়ে চাকার দাগ পড়ে।</p>"
-  },
-  {
-    "cat": "রাস্তা/হাইওয়ে",
     "imp": true,
     "q": "রাস্তায় ড্রেনেজ কেন এত গুরুত্বপূর্ণ?",
     "a": "<p>পানি জমলে সাবগ্রেড নরম হয়ে রাস্তা বসে যায়, গর্ত হয়। ক্যাম্বার দিয়ে পানি পাশে সরানো ও পাশে ড্রেন রাখা — রাস্তা টেকসই করার প্রথম শর্ত।</p>"
@@ -5442,12 +5419,6 @@
   },
   {
     "cat": "পানি/সেচ",
-    "imp": false,
-    "q": "খাল লাইনিং (canal lining) কেন করা হয়?",
-    "a": "<p>খালের তলা ও পাশে কংক্রিট/ইটের আস্তর দিলে পানি চুইয়ে নষ্ট কম হয়, আগাছা কম জন্মে, পানির প্রবাহ দ্রুত হয়। সেচের পানি সাশ্রয়ে লাইনিং কার্যকর।</p>"
-  },
-  {
-    "cat": "পানি/সেচ",
     "imp": true,
     "q": "লবণাক্ততা (salinity) উপকূলীয় এলাকায় কী সমস্যা করে?",
     "a": "<p>মাটি ও পানিতে লবণ বাড়লে ফসল হয় না, খাবার পানির সংকট হয়, আর কংক্রিট-রডে মরিচা ত্বরান্বিত হয়। উপকূলে নির্মাণে লবণ-প্রতিরোধী ব্যবস্থা (বেশি কভার, ভালো মানের কংক্রিট) নিতে হয়।</p>"
@@ -5463,12 +5434,6 @@
     "imp": true,
     "q": "রেইনওয়াটার হারভেস্টিং কী? কেন দরকার?",
     "a": "<p>ছাদের বৃষ্টির পানি সংগ্রহ করে সংরক্ষণ বা মাটির নিচে পাঠানো (recharge)। ভূগর্ভস্থ পানির স্তর নামতে থাকায় ঢাকাসহ বড় শহরে এটি ক্রমেই গুরুত্বপূর্ণ; অনেক ক্ষেত্রে অনুমোদনের শর্তও থাকে।</p>"
-  },
-  {
-    "cat": "পানি/সেচ",
-    "imp": false,
-    "q": "স্লুইস গেট কী কাজ করে?",
-    "a": "<p>বাঁধ/খালের মুখে পানির প্রবাহ নিয়ন্ত্রণ করে — জোয়ারে লবণ পানি ঢোকা আটকায়, বর্ষায় অতিরিক্ত পানি বের করে দেয়। উপকূলীয় পোল্ডার এলাকায় স্লুইস গেট অপরিহার্য।</p>"
   },
   {
     "cat": "পানি/সেচ",
@@ -5505,12 +5470,6 @@
     "imp": true,
     "q": "সিকিউরিটি মানি / রিটেনশন কেন কাটা হয়? কখন ফেরত পাওয়া যায়?",
     "a": "<p>ঠিকাদার কাজ ঠিকমতো শেষ ও ত্রুটি সারাবেন — এই নিশ্চয়তার জন্য বিল থেকে শতকরা হারে কেটে রাখা হয়। সাধারণত কাজ শেষ ও ত্রুটি-সংশোধনের মেয়াদ (defect liability period) পার হলে ফেরত পাওয়া যায়।</p>"
-  },
-  {
-    "cat": "এস্টিমেটিং",
-    "imp": false,
-    "q": "DPP/DPR বলতে কী বোঝায়?",
-    "a": "<p>সরকারি প্রকল্পের বিস্তারিত প্রস্তাব/প্রতিবেদন — কাজের বিবরণ, এস্টিমেট, সময়সূচি ও যৌক্তিকতাসহ। অনুমোদনের ভিত্তি এই দলিল।</p>"
   },
   {
     "cat": "এস্টিমেটিং",
@@ -5568,12 +5527,6 @@
   },
   {
     "cat": "BNBC/ভূমিকম্প",
-    "imp": false,
-    "q": "BNBC 2020-তে আগের তুলনায় বড় পরিবর্তন কী?",
-    "a": "<p>ভূমিকম্প জোন ও ডিজাইন পদ্ধতি হালনাগাদ, অগ্নি নিরাপত্তা, শক্তি সাশ্রয় ও প্রতিবন্ধী-বান্ধব ব্যবস্থায় জোর দেওয়া হয়েছে। নতুন ডিজাইনে BNBC 2020 মানাই নিয়ম।</p>"
-  },
-  {
-    "cat": "BNBC/ভূমিকম্প",
     "imp": true,
     "q": "অগ্নি সিঁড়ি (fire stair) কেন আলাদা ও ধোঁয়ামুক্ত রাখতে হয়?",
     "a": "<p>আগুন লাগলে মূল সিঁড়ি ধোঁয়ায় ভরে যেতে পারে। আলাদা, আগুন-প্রতিরোধী দরজাসহ সিঁড়ি দিয়ে মানুষ নিরাপদে নামতে পারে। উঁচু ভবনে এটি BNBC-র বাধ্যতামূলক শর্ত।</p>"
@@ -5601,12 +5554,6 @@
     "imp": false,
     "q": "UPVC ও PPR পাইপ কোথায় ব্যবহার হয়?",
     "a": "<p><strong>UPVC</strong> সাধারণত ড্রেন/স্যুয়ারেজ লাইনে, <strong>PPR</strong> পানির সরবরাহ লাইনে (গরম পানিতেও চলে)। ভুল জায়গায় ভুল পাইপ দিলে লিক ও ফাটলের ঝুঁকি থাকে।</p>"
-  },
-  {
-    "cat": "প্লাম্বিং/স্যানিটারি",
-    "imp": false,
-    "q": "ওয়াটার হ্যামার কী?",
-    "a": "<p>কল হঠাৎ বন্ধ করলে পানির চাপের ধাক্কায় পাইপে শব্দ ও কম্পন হয় — জোড়া ঢিলা হয়ে লিক হতে পারে। ভালো মানের ফিটিংস ও সঠিক পাইপ সাইজে এটি কমে।</p>"
   },
   {
     "cat": "প্লাম্বিং/স্যানিটারি",
@@ -5639,24 +5586,6 @@
     "a": "<p>ওই সার্কিটের লোড কারেন্ট ও তারের ক্ষমতা দেখে। MCB তারের চেয়ে বড় হলে তার গরম হলেও MCB ট্রিপ করবে না — আগুনের ঝুঁকি। তাই MCB সবসময় তারকে রক্ষা করার মতো সাইজের হতে হয়।</p>"
   },
   {
-    "cat": "ইলেকট্রিক্যাল",
-    "imp": false,
-    "q": "কনডুইট পাইপ কেন ব্যবহার করা হয়?",
-    "a": "<p>দেয়ালের ভেতরে তারকে আঘাত, আর্দ্রতা ও ইঁদুর থেকে রক্ষা করতে এবং পরে তার বদলানো সহজ করতে। ঢালাই/গাঁথুনির সময়ই কনডুইট বসিয়ে রাখতে হয়।</p>"
-  },
-  {
-    "cat": "ইলেকট্রিক্যাল",
-    "imp": false,
-    "q": "IPS ও জেনারেটরের পার্থক্য কী?",
-    "a": "<p><strong>IPS</strong> ব্যাটারি থেকে সীমিত সময় ব্যাকআপ দেয় — লাইট-ফ্যানের জন্য ভালো। <strong>জেনারেটর</strong> জ্বালানি দিয়ে বেশি লোড ও দীর্ঘ সময় চালাতে পারে, তবে শব্দ ও খরচ বেশি।</p>"
-  },
-  {
-    "cat": "ইলেকট্রিক্যাল",
-    "imp": false,
-    "q": "ছাদে সোলার প্যানেল বসালে কী খেয়াল রাখতে হয়?",
-    "a": "<p>দক্ষিণমুখী ও ছায়ামুক্ত জায়গা, প্যানেলের ভার ছাদ বহন করতে পারে কিনা, পানি জমা ও লিকের ঝুঁকি, আর আর্থিং। কাঠামোর উপর অতিরিক্ত ভার ডিজাইনে ধরতে হয়।</p>"
-  },
-  {
     "cat": "ব্রিজ/কালভার্ট",
     "imp": true,
     "q": "প্রি-স্ট্রেসড গার্ডার কী? কেন ব্যবহার হয়?",
@@ -5676,21 +5605,9 @@
   },
   {
     "cat": "ব্রিজ/কালভার্ট",
-    "imp": false,
-    "q": "রিভার ট্রেনিং (river training) কী?",
-    "a": "<p>নদীর প্রবাহ নিয়ন্ত্রণে গাইড বাঁধ, স্পার, রিভেটমেন্ট ইত্যাদি দিয়ে পাড় ভাঙন ও স্কাউর কমানোর ব্যবস্থা। ব্রিজের পিয়ার ও অ্যাপ্রোচ রক্ষায় দরকার হয়।</p>"
-  },
-  {
-    "cat": "ব্রিজ/কালভার্ট",
     "imp": true,
     "q": "পিয়ার ও অ্যাবাটমেন্টের পার্থক্য কী?",
     "a": "<p><strong>পিয়ার</strong> ব্রিজের মাঝখানের স্তম্ভ, <strong>অ্যাবাটমেন্ট</strong> দুই প্রান্তের ভারবহনকারী কাঠামো যা মাটির চাপও ধরে রাখে। দুটোর ভিত্তিই স্কাউর বিবেচনায় গভীর করতে হয়।</p>"
-  },
-  {
-    "cat": "ব্রিজ/কালভার্ট",
-    "imp": false,
-    "q": "ব্রিজের ডেকে ড্রেনেজ কেন দরকার?",
-    "a": "<p>ডেকে পানি জমলে যান চলাচল ঝুঁকিপূর্ণ হয় ও কংক্রিট-রড ক্ষতিগ্রস্ত হয়। ঢাল ও ড্রেন হোল দিয়ে পানি সরিয়ে দেওয়া হয়।</p>"
   },
   {
     "cat": "ড্রয়িং/AutoCAD",
@@ -5706,21 +5623,9 @@
   },
   {
     "cat": "ড্রয়িং/AutoCAD",
-    "imp": false,
-    "q": "ড্রয়িংয়ে সেকশন লাইন কী বোঝায়?",
-    "a": "<p>কোন জায়গা দিয়ে কেটে সেকশন ভিউ দেখানো হয়েছে এবং কোন দিকে তাকিয়ে দেখা হচ্ছে। সেকশন না বুঝলে উচ্চতা ও স্তরের মাপ ভুল হতে পারে।</p>"
-  },
-  {
-    "cat": "ড্রয়িং/AutoCAD",
     "imp": true,
     "q": "অ্যাজ-বিল্ট ড্রয়িং কী? কেন দরকার?",
     "a": "<p>কাজ শেষে যেভাবে আসলে বানানো হয়েছে তার ড্রয়িং। পরে মেরামত, সম্প্রসারণ বা পাইপ-তার খুঁজতে অ্যাজ-বিল্ট ড্রয়িংই ভরসা; হ্যান্ডওভারে এটি দেওয়ার নিয়ম।</p>"
-  },
-  {
-    "cat": "ড্রয়িং/AutoCAD",
-    "imp": false,
-    "q": "AutoCAD-এ ব্লক (block) কেন ব্যবহার করা হয়?",
-    "a": "<p>দরজা, জানালা, ফিক্সচারের মতো বারবার ব্যবহৃত অংশ একবার বানিয়ে বারবার বসাতে। ফাইল হালকা থাকে ও বদলাতে হলে এক জায়গায় বদলালেই সব জায়গায় বদলে যায়।</p>"
   },
   {
     "cat": "ড্রয়িং/AutoCAD",
@@ -5754,12 +5659,6 @@
   },
   {
     "cat": "সেফটি/পরিবেশ",
-    "imp": false,
-    "q": "নির্মাণ বর্জ্য কোথায় ফেলতে হয়?",
-    "a": "<p>নির্দিষ্ট জায়গায় জমা করে অনুমোদিত স্থানে ফেলতে হয়; ড্রেন, খাল বা রাস্তায় ফেলা নিয়মবিরুদ্ধ ও জরিমানাযোগ্য। ইট-কংক্রিটের ভাঙা অংশ ভরাটে পুনর্ব্যবহার করা যায়।</p>"
-  },
-  {
-    "cat": "সেফটি/পরিবেশ",
     "imp": true,
     "q": "সাইটের চারপাশে বেড়া ও সতর্ক চিহ্ন কেন দরকার?",
     "a": "<p>পথচারী ও শিশুদের দুর্ঘটনা থেকে বাঁচাতে, উপর থেকে মাল পড়ার ঝুঁকি জানাতে। রাস্তার পাশে কাজ হলে ট্রাফিক সতর্কতাও দিতে হয় — এটি BNBC ও স্থানীয় নিয়মের অংশ।</p>"
@@ -5785,12 +5684,6 @@
   {
     "cat": "RCC/বিম-কলাম",
     "imp": true,
-    "q": "ল্যাপিং কেন দেওয়া হয়? ল্যাপের দৈর্ঘ্য কত?",
-    "a": "<p>রডের দৈর্ঘ্য সীমিত (সাধারণত 12 m) বলে দুটি রড ওভারল্যাপ করে জোড়া দেওয়া হয়; টান কংক্রিটের বন্ড দিয়ে এক রড থেকে অন্য রডে যায়। সাধারণ নিয়ম: <strong>টানে প্রায় 50d, চাপে প্রায় 40d</strong> (d = রডের ব্যাস); ব্যাস আলাদা হলে ছোটটি ধরে হিসাব। ড্রয়িংয়ের নির্দেশই চূড়ান্ত।</p>"
-  },
-  {
-    "cat": "RCC/বিম-কলাম",
-    "imp": true,
     "q": "বিমের উপরের ও নিচের রডের ল্যাপ কোথায় দেবেন?",
     "a": "<p>নীতি: যেখানে টান সবচেয়ে বেশি, সেখানে ল্যাপ নয়। <strong>নিচের রডের</strong> ল্যাপ সাপোর্টের কাছাকাছি (মাঝখানে নয়), <strong>উপরের রডের</strong> ল্যাপ মাঝখানের দিকে (সাপোর্টের উপরে নয়)। জয়েন্টের ভিতরে ল্যাপ নয়, আর ল্যাপ ছড়িয়ে (stagger) দিতে হয় — এক সেকশনে অর্ধেকের বেশি রডের ল্যাপ নয়।</p>"
   },
@@ -5801,10 +5694,712 @@
     "a": "<p><strong>V = dM/dx</strong> — শিয়ার ধনাত্মক হলে মোমেন্ট বাড়ে, ঋণাত্মক হলে কমে। যেখানে <strong>V = 0</strong>, সেখানে মোমেন্ট সবচেয়ে বেশি বা সবচেয়ে কম হয় (যেমন সমবণ্টিত ভারে মাঝখানে M = wL²/8)। পয়েন্ট লোডে SFD-তে লাফ হয়, BMD ত্রিভুজের মতো ওঠে।</p>"
   },
   {
-    "cat": "সেফটি/পরিবেশ",
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "RCC, PCC, OPC, PPC-এর ফুল মিনিং কী?",
+    "a": "<ul><li><strong>RCC</strong> = Reinforced Cement Concrete — রডসহ কংক্রিট</li><li><strong>PCC</strong> = Plain Cement Concrete — রড ছাড়া কংক্রিট (সিমেন্টের ক্ষেত্রে Portland Composite Cement-ও বোঝায়)</li><li><strong>OPC</strong> = Ordinary Portland Cement</li><li><strong>PPC</strong> = Portland Pozzolana Cement</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "BNBC, FAR, MGC-এর ফুল মিনিং কী?",
+    "a": "<ul><li><strong>BNBC</strong> = Bangladesh National Building Code</li><li><strong>FAR</strong> = Floor Area Ratio — জমির তুলনায় মোট ফ্লোর এরিয়ার অনুপাত</li><li><strong>MGC</strong> = Maximum Ground Coverage — জমির সর্বোচ্চ কত অংশে ভবন বসতে পারবে</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "BOQ, BBS, DPR, MB-এর ফুল মিনিং কী?",
+    "a": "<ul><li><strong>BOQ</strong> = Bill of Quantities — কাজের পরিমাণের তালিকা</li><li><strong>BBS</strong> = Bar Bending Schedule — রড কাটা-বাঁকানোর তালিকা</li><li><strong>DPR</strong> = Daily Progress Report — দৈনিক অগ্রগতি রিপোর্ট</li><li><strong>MB</strong> = Measurement Book — মাপ লেখার খাতা</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "SPT, CBR, OMC, MDD-এর ফুল মিনিং কী?",
+    "a": "<ul><li><strong>SPT</strong> = Standard Penetration Test — মাটির শক্তি মাপার পরীক্ষা</li><li><strong>CBR</strong> = California Bearing Ratio — রাস্তার মাটির ভারবহন ক্ষমতা</li><li><strong>OMC</strong> = Optimum Moisture Content — সবচেয়ে ভালো কমপ্যাকশনের পানির পরিমাণ</li><li><strong>MDD</strong> = Maximum Dry Density — সর্বোচ্চ শুকনো ঘনত্ব</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "DPC, WBM, ROW, PCC বেস বলতে কী বোঝায়?",
+    "a": "<ul><li><strong>DPC</strong> = Damp Proof Course — দেয়ালে পানি ওঠা আটকানোর স্তর</li><li><strong>WBM</strong> = Water Bound Macadam — পানি দিয়ে বসানো পাথরের রাস্তার স্তর</li><li><strong>ROW</strong> = Right of Way — রাস্তার জন্য সংরক্ষিত মোট প্রস্থ</li><li><strong>PCC বেস</strong> = ফুটিংয়ের নিচে Plain Cement Concrete-এর পাতলা স্তর</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "MCB, RCCB, DB, ELCB-এর ফুল মিনিং কী?",
+    "a": "<ul><li><strong>MCB</strong> = Miniature Circuit Breaker</li><li><strong>RCCB</strong> = Residual Current Circuit Breaker — লিকেজ কারেন্টে ট্রিপ করে</li><li><strong>DB</strong> = Distribution Board</li><li><strong>ELCB</strong> = Earth Leakage Circuit Breaker</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "PPE, EIA, EMP-এর ফুল মিনিং কী?",
+    "a": "<ul><li><strong>PPE</strong> = Personal Protective Equipment — হেলমেট, বেল্ট, গ্লাভস ইত্যাদি</li><li><strong>EIA</strong> = Environmental Impact Assessment — পরিবেশগত প্রভাব মূল্যায়ন</li><li><strong>EMP</strong> = Environmental Management Plan</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "UPVC, PPR, HDPE, GI পাইপের ফুল মিনিং কী?",
+    "a": "<ul><li><strong>UPVC</strong> = Unplasticized Polyvinyl Chloride</li><li><strong>PPR</strong> = Polypropylene Random Copolymer</li><li><strong>HDPE</strong> = High Density Polyethylene</li><li><strong>GI</strong> = Galvanized Iron</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "TMT, MS, HYSD রডের ফুল মিনিং কী?",
+    "a": "<ul><li><strong>TMT</strong> = Thermo-Mechanically Treated — তাপ-প্রক্রিয়ায় শক্ত করা রড</li><li><strong>MS</strong> = Mild Steel</li><li><strong>HYSD</strong> = High Yield Strength Deformed — বেশি yield শক্তির খাঁজকাটা রড</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "PWD, LGED, RHD, BWDB, DPHE-এর ফুল মিনিং কী?",
+    "a": "<ul><li><strong>PWD</strong> = Public Works Department — গণপূর্ত অধিদপ্তর</li><li><strong>LGED</strong> = Local Government Engineering Department</li><li><strong>RHD</strong> = Roads and Highways Department — সড়ক ও জনপথ</li><li><strong>BWDB</strong> = Bangladesh Water Development Board — পানি উন্নয়ন বোর্ড</li><li><strong>DPHE</strong> = Department of Public Health Engineering — জনস্বাস্থ্য প্রকৌশল</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "RAJUK, BSTI, HBRI, IEB-এর ফুল মিনিং কী?",
+    "a": "<ul><li><strong>RAJUK</strong> = Rajdhani Unnayan Kartripakkha — রাজধানী উন্নয়ন কর্তৃপক্ষ</li><li><strong>BSTI</strong> = Bangladesh Standards and Testing Institution</li><li><strong>HBRI</strong> = Housing and Building Research Institute</li><li><strong>IEB</strong> = Institution of Engineers, Bangladesh</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "RL, HI, BS, FS, BM-এর ফুল মিনিং কী?",
+    "a": "<ul><li><strong>RL</strong> = Reduced Level — কোনো বিন্দুর উচ্চতা</li><li><strong>HI</strong> = Height of Instrument</li><li><strong>BS</strong> = Back Sight</li><li><strong>FS</strong> = Fore Sight</li><li><strong>BM</strong> = Bench Mark — স্থায়ী লেভেল বিন্দু</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "FRL, HFL, MSL-এর ফুল মিনিং কী?",
+    "a": "<ul><li><strong>FRL</strong> = Full Reservoir Level — জলাধারের পূর্ণ পানির স্তর</li><li><strong>HFL</strong> = High Flood Level — সর্বোচ্চ বন্যার স্তর</li><li><strong>MSL</strong> = Mean Sea Level — গড় সমুদ্রপৃষ্ঠ</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "DL, LL, WL, EL লোডের ফুল মিনিং কী?",
+    "a": "<ul><li><strong>DL</strong> = Dead Load — কাঠামোর নিজের ওজন</li><li><strong>LL</strong> = Live Load — মানুষ, আসবাবের মতো চলমান ভার</li><li><strong>WL</strong> = Wind Load — বাতাসের ভার</li><li><strong>EL/EQ</strong> = Earthquake Load — ভূমিকম্পের ভার</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "SFD, BMD, UDL, UVL-এর ফুল মিনিং কী?",
+    "a": "<ul><li><strong>SFD</strong> = Shear Force Diagram</li><li><strong>BMD</strong> = Bending Moment Diagram</li><li><strong>UDL</strong> = Uniformly Distributed Load — সমানভাবে ছড়ানো ভার (w)</li><li><strong>UVL</strong> = Uniformly Varying Load — ক্রমে বাড়া/কমা ভার</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "ACI, ASTM, IS কোডের ফুল মিনিং কী?",
+    "a": "<ul><li><strong>ACI</strong> = American Concrete Institute</li><li><strong>ASTM</strong> = American Society for Testing and Materials</li><li><strong>IS</strong> = Indian Standard</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "CPM, PERT, QA/QC-এর ফুল মিনিং কী?",
+    "a": "<ul><li><strong>CPM</strong> = Critical Path Method</li><li><strong>PERT</strong> = Program Evaluation and Review Technique</li><li><strong>QA</strong> = Quality Assurance</li><li><strong>QC</strong> = Quality Control</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "CAD, BIM, GIS, GPS, RTK-এর ফুল মিনিং কী?",
+    "a": "<ul><li><strong>CAD</strong> = Computer-Aided Design</li><li><strong>BIM</strong> = Building Information Modeling</li><li><strong>GIS</strong> = Geographic Information System</li><li><strong>GPS</strong> = Global Positioning System</li><li><strong>RTK</strong> = Real Time Kinematic — নির্ভুল GPS সার্ভে</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "CTM, UTM পরীক্ষার যন্ত্রের ফুল মিনিং কী?",
+    "a": "<ul><li><strong>CTM</strong> = Compression Testing Machine — কিউব ভাঙার যন্ত্র</li><li><strong>UTM</strong> = Universal Testing Machine — রডের টেনশন পরীক্ষার যন্ত্র</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "NOC, DPP, ADP-এর ফুল মিনিং কী?",
+    "a": "<ul><li><strong>NOC</strong> = No Objection Certificate — অনাপত্তি সনদ</li><li><strong>DPP</strong> = Development Project Proposal</li><li><strong>ADP</strong> = Annual Development Programme</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "VAT ও AIT-এর ফুল মিনিং কী? বিলে কেন কাটা হয়?",
+    "a": "<ul><li><strong>VAT</strong> = Value Added Tax — মূল্য সংযোজন কর (মূসক)</li><li><strong>AIT</strong> = Advance Income Tax — অগ্রিম আয়কর</li><li><strong>কেন</strong> = সরকারি/বড় কাজের বিল থেকে নিয়ম অনুযায়ী কেটে রাখা হয়</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "fck, fy, W/C, Ld প্রতীকের মানে কী?",
+    "a": "<ul><li><strong>fck</strong> = কংক্রিটের characteristic compressive strength</li><li><strong>fy</strong> = রডের yield strength</li><li><strong>W/C</strong> = Water-Cement ratio — পানি-সিমেন্ট অনুপাত</li><li><strong>Ld</strong> = Development length — রড আটকানোর দৈর্ঘ্য</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "AAC ব্লক, IPS, LED-এর ফুল মিনিং কী?",
+    "a": "<ul><li><strong>AAC</strong> = Autoclaved Aerated Concrete — হালকা ব্লক</li><li><strong>IPS</strong> = Instant Power Supply</li><li><strong>LED</strong> = Light Emitting Diode</li></ul>"
+  },
+  {
+    "cat": "ফুল মিনিং",
+    "imp": true,
+    "q": "MRF, SW (শিয়ার ওয়াল), GF/FF বলতে কী বোঝায়?",
+    "a": "<ul><li><strong>MRF</strong> = Moment Resisting Frame — মোমেন্ট প্রতিরোধী ফ্রেম</li><li><strong>SW</strong> = Shear Wall</li><li><strong>GF</strong> = Ground Floor</li><li><strong>FF</strong> = First Floor (ড্রয়িং অনুযায়ী যাচাই করে নিতে হয়)</li></ul>"
+  },
+  {
+    "cat": "বেসিক ধারণা",
+    "imp": true,
+    "q": "স্ট্রেস (stress) কাকে বলে? একক কী?",
+    "a": "<p>একক ক্ষেত্রফলে প্রযুক্ত বলই স্ট্রেস: <strong>σ = P/A</strong>। একক N/mm² বা MPa। টান হলে tensile, চাপ হলে compressive stress।</p>"
+  },
+  {
+    "cat": "বেসিক ধারণা",
+    "imp": true,
+    "q": "স্ট্রেইন (strain) কাকে বলে?",
+    "a": "<p>ভারের কারণে দৈর্ঘ্যের পরিবর্তন ÷ আসল দৈর্ঘ্য: <strong>ε = ΔL/L</strong>। এর কোনো একক নেই।</p>"
+  },
+  {
+    "cat": "বেসিক ধারণা",
+    "imp": true,
+    "q": "হুকের সূত্র ও Young's modulus (E) কী?",
+    "a": "<p>স্থিতিস্থাপক সীমার ভিতরে <strong>σ = E × ε</strong>। E বড় মানে উপাদান বেশি শক্ত (stiff) — একই ভারে কম বাঁকবে। স্টিলের E ≈ 200 GPa।</p>"
+  },
+  {
+    "cat": "বেসিক ধারণা",
+    "imp": true,
+    "q": "Yield strength ও ultimate strength-এর পার্থক্য কী?",
+    "a": "<p>Yield-এ উপাদান স্থায়ীভাবে বাঁকতে/লম্বা হতে শুরু করে; ultimate হলো ভাঙার আগের সর্বোচ্চ শক্তি। ডিজাইনে মূলত yield strength-ই ধরা হয়।</p>"
+  },
+  {
+    "cat": "বেসিক ধারণা",
+    "imp": true,
+    "q": "Factor of safety (নিরাপত্তা গুণক) কেন রাখা হয়?",
+    "a": "<p>মালের মান, হিসাব ও ভারের অনিশ্চয়তা সামলাতে ডিজাইন শক্তি আসল শক্তির চেয়ে কম ধরা হয় — এই বাড়তি মার্জিনই নিরাপত্তা নিশ্চিত করে।</p>"
+  },
+  {
+    "cat": "বেসিক ধারণা",
+    "imp": true,
+    "q": "Dead load ও live load-এর পার্থক্য কী?",
+    "a": "<p>Dead load স্থায়ী (স্ল্যাব, বিম, দেয়ালের নিজের ওজন); live load বদলায় (মানুষ, আসবাব)। বাসাবাড়ির ফ্লোরে live load সাধারণত প্রায় 2 kN/m² ধরা হয়।</p>"
+  },
+  {
+    "cat": "বেসিক ধারণা",
+    "imp": true,
+    "q": "Point load ও UDL-এর পার্থক্য কী?",
+    "a": "<p>Point load এক বিন্দুতে (P, kN); UDL পুরো দৈর্ঘ্যে সমানভাবে ছড়ানো (w, kN/m)। মোট UDL ভার = w × L।</p>"
+  },
+  {
+    "cat": "বেসিক ধারণা",
+    "imp": true,
+    "q": "সাপোর্ট কয় ধরনের? কোনটায় কী বাধা থাকে?",
+    "a": "<p><strong>Roller:</strong> শুধু উল্লম্ব বাধা। <strong>Hinged/pinned:</strong> উল্লম্ব + অনুভূমিক, ঘূর্ণন মুক্ত। <strong>Fixed:</strong> সব বাধা, ঘূর্ণনও নয় — তাই fixed প্রান্তে মোমেন্ট তৈরি হয়।</p>"
+  },
+  {
+    "cat": "বেসিক ধারণা",
     "imp": false,
-    "q": "শব্দ দূষণ কমাতে সাইটে কী করা যায়?",
-    "a": "<p>রাতে ভারী যন্ত্র না চালানো, যন্ত্রের রক্ষণাবেক্ষণ, আবাসিক এলাকায় কাজের সময় মেনে চলা। পরিবেশ ছাড়পত্রের শর্তেও শব্দের সীমা থাকে।</p>"
+    "q": "Statically determinate ও indeterminate কাঠামো কী?",
+    "a": "<p>শুধু সাম্যাবস্থার সমীকরণ (ΣF=0, ΣM=0) দিয়ে প্রতিক্রিয়া বের হলে determinate; বেশি বাধা থাকলে indeterminate — যেমন fixed বিম, continuous বিম।</p>"
+  },
+  {
+    "cat": "বেসিক ধারণা",
+    "imp": true,
+    "q": "টেনশন, কমপ্রেশন ও টরশন (torsion) কী?",
+    "a": "<p>টেনশন = টেনে লম্বা করা, কমপ্রেশন = চেপে ছোট করা, টরশন = মোচড় দেওয়া। বিমে মূলত বেন্ডিং, কলামে কমপ্রেশন, প্রান্তের বিমে টরশনও আসতে পারে।</p>"
+  },
+  {
+    "cat": "বেসিক ধারণা",
+    "imp": true,
+    "q": "বাকলিং (buckling) কী? কোথায় হয়?",
+    "a": "<p>লম্বা ও সরু সদস্য চাপে সোজা না থেকে পাশে বেঁকে যাওয়া। লম্বা কলাম ও সরু স্টিল সদস্যে ঝুঁকি বেশি; slenderness ratio বাড়লে বাকলিংয়ের ঝুঁকি বাড়ে।</p>"
+  },
+  {
+    "cat": "বেসিক ধারণা",
+    "imp": false,
+    "q": "নিরপেক্ষ অক্ষ (neutral axis) কী?",
+    "a": "<p>বেন্ডিংয়ে যে স্তরে টানও নেই চাপও নেই — সেটাই neutral axis। এর এক পাশে টান, অন্য পাশে চাপ; দূরে গেলে স্ট্রেস বাড়ে।</p>"
+  },
+  {
+    "cat": "বেসিক ধারণা",
+    "imp": false,
+    "q": "Moment of inertia (I) কেন গুরুত্বপূর্ণ?",
+    "a": "<p>বাঁক প্রতিরোধের ক্ষমতা বোঝায়। আয়তাকার সেকশনে <strong>I = b·d³/12</strong> — গভীরতা (d) বাড়ালে I অনেক বাড়ে, তাই বিম চওড়া না করে গভীর করলেই শক্তি বাড়ে।</p>"
+  },
+  {
+    "cat": "বেসিক ধারণা",
+    "imp": false,
+    "q": "Section modulus (Z) কী?",
+    "a": "<p><strong>Z = I/y</strong>; বেন্ডিং স্ট্রেস σ = M/Z। Z বড় হলে একই মোমেন্টে স্ট্রেস কম।</p>"
+  },
+  {
+    "cat": "বেসিক ধারণা",
+    "imp": true,
+    "q": "ঘনত্ব ও unit weight-এর পার্থক্য কী? কংক্রিটের কত?",
+    "a": "<p>ঘনত্ব = ভর/আয়তন (kg/m³); unit weight = ওজন/আয়তন (kN/m³)। RCC-র unit weight প্রায় <strong>25 kN/m³</strong>, স্টিলের ঘনত্ব 7850 kg/m³।</p>"
+  },
+  {
+    "cat": "বেসিক ধারণা",
+    "imp": true,
+    "q": "চাপ (pressure) কাকে বলে? 1 MPa মানে কত?",
+    "a": "<p>একক ক্ষেত্রফলে বল: P = F/A। <strong>1 MPa = 1 N/mm²</strong>। M20 কংক্রিট মানে 20 MPa চাপ-শক্তি।</p>"
+  },
+  {
+    "cat": "বেসিক ধারণা",
+    "imp": true,
+    "q": "1 ঘনমিটার, 1 কাঠা, 1 শতাংশ — কত করে?",
+    "a": "<p>1 m³ = 35.31 cft; 1 কাঠা = 720 sq ft; 1 শতাংশ = 435.6 sq ft; 1 বিঘা = 20 কাঠা (ঢাকার হিসাব)।</p>"
+  },
+  {
+    "cat": "বেসিক ধারণা",
+    "imp": false,
+    "q": "Ductile ও brittle উপাদানের পার্থক্য কী?",
+    "a": "<p>Ductile ভাঙার আগে অনেকটা বাঁকে/লম্বা হয় (স্টিল) — সতর্কবার্তা দেয়। Brittle হঠাৎ ভাঙে (কংক্রিট, কাচ)। ভূমিকম্পে ductile আচরণই জীবন বাঁচায়।</p>"
+  },
+  {
+    "cat": "কংক্রিট",
+    "imp": true,
+    "q": "সিমেন্টের initial ও final setting time কত?",
+    "a": "<p>Initial setting time কমপক্ষে <strong>30 মিনিট</strong> (এর আগে ঢালাই শেষ করতে হয়), final সর্বোচ্চ <strong>600 মিনিট (10 ঘণ্টা)</strong>।</p>"
+  },
+  {
+    "cat": "কংক্রিট",
+    "imp": false,
+    "q": "অ্যাডমিক্সচার (admixture) কী? কেন ব্যবহার হয়?",
+    "a": "<p>কংক্রিটের গুণ বদলাতে মেশানো রাসায়নিক — পানি কমাতে (plasticizer), জমা ধীর করতে (retarder) বা দ্রুত করতে (accelerator)। মাত্রা মেপে দিতে হয়, ইচ্ছামতো নয়।</p>"
+  },
+  {
+    "cat": "কংক্রিট",
+    "imp": true,
+    "q": "বালির bulking কী? সাইটে কেন খেয়াল রাখতে হয়?",
+    "a": "<p>ভেজা বালি ফুলে আয়তন বেড়ে যায় (সর্বোচ্চ প্রায় 20–30%)। আয়তন মেপে মিক্স করলে বালি কম পড়ে — তাই ওজনে মাপা বা bulking ধরে বেশি নেওয়া ভালো।</p>"
+  },
+  {
+    "cat": "কংক্রিট",
+    "imp": false,
+    "q": "খোয়ার সর্বোচ্চ মাপ (aggregate size) কী দেখে ঠিক হয়?",
+    "a": "<p>সাধারণ RCC-তে 20 mm। রডের ফাঁক ও সেকশনের পুরুত্বের চেয়ে ছোট হতে হবে, নইলে হানিকম্ব হবে।</p>"
+  },
+  {
+    "cat": "কংক্রিট",
+    "imp": true,
+    "q": "Shrinkage ও creep কী?",
+    "a": "<p>Shrinkage = শুকিয়ে কংক্রিট সংকুচিত হওয়া (ফাটলের কারণ)। Creep = দীর্ঘদিন ভারে ধীরে ধীরে বিকৃতি বাড়া। দুটোই কিউরিং ও সঠিক মিক্সে কমে।</p>"
+  },
+  {
+    "cat": "কংক্রিট",
+    "imp": true,
+    "q": "কংক্রিটের durability (স্থায়িত্ব) কীসের উপর নির্ভর করে?",
+    "a": "<p>কম W/C, যথেষ্ট কভার, ভালো কমপ্যাকশন ও কিউরিং, সঠিক গ্রেড। পানি ঢুকলেই রডে মরিচা — স্থায়িত্ব নষ্টের মূল কারণ।</p>"
+  },
+  {
+    "cat": "কংক্রিট",
+    "imp": false,
+    "q": "Mass concrete-এ তাপের ফাটল কেন হয়?",
+    "a": "<p>মোটা ঢালাইয়ে hydration-এর তাপ ভিতরে আটকে বাইরের সঙ্গে তাপমাত্রার পার্থক্যে ফাটল ধরে। ধাপে ঢালাই, ঠান্ডা পানি ও কম তাপের সিমেন্টে কমানো যায়।</p>"
+  },
+  {
+    "cat": "কংক্রিট",
+    "imp": true,
+    "q": "Characteristic strength বলতে কী বোঝায়?",
+    "a": "<p>যে শক্তির নিচে ফল যাওয়ার সম্ভাবনা মাত্র 5% — M20 মানে 95% কিউব 20 MPa বা তার বেশি পাবে। তাই গড় শক্তি এর চেয়ে বেশি রাখতে হয়।</p>"
+  },
+  {
+    "cat": "কংক্রিট",
+    "imp": false,
+    "q": "কিউব ও সিলিন্ডার শক্তির পার্থক্য কী?",
+    "a": "<p>একই কংক্রিটে সিলিন্ডারের শক্তি কিউবের প্রায় <strong>0.8 গুণ</strong>। ACI সিলিন্ডার, IS/BNBC প্রচলনে কিউব ধরে — রিপোর্ট দেখে গুলিয়ে ফেলবেন না।</p>"
+  },
+  {
+    "cat": "কংক্রিট",
+    "imp": true,
+    "q": "ঢালাইয়ের পর কখন হাঁটা/কাজ শুরু করা যায়?",
+    "a": "<p>সাধারণত 24 ঘণ্টা পর হালকা হাঁটা যায়, তবে ভারী মাল রাখা বা উপরের তলার শাটারিংয়ের ভার দেওয়ার আগে শক্তি ও শাটারিং খোলার নিয়ম মানতে হয়।</p>"
+  },
+  {
+    "cat": "রড/স্টিল",
+    "imp": true,
+    "q": "রডের elongation কেন দেখা হয়?",
+    "a": "<p>ভাঙার আগে রড কতটা লম্বা হয় — ductility-র প্রমাণ। Elongation কম মানে রড brittle, ভূমিকম্পে বিপজ্জনক।</p>"
+  },
+  {
+    "cat": "রড/স্টিল",
+    "imp": false,
+    "q": "Bend ও rebend test কেন করা হয়?",
+    "a": "<p>রড বাঁকালে ফাটল ধরে কিনা দেখতে। ফাটল মানেই রডের মান খারাপ — সাইটে ব্যবহার করা যাবে না।</p>"
+  },
+  {
+    "cat": "রড/স্টিল",
+    "imp": true,
+    "q": "মেকানিক্যাল কাপলার কখন ব্যবহার হয়?",
+    "a": "<p>বড় ব্যাসের রডে (সাধারণত 36 mm-এর বেশি) ল্যাপের বদলে থ্রেডেড কাপলার দিয়ে জোড়া দেওয়া হয় — জায়গা বাঁচে, জোড়া শক্ত হয়।</p>"
+  },
+  {
+    "cat": "রড/স্টিল",
+    "imp": true,
+    "q": "ক্র্যাংক বার (cranked/bent-up bar) কেন দেওয়া হয়?",
+    "a": "<p>স্ল্যাব/বিমে সাপোর্টের কাছে নেগেটিভ মোমেন্ট ও শিয়ার সামলাতে রড বাঁকিয়ে উপরে তোলা হয়। বাঁকের কোণ সাধারণত 45°।</p>"
+  },
+  {
+    "cat": "রড/স্টিল",
+    "imp": false,
+    "q": "Distribution steel কী কাজ করে?",
+    "a": "<p>মূল রডের লম্ব দিকে দেওয়া রড — ভার ছড়িয়ে দেয় ও shrinkage ফাটল আটকায়। একমুখী স্ল্যাবে এটা বাধ্যতামূলক।</p>"
+  },
+  {
+    "cat": "রড/স্টিল",
+    "imp": true,
+    "q": "কাটিং দৈর্ঘ্যে হুকের জন্য কত যোগ হয়?",
+    "a": "<p>সাধারণত প্রতি 90° হুকে প্রায় <strong>9d</strong>, 180° হুকে প্রায় 16d ধরা হয় (d = ব্যাস); BBS-এ ড্রয়িং/কোড অনুযায়ী হিসাব করতে হয়।</p>"
+  },
+  {
+    "cat": "রড/স্টিল",
+    "imp": false,
+    "q": "বাইন্ডিং তারের গেজ কত ব্যবহার হয়?",
+    "a": "<p>সাধারণত 16–18 SWG নরম তার। কাজ শুধু রড ধরে রাখা — শক্তি বহন করে না, তাই বেশি টাইট করে রড সরানো যাবে না।</p>"
+  },
+  {
+    "cat": "রড/স্টিল",
+    "imp": true,
+    "q": "রডের ক্ষেত্রফল বের করার সূত্র কী? 16 mm রডের কত?",
+    "a": "<p><span class='formula'>A = πd²/4</span> 16 mm রডে A ≈ <strong>201 mm²</strong>; 12 mm ≈ 113 mm², 20 mm ≈ 314 mm²।</p>"
+  },
+  {
+    "cat": "RCC/বিম-কলাম",
+    "imp": true,
+    "q": "থিওরি: সিম্পলি সাপোর্টেড বিমে UDL — SFD ও BMD কেমন হয়?",
+    "a": "<figure class='mom-fig'><svg viewBox='0 0 460 210' role='img' aria-label='থিওরি: সিম্পলি সাপোর্টেড বিমে UDL — SFD ও BMD কেমন হয়?' style='width:100%;height:auto'><g stroke='#e67e22' stroke-width='2' fill='none'><path d='M60 18 V44 M110 18 V44 M160 18 V44 M210 18 V44 M260 18 V44 M310 18 V44 M360 18 V44 M400 18 V44'/></g><path d='M60 52 H400' stroke='var(--accent)' stroke-width='3.5' fill='none'/><path d='M60 52 l-12 18 h24 z M400 52 l-12 18 h24 z' fill='none' stroke='var(--muted)' stroke-width='2'/><text x='215' y='14' text-anchor='middle' font-size='13' font-weight='700' fill='var(--muted)'>w (UDL)</text><path d='M60 92 L400 152' stroke='#c0392b' stroke-width='3' fill='none'/><line x1='60' y1='122' x2='400' y2='122' stroke='#8a94a6' stroke-width='1.5' stroke-dasharray='5 4'/><text x='30' y='100' font-size='13' font-weight='700' fill='var(--muted)'>SFD</text><text x='215' y='112' text-anchor='middle' font-size='13' font-weight='700' fill='var(--muted)'>V=0 মাঝখানে</text><path d='M60 196 Q230 128 400 196' stroke='#177245' stroke-width='3' fill='none'/><text x='30' y='196' font-size='13' font-weight='700' fill='var(--muted)'>BMD</text><text x='230' y='160' text-anchor='middle' font-size='13' font-weight='700' fill='var(--muted)'>Mmax = wL²/8</text></svg></figure><p>প্রতিক্রিয়া দুই প্রান্তে wL/2 করে। SFD সরলরেখায় +wL/2 থেকে −wL/2-তে নামে, মাঝখানে V = 0। BMD প্যারাবোলা, মাঝখানে সর্বোচ্চ <strong>M = wL²/8</strong> (পজিটিভ — নিচে টান)। তাই মূল রড নিচে, মাঝখানে সবচেয়ে জরুরি।</p>"
+  },
+  {
+    "cat": "RCC/বিম-কলাম",
+    "imp": true,
+    "q": "থিওরি: সিম্পলি সাপোর্টেড বিমে মাঝখানে পয়েন্ট লোড — SFD ও BMD কেমন হয়?",
+    "a": "<figure class='mom-fig'><svg viewBox='0 0 460 210' role='img' aria-label='থিওরি: সিম্পলি সাপোর্টেড বিমে মাঝখানে পয়েন্ট লোড — SFD ও BMD কেমন হয়?' style='width:100%;height:auto'><g stroke='#e67e22' stroke-width='2' fill='none'><path d='M230 12 V46'/><path d='M220 34 L230 48 L240 34'/></g><path d='M60 56 H400' stroke='var(--accent)' stroke-width='3.5' fill='none'/><path d='M60 56 l-12 18 h24 z M400 56 l-12 18 h24 z' fill='none' stroke='var(--muted)' stroke-width='2'/><text x='248' y='24' font-size='13' font-weight='700' fill='var(--muted)'>P</text><path d='M60 96 H230 M230 136 H400 M230 96 V136' stroke='#c0392b' stroke-width='3' fill='none'/><line x1='60' y1='116' x2='400' y2='116' stroke='#8a94a6' stroke-width='1.5' stroke-dasharray='5 4'/><text x='30' y='104' font-size='13' font-weight='700' fill='var(--muted)'>SFD</text><text x='130' y='90' font-size='13' font-weight='700' fill='var(--muted)'>+P/2</text><text x='310' y='152' font-size='13' font-weight='700' fill='var(--muted)'>−P/2</text><path d='M60 196 L230 156 L400 196' stroke='#177245' stroke-width='3' fill='none'/><text x='30' y='196' font-size='13' font-weight='700' fill='var(--muted)'>BMD</text><text x='230' y='146' text-anchor='middle' font-size='13' font-weight='700' fill='var(--muted)'>Mmax = PL/4</text></svg></figure><p>প্রতিক্রিয়া দুই প্রান্তে P/2। SFD ধ্রুবক +P/2, লোডের জায়গায় হঠাৎ −P/2-তে লাফ দেয়। BMD ত্রিভুজ, মাঝখানে সর্বোচ্চ <strong>M = PL/4</strong>। পয়েন্ট লোডে মোমেন্ট UDL-এর চেয়ে ঘনীভূত হয়।</p>"
+  },
+  {
+    "cat": "RCC/বিম-কলাম",
+    "imp": true,
+    "q": "থিওরি: ক্যান্টিলিভার বিমে UDL — শিয়ার ও মোমেন্ট কোথায় সবচেয়ে বেশি?",
+    "a": "<figure class='mom-fig'><svg viewBox='0 0 460 210' role='img' aria-label='থিওরি: ক্যান্টিলিভার বিমে UDL — শিয়ার ও মোমেন্ট কোথায় সবচেয়ে বেশি?' style='width:100%;height:auto'><rect x='392' y='18' width='14' height='70' fill='var(--muted)' opacity='.55'/><g stroke='#e67e22' stroke-width='2' fill='none'><path d='M70 20 V44 M120 20 V44 M170 20 V44 M220 20 V44 M270 20 V44 M320 20 V44 M370 20 V44'/></g><path d='M60 52 H392' stroke='var(--accent)' stroke-width='3.5' fill='none'/><text x='215' y='14' text-anchor='middle' font-size='13' font-weight='700' fill='var(--muted)'>w (UDL)</text><text x='70' y='76' font-size='13' font-weight='700' fill='var(--muted)'>মুক্ত প্রান্ত</text><text x='330' y='76' font-size='13' font-weight='700' fill='var(--muted)'>ফিক্সড গোড়া</text><path d='M60 118 L392 152' stroke='#c0392b' stroke-width='3' fill='none'/><line x1='60' y1='118' x2='392' y2='118' stroke='#8a94a6' stroke-width='1.5' stroke-dasharray='5 4'/><text x='24' y='122' font-size='13' font-weight='700' fill='var(--muted)'>SFD</text><path d='M60 196 Q300 196 392 156' stroke='#177245' stroke-width='3' fill='none'/><text x='24' y='196' font-size='13' font-weight='700' fill='var(--muted)'>BMD</text><text x='300' y='150' font-size='13' font-weight='700' fill='var(--muted)'>Mmax = wL²/2 (গোড়ায়, নেগেটিভ)</text></svg></figure><p>মুক্ত প্রান্তে শিয়ার ও মোমেন্ট শূন্য; গোড়ায় (fixed প্রান্তে) সবচেয়ে বেশি — <strong>V = wL, M = wL²/2</strong>, আর মোমেন্ট নেগেটিভ অর্থাৎ <strong>উপরে টান</strong>। তাই ক্যান্টিলিভারের মূল রড উপরে এবং গোড়ায় ল্যাপ দেওয়া যাবে না।</p>"
+  },
+  {
+    "cat": "RCC/বিম-কলাম",
+    "imp": true,
+    "q": "থিওরি: হগিং (নেগেটিভ) ও স্যাগিং (পজিটিভ) মোমেন্ট — কোথায় কোনটা?",
+    "a": "<figure class='mom-fig'><svg viewBox='0 0 460 210' role='img' aria-label='থিওরি: হগিং (নেগেটিভ) ও স্যাগিং (পজিটিভ) মোমেন্ট — কোথায় কোনটা?' style='width:100%;height:auto'><path d='M50 60 Q140 96 230 60 Q320 24 410 60' stroke='var(--accent)' stroke-width='3.5' fill='none'/><path d='M50 60 l-12 18 h24 z M230 60 l-12 18 h24 z M410 60 l-12 18 h24 z' fill='none' stroke='var(--muted)' stroke-width='2'/><text x='140' y='122' text-anchor='middle' font-size='13' font-weight='700' fill='var(--muted)'>স্যাগিং: নিচে টান, মূল রড নিচে</text><text x='320' y='122' text-anchor='middle' font-size='13' font-weight='700' fill='var(--muted)'>হগিং: উপরে টান, মূল রড উপরে</text><path d='M50 176 Q140 140 230 176 Q320 212 410 176' stroke='#177245' stroke-width='3' fill='none'/><line x1='50' y1='176' x2='410' y2='176' stroke='#8a94a6' stroke-width='1.5' stroke-dasharray='5 4'/><text x='24' y='180' font-size='13' font-weight='700' fill='var(--muted)'>BMD</text><text x='230' y='132' text-anchor='middle' font-size='13' font-weight='700' fill='var(--muted)'>কন্টিনিউয়াস বিম: মাঝখানে +, সাপোর্টে −</text></svg></figure><p>স্যাগিংয়ে বিম নিচের দিকে বাঁকে — নিচে টান, মূল রড নিচে। হগিংয়ে উপরে টান — মূল রড উপরে। Continuous বিমে স্প্যানের মাঝে স্যাগিং, সাপোর্টের উপরে হগিং; দুই জায়গাতেই রড ঠিকমতো না থাকলে ফাটল ধরে।</p>"
+  },
+  {
+    "cat": "RCC/বিম-কলাম",
+    "imp": true,
+    "q": "থিওরি: ফিক্সড বিমে UDL — প্রান্তের মোমেন্ট কত?",
+    "a": "<figure class='mom-fig'><svg viewBox='0 0 460 210' role='img' aria-label='থিওরি: ফিক্সড বিমে UDL — প্রান্তের মোমেন্ট কত?' style='width:100%;height:auto'><rect x='46' y='18' width='14' height='70' fill='var(--muted)' opacity='.55'/><rect x='400' y='18' width='14' height='70' fill='var(--muted)' opacity='.55'/><g stroke='#e67e22' stroke-width='2' fill='none'><path d='M100 20 V44 M150 20 V44 M200 20 V44 M250 20 V44 M300 20 V44 M350 20 V44'/></g><path d='M60 52 H400' stroke='var(--accent)' stroke-width='3.5' fill='none'/><text x='230' y='14' text-anchor='middle' font-size='13' font-weight='700' fill='var(--muted)'>w (UDL), দুই প্রান্ত ফিক্সড</text><path d='M60 160 Q140 118 230 124 Q320 118 400 160' stroke='#177245' stroke-width='3' fill='none'/><line x1='60' y1='142' x2='400' y2='142' stroke='#8a94a6' stroke-width='1.5' stroke-dasharray='5 4'/><text x='24' y='146' font-size='13' font-weight='700' fill='var(--muted)'>BMD</text><text x='96' y='196' font-size='13' font-weight='700' fill='var(--muted)'>প্রান্তে −wL²/12</text><text x='230' y='112' text-anchor='middle' font-size='13' font-weight='700' fill='var(--muted)'>মাঝে +wL²/24</text><text x='316' y='196' font-size='13' font-weight='700' fill='var(--muted)'>প্রান্তে −wL²/12</text></svg></figure><p>দুই প্রান্ত ফিক্সড হলে প্রান্তে নেগেটিভ মোমেন্ট <strong>wL²/12</strong>, মাঝখানে পজিটিভ <strong>wL²/24</strong> — সিম্পলি সাপোর্টেডের (wL²/8) চেয়ে মাঝের মোমেন্ট কম, কিন্তু প্রান্তে উপরের রড অপরিহার্য। বাস্তব ফ্রেম বিম এ দুয়ের মাঝামাঝি আচরণ করে।</p>"
+  },
+  {
+    "cat": "RCC/বিম-কলাম",
+    "imp": true,
+    "q": "থিওরি: শিয়ার ফাটল 45° কোণে কেন হয়?",
+    "a": "<figure class='mom-fig'><svg viewBox='0 0 460 210' role='img' aria-label='থিওরি: শিয়ার ফাটল 45° কোণে কেন হয়?' style='width:100%;height:auto'><path d='M60 40 H400 V120 H60 Z' fill='none' stroke='var(--muted)' stroke-width='2'/><path d='M60 120 l-12 18 h24 z M400 120 l-12 18 h24 z' fill='none' stroke='var(--muted)' stroke-width='2'/><g stroke='#e67e22' stroke-width='2' fill='none'><path d='M230 10 V34'/><path d='M220 22 L230 36 L240 22'/></g><text x='248' y='22' font-size='13' font-weight='700' fill='var(--muted)'>P</text><g stroke='#c0392b' stroke-width='3'><path d='M96 118 L140 62 M140 118 L184 62 M276 62 L320 118 M320 62 L364 118'/></g><text x='230' y='168' text-anchor='middle' font-size='13' font-weight='700' fill='var(--muted)'>সাপোর্টের কাছে তির্যক (diagonal) ফাটল ≈ 45°</text><text x='230' y='192' text-anchor='middle' font-size='13' font-weight='700' fill='var(--muted)'>স্টিরাপ এই ফাটলকে আটকায় — তাই প্রান্তে স্টিরাপ ঘন</text></svg></figure><p>শিয়ারের সঙ্গে প্রধান টান (principal tension) প্রায় 45° কোণে কাজ করে, কংক্রিট টানে দুর্বল বলে ফাটল তির্যক হয়। স্টিরাপ এই ফাটল পেরিয়ে টান বহন করে — সাপোর্টের কাছে শিয়ার বেশি বলে সেখানে স্টিরাপ ঘন দেওয়া হয়।</p>"
+  },
+  {
+    "cat": "RCC/বিম-কলাম",
+    "imp": true,
+    "q": "পাঞ্চিং শিয়ার (punching shear) কী?",
+    "a": "<p>কলাম স্ল্যাবকে ছিদ্র করে বেরিয়ে যাওয়ার মতো ব্যর্থতা — ফ্ল্যাট স্ল্যাবে ঝুঁকি বেশি। ড্রপ প্যানেল/কলাম ক্যাপ ও শিয়ার রডে প্রতিরোধ করা হয়।</p>"
+  },
+  {
+    "cat": "RCC/বিম-কলাম",
+    "imp": true,
+    "q": "ছোট কলাম ও লম্বা কলামের পার্থক্য কী?",
+    "a": "<p>Slenderness ratio (কার্যকর দৈর্ঘ্য ÷ ছোট মাপ) প্রায় 12-এর কম হলে ছোট কলাম — চাপেই ভাঙে। বেশি হলে লম্বা কলাম — বাকলিংয়ে ভাঙতে পারে, বাড়তি মোমেন্ট ধরতে হয়।</p>"
+  },
+  {
+    "cat": "RCC/বিম-কলাম",
+    "imp": false,
+    "q": "কলামে শুধু অক্ষীয় ভার আসে কি?",
+    "a": "<p>না — ফ্রেমে কলামে অক্ষীয় চাপের সঙ্গে মোমেন্টও আসে (eccentric load)। তাই কলামের রড চারদিকেই দেওয়া হয়।</p>"
+  },
+  {
+    "cat": "RCC/বিম-কলাম",
+    "imp": true,
+    "q": "বিমের গভীরতা স্প্যানের কত ভাগ রাখা হয়?",
+    "a": "<p>আন্দাজে স্প্যানের <strong>1/12 থেকে 1/15</strong>। গভীরতা কম হলে ডিফ্লেকশন ও ফাটল বাড়ে — চূড়ান্ত মাপ ডিজাইন অনুযায়ী।</p>"
+  },
+  {
+    "cat": "RCC/বিম-কলাম",
+    "imp": false,
+    "q": "স্ল্যাবের পুরুত্বের আন্দাজ নিয়ম কী?",
+    "a": "<p>একমুখী স্ল্যাবে স্প্যানের প্রায় 1/25–1/30, সাধারণ বাসাবাড়িতে 4.5–6 ইঞ্চি। বেশি স্প্যানে ডিজাইন ছাড়া পুরুত্ব ঠিক করা যাবে না।</p>"
+  },
+  {
+    "cat": "RCC/বিম-কলাম",
+    "imp": true,
+    "q": "এক্সপানশন জয়েন্ট কেন ও কত দূরে দেওয়া হয়?",
+    "a": "<p>তাপে ভবন লম্বা-খাটো হওয়ার জায়গা দিতে। লম্বা ভবনে সাধারণত প্রায় 30–45 মিটার পরপর; না দিলে তাপীয় ফাটল ধরে।</p>"
+  },
+  {
+    "cat": "মাটি/ফাউন্ডেশন",
+    "imp": true,
+    "q": "মাটির প্রধান ধরনগুলো কী? কোনটা ফাউন্ডেশনের জন্য ভালো?",
+    "a": "<p>নুড়ি (gravel), বালি, পলি (silt), কাদা (clay)। ঘন বালি/নুড়ি ভালো; নরম কাদা ও জৈব মাটি দুর্বল — পাইল লাগতে পারে।</p>"
+  },
+  {
+    "cat": "মাটি/ফাউন্ডেশন",
+    "imp": false,
+    "q": "কোহেশন ও ঘর্ষণ কোণ (friction angle) কী?",
+    "a": "<p>কোহেশন = কণার আঠালো বাঁধন (কাদায় বেশি); ঘর্ষণ কোণ = কণার ঘর্ষণে শক্তি (বালিতে বেশি)। মাটির শিয়ার শক্তি এই দুটো দিয়েই বোঝা যায়।</p>"
+  },
+  {
+    "cat": "মাটি/ফাউন্ডেশন",
+    "imp": false,
+    "q": "Atterberg limits (LL, PL, PI) কী বোঝায়?",
+    "a": "<p>কাদা মাটির পানির পরিমাণ অনুযায়ী অবস্থা: Liquid Limit, Plastic Limit, আর PI = LL − PL। PI বেশি মানে মাটি বেশি ফুলবে-সংকুচিত হবে — ফাউন্ডেশনে সতর্কতা দরকার।</p>"
+  },
+  {
+    "cat": "মাটি/ফাউন্ডেশন",
+    "imp": true,
+    "q": "Ultimate ও safe bearing capacity-র পার্থক্য কী?",
+    "a": "<p>Ultimate = মাটি ভাঙার আগের সর্বোচ্চ চাপ; safe = ultimate ÷ নিরাপত্তা গুণক (সাধারণত 2.5–3)। ফাউন্ডেশনের মাপ safe মান দিয়েই করা হয়।</p>"
+  },
+  {
+    "cat": "মাটি/ফাউন্ডেশন",
+    "imp": true,
+    "q": "সেটেলমেন্ট কয় ধরনের? কোনটা ক্ষতিকর?",
+    "a": "<p>সমান (uniform) সেটেলমেন্টে ক্ষতি কম; অসম (differential) সেটেলমেন্টে দেয়াল-বিমে ফাটল ধরে — এটাই ক্ষতিকর।</p>"
+  },
+  {
+    "cat": "মাটি/ফাউন্ডেশন",
+    "imp": false,
+    "q": "কনসলিডেশন (consolidation) কী?",
+    "a": "<p>কাদা মাটি থেকে ভারের চাপে ধীরে ধীরে পানি বেরিয়ে বসে যাওয়া — মাসের পর মাস চলতে পারে। নরম কাদায় ভবন বসার প্রধান কারণ।</p>"
+  },
+  {
+    "cat": "মাটি/ফাউন্ডেশন",
+    "imp": true,
+    "q": "বোর লগ (bore log) রিপোর্টে কী কী দেখবেন?",
+    "a": "<p>গভীরতা অনুযায়ী মাটির ধরন, SPT N-value, পানির স্তর ও শক্ত স্তর কোথায়। ফাউন্ডেশনের গভীরতা/পাইলের দৈর্ঘ্য এখান থেকেই ঠিক হয়।</p>"
+  },
+  {
+    "cat": "মাটি/ফাউন্ডেশন",
+    "imp": true,
+    "q": "পাইল লোড টেস্ট কেন করা হয়?",
+    "a": "<p>পাইল আসলে কত ভার নিতে পারে যাচাই করতে — ডিজাইন ভারের সাধারণত 1.5–2 গুণ ভার দিয়ে বসা (settlement) মাপা হয়।</p>"
+  },
+  {
+    "cat": "মাটি/ফাউন্ডেশন",
+    "imp": false,
+    "q": "ডিওয়াটারিং (dewatering) কখন লাগে?",
+    "a": "<p>খননে পানি উঠলে পাম্প/ওয়েলপয়েন্টে পানি নামিয়ে শুকনো অবস্থায় কাজ করা। পানি থাকলে ঢালাই ও কমপ্যাকশন দুটোই নষ্ট হয়।</p>"
+  },
+  {
+    "cat": "মাটি/ফাউন্ডেশন",
+    "imp": true,
+    "q": "ফুটিংয়ের মাপ কীভাবে ঠিক হয়?",
+    "a": "<p>মোট ভার ÷ safe bearing capacity = প্রয়োজনীয় ক্ষেত্রফল। যেমন ভার 600 kN, SBC 150 kN/m² হলে ফুটিং লাগবে 4 m² (2 m × 2 m)।</p>"
+  },
+  {
+    "cat": "ইট/মসলা",
+    "imp": false,
+    "q": "ইটের ফ্রগ (frog) কী? কোন দিকে রাখতে হয়?",
+    "a": "<p>ইটের গায়ের খাঁজ — মসলা ধরে বন্ড শক্ত করে। গাঁথুনিতে ফ্রগ উপরের দিকে রাখতে হয় যাতে মসলায় ভরে যায়।</p>"
+  },
+  {
+    "cat": "ইট/মসলা",
+    "imp": true,
+    "q": "Header ও stretcher ইট কাকে বলে?",
+    "a": "<p>Header = ইটের ছোট মুখ দেখা যায় এমনভাবে বসানো; stretcher = লম্বা মুখ দেখা যায়। বন্ড অনুযায়ী দুটোই ব্যবহার হয়।</p>"
+  },
+  {
+    "cat": "ইট/মসলা",
+    "imp": true,
+    "q": "গাঁথুনির পর কিউরিং কতদিন? কেন?",
+    "a": "<p>কমপক্ষে <strong>7 দিন</strong> পানি ছিটাতে হয় — মসলা শক্ত হয় ও দেয়ালে ফাটল কমে। প্লাস্টারের আগেও দেয়াল ভিজিয়ে নিতে হয়।</p>"
+  },
+  {
+    "cat": "ইট/মসলা",
+    "imp": false,
+    "q": "AAC/কংক্রিট ব্লকের সুবিধা-অসুবিধা কী?",
+    "a": "<p>হালকা, দ্রুত গাঁথুনি, তাপ কম ঢোকে; তবে পানি শোষণ ও ফাটলের যত্ন লাগে, ভারবাহী দেয়ালে ডিজাইন ছাড়া নয়।</p>"
+  },
+  {
+    "cat": "ইট/মসলা",
+    "imp": true,
+    "q": "প্লাস্টারে ফাটল কেন ধরে? প্রতিকার কী?",
+    "a": "<p>বেশি সিমেন্ট, শুকনো দেয়ালে প্লাস্টার, কিউরিং না করা ও মোটা এক স্তর — মূল কারণ। দেয়াল ভিজিয়ে, পাতলা স্তরে ও 7 দিন কিউরিংয়ে ফাটল কমে।</p>"
+  },
+  {
+    "cat": "ইট/মসলা",
+    "imp": false,
+    "q": "পয়েন্টিং (pointing) কী?",
+    "a": "<p>গাঁথুনির জোড়ায় মসলা ভরে সুন্দর ও পানিরোধী করা — প্লাস্টার না করা দেয়ালে (fair-face) করা হয়।</p>"
+  },
+  {
+    "cat": "সার্ভেয়িং",
+    "imp": true,
+    "q": "চেইন/টেপে মাপের সাধারণ ভুল কোনগুলো?",
+    "a": "<p>টেপ ঝুলে যাওয়া (sag), ঢালে মাপা, তাপে প্রসারণ ও সোজা না রাখা। লম্বা মাপে এগুলো জমে বড় ভুল হয়।</p>"
+  },
+  {
+    "cat": "সার্ভেয়িং",
+    "imp": false,
+    "q": "Reciprocal levelling কেন করা হয়?",
+    "a": "<p>নদী/খালের দুই পাড়ের লেভেল মেলাতে দুই দিক থেকে মেপে গড় নেওয়া — যন্ত্রের ভুল ও বক্রতার প্রভাব কেটে যায়।</p>"
+  },
+  {
+    "cat": "সার্ভেয়িং",
+    "imp": true,
+    "q": "বিয়ারিং: 120° হোল সার্কেল মানে কোয়াড্রান্টালে কত?",
+    "a": "<p>120° দক্ষিণ-পূর্ব কোয়াড্রান্টে: 180 − 120 = <strong>S 60° E</strong>।</p>"
+  },
+  {
+    "cat": "সার্ভেয়িং",
+    "imp": false,
+    "q": "কো-অর্ডিনেট দিয়ে জমির ক্ষেত্রফল কীভাবে বের হয়?",
+    "a": "<p>প্রতিটি কোণার (x, y) নিয়ে shoelace সূত্রে ক্ষেত্রফল বের করা হয় — টোটাল স্টেশনের সার্ভেতে এভাবেই জমির পরিমাণ মেলে।</p>"
+  },
+  {
+    "cat": "সার্ভেয়িং",
+    "imp": true,
+    "q": "লেভেল যন্ত্রে collimation error কী?",
+    "a": "<p>দৃষ্টিরেখা সত্যিকারের অনুভূমিক না থাকলে দূরের রিডিংয়ে ভুল হয়। দুই-খুঁটি পরীক্ষা (two-peg test) দিয়ে যাচাই ও ঠিক করা হয়।</p>"
+  },
+  {
+    "cat": "সার্ভেয়িং",
+    "imp": true,
+    "q": "সাইটে গ্রিড লাইন ও কলামের কেন্দ্র কীভাবে বসাবেন?",
+    "a": "<p>বেঞ্চমার্ক থেকে টোটাল স্টেশন/থিওডোলাইটে গ্রিড লাইন টেনে প্রতিটি কলামের কেন্দ্র চিহ্নিত করে কর্ণ (diagonal) মেপে যাচাই করতে হয়।</p>"
+  },
+  {
+    "cat": "এস্টিমেটিং",
+    "imp": true,
+    "q": "কোন কাজ কোন এককে মাপা হয়?",
+    "a": "<p>কংক্রিট/মাটি কাটা = ঘনমিটার (m³), প্লাস্টার/রং = বর্গমিটার (m²), রড = কেজি/টন, পাইপ/কার্নিশ = মিটার (running)।</p>"
+  },
+  {
+    "cat": "এস্টিমেটিং",
+    "imp": false,
+    "q": "অ্যাবস্ট্রাক্ট (abstract of cost) কী?",
+    "a": "<p>প্রতিটি আইটেমের পরিমাণ × দর = টাকার সারসংক্ষেপ — এস্টিমেটের শেষ পাতা, যেখান থেকে মোট খরচ আসে।</p>"
+  },
+  {
+    "cat": "এস্টিমেটিং",
+    "imp": true,
+    "q": "মাটি কাটার পরিমাণ কোন পদ্ধতিতে বের হয়?",
+    "a": "<p>সাধারণত দৈর্ঘ্য × প্রস্থ × গভীরতা; রাস্তা/বাঁধে cross-section পদ্ধতি (দুই প্রান্তের ক্ষেত্রফলের গড় × দূরত্ব)। ফোলা মাটি (bulking) প্রায় 25–30% বেশি জায়গা নেয়।</p>"
+  },
+  {
+    "cat": "এস্টিমেটিং",
+    "imp": true,
+    "q": "রডের পরিমাণের আন্দাজ (thumb rule) কত?",
+    "a": "<p>সাধারণ RCC ভবনে প্রতি ঘনমিটার কংক্রিটে প্রায় <strong>80–120 kg</strong> রড (স্ল্যাবে কম, কলামে বেশি)। চূড়ান্ত হিসাব BBS থেকেই।</p>"
+  },
+  {
+    "cat": "এস্টিমেটিং",
+    "imp": false,
+    "q": "শাটারিংয়ের পরিমাণ কীভাবে মাপা হয়?",
+    "a": "<p>কংক্রিটের সংস্পর্শে থাকা পৃষ্ঠের ক্ষেত্রফল (বর্গমিটারে) — বিমের দুই পাশ ও তলা, স্ল্যাবের তলা ইত্যাদি।</p>"
+  },
+  {
+    "cat": "এস্টিমেটিং",
+    "imp": true,
+    "q": "এস্টিমেটে শতকরা খরচগুলো কী কী ধরা হয়?",
+    "a": "<p>কন্টিনজেন্সি প্রায় 3–5%, ওয়ার্ক-চার্জড/সুপারভিশন ও টুলস-প্ল্যান্ট বাবদ আলাদা শতাংশ — সরকারি কাজে PWD নিয়ম অনুযায়ী।</p>"
+  },
+  {
+    "cat": "নির্মাণ ব্যবস্থাপনা",
+    "imp": true,
+    "q": "Method statement ও ITP কী?",
+    "a": "<p>Method statement = কাজটি কীভাবে করা হবে তার লিখিত পদ্ধতি। ITP (Inspection & Test Plan) = কোন ধাপে কী পরীক্ষা/যাচাই হবে তার তালিকা।</p>"
+  },
+  {
+    "cat": "নির্মাণ ব্যবস্থাপনা",
+    "imp": false,
+    "q": "NCR ও RFI বলতে কী বোঝায়?",
+    "a": "<p>NCR (Non-Conformance Report) = নিয়ম না মানা কাজের রিপোর্ট। RFI (Request for Information) = ড্রয়িংয়ে অস্পষ্টতা থাকলে ডিজাইনারের কাছে লিখিত জিজ্ঞাসা।</p>"
+  },
+  {
+    "cat": "নির্মাণ ব্যবস্থাপনা",
+    "imp": true,
+    "q": "ঢালাইয়ের আগে 'pour card'/চেকলিস্ট কেন সই করাতে হয়?",
+    "a": "<p>রড, কভার, শাটারিং, লেভেল যাচাই হয়েছে — এর লিখিত প্রমাণ। সই ছাড়া ঢালাই মানে ভুল ঢেকে ফেলার ঝুঁকি।</p>"
+  },
+  {
+    "cat": "নির্মাণ ব্যবস্থাপনা",
+    "imp": false,
+    "q": "Snag list কী?",
+    "a": "<p>হ্যান্ডওভারের আগে ছোটখাটো ত্রুটির তালিকা (রং, ফিটিংস, ফাটল) — ঠিক করে তবেই চূড়ান্ত হস্তান্তর।</p>"
+  },
+  {
+    "cat": "নির্মাণ ব্যবস্থাপনা",
+    "imp": true,
+    "q": "মালামালের reconciliation কেন করা হয়?",
+    "a": "<p>কেনা মাল বনাম কাজে লাগা মালের হিসাব মেলানো — অপচয়/চুরি ধরা পড়ে, খরচ নিয়ন্ত্রণে থাকে।</p>"
+  },
+  {
+    "cat": "নির্মাণ ব্যবস্থাপনা",
+    "imp": false,
+    "q": "শ্রমিকের productivity কীভাবে বাড়ানো যায়?",
+    "a": "<p>কাজ আগে থেকে গোছানো, মাল হাতের কাছে, দল ভাগ করে দায়িত্ব, সঠিক যন্ত্র ও সময়মতো মজুরি — অযথা অপেক্ষাই সবচেয়ে বড় অপচয়।</p>"
+  },
+  {
+    "cat": "BNBC/ভূমিকম্প",
+    "imp": true,
+    "q": "Base shear বলতে কী বোঝায়?",
+    "a": "<p>ভূমিকম্পে ভবনের গোড়ায় মোট অনুভূমিক বল — ভবনের ওজন, জোন, মাটি ও গুরুত্ব অনুযায়ী BNBC সূত্রে বের হয়। এই বলই ফ্রেম/শিয়ার ওয়ালকে সামলাতে হয়।</p>"
+  },
+  {
+    "cat": "BNBC/ভূমিকম্প",
+    "imp": false,
+    "q": "Importance factor কেন ধরা হয়?",
+    "a": "<p>হাসপাতাল, ফায়ার স্টেশনের মতো জরুরি ভবন ভূমিকম্পের পরেও চালু থাকতে হবে — তাই এদের ডিজাইন বল বাড়িয়ে ধরা হয়।</p>"
+  },
+  {
+    "cat": "BNBC/ভূমিকম্প",
+    "imp": true,
+    "q": "বাতাসের ভার (wind load) কোথায় বেশি গুরুত্বপূর্ণ?",
+    "a": "<p>উঁচু ও হালকা ভবন, বড় ছাদ/শেড ও উপকূলীয় এলাকায়। BNBC-তে এলাকা অনুযায়ী বাতাসের গতি ধরে হিসাব হয়।</p>"
+  },
+  {
+    "cat": "BNBC/ভূমিকম্প",
+    "imp": false,
+    "q": "Fire rating বলতে কী বোঝায়?",
+    "a": "<p>দেয়াল/দরজা কতক্ষণ আগুন আটকাতে পারে (যেমন 1 বা 2 ঘণ্টা)। সিঁড়ি ও করিডোরের দেয়ালে বেশি rating লাগে যাতে মানুষ বের হতে পারে।</p>"
+  },
+  {
+    "cat": "রাস্তা/হাইওয়ে",
+    "imp": true,
+    "q": "রাস্তার gradient কত রাখা হয়?",
+    "a": "<p>সমতলে যত কম সম্ভব; পাহাড়ি রাস্তায় সীমিত ঢাল (সাধারণত 1:20-এর বেশি নয়)। ঢাল বেশি হলে গাড়ি ওঠা-নামা ও ব্রেক ঝুঁকিপূর্ণ।</p>"
+  },
+  {
+    "cat": "রাস্তা/হাইওয়ে",
+    "imp": false,
+    "q": "Sight distance কেন জরুরি?",
+    "a": "<p>চালক সামনে কতদূর দেখতে পায় — বাঁকে ও মোড়ে পর্যাপ্ত sight distance না থাকলে দুর্ঘটনা বাড়ে।</p>"
+  },
+  {
+    "cat": "রাস্তা/হাইওয়ে",
+    "imp": true,
+    "q": "বিটুমিনের VG গ্রেড (VG-30, VG-40) মানে কী?",
+    "a": "<p>Viscosity Grade — সংখ্যা বেশি মানে বিটুমিন বেশি ঘন/শক্ত। গরম আবহাওয়া ও ভারী যানবাহনে বেশি গ্রেড ভালো।</p>"
+  },
+  {
+    "cat": "রাস্তা/হাইওয়ে",
+    "imp": false,
+    "q": "পেভমেন্টের পুরুত্ব কী দেখে ঠিক হয়?",
+    "a": "<p>মাটির CBR, যানবাহনের ভার ও সংখ্যা (design traffic) এবং নকশা-আয়ু। মাটি দুর্বল বা গাড়ি বেশি হলে স্তর মোটা লাগে।</p>"
+  },
+  {
+    "cat": "প্লাম্বিং/স্যানিটারি",
+    "imp": true,
+    "q": "বাসাবাড়িতে পানির চাহিদা আন্দাজে কত ধরা হয়?",
+    "a": "<p>মাথাপিছু দৈনিক প্রায় <strong>135–150 লিটার</strong> ধরা হয় (ব্যবহার অনুযায়ী বদলায়) — ট্যাংকের সাইজ এই হিসাবেই ঠিক হয়।</p>"
+  },
+  {
+    "cat": "প্লাম্বিং/স্যানিটারি",
+    "imp": false,
+    "q": "পাইপ লাইনে air lock কেন হয়?",
+    "a": "<p>পাইপের উঁচু জায়গায় বাতাস আটকে পানির প্রবাহ কমে যায়। সঠিক ঢাল ও এয়ার ভালভে সমস্যা দূর হয়।</p>"
+  },
+  {
+    "cat": "ইলেকট্রিক্যাল",
+    "imp": true,
+    "q": "Voltage drop কেন খেয়াল রাখতে হয়?",
+    "a": "<p>লম্বা কেবলে ভোল্টেজ কমে যন্ত্র ঠিকমতো চলে না ও কেবল গরম হয়। দূরত্ব বেশি হলে মোটা কেবল লাগে।</p>"
+  },
+  {
+    "cat": "ইলেকট্রিক্যাল",
+    "imp": false,
+    "q": "Diversity factor কী?",
+    "a": "<p>সব যন্ত্র একসঙ্গে চলে না — তাই মোট সংযুক্ত লোডের চেয়ে প্রকৃত সর্বোচ্চ চাহিদা কম ধরা হয়। এতে কেবল/ব্রেকারের সাইজ বাস্তবসম্মত হয়।</p>"
   }
 ];
   var qaList = $("qa-list"), qaCats = $("qa-cats");
@@ -6371,7 +6966,7 @@
     checklist:{what:"প্রতিদিন সাইটে কাজ শুরুর আগে ও শেষে টিক দিয়ে যাচাই করার তালিকা — নিরাপত্তা, ঢালাই, কিউরিংসহ সব দরকারি বিষয়।",when:"প্রতিদিন সকালে ও কাজ শেষে — কিছু বাদ গেছে কিনা নিশ্চিত হতে।",ex:"ঢালাইয়ের দিন রড, কভার, শাটারিংয়ের টিকগুলো আগে মিলিয়ে নিন।"},
     mustknow:{what:"একজন সিভিল ইঞ্জিনিয়ারের সবচেয়ে জানা দরকার ১০টি মূল ক্ষেত্র — সংক্ষেপে মূল কথা আর সংশ্লিষ্ট প্রশ্ন-নোট-টুলের লিংকসহ।",when:"কী কী জানতেই হবে বুঝতে, পড়ার পরিকল্পনা সাজাতে।",ex:"⭐ চিহ্নিত কার্ডগুলো আগে পড়ুন — ওগুলোই সবচেয়ে গুরুত্বপূর্ণ।"},
     rules:{what:"বাড়ি বানানোর নিয়ম সহজ ভাষায় — সেটব্যাক, FAR, গ্রাউন্ড কভারেজ, রাস্তা ও উচ্চতা, পার্কিং, প্ল্যান অনুমোদন।",when:"জমি কেনা, প্ল্যান করা বা অনুমোদনের আগে নিয়ম বুঝতে।",ex:"সেটব্যাক মানে জমির সীমানা থেকে ছাড় দিয়ে ভবন বসানো — ছবিসহ বোঝানো আছে।"},
-    qa:{what:"১৬টি বিষয়ে গুরুত্বপূর্ণ ২০৬টি ভাইভা প্রশ্ন-উত্তর (⭐ চিহ্নিতগুলো সবচেয়ে গুরুত্বপূর্ণ), সঙ্গে বড় কুইজ মোড — ১০, ২০, ৫০ বা সব ২০৬টি প্রশ্ন বেছে উত্তর লুকিয়ে নিজেকে যাচাই করা যায়, শেষে ভুলগুলো আবার দেওয়া যায়।",when:"ভাইভা, ইন্টারভিউ ও চাকরির পরীক্ষার প্রস্তুতিতে।",ex:"কুইজ মোডে ২০টি বেছে প্রশ্ন দেখে আগে নিজে ভাবুন, তারপর উত্তর মিলিয়ে স্কোর দেখুন।"},
+    qa:{what:"১৮টি বিষয়ে সবচেয়ে দরকারি ৩০০টি ভাইভা প্রশ্ন-উত্তর — ফুল মিনিং, বেসিক ধারণা ও ছবিসহ শিয়ার-মোমেন্ট থিওরিসহ (⭐ চিহ্নিতগুলো সবচেয়ে গুরুত্বপূর্ণ), সঙ্গে বড় কুইজ মোড — ১০, ২০, ৫০ বা সব ৩০০টি প্রশ্ন বেছে উত্তর লুকিয়ে নিজেকে যাচাই করা যায়, শেষে ভুলগুলো আবার দেওয়া যায়।",when:"ভাইভা, ইন্টারভিউ ও চাকরির পরীক্ষার প্রস্তুতিতে।",ex:"কুইজ মোডে ২০টি বেছে প্রশ্ন দেখে আগে নিজে ভাবুন, তারপর উত্তর মিলিয়ে স্কোর দেখুন।"},
     ref:{what:"সূত্র ও নোটের ৮২টি কার্ড — গভীর-অগভীর ফাউন্ডেশন ও সব ধরনের পাইল, মাটি পরীক্ষা-SPT, ওয়াটারপ্রুফিং, নেগেটিভ মোমেন্ট, মোমেন্ট প্রতিরোধ ব্যবস্থা, কাঠামোর স্থায়িত্ব, BNBC 2020সহ সব মূল বিষয়।",when:"কোনো সূত্র বা নিয়ম দ্রুত দেখে নিতে, পড়াশোনা ও ভাইভার প্রস্তুতিতে।",ex:"উপরে খুঁজুন বাক্সে “পাইল” বা “SPT” লিখলেই ছবিসহ ওই নোট আসবে।"},
     help:{what:"অ্যাপ ব্যবহারের সহজ গাইড আর সেটিংস — ডার্ক/লাইট মোড, লেখার আকার, ভাষার ব্যাখ্যা।",when:"কিছু বুঝতে অসুবিধা হলে, বা লেখা বড়-ছোট করতে চাইলে।",ex:"লেখা ছোট লাগলে নিচে সেটিংস থেকে “A+ বড়” চাপুন — পুরো অ্যাপের লেখা বড় হয়ে যাবে।"}
   };
@@ -6842,7 +7437,6 @@
       reader.readAsDataURL(blob);
       return;
     }
-
     try {
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
@@ -7414,12 +8008,12 @@
 
   /* ---------- in-app update check ----------
      নতুন সংস্করণ প্রকাশের সময় ahasan-civilhub.github.io-তে version.json আপডেট
-     করতে হবে, যেমন: {"version":"7.7","apk":"https://ahasan-civilhub.github.io/civil-calculator.apk","notes":"নতুন যা আছে…"}
+     করতে হবে, যেমন: {"version":"7.8","apk":"https://ahasan-civilhub.github.io/civil-calculator.apk","notes":"নতুন যা আছে…"}
      আর এই ফাইলে APP_VERSION বদলে নতুন সংস্করণ বসাতে হবে।
      চেকের পথ: fetch (cache: no-store) → XMLHttpRequest → cache-bust URL দিয়ে আবার
      fetch ও XHR। একটা পথ ব্যর্থ হলেই পরেরটা নিজে নিজে চেষ্টা করে, তাই পুরোনো
      WebView বা ক্যাশের সমস্যায় আপডেট চেক আটকে থাকে না। */
-  var APP_VERSION = "7.7";
+  var APP_VERSION = "7.8";
   var UPDATE_INFO_URL = "https://ahasan-civilhub.github.io/version.json";
   var DEFAULT_APK_URL = "https://ahasan-civilhub.github.io/civil-calculator.apk";
   var UPDATE_CHECK_LABEL = "🔄 নতুন আপডেট আছে কিনা দেখুন";
@@ -7601,7 +8195,7 @@
   /* ---------- share ---------- */
   $("share-app").addEventListener("click", function(){
     var url = "https://ahasan-civilhub.github.io/";
-    var text = "সিভিল ক্যালকুলেটর — ৩০টি হিসাবের টুল (কংক্রিট, রড, BOQ-বিল, ট্যাংক, রাস্তা, জমির পরিমাণসহ), কিউরিং রিমাইন্ডার, দৈনিক সাইট চেকলিস্ট, মালামালের দর তালিকা, ছাড় ও মাপের রুলস টেবিল, গুরুত্বপূর্ণ ২০৬টি ভাইভা প্রশ্ন-উত্তর (কুইজ মোডসহ), BNBC 2020সহ ৮২টি সূত্র ও নোট কার্ড এক অ্যাপেই।\n" + url + "\nলিংক খুলে Android APK ফাইলও ডাউনলোড করা যাবে।\nDeveloped by Ahasan Ullah";
+    var text = "সিভিল ক্যালকুলেটর — ৩০টি হিসাবের টুল (কংক্রিট, রড, BOQ-বিল, ট্যাংক, রাস্তা, জমির পরিমাণসহ), কিউরিং রিমাইন্ডার, দৈনিক সাইট চেকলিস্ট, মালামালের দর তালিকা, ছাড় ও মাপের রুলস টেবিল, সবচেয়ে দরকারি ৩০০টি ভাইভা প্রশ্ন-উত্তর — ফুল মিনিং ও বেসিকসহ (কুইজ মোডসহ), BNBC 2020সহ ৮২টি সূত্র ও নোট কার্ড এক অ্যাপেই।\n" + url + "\nলিংক খুলে Android APK ফাইলও ডাউনলোড করা যাবে।\nDeveloped by Ahasan Ullah";
     if (navigator.share){
       navigator.share({title:"সিভিল ক্যালকুলেটর", text:text, url:url}).catch(function(){});
     } else {
