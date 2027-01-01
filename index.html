@@ -826,7 +826,7 @@
   body[data-view="tool"] #g-results,
   body[data-view="tool"] #quick,
   body[data-view="tool"] #site-quick,
-  body[data-view="tool"] #home-tools,
+  body[data-view="tool"] #quick-access,
   body[data-view="tool"] #share-section,
   body[data-view="tool"] #about-section{display:none}
   body[data-view="share"] header.hero,
@@ -836,7 +836,7 @@
   body[data-view="share"] #g-results,
   body[data-view="share"] #quick,
   body[data-view="share"] #site-quick,
-  body[data-view="share"] #home-tools,
+  body[data-view="share"] #quick-access,
   body[data-view="share"] #tools,
   body[data-view="share"] .panel,
   body[data-view="share"] .history{display:none}
@@ -942,6 +942,28 @@
     border-radius:18px;padding:4px 16px 14px;margin-bottom:14px;box-shadow:var(--shadow-sm)}
   .se-sec>h3{margin-top:16px}
   @media (prefers-reduced-motion:reduce){.preset-btn{transition:none}}
+
+  /* ===== v6.9 quick access front + voice search ===== */
+  .quick-access{margin-top:16px}
+  .quick-access .qa-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0 2px 10px}
+  .quick-access .qa-head h3{margin:0;font-size:19px}
+  .quick-access .qa-head p{margin:0;color:var(--muted);font-size:13.5px}
+  .quick-access .home-tools{margin-top:0}
+  @media (min-width:760px){.quick-access .home-tools{grid-template-columns:repeat(3,1fr)}}
+  .home-card.fav-card{border:1.5px solid var(--gold);background:linear-gradient(160deg,var(--gold-soft),var(--surface) 75%)}
+  .home-card.most-card{border:1.5px solid var(--accent)}
+  .home-card h3{font-size:16.5px}
+  .home-card .mini-btn{min-height:52px;font-size:15.5px;padding:0 18px;border-radius:999px}
+  .mini-btn .cnt{font-size:12px;font-weight:800;color:var(--accent-text);background:var(--accent-soft);border-radius:999px;padding:1px 8px;margin-left:6px}
+  .searchbar input{padding-right:104px}
+  .mic-btn{position:absolute;right:56px;top:50%;transform:translateY(-50%);width:44px;height:44px;
+    appearance:none;border:none;border-radius:50%;background:var(--accent-soft);color:var(--accent-text);
+    font:inherit;font-size:19px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+  .mic-btn.listening{background:var(--accent);color:#fff;animation:micPulse 1s ease-in-out infinite}
+  @keyframes micPulse{0%,100%{box-shadow:0 0 0 0 rgba(232,93,4,.45)}50%{box-shadow:0 0 0 10px rgba(232,93,4,0)}}
+  .mic-btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media (prefers-reduced-motion:reduce){.mic-btn.listening{animation:none}}
+  @media print{.quick-access,.mic-btn{display:none!important}}
 </style>
 </head>
 <body data-view="home" data-group="calc">
@@ -957,7 +979,7 @@
       </div>
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">ডার্ক মোড</button>
     </div>
-    <div class="hero-credit"><span class="hc-seg">⭐ Premium · <span id="hero-version">v6.8</span></span><span class="hc-seg" id="net-status" role="status">📴 অফলাইনেও চলবে</span><span class="hc-seg">Developed by Ahasan Ullah</span></div>
+    <div class="hero-credit"><span class="hc-seg">⭐ Premium · <span id="hero-version">v6.9</span></span><span class="hc-seg" id="net-status" role="status">📴 অফলাইনেও চলবে</span><span class="hc-seg">Developed by Ahasan Ullah</span></div>
   </header>
 
   <div class="update-banner" id="update-banner" role="alert" hidden>
@@ -972,7 +994,8 @@
 
   <div class="searchbar">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input id="tool-search" type="search" placeholder="যা খুঁজছেন লিখুন — রড, BNBC, প্লাম্বিং, AutoCAD…" aria-label="সবকিছু খুঁজুন" enterkeyhint="search">
+    <input id="tool-search" type="search" placeholder="যা খুঁজছেন লিখুন বা 🎤 বলে খুঁজুন…" aria-label="সবকিছু খুঁজুন" enterkeyhint="search">
+    <button class="mic-btn" id="mic-btn" type="button" aria-label="ভয়েসে খুঁজুন — বলে খুঁজুন" title="বলে খুঁজুন">🎤</button>
     <button class="search-clear" id="search-clear" type="button" aria-label="খোঁজা মুছুন" hidden>✕</button>
   </div>
   <div class="search-hints" aria-label="জনপ্রিয় খোঁজ">
@@ -982,10 +1005,35 @@
     <button class="hint-chip" type="button" data-hint="সেটব্যাক">সেটব্যাক</button>
     <button class="hint-chip" type="button" data-hint="কিউরিং">কিউরিং</button>
     <button class="hint-chip" type="button" data-hint="BNBC">BNBC</button>
-    <button class="hint-chip" type="button" data-hint="খরচ">খরচ</button>
+    <button class="hint-chip" type="button" data-hint="রিং">রিং কাটিং</button>
+    <button class="hint-chip" type="button" data-hint="কিউব">কিউব টেস্ট</button>
+    <button class="hint-chip" type="button" data-hint="লেভেল">লেভেল RL</button>
+    <button class="hint-chip" type="button" data-hint="বিল">বিল ও কর্তন</button>
+
   </div>
   <p class="no-result" id="no-result">কিছু পাওয়া যায়নি। অন্য নামে খুঁজে দেখুন।</p>
   <div class="g-results" id="g-results" aria-live="polite"></div>
+
+  <section class="quick-access" id="quick-access" aria-label="দ্রুত খুলুন">
+    <div class="qa-head"><h3>⚡ দ্রুত খুলুন</h3><p>দরকারি জিনিস সামনেই — এক চাপেই খুলুন</p></div>
+    <div class="home-tools" id="home-tools">
+      <div class="home-card fav-card" id="fav-card">
+        <h3>⭐ পছন্দের টুল</h3>
+        <div class="mini-row" id="fav-row"></div>
+        <p class="hint" id="fav-hint">যেকোনো টুলের কোণে ☆ চাপলেই সেটা এখানে সবার আগে থাকবে।</p>
+      </div>
+      <div class="home-card most-card" id="most-card">
+        <h3>🔥 সবচেয়ে বেশি ব্যবহৃত</h3>
+        <div class="mini-row" id="most-row"></div>
+        <p class="hint" id="most-hint">আপনি যেগুলো বেশি খুলবেন, সেগুলো নিজে নিজে এখানে উঠে আসবে। আপাতত জনপ্রিয় টুলগুলো দেওয়া আছে।</p>
+      </div>
+      <div class="home-card" id="recent-card">
+        <h3>🕘 সাম্প্রতিক</h3>
+        <div class="mini-row" id="recent-row"></div>
+        <p class="hint" id="recent-hint">সবশেষে ব্যবহার করা টুল এখানে আসবে — এক চাপেই আবার খুলুন।</p>
+      </div>
+    </div>
+  </section>
 
   <div class="view-bar" id="view-bar">
     <button class="view-back" id="view-back" type="button">← হোম</button>
@@ -1004,7 +1052,7 @@
 
     <div class="menu-group">কাজ করুন</div>
     <div class="menu-list">
-      <button class="menu-row js-cat" type="button" data-cat="calc"><span class="ct-ic ic-orange" aria-hidden="true">🧮</span><span class="mr-txt"><span class="ct-t">হিসাব</span><span class="ct-d">কংক্রিট, রড, ইট, পাইল, খরচসহ ২৫টি হিসাবের টুল</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row js-cat" type="button" data-cat="calc"><span class="ct-ic ic-orange" aria-hidden="true">🧮</span><span class="mr-txt"><span class="ct-t">হিসাব</span><span class="ct-d">কংক্রিট, রড, রিং, কিউব টেস্ট, বিলসহ ২৯টি হিসাবের টুল</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="checklist"><span class="ct-ic ic-green" aria-hidden="true">✅</span><span class="mr-txt"><span class="ct-t">সাইট চেকলিস্ট</span><span class="ct-d">প্রতিদিন সাইটে টিক দিয়ে যাচাই করুন</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="sitenotes"><span class="ct-ic ic-teal" aria-hidden="true">📝</span><span class="mr-txt"><span class="ct-t">সাইট নোট</span><span class="ct-d">সাইটের কথা লিখে রাখুন — এই ফোনেই সেভ থাকবে, অফলাইনেও</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="pricelist"><span class="ct-ic ic-plum" aria-hidden="true">🏷️</span><span class="mr-txt"><span class="ct-t">দাম / দর তালিকা</span><span class="ct-d">মালামালের নিজের বাজারের দর বসিয়ে রাখুন</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
@@ -1048,18 +1096,6 @@
     </div>
   </div>
 
-  <div class="home-tools" id="home-tools">
-    <div class="home-card" id="fav-card">
-      <h3>⭐ পছন্দের টুল</h3>
-      <div class="mini-row" id="fav-row"></div>
-      <p class="hint" id="fav-hint">টুলের কোণে ☆ চাপলেই এখানে থাকবে।</p>
-    </div>
-    <div class="home-card" id="recent-card">
-      <h3>🕘 সম্প্রতি ব্যবহার করা</h3>
-      <div class="mini-row" id="recent-row"></div>
-      <p class="hint" id="recent-hint">ব্যবহার করা টুল এখানে আসবে — এক চাপেই আবার খুলুন।</p>
-    </div>
-  </div>
 
   <nav class="tools" id="tools" aria-label="ক্যালকুলেটর বেছে নিন"></nav>
 
@@ -1630,6 +1666,89 @@
     <div class="result"><h3>ফলাফল</h3><div class="rows" id="rw-out"></div></div>
     <p class="note">দেয়ালের আয়তন = গড় পুরুত্ব × উচ্চতা × দৈর্ঘ্য; ভিত্তি = প্রস্থ × পুরুত্ব × দৈর্ঘ্য। মাটির চাপ ধরা হয়েছে Ka = ⅓ (φ ≈ ৩০°) ধরে: প্রতি ফুট দেয়ালে ধাক্কা = ½ × Ka × মাটির ওজন × উচ্চতা²।<br><strong>জরুরি:</strong> রিটেইনিং ওয়ালের আসল নকশা (উল্টে যাওয়া ও পিছলে যাওয়া যাচাই, রডের পরিমাণ) অবশ্যই ইঞ্জিনিয়ার দিয়ে করাতে হবে — এই হিসাব মালামালের আনুমানিক পরিমাণের জন্য। দেয়ালের পেছনে পানি জমলে চাপ অনেক বেড়ে যায়, তাই পেছনে খোয়া/বালির স্তর ও উইপ হোল (পানি বের হওয়ার ছিদ্র) রাখতেই হবে।</p>
     <div class="actions"><button class="btn" data-copy="rw-out" data-title="রিটেইনিং ওয়ালের হিসাব">ফলাফল কপি করুন</button><button class="btn ghost" data-save="rw-out" data-title="রিটেইনিং ওয়ালের হিসাব">সাম্প্রতিকে যোগ করুন</button></div>
+  </section>
+
+
+  <!-- Stirrup / ring cutting -->
+  <section class="panel" id="panel-stirrup">
+    <h2>রিং / স্টিরাপ কাটিং</h2>
+    <p class="sub">বিম বা কলামের মাপ বসালেই একটা রিং কাটতে কত লম্বা রড লাগবে, মোট কয়টা রিং, ওজন আর কয়টা ৪০ ফুট রড লাগবে বের হবে।</p>
+    <div class="fields">
+      <div class="field"><label for="rg-wid">বিম/কলামের প্রস্থ <span class="unit">(ইঞ্চি)</span></label><input id="rg-wid" type="number" inputmode="decimal" min="0" step="any" value="12"></div>
+      <div class="field"><label for="rg-dep">বিম/কলামের গভীরতা <span class="unit">(ইঞ্চি)</span></label><input id="rg-dep" type="number" inputmode="decimal" min="0" step="any" value="18"></div>
+      <div class="field"><label for="rg-cover">কংক্রিট কভার <span class="unit">(মিমি)</span></label><input id="rg-cover" type="number" inputmode="decimal" min="0" step="any" value="25"></div>
+      <div class="field"><label for="rg-dia">রিংয়ের রডের ব্যাস <span class="unit">(মিমি)</span></label>
+        <select id="rg-dia"><option value="8" selected>8 মিমি</option><option value="10">10 মিমি</option><option value="12">12 মিমি</option></select>
+      </div>
+      <div class="field"><label for="rg-sp">রিংয়ের দূরত্ব (স্পেসিং) <span class="unit">(ইঞ্চি)</span></label><input id="rg-sp" type="number" inputmode="decimal" min="0" step="any" value="6"></div>
+      <div class="field"><label for="rg-len">বিম/কলামের দৈর্ঘ্য <span class="unit">(ফুট)</span></label><input id="rg-len" type="number" inputmode="decimal" min="0" step="any" value="10"></div>
+    </div>
+    <div class="result"><h3>ফলাফল</h3><div class="rows" id="rg-out"></div></div>
+    <p class="note">সূত্র: ভেতরের মাপ = প্রস্থ/গভীরতা − ২×কভার; এক রিংয়ের কাটিং দৈর্ঘ্য ≈ ২×(ভেতরের প্রস্থ + ভেতরের গভীরতা) + ২×হুক (হুক = 9d করে, d = রিংয়ের ব্যাস)। রিংয়ের সংখ্যা = (দৈর্ঘ্য ÷ স্পেসিং) + ১।<br><strong>মনে রাখুন:</strong> হুক ১৩৫° বাঁকিয়ে কংক্রিটের ভেতরে ঢুকিয়ে দিতে হয়, ৯০° হুক ভূমিকম্পে খুলে যেতে পারে। বিমের দুই প্রান্তে (সাপোর্টের কাছে) স্পেসিং ঘন থাকে — ড্রয়িং অনুযায়ী বসান। কাটার আগে একটা রিং বানিয়ে মেপে যাচাই করে নিন।</p>
+    <div class="actions"><button class="btn" data-copy="rg-out" data-title="রিং/স্টিরাপ কাটিংয়ের হিসাব">ফলাফল কপি করুন</button><button class="btn ghost" data-save="rg-out" data-title="রিং/স্টিরাপ কাটিংয়ের হিসাব">সাম্প্রতিকে যোগ করুন</button></div>
+  </section>
+
+  <!-- Cube test -->
+  <section class="panel" id="panel-cube">
+    <h2>কিউব টেস্টের ফলাফল</h2>
+    <p class="sub">ল্যাব থেকে পাওয়া ভাঙা লোড (kN) বসালেই কংক্রিটের শক্তি MPa ও psi-তে বের হবে, আর গ্রেড অনুযায়ী পাস/ফেলের ধারণা পাবেন।</p>
+    <div class="fields">
+      <div class="field"><label for="cb-grade">কংক্রিটের গ্রেড</label>
+        <select id="cb-grade">
+          <option value="15">M15 (1:2:4)</option>
+          <option value="20" selected>M20 (1:1.5:3)</option>
+          <option value="25">M25 (1:1:2)</option>
+          <option value="30">M30</option>
+        </select>
+      </div>
+      <div class="field"><label for="cb-type">নমুনার ধরন</label>
+        <select id="cb-type">
+          <option value="22500" selected>কিউব 150×150×150 মিমি</option>
+          <option value="17671">সিলিন্ডার Ø150×300 মিমি</option>
+        </select>
+      </div>
+      <div class="field"><label for="cb-age">পরীক্ষার বয়স</label>
+        <select id="cb-age"><option value="7">৭ দিন</option><option value="28" selected>২৮ দিন</option></select>
+      </div>
+      <div class="field"><label for="cb-l1">১ম নমুনার লোড <span class="unit">(kN)</span></label><input id="cb-l1" type="number" inputmode="decimal" min="0" step="any" value="500"></div>
+      <div class="field"><label for="cb-l2">২য় নমুনার লোড <span class="unit">(kN, না থাকলে 0)</span></label><input id="cb-l2" type="number" inputmode="decimal" min="0" step="any" value="480"></div>
+      <div class="field"><label for="cb-l3">৩য় নমুনার লোড <span class="unit">(kN, না থাকলে 0)</span></label><input id="cb-l3" type="number" inputmode="decimal" min="0" step="any" value="520"></div>
+    </div>
+    <div class="result"><h3>ফলাফল</h3><div class="rows" id="cb-out"></div></div>
+    <p class="note">সূত্র: শক্তি (MPa = N/mm²) = লোড (N) ÷ চাপ পড়া ক্ষেত্রফল (mm²); 1 MPa ≈ 145 psi। সহজ যাচাই: ২৮ দিনে গড় শক্তি গ্রেডের সমান বা বেশি এবং সবচেয়ে কম নমুনাটি গ্রেডের ৮৫%-এর নিচে নয় — তাহলে সাধারণত গ্রহণযোগ্য ধরা হয়। ৭ দিনে সাধারণত ২৮ দিনের শক্তির প্রায় ৬৫–৭০% আসে।<br><strong>মনে রাখুন:</strong> চূড়ান্ত গ্রহণ/বাতিল কোডের acceptance criteria ও ডিজাইন ইঞ্জিনিয়ারের সিদ্ধান্ত অনুযায়ী হবে। ফল খারাপ এলে আগে কিউরিং, নমুনা বানানো ও ল্যাবের মেশিন যাচাই করুন; দরকারে কোর টেস্ট/NDT করতে হয়।</p>
+    <div class="actions"><button class="btn" data-copy="cb-out" data-title="কিউব টেস্টের ফলাফল">ফলাফল কপি করুন</button><button class="btn ghost" data-save="cb-out" data-title="কিউব টেস্টের ফলাফল">সাম্প্রতিকে যোগ করুন</button></div>
+  </section>
+
+  <!-- Level / RL -->
+  <section class="panel" id="panel-level">
+    <h2>লেভেল / RL হিসাব</h2>
+    <p class="sub">বেঞ্চমার্ক (BM) থেকে স্টাফ রিডিং বসালেই যন্ত্রের উচ্চতা (HI), পয়েন্টের RL আর চাওয়া RL পেতে স্টাফে কত রিডিং লাগবে বের হবে।</p>
+    <div class="fields">
+      <div class="field"><label for="lv-bm">বেঞ্চমার্কের RL <span class="unit">(ফুট)</span></label><input id="lv-bm" type="number" inputmode="decimal" step="any" value="100"></div>
+      <div class="field"><label for="lv-bs">ব্যাক সাইট (BS) রিডিং <span class="unit">(ফুট)</span></label><input id="lv-bs" type="number" inputmode="decimal" min="0" step="any" value="4.5"></div>
+      <div class="field"><label for="lv-fs">ফোর সাইট (FS) রিডিং <span class="unit">(ফুট)</span></label><input id="lv-fs" type="number" inputmode="decimal" min="0" step="any" value="6.25"></div>
+      <div class="field"><label for="lv-target">চাওয়া RL <span class="unit">(ফুট — এই লেভেল বসাতে চাই)</span></label><input id="lv-target" type="number" inputmode="decimal" step="any" value="98.5"></div>
+    </div>
+    <div class="result"><h3>ফলাফল</h3><div class="rows" id="lv-out"></div></div>
+    <p class="note">সূত্র: HI = BM-এর RL + BS; পয়েন্টের RL = HI − FS; চাওয়া RL-এর জন্য স্টাফ রিডিং = HI − চাওয়া RL। রিডিং যত বড়, জায়গাটা তত নিচু।<br><strong>মনে রাখুন:</strong> কাজ শুরুর আগে BM যাচাই করুন, যন্ত্র ঠিকমতো লেভেল (বাবল মাঝখানে) করুন, আর শেষে আবার BM-এ রিডিং মিলিয়ে closing error দেখুন। কলাম/স্ল্যাবের লেভেল, রোডের গ্রেড — সব জায়গায় একই নিয়ম।</p>
+    <div class="actions"><button class="btn" data-copy="lv-out" data-title="লেভেল / RL হিসাব">ফলাফল কপি করুন</button><button class="btn ghost" data-save="lv-out" data-title="লেভেল / RL হিসাব">সাম্প্রতিকে যোগ করুন</button></div>
+  </section>
+
+  <!-- Bill & deduction -->
+  <section class="panel" id="panel-bill">
+    <h2>বিল ও কর্তন</h2>
+    <p class="sub">রানিং বিলের মোট কাজের মূল্য থেকে আগের পাওনা, সিকিউরিটি, ট্যাক্স-ভ্যাট কেটে হাতে কত পাবেন বের করুন। শতকরা হার নিজের চুক্তি অনুযায়ী বসান।</p>
+    <div class="fields">
+      <div class="field"><label for="bl-gross">মোট কাজের মূল্য (এ পর্যন্ত) <span class="unit">(টাকা)</span></label><input id="bl-gross" type="number" inputmode="decimal" min="0" step="any" value="1000000"></div>
+      <div class="field"><label for="bl-prev">আগের বিলে পাওয়া <span class="unit">(টাকা)</span></label><input id="bl-prev" type="number" inputmode="decimal" min="0" step="any" value="400000"></div>
+      <div class="field"><label for="bl-sec">সিকিউরিটি / রিটেনশন কর্তন <span class="unit">(%)</span></label><input id="bl-sec" type="number" inputmode="decimal" min="0" step="any" value="5"></div>
+      <div class="field"><label for="bl-tax">ট্যাক্স / ভ্যাট কর্তন <span class="unit">(%)</span></label><input id="bl-tax" type="number" inputmode="decimal" min="0" step="any" value="5"></div>
+      <div class="field"><label for="bl-adv">অগ্রিম (advance) ফেরত কর্তন <span class="unit">(টাকা)</span></label><input id="bl-adv" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+      <div class="field"><label for="bl-other">অন্যান্য কর্তন <span class="unit">(টাকা)</span></label><input id="bl-other" type="number" inputmode="decimal" min="0" step="any" value="0"></div>
+    </div>
+    <div class="result"><h3>ফলাফল</h3><div class="rows" id="bl-out"></div></div>
+    <p class="note">হিসাব: এই বিলের পরিমাণ = মোট কাজের মূল্য − আগের বিলে পাওয়া; সিকিউরিটি ও ট্যাক্স এই বিলের পরিমাণের উপর শতকরা ধরা হয়েছে।<br><strong>মনে রাখুন:</strong> কর্তনের হার কাজ ও চুক্তিভেদে বদলায় — সরকারি কাজে AIT/VAT-এর হার ও সিকিউরিটির নিয়ম টেন্ডার/চুক্তির শর্ত অনুযায়ী হবে, বিল জমা দেওয়ার আগে মিলিয়ে নিন। সিকিউরিটির টাকা সাধারণত কাজ শেষ ও ত্রুটি-সংশোধনের মেয়াদ (defect liability period) পার হলে ফেরত পাওয়া যায়।</p>
+    <div class="actions"><button class="btn" data-copy="bl-out" data-title="বিল ও কর্তনের হিসাব">ফলাফল কপি করুন</button><button class="btn ghost" data-save="bl-out" data-title="বিল ও কর্তনের হিসাব">সাম্প্রতিকে যোগ করুন</button></div>
   </section>
 
   <section class="panel" id="panel-pricelist">
@@ -2216,19 +2335,19 @@
     <div class="about-head"><svg class="app-logo" viewBox="0 0 64 64" role="img" aria-label="Civil Calculator লোগো" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg-bg-about" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a44"/><stop offset=".58" stop-color="#17557f"/><stop offset="1" stop-color="#0e3a5c"/></linearGradient><linearGradient id="lg-hat-about" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lg-bg-about)"/><rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><path d="M14 54V36h17v18Z" fill="#eaf3fa"/><path d="M17.5 36v-3h10v3Z" fill="#c9ddef"/><rect x="18" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="24.4" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="18" y="47" width="3.6" height="4" rx=".8" fill="#f97316"/><rect x="24.4" y="47" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="33" y="34" width="18" height="20" rx="3.5" fill="#ffffff"/><rect x="36.5" y="37.5" width="11" height="4" rx="1" fill="#f97316"/><circle cx="38.7" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="42" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="38.7" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="42" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="49.7" r="1.4" fill="#f97316"/><rect x="11" y="54.5" width="42" height="3" rx="1.5" fill="#ffb020"/><rect x="28.5" y="10" width="7" height="12" rx="3" fill="#ffcf5c"/><path d="M19 31c0-10 6-16 13-16s13 6 13 16Z" fill="url(#lg-hat-about)"/><path d="M24.5 27c.8-5.5 3.4-9 6.8-10.4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.4" stroke-linecap="round"/><rect x="14.5" y="30.5" width="35" height="5.5" rx="2.75" fill="#e85d04"/></svg><h3>অ্যাপ সম্পর্কে</h3></div>
     <div class="ab-rows">
       <div class="ab-row"><span class="k">অ্যাপ</span><span class="v">Civil Calculator (সিভিল ক্যালকুলেটর)</span></div>
-      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">6.8</span></div>
+      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">6.9</span></div>
       <div class="ab-row"><span class="k">Developed by</span><span class="v">Ahasan Ullah</span></div>
       <div class="ab-row"><span class="k">স্থায়ী লিংক</span><span class="v"><a class="share-link" style="display:inline;margin:0" href="https://ahasan-civilhub.github.io/" target="_blank" rel="noopener">ahasan-civilhub.github.io</a></span></div>
-      <div class="ab-row"><span class="k">যা আছে</span><span class="v">২৫টি হিসাবের টুল · সাইট নোট · ১০০ ভাইভা প্রশ্ন · ৫০ নোট কার্ড · সাইট চেকলিস্ট · রুলস · সাইট ইঞ্জিনিয়ার গাইড</span></div>
+      <div class="ab-row"><span class="k">যা আছে</span><span class="v">২৯টি হিসাবের টুল · সাইট নোট · ১০০ ভাইভা প্রশ্ন · ৫০ নোট কার্ড · সাইট চেকলিস্ট · রুলস · সাইট ইঞ্জিনিয়ার গাইড</span></div>
       <div class="ab-row"><span class="k">মান ও কোড</span><span class="v">BNBC 2020 · ACI 318 · IS 456 · ASTM · PWD</span></div>
     </div>
     <div class="whats-new">
-      <h4>🆕 নতুন যা আছে — v6.8</h4>
+      <h4>🆕 নতুন যা আছে — v6.9</h4>
       <ul>
-        <li>২টি নতুন টুল: <strong>পাইলের হিসাব</strong> ও <strong>রিটেইনিং ওয়ালের হিসাব</strong> (মোট ২৫টি টুল)</li>
-        <li>📝 <strong>সাইট নোট:</strong> সাইটের কথা তারিখসহ লিখে রাখুন — এই ফোনেই সেভ থাকবে</li>
-        <li>📴 <strong>অফলাইনেও চলবে:</strong> ইন্টারনেট না থাকলেও সব হিসাব, ভাইভা, নোট চলবে — উপরে সূচক দেখাবে</li>
-        <li>সহজ রাইজার হিসাব, FAR ও কভারেজসহ আগের সব সুবিধা আগের মতোই</li>
+        <li>৪টি নতুন টুল: <strong>রিং/স্টিরাপ কাটিং, কিউব টেস্ট, লেভেল (RL) ও বিল-কর্তন</strong> (মোট ২৯টি টুল)</li>
+        <li>⚡ <strong>দ্রুত খুলুন:</strong> পছন্দের, সবচেয়ে বেশি ব্যবহৃত ও সাম্প্রতিক টুল এখন হোমের একদম সামনে</li>
+        <li>🎤 <strong>বলে খুঁজুন:</strong> সার্চ বাক্সের মাইকে চাপ দিয়ে মুখে বললেই খুঁজে দেবে (যে ফোনে সুবিধা আছে)</li>
+        <li>পাইল, রিটেইনিং ওয়াল, সাইট নোট, অফলাইনসহ আগের সব সুবিধা আগের মতোই</li>
 </ul>
     </div>
     <p>কোনো ভুল চোখে পড়লে বা নতুন টুল চাইলে শেয়ার বাটনে লিংকসহ মতামত পাঠিয়ে দিন — পরের সংস্করণে ঠিক করে দেওয়া হবে।</p>
@@ -2395,6 +2514,10 @@
     {id:"far", label:"FAR ও কভারেজ", kw:"far ground coverage floor area rajuk এফএআর গ্রাউন্ড কভারেজ তলা ফ্লোর এরিয়া রাজউক", icon:'<path d="M5 21V8l7-4 7 4v13M5 21h14M9 21v-5h6v5M9 11h.01M15 11h.01"/>'},
     {id:"pile", label:"পাইলের হিসাব", kw:"pile foundation cast in situ boring পাইল ফাউন্ডেশন বোরিং গভীর ভিত্তি", icon:'<path d="M8 3h8M10 3v14l2 4 2-4V3M4 8h4M16 8h4M4 13h4M16 13h4"/>'},
     {id:"retaining", label:"রিটেইনিং ওয়াল", kw:"retaining wall earth pressure weep hole রিটেইনিং ওয়াল মাটির চাপ দেয়াল উইপ হোল", icon:'<path d="M6 21V6l4 0v15M3 21h18M10 10h9M10 14h7M10 18h5"/>'},
+    {id:"stirrup", label:"রিং / স্টিরাপ কাটিং", kw:"stirrup ring cutting length tie column beam রিং স্টিরাপ কাটিং টাই কলাম বিম হুক", icon:'<path d="M7 4h10v16H7zM7 4l-2-1M17 4l2-1"/>'},
+    {id:"cube", label:"কিউব টেস্ট", kw:"cube test compressive strength cylinder mpa psi lab কিউব টেস্ট শক্তি সিলিন্ডার ল্যাব পাস ফেল", icon:'<path d="M5 9l7-4 7 4v9l-7 4-7-4zM5 9l7 4 7-4M12 13v9"/>'},
+    {id:"level", label:"লেভেল / RL", kw:"level rl benchmark hi back sight fore sight staff survey লেভেল আরএল বেঞ্চমার্ক স্টাফ সার্ভে উচ্চতা", icon:'<path d="M4 20h16M12 20V9M7 9h10l-2-4H9zM12 5V3"/>'},
+    {id:"bill", label:"বিল ও কর্তন", kw:"bill running bill deduction security retention vat tax ait payment বিল কর্তন সিকিউরিটি রিটেনশন ভ্যাট ট্যাক্স পেমেন্ট ঠিকাদার", icon:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h4"/>'},
     {id:"cost", label:"খরচের হিসাব", kw:"cost estimate budget খরচ বাজেট এস্টিমেট দর", icon:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>'},
     {id:"pricelist", label:"দর তালিকা", kw:"price list rate দর তালিকা মালামালের দাম রেট", icon:'<path d="M4 4h7l9 9-7 7-9-9zM8 8h.01"/>'},
     {id:"convert", label:"একক বদল", kw:"unit convert ফুট মিটার কাঠা শতাংশ বিঘা ব্রাস গ্যালন মণ", icon:'<path d="M7 4v13M7 4L4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/>'},
@@ -2412,9 +2535,10 @@
   var GROUPS = {concrete:"হিসাবের টুল", siteeng:"সাইট, ভাইভা ও শেখা"};
   var favTools = storeGet("cc-favs", []);
   var recentTools = storeGet("cc-recent", []);
+  var usageCount = storeGet("cc-usage", {});
   var TOOL_EMOJI = {concrete:"🧱", pcc:"🧱", brick:"🧱", plaster:"🎨", steel:"🔩", beamsteel:"🏗️",
     tiles:"⬜", paint:"🎨", earth:"⛏️", truck:"🚚", road:"🛣️", stair:"🪜", tank:"🛢️", land:"🗺️",
-    shuttering:"🪵", lap:"🔗", slabbar:"🔩", slope:"📐", flooring:"⬜", far:"🏢", pile:"🕳️", retaining:"🧱", sitenotes:"📝", cost:"💰", pricelist:"🏷️", convert:"⇅", siteeng:"🏗️", checklist:"✅", mustknow:"⭐", rules:"📏", qa:"🎓", ref:"📐", help:"❓"};
+    shuttering:"🪵", lap:"🔗", slabbar:"🔩", slope:"📐", flooring:"⬜", far:"🏢", pile:"🕳️", retaining:"🧱", stirrup:"⭕", cube:"🧊", level:"📏", bill:"🧾", sitenotes:"📝", cost:"💰", pricelist:"🏷️", convert:"⇅", siteeng:"🏗️", checklist:"✅", mustknow:"⭐", rules:"📏", qa:"🎓", ref:"📐", help:"❓"};
   function toolById(id){
     for (var i = 0; i < TOOLS.length; i++) if (TOOLS[i].id === id) return TOOLS[i];
     return null;
@@ -2482,11 +2606,27 @@
     }
     fill("fav-row", "fav-hint", favTools);
     fill("recent-row", "recent-hint", recentTools);
-    var hasFav = favTools.some(function(id){ return toolById(id); });
-    var hasRecent = recentTools.some(function(id){ return toolById(id); });
-    if ($("fav-card")) $("fav-card").style.display = hasFav ? "" : "none";
-    if ($("recent-card")) $("recent-card").style.display = hasRecent ? "" : "none";
-    if ($("home-tools")) $("home-tools").style.display = (hasFav || hasRecent) ? "" : "none";
+    var mostIds = Object.keys(usageCount).filter(function(id){ return toolById(id) && usageCount[id] > 0; })
+      .sort(function(a, b){ return usageCount[b] - usageCount[a]; }).slice(0, 6);
+    var mostRow = $("most-row");
+    if (mostRow){
+      var showIds = mostIds.length ? mostIds : ["concrete", "steel", "stair", "brick", "cost", "checklist"];
+      mostRow.innerHTML = showIds.map(function(id){
+        var t = toolById(id);
+        return '<button class="mini-btn" type="button" data-home-tool="' + id + '">' +
+          (TOOL_EMOJI[id] || "•") + " " + esc(t.label) +
+          (mostIds.length ? '<span class="cnt">' + usageCount[id] + ' বার</span>' : "") + "</button>";
+      }).join("");
+      mostRow.querySelectorAll("[data-home-tool]").forEach(function(btn){
+        btn.addEventListener("click", function(){
+          var id = btn.getAttribute("data-home-tool");
+          openTool(id);
+          scrollToEl($("panel-" + id));
+        });
+      });
+      if ($("most-hint")) $("most-hint").style.display = mostIds.length ? "none" : "";
+    }
+    if ($("home-tools")) $("home-tools").style.display = "";
   }
   function setView(view, title){
     document.body.setAttribute("data-view", view);
@@ -2527,6 +2667,8 @@
     TOOLS.forEach(function(o){ $("panel-" + o.id).classList.toggle("active", o.id === id); });
     recentTools = [id].concat(recentTools.filter(function(x){ return x !== id; })).slice(0, 6);
     storeSet("cc-recent", recentTools);
+    usageCount[id] = (usageCount[id] || 0) + 1;
+    storeSet("cc-usage", usageCount);
     renderHomeTools();
     var navKey = id === "qa" ? "qa" : (id === "ref" ? "ref" : (LEARN_IDS[id] ? "" : "calc"));
     document.querySelectorAll(".bnav-btn").forEach(function(b){
@@ -2587,6 +2729,38 @@
     });
     $("no-result").style.display = shown ? "none" : "block";
   });
+
+
+  /* ---------- voice search (বলে খুঁজুন) ---------- */
+  (function(){
+    var mic = $("mic-btn");
+    if (!mic) return;
+    var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    mic.addEventListener("click", function(){
+      if (!SR){
+        showToast("এই ফোন/ব্রাউজারে ভয়েস সার্চ নেই — লিখে খুঁজুন বা নিচের চিপে চাপ দিন");
+        var inp0 = $("tool-search"); if (inp0) inp0.focus();
+        return;
+      }
+      var rec = new SR();
+      rec.lang = "bn-BD";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      mic.classList.add("listening");
+      mic.textContent = "🔴";
+      showToast("বলুন — যেমন: রড, কিউব টেস্ট, লেভেল…");
+      rec.onresult = function(e){
+        var said = e.results[0][0].transcript.trim();
+        var inp = $("tool-search");
+        inp.value = said;
+        inp.dispatchEvent(new Event("input"));
+        scrollToEl(inp);
+      };
+      rec.onerror = function(){ showToast("শোনা যায়নি — আবার চেষ্টা করুন বা লিখে খুঁজুন"); };
+      rec.onend = function(){ mic.classList.remove("listening"); mic.textContent = "🎤"; };
+      try { rec.start(); } catch(e){ mic.classList.remove("listening"); mic.textContent = "🎤"; }
+    });
+  })();
 
   /* ---------- concrete ---------- */
   function calcConcrete(){
@@ -3655,6 +3829,88 @@
     ]);
   }
 
+
+  /* ---------- stirrup / ring cutting ---------- */
+  function calcStirrup(){
+    var coverIn = num("rg-cover") / 25.4;
+    var a = Math.max(0, num("rg-wid") - 2 * coverIn);
+    var b = Math.max(0, num("rg-dep") - 2 * coverIn);
+    var dia = num("rg-dia") || 8;
+    var hookIn = 9 * dia / 25.4;
+    var cutIn = 2 * (a + b) + 2 * hookIn;
+    var sp = num("rg-sp"), lenFt = num("rg-len");
+    var rings = sp > 0 ? Math.floor(lenFt * 12 / sp) + 1 : 0;
+    var totalFt = cutIn / 12 * rings;
+    var kg = totalFt * 0.3048 * dia * dia / 162;
+    rows($("rg-out"), [
+      {k:"এক রিংয়ের কাটিং দৈর্ঘ্য", v:fmt(cutIn / 12, 2), u:"ফুট (" + fmt(cutIn, 1) + " ইঞ্চি / " + fmt(cutIn * 25.4, 0) + " মিমি)", big:true},
+      {k:"ভেতরের মাপ (কভার বাদে)", v:fmt(a, 1) + " × " + fmt(b, 1), u:"ইঞ্চি"},
+      {k:"হুক (প্রতি প্রান্তে 9d)", v:fmt(hookIn, 1), u:"ইঞ্চি"},
+      {k:"মোট রিং লাগবে", v:fmt(rings, 0), u:"টি"},
+      {k:"মোট রডের দৈর্ঘ্য", v:fmt(totalFt, 1), u:"ফুট (" + fmt(totalFt * 0.3048, 1) + " মিটার)"},
+      {k:"মোট ওজন", v:fmt(kg, 1), u:"কেজি"},
+      {k:"৪০ ফুট রড লাগবে", v:fmt(Math.ceil(totalFt / 40), 0), u:"টি (অপচয় ছাড়া)"}
+    ]);
+  }
+
+  /* ---------- cube test ---------- */
+  function calcCube(){
+    var fck = parseFloat($("cb-grade").value) || 20;
+    var area = parseFloat($("cb-type").value) || 22500;
+    var age = parseFloat($("cb-age").value) || 28;
+    var loads = [num("cb-l1"), num("cb-l2"), num("cb-l3")].filter(function(x){ return x > 0; });
+    var strengths = loads.map(function(l){ return l * 1000 / area; });
+    var avg = strengths.length ? strengths.reduce(function(x, y){ return x + y; }, 0) / strengths.length : 0;
+    var minS = strengths.length ? Math.min.apply(null, strengths) : 0;
+    var verdict;
+    if (!strengths.length) verdict = "লোড বসান";
+    else if (age === 7) verdict = avg >= fck * 0.65 ? "✅ ৭ দিনে ভালো — ২৮ দিনে গ্রেড পাওয়ার সম্ভাবনা বেশি" : "⚠️ ৭ দিনে কম — কিউরিং ও মিক্স যাচাই করুন";
+    else verdict = (avg >= fck && minS >= fck * 0.85) ? "✅ পাস (সহজ যাচাই অনুযায়ী)" : "⚠️ সন্দেহজনক — ইঞ্জিনিয়ার দিয়ে যাচাই করান";
+    var list = [
+      {k:"গড় শক্তি", v:fmt(avg, 1), u:"MPa (" + fmt(avg * 145.038, 0) + " psi)", big:true},
+      {k:"গ্রেডের চাওয়া শক্তি (fck)", v:fmt(fck, 0), u:"MPa (" + fmt(fck * 145.038, 0) + " psi)"}
+    ];
+    strengths.forEach(function(st, i){
+      list.push({k:(i + 1) + " নমুনার শক্তি (" + fmt(loads[i], 0) + " kN)", v:fmt(st, 1), u:"MPa"});
+    });
+    if (age === 7 && avg > 0)
+      list.push({k:"২৮ দিনে আনুমানিক শক্তি", v:fmt(avg / 0.67, 1), u:"MPa (৭ দিনের ÷ ০.৬৭ ধরে)"});
+    list.push({k:"মন্তব্য", v:verdict, u:""});
+    rows($("cb-out"), list);
+  }
+
+  /* ---------- level / RL ---------- */
+  function calcLevel(){
+    var bm = parseFloat(bnDigits($("lv-bm").value)) || 0;
+    var bs = num("lv-bs"), fs = num("lv-fs");
+    var target = parseFloat(bnDigits($("lv-target").value)) || 0;
+    var hi = bm + bs, rl = hi - fs, need = hi - target;
+    rows($("lv-out"), [
+      {k:"পয়েন্টের RL", v:fmt(rl, 3), u:"ফুট", big:true},
+      {k:"যন্ত্রের উচ্চতা (HI = BM + BS)", v:fmt(hi, 3), u:"ফুট"},
+      {k:"BM থেকে পয়েন্ট কতটা " + (rl >= bm ? "উঁচু" : "নিচু"), v:fmt(Math.abs(rl - bm), 3), u:"ফুট (" + fmt(Math.abs(rl - bm) * 12, 1) + " ইঞ্চি)"},
+      {k:"চাওয়া RL (" + fmt(target, 2) + " ফুট) পেতে স্টাফ রিডিং", v:fmt(need, 3), u:"ফুট (" + fmt(need * 12, 1) + " ইঞ্চি)"}
+    ]);
+  }
+
+  /* ---------- bill & deduction ---------- */
+  function calcBill(){
+    var gross = num("bl-gross"), prev = num("bl-prev");
+    var current = Math.max(0, gross - prev);
+    var sec = current * num("bl-sec") / 100;
+    var tax = current * num("bl-tax") / 100;
+    var adv = num("bl-adv"), other = num("bl-other");
+    var net = current - sec - tax - adv - other;
+    rows($("bl-out"), [
+      {k:"হাতে পাবেন (নিট পেমেন্ট)", v:"৳ " + fmt(net, 0), u:"টাকা", big:true},
+      {k:"এই বিলের পরিমাণ", v:"৳ " + fmt(current, 0), u:"টাকা"},
+      {k:"সিকিউরিটি কর্তন (" + fmt(num("bl-sec"), 1) + "%)", v:"− ৳ " + fmt(sec, 0), u:"টাকা"},
+      {k:"ট্যাক্স/ভ্যাট কর্তন (" + fmt(num("bl-tax"), 1) + "%)", v:"− ৳ " + fmt(tax, 0), u:"টাকা"},
+      {k:"অগ্রিম ফেরত + অন্যান্য কর্তন", v:"− ৳ " + fmt(adv + other, 0), u:"টাকা"},
+      {k:"মোট কর্তন", v:"৳ " + fmt(sec + tax + adv + other, 0), u:"টাকা"}
+    ]);
+  }
+
   var CALCS = [
     {ids:["c-len","c-wid","c-thk","c-ratio"], fn:calcConcrete},
     {ids:["b-len","b-hgt","b-thk","b-ratio"], fn:calcBrick},
@@ -3678,7 +3934,11 @@
     {ids:["sh-type","sh-len","sh-wid","sh-hgt","sh-rate"], fn:calcShutter},
     {ids:["lp-dia","lp-type","lp-qty"], fn:calcLap},
     {ids:["pi-dia","pi-len","pi-qty","pi-ratio","pi-steel","pi-waste"], fn:calcPile},
-    {ids:["rw-len","rw-hgt","rw-top","rw-base","rw-fw","rw-ft","rw-ratio","rw-soil"], fn:calcRetaining}
+    {ids:["rw-len","rw-hgt","rw-top","rw-base","rw-fw","rw-ft","rw-ratio","rw-soil"], fn:calcRetaining},
+    {ids:["rg-wid","rg-dep","rg-cover","rg-dia","rg-sp","rg-len"], fn:calcStirrup},
+    {ids:["cb-grade","cb-type","cb-age","cb-l1","cb-l2","cb-l3"], fn:calcCube},
+    {ids:["lv-bm","lv-bs","lv-fs","lv-target"], fn:calcLevel},
+    {ids:["bl-gross","bl-prev","bl-sec","bl-tax","bl-adv","bl-other"], fn:calcBill}
   ];
   CALCS.forEach(function(c){
     c.ids.forEach(function(id){
@@ -4744,6 +5004,10 @@
     land:{what:"জমির পরিমাণ কাঠা, শতাংশ, বিঘা, একর — সব এককে একসঙ্গে দেখায়; দৈর্ঘ্য-প্রস্থ দিলেও হিসাব হয়।",when:"জমি কেনা-বেচা, দলিলের মাপ বোঝা ও প্লটের হিসাব করতে।",ex:"১ কাঠা = ৭২০ বর্গফুট, ১ বিঘা = ২০ কাঠা।"},
     pile:{what:"পাইলের ব্যাস, দৈর্ঘ্য ও সংখ্যা থেকে মোট কংক্রিট, সিমেন্ট-বালি-খোয়া আর আনুমানিক রডের পরিমাণ বের করে।",when:"পাইল ঢালাইয়ের আগে মাল অর্ডার ও বাজেট ধরতে।",ex:"২০ ইঞ্চি ব্যাস, ৫০ ফুট লম্বা ১০টি পাইলে কংক্রিট লাগবে অপচয়সহ প্রায় ১,২০০ ঘনফুট।"},
     retaining:{what:"রিটেইনিং ওয়ালের দেয়াল ও ভিত্তির কংক্রিট, সিমেন্ট-বালি-খোয়া আর মাটির চাপের আনুমানিক ধারণা বের করে।",when:"মাটি ধরে রাখার দেয়ালের মাল ও বাজেটের প্রাথমিক হিসাব করতে — নকশা ইঞ্জিনিয়ার দিয়ে করাতে হবে।",ex:"৩০ ফুট লম্বা, ৮ ফুট উঁচু দেয়ালে কংক্রিট লাগবে প্রায় ৪৮৫ ঘনফুট।"},
+    stirrup:{what:"বিম/কলামের মাপ থেকে একটা রিং কাটতে কত লম্বা রড লাগবে, মোট রিংয়ের সংখ্যা, ওজন ও কয়টা ৪০ ফুট রড লাগবে বের করে।",when:"রড কাটা ও বাঁধার আগে, মিস্ত্রিকে কাটিং মাপ বুঝিয়ে দিতে।",ex:"১২×১৮ ইঞ্চি বিমে ২৫ মিমি কভার, ৮ মিমি রিং হলে এক রিংয়ের কাটিং প্রায় ৪.৮ ফুট।"},
+    cube:{what:"ল্যাবের ভাঙা লোড (kN) থেকে কংক্রিটের শক্তি MPa ও psi-তে বের করে, গ্রেড অনুযায়ী পাস/ফেলের ধারণা দেয়।",when:"ঢালাইয়ের ৭ ও ২৮ দিনে কিউব/সিলিন্ডার রিপোর্ট এলে যাচাই করতে।",ex:"M20-এর কিউবে ৫০০ kN লোড মানে শক্তি প্রায় ২২.২ MPa — গ্রেডের উপরে।"},
+    level:{what:"বেঞ্চমার্ক ও স্টাফ রিডিং থেকে যন্ত্রের উচ্চতা (HI), পয়েন্টের RL আর চাওয়া লেভেল বসাতে কত রিডিং লাগবে বের করে।",when:"স্ল্যাব-কলামের লেভেল, রাস্তার গ্রেড, ফাউন্ডেশনের গভীরতা মেলাতে।",ex:"BM ১০০ ফুট, BS ৪.৫ ফুট হলে HI = ১০৪.৫ ফুট; FS ৬.২৫ হলে পয়েন্টের RL ৯৮.২৫ ফুট।"},
+    bill:{what:"রানিং বিলে আগের পাওনা, সিকিউরিটি, ট্যাক্স-ভ্যাট ও অন্যান্য কর্তন কেটে হাতে কত পাবেন বের করে।",when:"ঠিকাদারি বিল জমা দেওয়ার আগে ও পেমেন্ট মেলাতে।",ex:"এই বিল ৬,০০,০০০ টাকা, সিকিউরিটি ৫% ও ট্যাক্স ৫% কাটলে হাতে পাবেন ৫,৪০,০০০ টাকা।"},
     sitenotes:{what:"সাইটের কথা, মাপ ও নির্দেশ তারিখ-সময়সহ লিখে রাখার জায়গা — নোট এই ফোনেই সেভ থাকে, ইন্টারনেট ছাড়াও পাওয়া যায়।",when:"প্রতিদিন সাইটে কাজ, মাল আসা, নির্দেশ — সব লিখে রাখতে।",ex:"“আজ C3 কলামের ঢালাই শেষ” লিখে সেভ করলেই তারিখসহ জমা থাকবে; পরে কপি করে পাঠানো যাবে।"},
     cost:{what:"আইটেম যোগ করলেই পরিমাণ × দর অনুযায়ী মোট খরচ নিজে নিজে যোগ হয় — পুরো কাজের বাজেট এক জায়গায়।",when:"বাড়ি বা যেকোনো কাজের এস্টিমেট ও বাজেট বানাতে।",ex:"সিমেন্ট ১০০ বস্তা × ৫৫০ টাকা বসালে ওই আইটেমে খরচ দেখাবে ৫৫,০০০ টাকা।"},
     pricelist:{what:"সিমেন্ট, রড, ইটসহ মালামালের নিজের বাজারের দর বসিয়ে রাখার তালিকা — দর সেভ হয়ে থাকে, সেখান থেকে সরাসরি খরচে যোগ করা যায়।",when:"খরচের হিসাবের আগে নিজের এলাকার দর ঠিক করে রাখতে।",ex:"রডের দর বদলালে এখানে নতুন দর বসিয়ে রাখুন — পরের হিসাবেও ওই দরই পাবেন।"},
@@ -5117,16 +5381,6 @@
     return new Blob(chunks, {type:"application/pdf"});
   }
   function downloadBlob(blob, filename){
-    if (window.AndroidDownloader && window.AndroidDownloader.saveBase64) {
-      var reader = new FileReader();
-      reader.onload = function(){
-        var b64 = String(reader.result).split(",")[1] || "";
-        window.AndroidDownloader.saveBase64(filename, blob.type || "application/octet-stream", b64);
-      };
-      reader.onerror = function(){ showToast("ডাউনলোড হয়নি"); };
-      reader.readAsDataURL(blob);
-      return;
-    }
     try {
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
@@ -5350,12 +5604,12 @@
 
   /* ---------- in-app update check ----------
      নতুন সংস্করণ প্রকাশের সময় ahasan-civilhub.github.io-তে version.json আপডেট
-     করতে হবে, যেমন: {"version":"6.8","apk":"https://ahasan-civilhub.github.io/civil-calculator.apk","notes":"নতুন যা আছে…"}
+     করতে হবে, যেমন: {"version":"6.9","apk":"https://ahasan-civilhub.github.io/civil-calculator.apk","notes":"নতুন যা আছে…"}
      আর এই ফাইলে APP_VERSION বদলে নতুন সংস্করণ বসাতে হবে।
      চেকের পথ: fetch (cache: no-store) → XMLHttpRequest → cache-bust URL দিয়ে আবার
      fetch ও XHR। একটা পথ ব্যর্থ হলেই পরেরটা নিজে নিজে চেষ্টা করে, তাই পুরোনো
      WebView বা ক্যাশের সমস্যায় আপডেট চেক আটকে থাকে না। */
-  var APP_VERSION = "6.8";
+  var APP_VERSION = "6.9";
   var UPDATE_INFO_URL = "https://ahasan-civilhub.github.io/version.json";
   var DEFAULT_APK_URL = "https://ahasan-civilhub.github.io/civil-calculator.apk";
   var UPDATE_CHECK_LABEL = "🔄 নতুন আপডেট আছে কিনা দেখুন";
