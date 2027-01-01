@@ -4,8 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="civil-calculator.apk" />
+<meta name="description" content="সিভিল ক্যালকুলেটর — কংক্রিট, রড, ইট, খরচের হিসাব, সাইট চেকলিস্ট, ভাইভা প্রশ্ন, BNBC 2020 নোট ও সাইট ইঞ্জিনিয়ার গাইড এক অ্যাপেই। Developed by Ahasan Ullah" />
+<meta name="theme-color" content="#0c2740" />
+<link rel="icon" href="data:," />
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
 <title>Civil Calculator</title>
 <style>
@@ -459,6 +462,69 @@
     .tool-btn,.quick-btn,.btn,.mini-btn,.cat-chip,.progress-wrap i,.must-head .chev{transition:none}
     .tool-btn:hover,.quick-btn:hover,.btn:hover,.mini-btn:hover,.cat-chip:hover{transform:none}
   }
+
+  /* ===== PROFESSIONAL v5: contrast, tap targets, validation, site quick ref, about, print ===== */
+  :root{--accent-text:#a63e00;--gold-text:#7a5203;--danger:#b3261e;--danger-soft:#fdecea}
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--accent-text:#ffa62b;--gold-text:#f0c66a;--danger:#ff8a80;--danger-soft:#3d1a17}}
+  :root[data-theme="dark"]{--accent-text:#ffa62b;--gold-text:#f0c66a;--danger:#ff8a80;--danger-soft:#3d1a17}
+  .share-link,.cat-chip.active,.qa-cat,.tag,.g-item .gt,.bnav-btn.active{color:var(--accent-text)}
+  .row.big .v{color:var(--accent-text)}
+  .imp-badge,.cat-chip.imp-chip,.cat-chip.imp-chip.active{color:var(--gold-text)}
+  .fav-star{width:44px;height:44px;top:0;right:0}
+  .cat-chip,.mini-btn{min-height:44px}
+  .btn.small{min-height:44px}
+  .g-item{min-height:52px}
+  textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);
+    border-radius:14px;padding:11px 12px;width:100%;min-height:76px;resize:vertical;line-height:1.6}
+  textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent);box-shadow:0 0 0 4px rgba(232,93,4,.16)}
+  input.invalid{border-color:var(--danger);background:var(--danger-soft)}
+  .calc-hint{display:none;margin:12px 0 0;border:1.5px solid var(--danger);background:var(--danger-soft);
+    color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14.5px;font-weight:600;line-height:1.65}
+  .calc-hint.show{display:block}
+  .site-quick{margin:18px 0 2px}
+  .site-quick h3{margin:0 0 4px;font-size:18px}
+  .site-quick .sq-sub{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.65}
+  .sq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media (min-width:760px){.sq-grid{grid-template-columns:repeat(4,1fr)}}
+  .sq-card{appearance:none;text-align:left;cursor:pointer;font:inherit;color:var(--ink);
+    background:linear-gradient(180deg,var(--surface),var(--surface2));border:1.5px solid var(--line);
+    border-radius:16px;padding:14px;box-shadow:var(--shadow-sm);min-height:104px;
+    display:flex;flex-direction:column;gap:5px;transition:border-color .15s ease,transform .15s ease}
+  .sq-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .sq-card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .sq-card .sq-t{font-weight:800;font-size:15px}
+  .sq-card .sq-v{font-weight:800;font-size:19px;color:var(--accent-text);line-height:1.45}
+  .sq-card .sq-d{color:var(--muted);font-size:13px;line-height:1.6}
+  .about{margin-top:18px;background:linear-gradient(180deg,var(--surface),var(--surface2) 160%);
+    border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow);padding:22px 24px}
+  .about h3{margin:0 0 10px;font-size:18px}
+  .about .ab-rows{display:grid;grid-template-columns:1fr;gap:8px}
+  @media (min-width:640px){.about .ab-rows{grid-template-columns:1fr 1fr}}
+  .about .ab-row{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:11px 14px;
+    display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  .about .ab-row .k{color:var(--muted);font-size:14px}
+  .about .ab-row .v{font-weight:700;font-size:15px;text-align:right;word-break:break-all}
+  .about p{margin:12px 0 0;color:var(--muted);font-size:14px;line-height:1.75}
+  .report-fields{display:grid;grid-template-columns:1fr;gap:12px;margin:14px 0 4px}
+  @media (min-width:640px){.report-fields{grid-template-columns:1fr 1fr}}
+  .se-sec{margin:0 0 14px}
+  .se-sec>h3{margin:18px 0 8px;font-size:17px}
+  .se-sec>p{margin:0 0 10px;color:var(--muted);font-size:14.5px;line-height:1.75}
+  .se-list{margin:0 0 10px;padding:0;list-style:none}
+  .se-list li{border:1.5px solid var(--line);background:var(--surface);border-radius:12px;
+    padding:11px 14px;margin-bottom:8px;font-size:15px;line-height:1.65;font-weight:600;box-shadow:var(--shadow-sm)}
+  .se-list li::before{content:"☐  ";color:var(--accent-text);font-weight:800}
+  .se-list.plain li::before{content:"•  "}
+  @media (prefers-reduced-motion:reduce){.sq-card{transition:none}.sq-card:hover{transform:none}}
+  @media print{
+    .bnav,.to-top,.toast,.quick,.site-quick,.home-tools,.tools,.searchbar,.share-bar,.actions,
+    .theme-btn,.fav-star,.hist-actions{display:none!important}
+    body{background:#fff;padding-bottom:0}
+    .panel{display:none!important;box-shadow:none}
+    .panel.active{display:block!important}
+    header.hero{box-shadow:none}
+    .history,.about{box-shadow:none}
+  }
 </style>
 </head>
 <body>
@@ -470,7 +536,7 @@
     </div>
     <p>হিসাব, ভাইভা প্রস্তুতি আর সূত্র-নোট — সিভিলের সব দরকারি জিনিস এক জায়গায়, হাতের নাগালে। উপরে খুঁজলেই প্রশ্ন, নোট, হিসাব সব পাওয়া যাবে; নিচের বার থেকেও এক চাপেই যেকোনো জায়গায় যাওয়া যাবে।</p>
     <div class="hero-credit">⭐ Premium Civil App &nbsp;·&nbsp; Developed by Ahasan Ullah</div>
-    <div class="chips"><span class="chip">১৬টি ক্যালকুলেটর</span><span class="chip">১০০টি ভাইভা প্রশ্ন</span><span class="chip">অবশ্যই জানতে হবে</span><span class="chip">সাইট চেকলিস্ট</span><span class="chip">BNBC 2020</span><span class="chip">৫০টি নোট কার্ড</span><span class="chip">PDF / Excel ডাউনলোড</span></div>
+    <div class="chips"><span class="chip">১৭টি হিসাবের টুল</span><span class="chip">১০০টি ভাইভা প্রশ্ন</span><span class="chip">অবশ্যই জানতে হবে</span><span class="chip">সাইট চেকলিস্ট</span><span class="chip">BNBC 2020</span><span class="chip">৫০টি নোট কার্ড</span><span class="chip">সাইট ইঞ্জিনিয়ার গাইড</span><span class="chip">PDF / Excel ডাউনলোড</span></div>
   </header>
 
   <div class="searchbar">
@@ -494,6 +560,21 @@
     </div>
   </div>
 
+
+  <div class="site-quick" id="site-quick">
+    <h3>🏗️ সাইটে দ্রুত দরকার — এক নজরে</h3>
+    <p class="sq-sub">ঢালাইয়ের আগে ও সাইটে প্রতিদিন যে সংখ্যাগুলো মুখস্থ থাকা দরকার। কার্ডে চাপ দিলে সংশ্লিষ্ট টুল খুলবে।</p>
+    <div class="sq-grid">
+      <button class="sq-card" type="button" data-open="beamsteel"><span class="sq-t">কংক্রিট কভার</span><span class="sq-v">স্ল্যাব ২০ · বিম ২৫<br>কলাম ৪০ · ফুটিং ৫০ মিমি</span><span class="sq-d">কভার ব্লক ঠিকমতো বসানো হয়েছে কিনা ঢালাইয়ের আগে দেখুন</span></button>
+      <button class="sq-card" type="button" data-open="steel"><span class="sq-t">রডের ল্যাপ দৈর্ঘ্য</span><span class="sq-v">টানে 50d · চাপে 40d</span><span class="sq-d">d = রডের ব্যাস। যেমন ১২ মিমি রডে টানে ল্যাপ ৬০০ মিমি</span></button>
+      <button class="sq-card" type="button" data-open="checklist"><span class="sq-t">কিউরিং</span><span class="sq-v">কমপক্ষে ৭ দিন<br>ভালো ১৪ দিন</span><span class="sq-d">ঢালাইয়ের প্রায় ২৪ ঘণ্টা পর থেকে পানি দেওয়া শুরু</span></button>
+      <button class="sq-card" type="button" data-open="concrete"><span class="sq-t">স্লাম্প ও পানি-সিমেন্ট</span><span class="sq-v">স্লাম্প ৭৫–১০০ মিমি<br>W/C ০.৪–০.৬</span><span class="sq-d">স্লাম্প বেশি মানে পানি বেশি — শক্তি কমবে, বাড়তি পানি নয়</span></button>
+      <button class="sq-card" type="button" data-open="mustknow"><span class="sq-t">শাটারিং খোলা</span><span class="sq-v">কলামের পাশ ১৬–২৪ ঘণ্টা<br>স্ল্যাব প্রপ ৭–১৪ দিন</span><span class="sq-d">বিমের প্রপ ১৪–২১ দিন; তাড়াহুড়ো করলে ফাটল/বসে যাওয়ার ঝুঁকি</span></button>
+      <button class="sq-card" type="button" data-open="steel"><span class="sq-t">রডের ওজন</span><span class="sq-v">ব্যাস² ÷ 162 কেজি/মিটার</span><span class="sq-d">১২ মিমি = ০.৮৮৯ কেজি/মিটার, ৪০ ফুটে প্রায় ১০.৮৪ কেজি</span></button>
+      <button class="sq-card" type="button" data-open="concrete"><span class="sq-t">কংক্রিটের শুকনো আয়তন</span><span class="sq-v">ভেজা × 1.54</span><span class="sq-d">মসলায় × 1.33 · ১ বস্তা সিমেন্ট = ৫০ কেজি ≈ ১.২৫ cft</span></button>
+      <button class="sq-card" type="button" data-open="convert"><span class="sq-t">জমি ও ব্রাস</span><span class="sq-v">১ কাঠা = ৭২০ sft<br>১ ব্রাস = ১০০ cft</span><span class="sq-d">১ শতাংশ = ৪৩৫.৬ sft · ১ বিঘা = ২০ কাঠা</span></button>
+    </div>
+  </div>
 
   <div class="home-tools" id="home-tools">
     <div class="home-card">
@@ -953,6 +1034,128 @@
     <p class="empty" id="ref-empty" style="display:none">কিছু পাওয়া যায়নি। অন্য শব্দে খুঁজে দেখুন।</p>
   </section>
 
+  <!-- Site engineer guide -->
+  <section class="panel" id="panel-siteeng">
+    <h2>সাইট ইঞ্জিনিয়ারের দরকারি বিষয়</h2>
+    <p class="sub">প্রতিদিনের রিপোর্ট, মালামাল গ্রহণ, ঢালাইয়ের আগের যাচাই, কিউব/স্লাম্প রেকর্ড, কিউরিং রেকর্ড, মেজারমেন্ট বুক, সেফটি টুলবক্স টক আর সাধারণ ভুল — সাইটের সব কাজ এক জায়গায়।</p>
+
+    <div class="se-sec">
+      <h3>📝 দৈনিক অগ্রগতি রিপোর্ট (DPR) তৈরি করুন</h3>
+      <p>নিচে আজকের তথ্য বসিয়ে বাটনে চাপ দিলেই তারিখ ও প্রকল্পের নামসহ সাজানো রিপোর্ট কপি হবে — WhatsApp বা মেইলে পাঠিয়ে দিন। প্রকল্পের নাম নিচের "সাম্প্রতিক হিসাব" অংশে বসালে এখানেও আসবে।</p>
+      <div class="fields">
+        <div class="field full"><label for="dpr-work">আজকের কাজের বিবরণ</label><textarea id="dpr-work" placeholder="যেমন: ২য় তলার স্ল্যাবের রড বাঁধা শেষ, বিমের শাটারিং চলছে"></textarea></div>
+        <div class="field"><label for="dpr-labour">শ্রমিক সংখ্যা <span class="unit">(মিস্ত্রি / হেল্পার)</span></label><input id="dpr-labour" type="text" placeholder="যেমন: মিস্ত্রি ৮, হেল্পার ১২"></div>
+        <div class="field"><label for="dpr-material">আজ আসা মালামাল</label><input id="dpr-material" type="text" placeholder="যেমন: সিমেন্ট ১০০ বস্তা, রড ২ টন"></div>
+        <div class="field full"><label for="dpr-issue">সমস্যা / আগামীকালের পরিকল্পনা</label><textarea id="dpr-issue" placeholder="যেমন: বৃষ্টিতে ঢালাই পিছিয়েছে; কাল সকালে স্ল্যাব ঢালাই"></textarea></div>
+      </div>
+      <div class="actions"><button class="btn" id="dpr-copy" type="button">DPR কপি করুন</button></div>
+    </div>
+
+    <div class="se-sec">
+      <h3>🚚 মালামাল গ্রহণের চেকলিস্ট</h3>
+      <ul class="se-list">
+        <li>চালান/ডেলিভারি নোটের সঙ্গে পরিমাণ মিলিয়ে দেখা হয়েছে</li>
+        <li>সিমেন্ট: বস্তা ছেঁড়া/ভেজা নয়, উৎপাদনের তারিখ ৩ মাসের মধ্যে, ব্র্যান্ড ও গ্রেড ঠিক</li>
+        <li>রড: ব্যাস মেপে দেখা, গ্রেডের চিহ্ন আছে, ওজন মিলেছে, বেশি মরিচা/তেল নেই</li>
+        <li>বালি: কাদা-মাটি ও লবণ কম, FM ঠিক আছে; ট্রাকের বডি মেপে cft যাচাই</li>
+        <li>খোয়া/পাথর: সাইজ ঠিক, ধুলা-মাটি কম, বডি মেপে পরিমাণ যাচাই</li>
+        <li>ইট: আকার ৯.৫″×৪.৫″×২.৭৫″, শব্দ ধাতব, পানিতে ভিজিয়ে দেখা; গুনে নেওয়া হয়েছে</li>
+        <li>মাল শুকনো ও ঢাকা জায়গায় রাখা; সিমেন্ট মাটি থেকে উঁচুতে, দেয়াল থেকে দূরে</li>
+        <li>গ্রহণের হিসাব স্টক রেজিস্টারে তোলা হয়েছে</li>
+      </ul>
+      <div class="actions"><button class="btn ghost" type="button" data-se-copy="মালামাল গ্রহণের চেকলিস্ট">চেকলিস্ট কপি করুন</button>
+      <button class="btn ghost" type="button" data-open="truck">ট্রাক/ব্রাস মেপে যাচাই করুন</button></div>
+    </div>
+
+    <div class="se-sec">
+      <h3>🏗️ ঢালাইয়ের আগে শাটারিং ও রড যাচাই</h3>
+      <ul class="se-list">
+        <li>ড্রয়িং অনুযায়ী মাপ, লেভেল ও গ্রিড মিলিয়ে দেখা হয়েছে</li>
+        <li>রডের ব্যাস, সংখ্যা, ব্যবধান ও স্তর বার শিডিউল অনুযায়ী</li>
+        <li>ল্যাপ দৈর্ঘ্য ঠিক (টানে 50d), ল্যাপ একই জায়গায় সব রডে নয়</li>
+        <li>কভার ব্লক বসানো: স্ল্যাব ২০, বিম ২৫, কলাম ৪০, ফুটিং ৫০ মিমি</li>
+        <li>স্টিরাপ/টাইয়ের ব্যবধান, বিশেষ করে কলাম-বিম জয়েন্টে ঘন টাই</li>
+        <li>শাটারিং টাইট, ফাঁক নেই, প্রপ মজবুত ও সোজা; তেল/রিলিজ এজেন্ট দেওয়া</li>
+        <li>রড পরিষ্কার — কাদা, তেল, আলগা মরিচা নেই; ইটের টুকরো/আবর্জনা সরানো</li>
+        <li>ইলেকট্রিক পাইপ, স্লিভ ও এমবেডেড জিনিস জায়গামতো বসানো</li>
+        <li>মিক্সার, ভাইব্রেটর, পানি, কিউব ছাঁচ ও স্লাম্প কোণ প্রস্তুত</li>
+        <li>আবহাওয়া দেখা হয়েছে; বৃষ্টির সম্ভাবনা থাকলে ঢালাই পেছানো/ঢাকার ব্যবস্থা</li>
+      </ul>
+      <div class="actions"><button class="btn ghost" type="button" data-se-copy="ঢালাইয়ের আগে শাটারিং ও রড যাচাই">চেকলিস্ট কপি করুন</button>
+      <button class="btn ghost" type="button" data-open="checklist">দৈনিক সাইট চেকলিস্ট</button></div>
+    </div>
+
+    <div class="se-sec">
+      <h3>🧪 স্লাম্প ও কিউব টেস্ট রেকর্ড</h3>
+      <p>ঢালাইয়ের সময় স্লাম্প মাপুন (সাধারণ RCC-তে ৭৫–১০০ মিমি) এবং কিউব ছাঁচে নমুনা নিন। তথ্য বসিয়ে রেকর্ড কপি করে খাতা/ফাইলে রাখুন; ৭ দিন ও ২৮ দিনের শক্তি পরে বসিয়ে আবার কপি করা যাবে।</p>
+      <div class="fields">
+        <div class="field"><label for="cube-member">সদস্য / জায়গা</label><input id="cube-member" type="text" placeholder="যেমন: ২য় তলা স্ল্যাব, গ্রিড B-C"></div>
+        <div class="field"><label for="cube-grade">কংক্রিট গ্রেড</label>
+          <select id="cube-grade"><option>M10 (1:3:6)</option><option>M15 (1:2:4)</option><option selected>M20 (1:1.5:3)</option><option>M25 (1:1:2)</option></select></div>
+        <div class="field"><label for="cube-slump">স্লাম্প <span class="unit">(মিমি)</span></label><input id="cube-slump" type="number" inputmode="decimal" min="0" step="any" placeholder="যেমন: 85"></div>
+        <div class="field"><label for="cube-no">কিউব নম্বর</label><input id="cube-no" type="text" placeholder="যেমন: C-12"></div>
+        <div class="field"><label for="cube-7">৭ দিনের শক্তি <span class="unit">(MPa, পরে)</span></label><input id="cube-7" type="number" inputmode="decimal" min="0" step="any" placeholder="ঐচ্ছিক"></div>
+        <div class="field"><label for="cube-28">২৮ দিনের শক্তি <span class="unit">(MPa, পরে)</span></label><input id="cube-28" type="number" inputmode="decimal" min="0" step="any" placeholder="ঐচ্ছিক"></div>
+      </div>
+      <div class="actions"><button class="btn" id="cube-copy" type="button">টেস্ট রেকর্ড কপি করুন</button></div>
+    </div>
+
+    <div class="se-sec">
+      <h3>💧 কিউরিং রেকর্ড</h3>
+      <ul class="se-list plain">
+        <li>ঢালাইয়ের তারিখ ও সদস্যের নাম খাতায় লিখুন; কিউরিং শুরুর তারিখ (প্রায় ২৪ ঘণ্টা পর) নোট করুন</li>
+        <li>প্রতিদিন সকালে-বিকালে পানি দেওয়ার টিক দিন; কমপক্ষে ৭ দিন, ভালো ১৪ দিন</li>
+        <li>স্ল্যাবে পানি জমিয়ে (ponding) বা ভেজা চট/বস্তা দিয়ে ঢেকে রাখুন</li>
+        <li>কলাম-বিমে ভেজা চট জড়িয়ে নিয়মিত ভিজিয়ে রাখুন</li>
+        <li>কিউরিং শেষের তারিখ ও দায়িত্বপ্রাপ্তের নাম লিখে রাখুন</li>
+      </ul>
+      <div class="actions"><button class="btn ghost" id="curing-copy" type="button">কিউরিং রেকর্ডের ফরম্যাট কপি করুন</button></div>
+    </div>
+
+    <div class="se-sec">
+      <h3>📐 মেজারমেন্ট বুক (MB) — মূল নিয়ম</h3>
+      <ul class="se-list plain">
+        <li>কাজ শেষ হওয়ার সঙ্গে সঙ্গে মাপ তুলুন; ঢেকে যাওয়া কাজের মাপ আগেই নিন</li>
+        <li>প্রতিটি আইটেমে: তারিখ, জায়গা/গ্রিড, দৈর্ঘ্য × প্রস্থ × উচ্চতা/পুরুত্ব, পরিমাণ</li>
+        <li>কংক্রিট ও গাঁথুনি ঘনফুটে, প্লাস্টার-রঙ বর্গফুটে, রড কেজিতে, সিমেন্ট বস্তায়</li>
+        <li>দরজা-জানালা ও ফাঁকা জায়গা নিয়ম অনুযায়ী বাদ দিন</li>
+        <li>ভুল হলে কেটে পাশে সঠিকটা লিখে সই করুন — ঘষে মোছা নয়</li>
+        <li>বিলের আগে MB-এর মাপ সাইটে মিলিয়ে যাচাই করুন; ছবি তুলে রাখুন</li>
+      </ul>
+      <div class="actions"><button class="btn ghost" type="button" data-open="cost">খরচের হিসাব করুন</button>
+      <button class="btn ghost" type="button" data-open="pricelist">দর তালিকা দেখুন</button></div>
+    </div>
+
+    <div class="se-sec">
+      <h3>🦺 সেফটি টুলবক্স টক — কাজ শুরুর আগে ৫ মিনিট</h3>
+      <ul class="se-list plain">
+        <li>সবার হেলমেট ও সেফটি জুতা; উঁচুতে কাজে সেফটি বেল্ট/হারনেস বাঁধা</li>
+        <li>ভারা/মাচা মজবুত কিনা, তক্তা বাঁধা কিনা দেখে ওঠা</li>
+        <li>গর্ত ও খোলা ধারের চারপাশে বেড়া; গর্তে নামার আগে শোরিং</li>
+        <li>ক্রেন/হয়েস্টে ঝুলন্ত মালের নিচে দাঁড়ানো সম্পূর্ণ নিষেধ</li>
+        <li>বৈদ্যুতিক তার অন্তরিত, ভেজা হাতে সুইচ নয়; মেশিনের গার্ড লাগানো</li>
+        <li>গরমে পানি পান ও বিশ্রাম; অসুস্থ লাগলে সঙ্গে সঙ্গে জানানো</li>
+        <li>দুর্ঘটনা হলে: কাজ বন্ধ, প্রাথমিক চিকিৎসা, দায়িত্বপ্রাপ্তকে খবর, হাসপাতাল</li>
+      </ul>
+      <div class="actions"><button class="btn ghost" type="button" data-se-copy="সেফটি টুলবক্স টক">টুলবক্স টক কপি করুন</button></div>
+    </div>
+
+    <div class="se-sec">
+      <h3>⚠️ সাইটের সাধারণ ভুল — যেগুলো এড়াতেই হবে</h3>
+      <ul class="se-list plain">
+        <li>কংক্রিটে বাড়তি পানি মেশানো — ঢালাই সহজ হয়, শক্তি নষ্ট হয়</li>
+        <li>কভার ব্লক না দেওয়া বা ইটের টুকরো ব্যবহার — রডে মরিচা, ফাটল</li>
+        <li>ল্যাপ ছোট রাখা বা সব ল্যাপ একই জায়গায় দেওয়া</li>
+        <li>কিউরিং না করা বা ২-৩ দিনে বন্ধ করে দেওয়া</li>
+        <li>শাটারিং/প্রপ তাড়াতাড়ি খুলে ফেলা</li>
+        <li>মাটি পরীক্ষা ছাড়া ফাউন্ডেশন, ড্রয়িং ছাড়া মাপ বদলে ফেলা</li>
+        <li>বালিতে কাদা-লবণ, সিমেন্ট পুরনো/ভেজা — না দেখে ব্যবহার</li>
+        <li>হেলমেট-বেল্ট ছাড়া কাজ, গর্তে বেড়া না দেওয়া</li>
+        <li>মাপ ও হিসাব খাতায় না তোলা — পরে বিলে ঝামেলা</li>
+      </ul>
+    </div>
+  </section>
+
   <!-- History -->
   <div class="history">
     <div class="history-head">
@@ -962,6 +1165,10 @@
         <button class="btn ghost small dl-xls" id="hist-excel" type="button">⬇ Excel</button>
         <button class="btn ghost small" id="hist-clear" type="button">সব মুছুন</button>
       </div>
+    </div>
+    <div class="report-fields">
+      <div class="field"><label for="project-name">প্রকল্পের নাম <span class="unit">(রিপোর্টে ছাপা হবে)</span></label><input id="project-name" type="text" placeholder="যেমন: ৫ তলা আবাসিক ভবন, চট্টগ্রাম"></div>
+      <div class="field"><label for="prepared-by">প্রস্তুতকারক <span class="unit">(রিপোর্টে ছাপা হবে)</span></label><input id="prepared-by" type="text" placeholder="যেমন: মো. আহসান উল্লাহ, সাইট ইঞ্জিনিয়ার"></div>
     </div>
     <p class="sub">যেকোনো ক্যালকুলেটরে "সাম্প্রতিকে যোগ করুন" চাপলে হিসাবটা এখানে জমা হবে। প্রতিটি ক্যালকুলেটর থেকেই হিসাব PDF বা Excel ফাইল হিসেবে ডাউনলোড করা যাবে, আর এখান থেকে সব সাম্প্রতিক হিসাব একসঙ্গে। অ্যাপ বন্ধ করলে এই তালিকা মুছে যাবে — দরকারি হিসাব ডাউনলোড বা কপি করে রেখে দিন।</p>
     <div id="hist-list"><p class="empty">এখনো কোনো হিসাব যোগ করা হয়নি।</p></div>
@@ -976,7 +1183,21 @@
     <div class="share-actions">
       <a class="btn" href="civil-calculator.apk" download="civil-calculator.apk">⬇ APK ডাউনলোড করুন</a>
       <button class="btn ghost" id="share-app" type="button">শেয়ার করুন</button>
+      <button class="btn ghost" id="copy-link" type="button">লিংক কপি করুন</button>
     </div>
+  </div>
+
+  <div class="about" id="about-section">
+    <h3>ℹ️ অ্যাপ সম্পর্কে</h3>
+    <div class="ab-rows">
+      <div class="ab-row"><span class="k">অ্যাপ</span><span class="v">Civil Calculator (সিভিল ক্যালকুলেটর)</span></div>
+      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v">4.0</span></div>
+      <div class="ab-row"><span class="k">Developed by</span><span class="v">Ahasan Ullah</span></div>
+      <div class="ab-row"><span class="k">স্থায়ী লিংক</span><span class="v"><a class="share-link" style="display:inline;margin:0" href="https://ahasan-civilhub.github.io/" target="_blank" rel="noopener">ahasan-civilhub.github.io</a></span></div>
+      <div class="ab-row"><span class="k">মান ও কোড</span><span class="v">BNBC 2020 · ACI 318 · IS 456 · ASTM · PWD</span></div>
+      <div class="ab-row"><span class="k">যা আছে</span><span class="v">১৭টি হিসাবের টুল · ১০০ ভাইভা প্রশ্ন · ৫০ নোট কার্ড</span></div>
+    </div>
+    <p>হিসাবগুলো প্রাথমিক ধারণা ও বাজেটের জন্য; চূড়ান্ত ডিজাইন অবশ্যই লাইসেন্সপ্রাপ্ত ইঞ্জিনিয়ার দিয়ে BNBC 2020 মেনে যাচাই করিয়ে নিতে হবে। কোনো ভুল চোখে পড়লে বা নতুন টুল চাইলে উপরের শেয়ার বাটনে লিংকসহ মতামত পাঠিয়ে দিন — পরের সংস্করণে ঠিক করে দেওয়া হবে।</p>
   </div>
 
   <footer><span class="credit">Developed by Ahasan Ullah</span><br>হিসাব ও নোট BNBC 2020, ACI 318, IS 456, ASTM ও PWD রেট শিডিউলের সাধারণ নিয়ম অনুযায়ী আনুমানিক ধারণার জন্য।<br><strong>চূড়ান্ত ডিজাইন অবশ্যই লাইসেন্সপ্রাপ্ত ইঞ্জিনিয়ার দিয়ে BNBC মেনে যাচাই করিয়ে নিতে হবে।</strong></footer>
@@ -995,7 +1216,17 @@
 (function(){
   "use strict";
   var $ = function(id){ return document.getElementById(id); };
-  function num(id){ var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
+  function bnDigits(s){
+    return String(s == null ? "" : s).replace(/[০-৯]/g, function(ch){
+      return "০১২৩৪৫৬৭৮৯".indexOf(ch);
+    }).replace(/,/g, "");
+  }
+  function num(id){ var v = parseFloat(bnDigits($(id).value)); return isFinite(v) && v > 0 ? v : 0; }
+  /* Bengali digits (১২৩) typed anywhere become English digits before handlers run */
+  document.addEventListener("input", function(e){
+    var t = e.target;
+    if (t && t.tagName === "INPUT" && /[০-৯]/.test(t.value)) t.value = bnDigits(t.value);
+  }, true);
   function fmt(n, d){
     if (!isFinite(n)) return "0";
     d = (d === undefined) ? 2 : d;
@@ -1077,19 +1308,20 @@
     {id:"cost", label:"খরচের হিসাব", kw:"cost estimate budget খরচ বাজেট এস্টিমেট দর", icon:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>'},
     {id:"pricelist", label:"দর তালিকা", kw:"price list rate দর তালিকা মালামালের দাম রেট", icon:'<path d="M4 4h7l9 9-7 7-9-9zM8 8h.01"/>'},
     {id:"convert", label:"একক বদল", kw:"unit convert ফুট মিটার কাঠা শতাংশ বিঘা ব্রাস গ্যালন মণ", icon:'<path d="M7 4v13M7 4L4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/>'},
+    {id:"siteeng", label:"সাইট ইঞ্জিনিয়ার", kw:"site engineer dpr daily progress report material receiving cube test slump curing measurement book mb toolbox safety সাইট ইঞ্জিনিয়ার দৈনিক রিপোর্ট মালামাল গ্রহণ কিউব টেস্ট স্লাম্প কিউরিং মেজারমেন্ট বুক টুলবক্স ঢালাই যাচাই", icon:'<path d="M4 21h16M6 21V10l6-6 6 6v11M10 21v-5h4v5M4 10h16"/>'},
     {id:"checklist", label:"সাইট চেকলিস্ট", kw:"checklist site daily চেকলিস্ট সাইট দৈনিক যাচাই নিরাপত্তা", icon:'<path d="M9 6h11M9 12h11M9 18h11M4 5l1.5 1.5L8 4M4 11l1.5 1.5L8 10M4 17l1.5 1.5L8 16"/>'},
     {id:"mustknow", label:"অবশ্যই জানুন", kw:"must know engineer knowledge অবশ্যই জানতে হবে ইঞ্জিনিয়ার জ্ঞান মূল বিষয় bnbc", icon:'<path d="M12 4l2.2 4.6L19 9.3l-3.5 3.4.8 4.9L12 15.3l-4.3 2.3.8-4.9L5 9.3l4.8-.7z"/>'},
     {id:"qa", label:"ভাইভা প্রশ্ন", kw:"viva interview question quiz প্রশ্ন উত্তর ভাইভা ইন্টারভিউ কুইজ কংক্রিট রাস্তা সেচ এস্টিমেট bnbc ভূমিকম্প প্লাম্বিং স্যানিটারি ইলেকট্রিক্যাল ব্রিজ কালভার্ট autocad ড্রয়িং সেফটি পরিবেশ eia", icon:'<path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7M12 17h.01"/><circle cx="12" cy="12" r="9"/>'},
     {id:"ref", label:"সূত্র ও নোট", kw:"formula note সূত্র নোট গ্রেড বিম কলাম মাটি ফাউন্ডেশন সার্ভেয়িং রাস্তা সেচ এস্টিমেট পরীক্ষা ভাইভা bnbc ভূমিকম্প প্লাম্বিং স্যানিটারি ইলেকট্রিক্যাল শাটারিং ভারা সেফটি ppe ব্রিজ কালভার্ট ড্রেনেজ পরিবেশ eia ড্রয়িং autocad পাইল রিটেইনিং pwd aci", icon:'<path d="M5 4h14v16H5zM9 4v16M12 8h4M12 12h4M12 16h4"/>'}
   ];
   var nav = $("tools");
-  var LEARN_IDS = {checklist:1, mustknow:1, qa:1, ref:1};
-  var GROUPS = {concrete:"হিসাবের টুল", checklist:"সাইট, ভাইভা ও শেখা"};
+  var LEARN_IDS = {siteeng:1, checklist:1, mustknow:1, qa:1, ref:1};
+  var GROUPS = {concrete:"হিসাবের টুল", siteeng:"সাইট, ভাইভা ও শেখা"};
   var favTools = storeGet("cc-favs", []);
   var recentTools = storeGet("cc-recent", []);
   var TOOL_EMOJI = {concrete:"🧱", pcc:"🧱", brick:"🧱", plaster:"🎨", steel:"🔩", beamsteel:"🏗️",
     tiles:"⬜", paint:"🎨", earth:"⛏️", truck:"🚚", road:"🛣️", stair:"🪜", tank:"🛢️", land:"🗺️",
-    cost:"💰", pricelist:"🏷️", convert:"⇅", checklist:"✅", mustknow:"⭐", qa:"🎓", ref:"📐"};
+    cost:"💰", pricelist:"🏷️", convert:"⇅", siteeng:"🏗️", checklist:"✅", mustknow:"⭐", qa:"🎓", ref:"📐"};
   function toolById(id){
     for (var i = 0; i < TOOLS.length; i++) if (TOOLS[i].id === id) return TOOLS[i];
     return null;
@@ -1291,7 +1523,7 @@
       {k:"রঙ লাগবে", v:fmt(litres, 1), u:"লিটার", big:true},
       {k:"প্রাইমার (১ কোট)", v:fmt(primer, 1), u:"লিটার"},
       {k:"রঙ করার ক্ষেত্রফল", v:fmt(area, 0), u:"বর্গফুট"},
-      {k:"গ্যালনে রঙ", v:fmt(litres / 3.785, 2), u:"গ্যালন"}
+      {k:"গ্যালনে রঙ (ইম্পেরিয়াল)", v:fmt(litres / 4.546, 2), u:"গ্যালন"}
     ];
     if (price > 0) list.push({k:"রঙের আনুমানিক দাম", v:"৳ " + fmt(litres * price, 0), u:""});
     rows($("pa-out"), list);
@@ -1325,7 +1557,7 @@
     var runFt = treads * tread / 12;
     var angle = actualRiser ? Math.atan(actualRiser / tread) * 180 / Math.PI : 0;
     var comfort = 2 * actualRiser + tread;
-    var verdict = (comfort >= 23 && comfort <= 26.5) ? "আরামদায়ক" : "মাপটা আবার দেখুন";
+    var verdict = (comfort >= 23.5 && comfort <= 26) ? "আরামদায়ক" : "মাপটা আবার দেখুন";
     rows($("st-out"), [
       {k:"ধাপ (রাইজার) লাগবে", v:fmt(risers, 0), u:"টি", big:true},
       {k:"প্রতিটি রাইজারের মাপ", v:fmt(actualRiser), u:"ইঞ্চি"},
@@ -1373,11 +1605,23 @@
       {k:"আয়তন", v:fmt(volCft), u:"ঘনফুট (cft)"},
       {k:"আয়তন", v:fmt(volCft * 0.0283168, 2), u:"ঘনমিটার (m³)"}
     ];
-    if (per > 0) list.push({k:"কতজনের ১ দিনের পানি", v:fmt(litres / per, 1), u:"জন"});
-    if (needLitres > 0){
-      list.push({k:fmt(persons, 0) + " জনের জন্য দরকার (১ দিন)", v:fmt(needLitres, 0), u:"লিটার"});
-      list.push({k:"দরকারি আয়তন", v:fmt(needLitres / 28.3168), u:"ঘনফুট (cft)"});
-      list.push({k:"মাপটা যথেষ্ট কি?", v:enough ? "হ্যাঁ, যথেষ্ট" : "না, আরও বড় লাগবে", u:""});
+    if ($("tk-type").value === "septic"){
+      /* rough septic sizing: 1 day sewage (~80% of water use) + sludge space ~40 L/person */
+      var perPerson = per * 0.8 + 40;
+      if (per > 0) list.push({k:"আনুমানিক কতজনের জন্য উপযুক্ত", v:fmt(litres / perPerson, 1), u:"জন"});
+      if (persons > 0 && per > 0){
+        var septicNeed = persons * perPerson;
+        list.push({k:fmt(persons, 0) + " জনের জন্য আনুমানিক দরকার", v:fmt(septicNeed, 0), u:"লিটার"});
+        list.push({k:"দরকারি আয়তন", v:fmt(septicNeed / 28.3168), u:"ঘনফুট (cft)"});
+        list.push({k:"মাপটা যথেষ্ট কি?", v:litres >= septicNeed ? "হ্যাঁ, যথেষ্ট" : "না, আরও বড় লাগবে", u:""});
+      }
+    } else {
+      if (per > 0) list.push({k:"কতজনের ১ দিনের পানি", v:fmt(litres / per, 1), u:"জন"});
+      if (needLitres > 0){
+        list.push({k:fmt(persons, 0) + " জনের জন্য দরকার (১ দিন)", v:fmt(needLitres, 0), u:"লিটার"});
+        list.push({k:"দরকারি আয়তন", v:fmt(needLitres / 28.3168), u:"ঘনফুট (cft)"});
+        list.push({k:"মাপটা যথেষ্ট কি?", v:enough ? "হ্যাঁ, যথেষ্ট" : "না, আরও বড় লাগবে", u:""});
+      }
     }
     rows($("tk-out"), list);
   }
@@ -1393,7 +1637,7 @@
       {k:"রড লাগবে (ল্যাপ/অপচয়সহ)", v:fmt(withWaste / 1000, 3), u:"টন"},
       {k:"শুধু ডিজাইনের রড (অপচয় ছাড়া)", v:fmt(kg, 0), u:"কেজি"},
       {k:"প্রতি ঘনফুট কংক্রিটে রড", v:fmt(vol ? kg / vol : 0), u:"কেজি/cft"},
-      {k:"১২ মিমি ৪০ ফুট রডে হিসাব", v:fmt(withWaste / 10.66, 1), u:"টি (আনুমানিক)"}
+      {k:"১২ মিমি ৪০ ফুট রডে হিসাব", v:fmt(withWaste / 10.84, 1), u:"টি (আনুমানিক)"}
     ];
     if (price > 0) list.push({k:"আনুমানিক দাম", v:"৳ " + fmt(withWaste * price, 0), u:""});
     rows($("bs-out"), list);
@@ -2911,6 +3155,8 @@
   var history = [];
   function resultText(outId, title){
     var lines = [title];
+    var pn = $("project-name") ? $("project-name").value.trim() : "";
+    if (pn) lines.push("প্রকল্প: " + pn);
     $(outId).querySelectorAll(".row").forEach(function(r){
       lines.push(r.querySelector(".k").textContent + ": " + r.querySelector(".v").textContent.trim());
     });
@@ -3033,7 +3279,9 @@
       '.meta{color:#5b6b78;border:none}.sec{font-size:16px;font-weight:bold;color:#e85d04;border:none;padding-top:16px}' +
       '.credit{color:#5b6b78;border:none;padding-top:16px}</style></head><body><table>' +
       '<tr><td class="title" colspan="5">' + esc(report.title) + '</td></tr>' +
-      '<tr><td class="meta" colspan="5">তারিখ: ' + esc(dlDateText()) + '</td></tr>';
+      '<tr><td class="meta" colspan="5">তারিখ: ' + esc(dlDateText()) + '</td></tr>' +
+      (projectName() ? '<tr><td class="meta" colspan="5">প্রকল্প: ' + esc(projectName()) + '</td></tr>' : '') +
+      (preparedBy() ? '<tr><td class="meta" colspan="5">প্রস্তুতকারক: ' + esc(preparedBy()) + '</td></tr>' : '');
     report.sections.forEach(function(sec){
       html += '<tr><td class="sec" colspan="5">' + esc(sec.heading) + '</td></tr>';
       if (sec.head){
@@ -3045,7 +3293,7 @@
         }).join("") + "</tr>";
       });
     });
-    html += '<tr><td class="credit" colspan="5">Civil Calculator — Developed by Ahasan Ullah</td></tr>' +
+    html += '<tr><td class="credit" colspan="5">Civil Calculator — Developed by Ahasan Ullah · https://ahasan-civilhub.github.io/</td></tr>' +
       "</table></body></html>";
     return html;
   }
@@ -3096,7 +3344,8 @@
       });
     });
     /* paginate */
-    var pages = [[]], y = 330;
+    var headerExtra = (projectName() ? 42 : 0) + (preparedBy() ? 42 : 0);
+    var pages = [[]], y = 330 + headerExtra;
     blocks.forEach(function(b){
       if (y + b.h > H - 130 && pages[pages.length - 1].length){
         pages.push([]); y = 150;
@@ -3111,14 +3360,17 @@
       ctx.fillStyle = "#ffffff"; ctx.fillRect(0, 0, W, H);
       ctx.textBaseline = "top";
       if (pi === 0){
-        ctx.fillStyle = "#14304a"; ctx.fillRect(0, 0, W, 240);
-        ctx.fillStyle = "#e85d04"; ctx.fillRect(0, 240, W, 10);
+        ctx.fillStyle = "#14304a"; ctx.fillRect(0, 0, W, 240 + headerExtra);
+        ctx.fillStyle = "#e85d04"; ctx.fillRect(0, 240 + headerExtra, W, 10);
         ctx.fillStyle = "#ffffff"; ctx.font = "800 56px " + FONT;
         wrapText(ctx, report.title, CW).slice(0, 2).forEach(function(l, i){
           ctx.fillText(l, M, 52 + i * 68);
         });
         ctx.fillStyle = "#cfe0ee"; ctx.font = "400 30px " + FONT;
-        ctx.fillText("তারিখ: " + dlDateText(), M, 188);
+        var hy = 188;
+        ctx.fillText("তারিখ: " + dlDateText(), M, hy);
+        if (projectName()){ hy += 42; ctx.fillText("প্রকল্প: " + projectName(), M, hy); }
+        if (preparedBy()){ hy += 42; ctx.fillText("প্রস্তুতকারক: " + preparedBy(), M, hy); }
       } else {
         ctx.fillStyle = "#14304a"; ctx.font = "700 32px " + FONT;
         ctx.fillText(report.title, M, 62);
@@ -3146,7 +3398,7 @@
         });
       });
       ctx.fillStyle = "#5b6b78"; ctx.font = "400 26px " + FONT;
-      ctx.fillText("Civil Calculator — Developed by Ahasan Ullah", M, H - 84);
+      ctx.fillText("Civil Calculator — Developed by Ahasan Ullah · ahasan-civilhub.github.io", M, H - 84);
       var pg = "পৃষ্ঠা " + (pi + 1) + " / " + pages.length;
       ctx.fillText(pg, W - M - ctx.measureText(pg).width, H - 84);
       return canvas;
@@ -3255,15 +3507,108 @@
     downloadExcel(historyReport());
   });
 
+
+  /* ---------- input validation with Bengali hints ---------- */
+  var REQUIRED_POS = ["c-len","c-wid","c-thk","b-len","b-hgt","p-len","p-hgt","s-len","s-qty",
+    "t-len","t-wid","t-per","pa-len","pa-hgt","pa-cover","e-len","e-wid","e-dep","e-truck",
+    "st-hgt","st-riser","st-tread","tk-len","tk-wid","tk-dep","bs-vol","bs-pct",
+    "rd-len","rd-wid","tr-qty"];
+  function fieldLabel(inp){
+    var f = inp.closest(".field"), lab = f ? f.querySelector("label") : null;
+    return lab ? lab.textContent.replace(/\s+/g, " ").trim() : "এই ঘর";
+  }
+  function validatePanel(panel){
+    if (!panel) return;
+    var hint = panel.querySelector(".calc-hint");
+    if (!hint){
+      hint = document.createElement("p");
+      hint.className = "calc-hint";
+      hint.setAttribute("role", "alert");
+      var res = panel.querySelector(".result");
+      if (res) panel.insertBefore(hint, res); else panel.appendChild(hint);
+    }
+    var problems = [];
+    panel.querySelectorAll('input[inputmode="decimal"], input[inputmode="numeric"]').forEach(function(inp){
+      var raw = bnDigits(inp.value).trim(), bad = "";
+      if (raw !== "" && !isFinite(parseFloat(raw))) bad = "সংখ্যা বসান";
+      else if (raw !== "" && parseFloat(raw) < 0) bad = "ঋণাত্মক মান হবে না";
+      else if (REQUIRED_POS.indexOf(inp.id) !== -1 && !(parseFloat(raw) > 0))
+        bad = raw === "" ? "খালি রাখা যাবে না" : "০-এর বেশি মান বসান";
+      inp.classList.toggle("invalid", !!bad);
+      if (bad){ inp.setAttribute("aria-invalid", "true"); problems.push(fieldLabel(inp) + " — " + bad); }
+      else inp.removeAttribute("aria-invalid");
+    });
+    hint.textContent = problems.length ? "⚠️ " + problems.join(" · ") + "। ঠিক না করা পর্যন্ত ফলাফল ০ ধরে দেখানো হচ্ছে।" : "";
+    hint.classList.toggle("show", problems.length > 0);
+  }
+  document.querySelectorAll(".panel").forEach(function(panel){
+    panel.addEventListener("input", function(){ validatePanel(panel); });
+    validatePanel(panel);
+  });
+
+  /* ---------- site engineer: DPR, records, checklist copy ---------- */
+  function projectName(){ var el = $("project-name"); return el ? el.value.trim() : ""; }
+  function preparedBy(){ var el = $("prepared-by"); return el ? el.value.trim() : ""; }
+  function todayText(){
+    return new Date().toLocaleDateString("bn-BD",
+      {weekday:"long", day:"numeric", month:"long", year:"numeric"});
+  }
+  $("dpr-copy").addEventListener("click", function(){
+    var work = $("dpr-work").value.trim();
+    if (!work){ showToast("আগে আজকের কাজের বিবরণ লিখুন"); $("dpr-work").focus(); return; }
+    var lines = ["দৈনিক অগ্রগতি রিপোর্ট (DPR)", "তারিখ: " + todayText()];
+    if (projectName()) lines.push("প্রকল্প: " + projectName());
+    lines.push("আজকের কাজ: " + work);
+    if ($("dpr-labour").value.trim()) lines.push("শ্রমিক: " + $("dpr-labour").value.trim());
+    if ($("dpr-material").value.trim()) lines.push("আজ আসা মালামাল: " + $("dpr-material").value.trim());
+    if ($("dpr-issue").value.trim()) lines.push("সমস্যা / আগামীকালের পরিকল্পনা: " + $("dpr-issue").value.trim());
+    if (preparedBy()) lines.push("প্রস্তুতকারক: " + preparedBy());
+    copyText(lines.join("\n"), "DPR কপি হয়েছে");
+  });
+  $("cube-copy").addEventListener("click", function(){
+    var lines = ["স্লাম্প ও কিউব টেস্ট রেকর্ড", "তারিখ: " + todayText()];
+    if (projectName()) lines.push("প্রকল্প: " + projectName());
+    if ($("cube-member").value.trim()) lines.push("সদস্য / জায়গা: " + $("cube-member").value.trim());
+    lines.push("কংক্রিট গ্রেড: " + $("cube-grade").value);
+    if (num("cube-slump") > 0)
+      lines.push("স্লাম্প: " + fmt(num("cube-slump"), 0) + " মিমি" +
+        (num("cube-slump") >= 75 && num("cube-slump") <= 100 ? " (সাধারণ RCC-র জন্য ঠিক আছে)" : " (সাধারণ সীমা ৭৫–১০০ মিমি, খেয়াল করুন)"));
+    if ($("cube-no").value.trim()) lines.push("কিউব নম্বর: " + $("cube-no").value.trim());
+    if (num("cube-7") > 0) lines.push("৭ দিনের শক্তি: " + fmt(num("cube-7")) + " MPa");
+    if (num("cube-28") > 0) lines.push("২৮ দিনের শক্তি: " + fmt(num("cube-28")) + " MPa");
+    copyText(lines.join("\n"), "টেস্ট রেকর্ড কপি হয়েছে");
+  });
+  $("curing-copy").addEventListener("click", function(){
+    var lines = ["কিউরিং রেকর্ড", "তারিখ: " + todayText()];
+    if (projectName()) lines.push("প্রকল্প: " + projectName());
+    lines.push("সদস্য / জায়গা: ____", "ঢালাইয়ের তারিখ: ____", "কিউরিং শুরুর তারিখ: ____");
+    for (var d = 1; d <= 14; d++) lines.push("দিন " + d + ": সকাল ☐  বিকাল ☐");
+    lines.push("কিউরিং শেষের তারিখ: ____", "দায়িত্বপ্রাপ্তের নাম: ____");
+    copyText(lines.join("\n"), "কিউরিং রেকর্ডের ফরম্যাট কপি হয়েছে");
+  });
+  document.querySelectorAll("[data-se-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var sec = btn.closest(".se-sec"), lines = [btn.getAttribute("data-se-copy"), "তারিখ: " + todayText()];
+      if (projectName()) lines.push("প্রকল্প: " + projectName());
+      sec.querySelectorAll(".se-list li").forEach(function(li){
+        lines.push("☐ " + li.textContent.trim());
+      });
+      copyText(lines.join("\n"), "চেকলিস্ট কপি হয়েছে");
+    });
+  });
+
   /* ---------- share ---------- */
   $("share-app").addEventListener("click", function(){
     var url = "https://ahasan-civilhub.github.io/";
-    var text = "সিভিল ক্যালকুলেটর — ১৬টি ক্যালকুলেটর (কংক্রিট, PCC-সোলিং, বিম-কলাম রড, ট্যাংক, রাস্তা WBM, ট্রাক-ব্রাস, জমির পরিমাণসহ), দৈনিক সাইট চেকলিস্ট, মালামালের দর তালিকা, \u201cঅবশ্যই জানতে হবে\u201d গাইড, ১০০টি ভাইভা প্রশ্ন-উত্তর (কুইজ মোডসহ), BNBC 2020সহ ৫০টি সূত্র ও নোট কার্ড এক অ্যাপেই।\n" + url + "\nলিংক খুলে Android APK ফাইলও ডাউনলোড করা যাবে।\nDeveloped by Ahasan Ullah";
+    var text = "সিভিল ক্যালকুলেটর — ১৭টি হিসাবের টুল (কংক্রিট, PCC-সোলিং, বিম-কলাম রড, ট্যাংক, রাস্তা WBM, ট্রাক-ব্রাস, জমির পরিমাণসহ), দৈনিক সাইট চেকলিস্ট, মালামালের দর তালিকা, \u201cঅবশ্যই জানতে হবে\u201d গাইড, ১০০টি ভাইভা প্রশ্ন-উত্তর (কুইজ মোডসহ), BNBC 2020সহ ৫০টি সূত্র ও নোট কার্ড এক অ্যাপেই।\n" + url + "\nলিংক খুলে Android APK ফাইলও ডাউনলোড করা যাবে।\nDeveloped by Ahasan Ullah";
     if (navigator.share){
       navigator.share({title:"সিভিল ক্যালকুলেটর", text:text, url:url}).catch(function(){});
     } else {
       copyText(text, "শেয়ারের লেখা কপি হয়েছে");
     }
+  });
+  $("copy-link").addEventListener("click", function(){
+    copyText("https://ahasan-civilhub.github.io/", "স্থায়ী লিংক কপি হয়েছে");
   });
 })();
 </script>
