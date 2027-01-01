@@ -965,9 +965,10 @@
   @media (prefers-reduced-motion:reduce){.mic-btn.listening{animation:none}}
   @media print{.quick-access,.mic-btn{display:none!important}}
 
-  /* ===== v7.1 accordion fix: answer opens in place, page must not jump ===== */
-  .qa-item,.ref-card,.must-card,#qa-list,#ref-list,#must-list,#rules-list{overflow-anchor:none}
-  .qa-q,.ref-head,.must-head{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+  /* ===== v7.2 accordion fix: answer opens in place, page must not move ===== */
+  html,body{overflow-anchor:none;scroll-behavior:auto}
+  .qa-item,.ref-card,.must-card,.learn-box,#qa-list,#ref-list,#must-list,#rules-list{overflow-anchor:none}
+  .qa-q,.ref-head,.must-head,.learn-btn,.sq-toggle{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
   @keyframes accIn{from{opacity:0}to{opacity:1}}
   @media (prefers-reduced-motion:no-preference){
     .must-body,.qa-a,.ref-body,.learn-box.open .learn-body{animation:accIn .18s ease-out}
@@ -987,7 +988,7 @@
       </div>
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">ডার্ক মোড</button>
     </div>
-    <div class="hero-credit"><span class="hc-seg">⭐ Premium · <span id="hero-version">v7.1</span></span><span class="hc-seg" id="net-status" role="status">📴 অফলাইনেও চলবে</span><span class="hc-seg">Developed by Ahasan Ullah</span></div>
+    <div class="hero-credit"><span class="hc-seg">সংস্করণ <span id="hero-version">v7.2</span></span><span class="hc-seg" id="net-status" role="status">📴 অফলাইনেও চলবে</span></div>
   </header>
 
   <div class="update-banner" id="update-banner" role="alert" hidden>
@@ -1874,7 +1875,7 @@
   <!-- Q&A -->
   <section class="panel" id="panel-qa">
     <h2>সিভিল ভাইভা প্রশ্ন-উত্তর</h2>
-    <p class="sub">১৬টি বিষয়ে ১০০টি প্রশ্ন — BNBC, ভূমিকম্প, প্লাম্বিং, ইলেকট্রিক্যাল, ব্রিজ, AutoCADসহ ভাইভা ও ইন্টারভিউতে বারবার আসা প্রশ্নগুলো। বিষয় বেছে নিন, প্রশ্নে চাপ দিলে উত্তর খুলবে। কুইজ মোডে উত্তর লুকানো থাকবে — আগে নিজে ভাবুন, তারপর মিলিয়ে দেখুন।</p>
+    <p class="sub">১৬টি বিষয়ে ১০০টি প্রশ্ন। প্রশ্নে চাপ দিলে উত্তর ঠিক নিচেই খুলবে। কুইজ মোডে আগে নিজে ভাবুন, তারপর উত্তর মিলিয়ে দেখুন।</p>
     <div class="qa-toolbar" role="group" aria-label="মোড বেছে নিন">
       <button class="cat-chip mode-chip" id="qa-mode-list" type="button" aria-pressed="true">সব প্রশ্ন</button>
       <button class="cat-chip mode-chip" id="qa-mode-quiz" type="button" aria-pressed="false">কুইজ মোড</button>
@@ -2343,22 +2344,15 @@
     <div class="about-head"><svg class="app-logo" viewBox="0 0 64 64" role="img" aria-label="Civil Calculator লোগো" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg-bg-about" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a44"/><stop offset=".58" stop-color="#17557f"/><stop offset="1" stop-color="#0e3a5c"/></linearGradient><linearGradient id="lg-hat-about" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lg-bg-about)"/><rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><path d="M14 54V36h17v18Z" fill="#eaf3fa"/><path d="M17.5 36v-3h10v3Z" fill="#c9ddef"/><rect x="18" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="24.4" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="18" y="47" width="3.6" height="4" rx=".8" fill="#f97316"/><rect x="24.4" y="47" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="33" y="34" width="18" height="20" rx="3.5" fill="#ffffff"/><rect x="36.5" y="37.5" width="11" height="4" rx="1" fill="#f97316"/><circle cx="38.7" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="42" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="38.7" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="42" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="49.7" r="1.4" fill="#f97316"/><rect x="11" y="54.5" width="42" height="3" rx="1.5" fill="#ffb020"/><rect x="28.5" y="10" width="7" height="12" rx="3" fill="#ffcf5c"/><path d="M19 31c0-10 6-16 13-16s13 6 13 16Z" fill="url(#lg-hat-about)"/><path d="M24.5 27c.8-5.5 3.4-9 6.8-10.4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.4" stroke-linecap="round"/><rect x="14.5" y="30.5" width="35" height="5.5" rx="2.75" fill="#e85d04"/></svg><h3>অ্যাপ সম্পর্কে</h3></div>
     <div class="ab-rows">
       <div class="ab-row"><span class="k">অ্যাপ</span><span class="v">Civil Calculator (সিভিল ক্যালকুলেটর)</span></div>
-      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">7.1</span></div>
+      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">7.2</span></div>
       <div class="ab-row"><span class="k">Developed by</span><span class="v">Ahasan Ullah</span></div>
-      <div class="ab-row"><span class="k">স্থায়ী লিংক</span><span class="v"><a class="share-link" style="display:inline;margin:0" href="https://ahasan-civilhub.github.io/" target="_blank" rel="noopener">ahasan-civilhub.github.io</a></span></div>
-      <div class="ab-row"><span class="k">যা আছে</span><span class="v">২৯টি হিসাবের টুল · সাইট নোট · ১০০ ভাইভা প্রশ্ন · ৫০ নোট কার্ড · সাইট চেকলিস্ট · রুলস · সাইট ইঞ্জিনিয়ার গাইড</span></div>
-      <div class="ab-row"><span class="k">মান ও কোড</span><span class="v">BNBC 2020 · ACI 318 · IS 456 · ASTM · PWD</span></div>
     </div>
     <div class="whats-new">
-      <h4>🆕 নতুন যা আছে — v7.1</h4>
+      <h4>🆕 নতুন যা আছে — v7.2</h4>
       <ul>
-        <li>🎓 <strong>ভাইভা প্রশ্ন ঠিক করা হয়েছে:</strong> প্রশ্নে চাপ দিলে উত্তর এখন প্রশ্নের ঠিক নিচেই খুলবে — পেজ আর উপরে চলে যাবে না</li>
-        <li>⬇️ <strong>আপডেট বাটন:</strong> এক চাপেই নতুন অ্যাপ সরাসরি ডাউনলোড হবে</li>
-        <li>৪টি নতুন টুল: <strong>রিং/স্টিরাপ কাটিং, কিউব টেস্ট, লেভেল (RL) ও বিল-কর্তন</strong> (মোট ২৯টি টুল)</li>
-        <li>⚡ <strong>দ্রুত খুলুন:</strong> পছন্দের, সবচেয়ে বেশি ব্যবহৃত ও সাম্প্রতিক টুল এখন হোমের একদম সামনে</li>
-        <li>🎤 <strong>বলে খুঁজুন:</strong> সার্চ বাক্সের মাইকে চাপ দিয়ে মুখে বললেই খুঁজে দেবে (যে ফোনে সুবিধা আছে)</li>
-        <li>পাইল, রিটেইনিং ওয়াল, সাইট নোট, অফলাইনসহ আগের সব সুবিধা আগের মতোই</li>
-</ul>
+        <li>🎓 <strong>প্রশ্নে চাপ দিলে পেজ আর নড়বে না:</strong> ভাইভা, নোট ও রুলসে উত্তর এখন প্রশ্নের ঠিক নিচেই খুলবে — উপরে চলে যাওয়া বা নিচে নেমে খোঁজার ঝামেলা শেষ</li>
+        <li>🧹 অপ্রয়োজনীয় ও একই জিনিস দুইবার থাকা অংশ বাদ দিয়ে অ্যাপ হালকা করা হয়েছে</li>
+      </ul>
     </div>
     <p>কোনো ভুল চোখে পড়লে বা নতুন টুল চাইলে শেয়ার বাটনে লিংকসহ মতামত পাঠিয়ে দিন — পরের সংস্করণে ঠিক করে দেওয়া হবে।</p>
     <div class="update-box">
@@ -2404,40 +2398,42 @@
   function esc(s){
     return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
   }
-  /* Accordion (viva Q&A, notes, rules, must-know): the answer opens in
-     place, right under the question. Some Android WebViews jump to the
-     top of the page when a tapped button takes focus and its card
-     expands, so: drop tap-focus, pin the question at its exact screen
-     position across the toggle, then scroll only a little — and only if
-     the opened answer would otherwise sit below the bottom nav. */
+  /* Accordion (viva Q&A, notes, rules, must-know, জানুন, site-quick):
+     the answer opens in place, right under the question, and the page
+     does NOT move at all — no auto-scroll to "reveal" the answer (that
+     made the page slide up on tap, so the answer had to be hunted for
+     by scrolling back down). We only pin the exact scroll position
+     across the toggle, in case tap-focus or scroll anchoring in some
+     Android WebViews tries to shift it; if the user scrolls on purpose
+     right after, the pin cancels itself. */
+  function withPinnedScroll(fn){
+    var y = window.scrollY || window.pageYOffset || 0;
+    var cancelled = false;
+    function cancel(){ cancelled = true; }
+    window.addEventListener("touchmove", cancel, {passive:true, once:true});
+    window.addEventListener("wheel", cancel, {passive:true, once:true});
+    fn();
+    function pin(){
+      if (cancelled) return;
+      var now = window.scrollY || window.pageYOffset || 0;
+      if (Math.abs(now - y) > 1) window.scrollTo(0, y);
+    }
+    pin();
+    if (window.requestAnimationFrame) window.requestAnimationFrame(pin);
+    setTimeout(pin, 50);
+    setTimeout(function(){
+      pin();
+      window.removeEventListener("touchmove", cancel);
+      window.removeEventListener("wheel", cancel);
+    }, 180);
+  }
   function toggleAccordion(btn, ev){
     var card = btn.parentElement;
-    var beforeTop = btn.getBoundingClientRect().top;
-    var open = card.classList.toggle("open");
-    btn.setAttribute("aria-expanded", open ? "true" : "false");
     if (ev && ev.detail > 0 && btn.blur) btn.blur();
-    function keepInPlace(){
-      var delta = btn.getBoundingClientRect().top - beforeTop;
-      if (Math.abs(delta) > 1) window.scrollBy(0, delta);
-    }
-    keepInPlace();
-    if (window.requestAnimationFrame) window.requestAnimationFrame(keepInPlace);
-    setTimeout(keepInPlace, 60);
-    if (open){
-      setTimeout(function(){
-        var r = card.getBoundingClientRect();
-        var limit = window.innerHeight - 96; /* keep clear of the bottom nav */
-        if (r.bottom > limit && r.top > 70){
-          var need = Math.min(r.bottom - limit, r.top - 70);
-          if (need > 4){
-            if ("scrollBehavior" in document.documentElement.style)
-              window.scrollBy({top: need, behavior: "smooth"});
-            else
-              window.scrollBy(0, need);
-          }
-        }
-      }, 90);
-    }
+    withPinnedScroll(function(){
+      var open = card.classList.toggle("open");
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
   }
   function rows(el, list){
     el.innerHTML = list.map(function(r){
@@ -2753,11 +2749,14 @@
       setTimeout(function(){ var inp = $("tool-search"); if (inp) inp.focus(); }, 350);
     }
   });
-  if ($("sq-toggle")) $("sq-toggle").addEventListener("click", function(){
-    var body = $("sq-body");
-    var open = body.hidden;
-    body.hidden = !open;
-    this.setAttribute("aria-expanded", open ? "true" : "false");
+  if ($("sq-toggle")) $("sq-toggle").addEventListener("click", function(ev){
+    var btn = this, body = $("sq-body");
+    if (ev && ev.detail > 0 && btn.blur) btn.blur();
+    withPinnedScroll(function(){
+      var open = body.hidden;
+      body.hidden = !open;
+      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    });
   });
   $("tool-search").addEventListener("input", function(){
     var q = this.value.trim().toLowerCase();
@@ -4644,10 +4643,11 @@
   function renderQuizHistory(){
     var box = $("quiz-history");
     if (!quizHistory.length){
-      box.innerHTML = "<h3>🏆 কুইজের স্কোর ইতিহাস</h3>" +
-        '<p class="hint" style="margin:0;color:var(--muted);font-size:14px;line-height:1.7">কুইজ মোডে একবার শেষ করলেই আপনার স্কোর এখানে জমা হবে — পরের বার খুললেও থাকবে।</p>';
+      box.style.display = "none";
+      box.innerHTML = "";
       return;
     }
+    box.style.display = "";
     var best = Math.max.apply(null, quizHistory.map(function(h){ return h.pct; }));
     var avg = Math.round(quizHistory.reduce(function(s, h){ return s + h.pct; }, 0) / quizHistory.length);
     box.innerHTML = "<h3>🏆 কুইজের স্কোর ইতিহাস</h3>" +
@@ -5063,9 +5063,12 @@
       '<div class="learn-row"><span class="lk">উদাহরণ</span><span class="lv">' + esc(info.ex) + '</span></div>' +
       '</div>';
     var btn = box.querySelector(".learn-btn");
-    btn.addEventListener("click", function(){
-      var open = box.classList.toggle("open");
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.addEventListener("click", function(ev){
+      if (ev && ev.detail > 0 && btn.blur) btn.blur();
+      withPinnedScroll(function(){
+        var open = box.classList.toggle("open");
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      });
     });
     var sub = panel.querySelector(".sub");
     if (sub && sub.parentNode === panel) panel.insertBefore(box, sub.nextSibling);
@@ -5643,12 +5646,12 @@
 
   /* ---------- in-app update check ----------
      নতুন সংস্করণ প্রকাশের সময় ahasan-civilhub.github.io-তে version.json আপডেট
-     করতে হবে, যেমন: {"version":"7.1","apk":"https://ahasan-civilhub.github.io/civil-calculator.apk","notes":"নতুন যা আছে…"}
+     করতে হবে, যেমন: {"version":"7.2","apk":"https://ahasan-civilhub.github.io/civil-calculator.apk","notes":"নতুন যা আছে…"}
      আর এই ফাইলে APP_VERSION বদলে নতুন সংস্করণ বসাতে হবে।
      চেকের পথ: fetch (cache: no-store) → XMLHttpRequest → cache-bust URL দিয়ে আবার
      fetch ও XHR। একটা পথ ব্যর্থ হলেই পরেরটা নিজে নিজে চেষ্টা করে, তাই পুরোনো
      WebView বা ক্যাশের সমস্যায় আপডেট চেক আটকে থাকে না। */
-  var APP_VERSION = "7.1";
+  var APP_VERSION = "7.2";
   var UPDATE_INFO_URL = "https://ahasan-civilhub.github.io/version.json";
   var DEFAULT_APK_URL = "https://ahasan-civilhub.github.io/civil-calculator.apk";
   var UPDATE_CHECK_LABEL = "🔄 নতুন আপডেট আছে কিনা দেখুন";
@@ -5815,9 +5818,7 @@
       showToast("পরে আপডেট করতে নিচে “অ্যাপ সম্পর্কে” অংশে যান");
     });
   /* APK / আপডেট বাটন: অ্যাপের ভিতরে থাকলে ডাউনলোড Android-এর হাতে
-     (ব্রাউজারে) দিতে হবে — WebView নিজে .apk ডাউনলোড করতে পারে না,
-     তাই আগে চাপ দিলে কিছুই হতো না। ব্রাউজারে এই কোড চলবে না,
-     সেখানে সাধারণ লিংকেই ডাউনলোড হবে। */
+     (ব্রাউজারে) দিতে হবে — WebView নিজে .apk ডাউনলোড করতে পারে না। */
   document.querySelectorAll('a[download="civil-calculator.apk"]').forEach(function(el){
     el.addEventListener("click", function(ev){
       if (window.AndroidDownloader && window.AndroidDownloader.openExternal){
