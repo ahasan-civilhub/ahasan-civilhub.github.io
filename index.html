@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="light dark" />
 <meta name="description" content="সিভিল ক্যালকুলেটর — কংক্রিট, রড, ইট, খরচের হিসাব, সাইট চেকলিস্ট, ভাইভা প্রশ্ন, BNBC 2020 নোট ও সাইট ইঞ্জিনিয়ার গাইড এক অ্যাপেই। Developed by Ahasan Ullah" />
 <meta name="theme-color" content="#0c2740" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="civil-calculator.apk" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -726,6 +726,45 @@
     .learn-box.open .learn-body{animation:none}
   }
   @media print{.cat-grid,.help-banner,.search-hints,.learn-btn{display:none!important}}
+
+  /* ===== v6.4 সাজানো-গোছানো: এক ছন্দের হেডিং, কার্ড ও স্পেসিং ===== */
+  .wrap{max-width:880px;padding:22px 16px 44px}
+  header.hero{padding:28px 26px 24px;border-radius:24px}
+  header.hero h1{font-size:clamp(29px,6vw,38px)}
+  .hero-credit{margin-top:14px}
+  .searchbar{margin-top:18px}
+  .sec-title{margin:0 0 12px;font-size:19px;font-weight:800;letter-spacing:-.01em}
+  .sec-sub{margin:-6px 0 12px;color:var(--muted);font-size:14px;line-height:1.65}
+  .quick{margin-top:26px}
+  .site-quick{margin-top:30px}
+  .cat-grid{gap:12px}
+  .cat-tile{min-height:0;padding:18px 16px 16px}
+  .help-banner{margin-top:12px}
+  .sq-grid{gap:12px}
+  .sq-card{min-height:0;padding:16px}
+  .home-tools{margin-top:16px;gap:12px}
+  .home-card{padding:16px 18px}
+  .home-card h3{margin:0 0 8px;font-size:16px}
+  .tools{margin:24px 0 16px;gap:10px}
+  .group-label{margin:12px 2px 2px;font-size:15px;color:var(--ink)}
+  .group-label:first-child{margin-top:0}
+  .panel,.history,.share-bar,.about{border-radius:20px;padding:22px}
+  .history,.share-bar,.about{margin-top:16px}
+  .panel h2{font-size:23px}
+  .history h3,.share-bar h3,.about h3{font-size:18px;margin:0 0 6px}
+  .history h3::after,.share-bar h3::after,.about h3::after{
+    content:"";display:block;width:40px;height:4px;border-radius:99px;margin-top:7px;background:var(--grad)}
+  .about .ab-rows{gap:8px;margin-top:12px}
+  .about .ab-row .k{flex:0 0 auto;padding-right:4px}
+  .about .ab-row .v{word-break:normal;overflow-wrap:break-word}
+  footer{margin-top:24px}
+  @media (max-width:560px){
+    .wrap{padding:16px 13px 40px}
+    header.hero{padding:22px 19px 20px;border-radius:20px}
+    .panel,.history,.share-bar,.about{padding:18px 16px;border-radius:18px}
+    .sec-title{font-size:18px}
+    .cat-tile{padding:16px 14px 14px}
+  }
 </style>
 </head>
 <body>
@@ -735,9 +774,8 @@
       <h1>সিভিল ক্যালকুলেটর</h1>
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">ডার্ক মোড</button>
     </div>
-    <p>হিসাব, ভাইভা, নোট, রুলস — সিভিলের সব দরকারি জিনিস এক জায়গায়। নিচে বড় টাইলে এক চাপেই খুলুন, বা উপরে খুঁজুন।</p>
-    <div class="hero-credit">⭐ Premium &nbsp;·&nbsp; <span id="hero-version">v6.3</span> &nbsp;·&nbsp; Developed by Ahasan Ullah</div>
-    <div class="chips"><span class="chip">🧮 ১৭টি হিসাব</span><span class="chip">🎓 ১০০ ভাইভা প্রশ্ন</span><span class="chip">📏 রুলস ও সাইট গাইড</span><span class="chip">❓ সাহায্য ও সেটিংস</span></div>
+    <p>হিসাব, ভাইভা, নোট, রুলস — সিভিলের সব দরকারি জিনিস এক জায়গায়।</p>
+    <div class="hero-credit">⭐ Premium &nbsp;·&nbsp; <span id="hero-version">v6.4</span> &nbsp;·&nbsp; Developed by Ahasan Ullah</div>
   </header>
 
   <div class="update-banner" id="update-banner" role="alert" hidden>
@@ -766,7 +804,7 @@
   <div class="g-results" id="g-results" aria-live="polite"></div>
 
   <div class="quick" id="quick">
-    <h3>📂 কী করতে চান? — এক চাপেই খুলুন</h3>
+    <h3 class="sec-title">📂 কী করতে চান?</h3>
     <div class="cat-grid">
       <button class="cat-tile" type="button" data-cat="calc"><span class="ct-ic ic-orange" aria-hidden="true">🧮</span><span class="ct-t">হিসাব</span><span class="ct-d">কংক্রিট, রড, ইট, খরচসহ ১৭টি হিসাবের টুল</span><span class="ct-go">খুলুন →</span></button>
       <button class="cat-tile" type="button" data-cat="qa"><span class="ct-ic ic-gold" aria-hidden="true">🎓</span><span class="ct-t">ভাইভা</span><span class="ct-d">১০০টি প্রশ্ন-উত্তর আর কুইজ মোডে প্রস্তুতি</span><span class="ct-go">খুলুন →</span></button>
@@ -786,8 +824,8 @@
   </div>
 
   <div class="site-quick" id="site-quick">
-    <h3>🏗️ সাইটে দ্রুত দরকার — এক নজরে</h3>
-    <p class="sq-sub">ঢালাইয়ের আগে ও সাইটে প্রতিদিন যে সংখ্যাগুলো মুখস্থ থাকা দরকার। কার্ডে চাপ দিলে সংশ্লিষ্ট টুল খুলবে।</p>
+    <h3 class="sec-title">🏗️ সাইটে দ্রুত দরকার</h3>
+    <p class="sec-sub">প্রতিদিন সাইটে লাগে এমন সংখ্যা — কার্ডে চাপ দিলে সংশ্লিষ্ট টুল খুলবে।</p>
     <div class="sq-grid">
       <button class="sq-card" type="button" data-open="beamsteel"><span class="sq-t">কংক্রিট কভার</span><span class="sq-v">স্ল্যাব ২০ · বিম ২৫<br>কলাম ৪০ · ফুটিং ৫০ মিমি</span><span class="sq-d">কভার ব্লক ঠিকমতো বসানো হয়েছে কিনা ঢালাইয়ের আগে দেখুন</span></button>
       <button class="sq-card" type="button" data-open="steel"><span class="sq-t">রডের ল্যাপ দৈর্ঘ্য</span><span class="sq-v">টানে 50d · চাপে 40d</span><span class="sq-d">d = রডের ব্যাস। যেমন ১২ মিমি রডে টানে ল্যাপ ৬০০ মিমি</span></button>
@@ -804,12 +842,12 @@
     <div class="home-card">
       <h3>⭐ পছন্দের টুল</h3>
       <div class="mini-row" id="fav-row"></div>
-      <p class="hint" id="fav-hint">নিচের যেকোনো টুলের কোণে থাকা ☆ চাপলেই সেটা এখানে পছন্দের তালিকায় থাকবে — পরের বার খুললেও পাবেন।</p>
+      <p class="hint" id="fav-hint">টুলের কোণে ☆ চাপলেই এখানে থাকবে।</p>
     </div>
     <div class="home-card">
       <h3>🕘 সম্প্রতি ব্যবহার করা</h3>
       <div class="mini-row" id="recent-row"></div>
-      <p class="hint" id="recent-hint">যে টুলগুলো ব্যবহার করবেন, সেগুলো এখানে আসবে — এক চাপেই আবার খুলতে পারবেন।</p>
+      <p class="hint" id="recent-hint">ব্যবহার করা টুল এখানে আসবে — এক চাপেই আবার খুলুন।</p>
     </div>
   </div>
 
@@ -1661,14 +1699,14 @@
       <div class="field"><label for="project-name">প্রকল্পের নাম <span class="unit">(রিপোর্টে ছাপা হবে)</span></label><input id="project-name" type="text" placeholder="যেমন: ৫ তলা আবাসিক ভবন, চট্টগ্রাম"></div>
       <div class="field"><label for="prepared-by">প্রস্তুতকারক <span class="unit">(রিপোর্টে ছাপা হবে)</span></label><input id="prepared-by" type="text" placeholder="যেমন: মো. আহসান উল্লাহ, সাইট ইঞ্জিনিয়ার"></div>
     </div>
-    <p class="sub">যেকোনো ক্যালকুলেটরে "সাম্প্রতিকে যোগ করুন" চাপলে হিসাবটা এখানে জমা হবে। প্রতিটি ক্যালকুলেটর থেকেই হিসাব PDF বা Excel ফাইল হিসেবে ডাউনলোড করা যাবে, আর এখান থেকে সব সাম্প্রতিক হিসাব একসঙ্গে। অ্যাপ বন্ধ করলে এই তালিকা মুছে যাবে — দরকারি হিসাব ডাউনলোড বা কপি করে রেখে দিন।</p>
+    <p class="sub">“সাম্প্রতিকে যোগ করুন” চাপলে হিসাব এখানে জমবে — সব একসঙ্গে PDF / Excel ডাউনলোড করা যাবে। অ্যাপ বন্ধ করলে তালিকা মুছে যাবে, তাই দরকারি হিসাব ডাউনলোড করে রাখুন।</p>
     <div id="hist-list"><p class="empty">এখনো কোনো হিসাব যোগ করা হয়নি।</p></div>
   </div>
 
   <div class="share-bar" id="share-section">
     <div class="txt">
       <h3>অ্যাপটি ডাউনলোড ও শেয়ার করুন</h3>
-      <p>Android ফোনে install করতে APK ফাইলটি ডাউনলোড করুন। বন্ধু বা সহকর্মীকে পাঠাতে শেয়ার বাটনে চাপ দিন — স্থায়ী লিংকসহ পাঠানো হবে, লিংক খুলে সেখান থেকেও APK ডাউনলোড করা যাবে।</p>
+      <p>Android-এ install করতে APK ডাউনলোড করুন, বা শেয়ার বাটনে স্থায়ী লিংক পাঠান।</p>
       <a class="share-link" href="https://ahasan-civilhub.github.io/" target="_blank" rel="noopener">https://ahasan-civilhub.github.io/</a>
     </div>
     <div class="share-actions">
@@ -1682,13 +1720,12 @@
     <h3>ℹ️ অ্যাপ সম্পর্কে</h3>
     <div class="ab-rows">
       <div class="ab-row"><span class="k">অ্যাপ</span><span class="v">Civil Calculator (সিভিল ক্যালকুলেটর)</span></div>
-      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">6.3</span></div>
+      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">6.4</span></div>
       <div class="ab-row"><span class="k">Developed by</span><span class="v">Ahasan Ullah</span></div>
       <div class="ab-row"><span class="k">স্থায়ী লিংক</span><span class="v"><a class="share-link" style="display:inline;margin:0" href="https://ahasan-civilhub.github.io/" target="_blank" rel="noopener">ahasan-civilhub.github.io</a></span></div>
       <div class="ab-row"><span class="k">মান ও কোড</span><span class="v">BNBC 2020 · ACI 318 · IS 456 · ASTM · PWD</span></div>
-      <div class="ab-row"><span class="k">যা আছে</span><span class="v">১৭টি হিসাবের টুল · ১০০ ভাইভা প্রশ্ন · ৫০ নোট কার্ড · গুরুত্বপূর্ণ রুলস · সাইট ইঞ্জিনিয়ার গাইড · সাহায্য ও সেটিংস</span></div>
     </div>
-    <p>হিসাবগুলো প্রাথমিক ধারণা ও বাজেটের জন্য; চূড়ান্ত ডিজাইন অবশ্যই লাইসেন্সপ্রাপ্ত ইঞ্জিনিয়ার দিয়ে BNBC 2020 মেনে যাচাই করিয়ে নিতে হবে। কোনো ভুল চোখে পড়লে বা নতুন টুল চাইলে উপরের শেয়ার বাটনে লিংকসহ মতামত পাঠিয়ে দিন — পরের সংস্করণে ঠিক করে দেওয়া হবে।</p>
+    <p>কোনো ভুল চোখে পড়লে বা নতুন টুল চাইলে শেয়ার বাটনে লিংকসহ মতামত পাঠিয়ে দিন — পরের সংস্করণে ঠিক করে দেওয়া হবে।</p>
     <div class="update-box">
       <a class="btn update-now-btn" id="update-now" href="https://ahasan-civilhub.github.io/civil-calculator.apk" download="civil-calculator.apk">⬇️ এখনই আপডেট করুন</a>
       <p class="update-steps"><strong>সহজ ধাপ:</strong> ১) উপরের বাটনে চাপ দিন — নতুন অ্যাপ ডাউনলোড হবে। ২) ডাউনলোড শেষে ফাইলটি খুলুন। ৩) <strong>Install / Update</strong> চাপুন — হয়ে গেছে ✅ পুরোনো অ্যাপ মুছতে হবে না, সব আগের মতোই থাকবে।</p>
@@ -1697,7 +1734,7 @@
     </div>
   </div>
 
-  <footer><span class="credit">Developed by Ahasan Ullah</span><br>হিসাব ও নোট BNBC 2020, ACI 318, IS 456, ASTM ও PWD রেট শিডিউলের সাধারণ নিয়ম অনুযায়ী আনুমানিক ধারণার জন্য।<br><strong>চূড়ান্ত ডিজাইন অবশ্যই লাইসেন্সপ্রাপ্ত ইঞ্জিনিয়ার দিয়ে BNBC মেনে যাচাই করিয়ে নিতে হবে।</strong></footer>
+  <footer><span class="credit">Developed by Ahasan Ullah</span><br>হিসাব BNBC 2020, ACI 318, IS 456, ASTM ও PWD অনুযায়ী আনুমানিক।<br><strong>চূড়ান্ত ডিজাইন লাইসেন্সপ্রাপ্ত ইঞ্জিনিয়ার দিয়ে যাচাই করিয়ে নিন।</strong></footer>
 </div>
 <nav class="bnav" aria-label="প্রধান মেনু">
   <button class="bnav-btn active" type="button" data-nav="home"><span class="bi">🏠</span>হোম</button>
@@ -4317,12 +4354,12 @@
 
   /* ---------- in-app update check ----------
      নতুন সংস্করণ প্রকাশের সময় ahasan-civilhub.github.io-তে version.json আপডেট
-     করতে হবে, যেমন: {"version":"6.3","apk":"https://ahasan-civilhub.github.io/civil-calculator.apk","notes":"নতুন যা আছে…"}
+     করতে হবে, যেমন: {"version":"6.4","apk":"https://ahasan-civilhub.github.io/civil-calculator.apk","notes":"নতুন যা আছে…"}
      আর এই ফাইলে APP_VERSION বদলে নতুন সংস্করণ বসাতে হবে।
      চেকের পথ: fetch (cache: no-store) → XMLHttpRequest → cache-bust URL দিয়ে আবার
      fetch ও XHR। একটা পথ ব্যর্থ হলেই পরেরটা নিজে নিজে চেষ্টা করে, তাই পুরোনো
      WebView বা ক্যাশের সমস্যায় আপডেট চেক আটকে থাকে না। */
-  var APP_VERSION = "6.3";
+  var APP_VERSION = "6.4";
   var UPDATE_INFO_URL = "https://ahasan-civilhub.github.io/version.json";
   var DEFAULT_APK_URL = "https://ahasan-civilhub.github.io/civil-calculator.apk";
   var UPDATE_CHECK_LABEL = "🔄 নতুন আপডেট আছে কিনা দেখুন";
