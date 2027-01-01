@@ -539,12 +539,21 @@
     color:#fff;text-decoration:none;min-height:48px;
   }
   .update-banner a:focus-visible{outline:3px solid #fff;outline-offset:-3px}
-  .ub-title{font-size:19px;font-weight:800;line-height:1.45}
-  .ub-sub{font-size:14.5px;line-height:1.65;color:#ffe9d6}
+  .ub-title{font-size:22px;font-weight:800;line-height:1.45}
+  .ub-sub{font-size:15.5px;line-height:1.65;color:#ffe9d6}
+  .ub-steps{font-size:15px;font-weight:700;line-height:1.7;color:#fff}
   .ub-cta{
-    align-self:flex-start;margin-top:9px;background:#fff;color:#a63e00;font-weight:800;font-size:15.5px;
-    border-radius:999px;padding:10px 20px;box-shadow:0 6px 16px rgba(0,0,0,.2);
+    display:flex;align-items:center;justify-content:center;text-align:center;
+    margin-top:12px;background:#fff;color:#a63e00;font-weight:800;font-size:19px;
+    border-radius:16px;padding:16px 20px;min-height:58px;box-shadow:0 6px 16px rgba(0,0,0,.2);
   }
+  .update-box{margin-top:18px;display:flex;flex-direction:column;gap:12px}
+  .update-now-btn{
+    display:flex;align-items:center;justify-content:center;text-align:center;text-decoration:none;
+    width:100%;min-height:60px;border-radius:16px;font-size:19px;font-weight:800;padding:14px 20px;
+  }
+  .update-steps{margin:0;color:var(--muted);font-size:15px;line-height:1.75}
+  .update-steps strong{color:var(--ink)}
   .update-dismiss{
     position:absolute;top:8px;right:8px;width:44px;height:44px;border:none;border-radius:50%;
     background:rgba(255,255,255,.18);color:#fff;font-size:17px;font-weight:800;cursor:pointer;
@@ -555,8 +564,10 @@
   .update-status{margin:0;color:var(--muted);font-size:14.5px;line-height:1.65;flex:1 1 220px}
   .update-status.ok{color:var(--good);font-weight:700}
   .update-status.warn{color:var(--danger);font-weight:700}
+  .update-error-detail{display:block;margin-top:6px;color:var(--muted);font-size:12px;font-weight:400;line-height:1.55;word-break:break-word}
+  .update-download-link{display:inline-block;margin-top:8px;color:var(--accent);font-weight:800;text-decoration:underline;text-underline-offset:3px}
   #update-check[disabled]{opacity:.65;cursor:wait}
-  @media print{.update-banner,.update-row{display:none!important}}
+  @media print{.update-banner,.update-row,.update-box{display:none!important}}
 
   /* ===== গুরুত্বপূর্ণ রুলস + সাইট ইঞ্জিনিয়ার বিস্তারিত ===== */
   .rules-banner{
@@ -725,15 +736,16 @@
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">ডার্ক মোড</button>
     </div>
     <p>হিসাব, ভাইভা, নোট, রুলস — সিভিলের সব দরকারি জিনিস এক জায়গায়। নিচে বড় টাইলে এক চাপেই খুলুন, বা উপরে খুঁজুন।</p>
-    <div class="hero-credit">⭐ Premium &nbsp;·&nbsp; <span id="hero-version">v6.2</span> &nbsp;·&nbsp; Developed by Ahasan Ullah</div>
+    <div class="hero-credit">⭐ Premium &nbsp;·&nbsp; <span id="hero-version">v6.3</span> &nbsp;·&nbsp; Developed by Ahasan Ullah</div>
     <div class="chips"><span class="chip">🧮 ১৭টি হিসাব</span><span class="chip">🎓 ১০০ ভাইভা প্রশ্ন</span><span class="chip">📏 রুলস ও সাইট গাইড</span><span class="chip">❓ সাহায্য ও সেটিংস</span></div>
   </header>
 
   <div class="update-banner" id="update-banner" role="alert" hidden>
-    <a id="update-banner-link" href="https://ahasan-civilhub.github.io/civil-calculator.apk">
+    <a id="update-banner-link" href="https://ahasan-civilhub.github.io/civil-calculator.apk" download="civil-calculator.apk">
       <span class="ub-title" id="update-banner-title">🔔 নতুন আপডেট এসেছে — আপডেট করুন</span>
-      <span class="ub-sub" id="update-banner-sub">চাপ দিলেই নতুন APK ডাউনলোড হবে। ডাউনলোড শেষে ফাইলটি খুলে install করলেই অ্যাপ আপডেট হয়ে যাবে।</span>
-      <span class="ub-cta">⬇ এখনই আপডেট করুন</span>
+      <span class="ub-sub" id="update-banner-sub">এক চাপেই নতুন অ্যাপ ডাউনলোড হবে। পুরোনো অ্যাপ মুছতে হবে না।</span>
+      <span class="ub-steps">সহজ ধাপ: ১) নিচের বাটনে চাপ দিন — ডাউনলোড হবে &nbsp;→&nbsp; ২) ডাউনলোড শেষে ফাইলটি খুলুন &nbsp;→&nbsp; ৩) Install / Update চাপুন — হয়ে গেছে ✅</span>
+      <span class="ub-cta">⬇️ এখনই আপডেট করুন</span>
     </a>
     <button class="update-dismiss" id="update-dismiss" type="button" aria-label="আপডেটের বার্তা বন্ধ করুন">✕</button>
   </div>
@@ -1593,7 +1605,7 @@
       <div class="help-step"><span class="hs-n">৫</span><div><h4>⭐ পছন্দ ও 🕘 সাম্প্রতিক</h4><p>যে টুল বেশি ব্যবহার করেন, তার কোণে থাকা ☆ চাপলেই হোমের “পছন্দের টুল”-এ থাকবে। সম্প্রতি ব্যবহার করা টুলও হোমে আসবে — এক চাপেই আবার খুলুন।</p></div></div>
       <div class="help-step"><span class="hs-n">৬</span><div><h4>নিচের বার দিয়ে ঘুরুন</h4><p>ফোনের নিচে সবসময় হোম, হিসাব, ভাইভা, নোট, শেয়ার বার থাকে — যেখানেই থাকুন, এক চাপে ফিরে যাওয়া যাবে। উপরে উঠতে ডানদিকের ↑ বাটন।</p></div></div>
       <div class="help-step"><span class="hs-n">৭</span><div><h4>ভাইভা ও কুইজ</h4><p>ভাইভায় বিষয় বেছে প্রশ্নে চাপ দিলে উত্তর খুলবে। কুইজ মোডে উত্তর লুকানো থাকে — আগে নিজে ভাবুন, তারপর মিলিয়ে “জানতাম / জানতাম না” চাপুন, স্কোর জমা থাকবে।</p></div></div>
-      <div class="help-step"><span class="hs-n">৮</span><div><h4>আপডেট ও শেয়ার</h4><p>নতুন সংস্করণ এলে অ্যাপ খুললেই উপরে কমলা লেখা উঠবে — চাপ দিলেই আপডেট ডাউনলোড হবে। বন্ধুকে পাঠাতে নিচের “শেয়ার” টাইল বা শেয়ার বাটন ব্যবহার করুন।</p></div></div>
+      <div class="help-step"><span class="hs-n">৮</span><div><h4>আপডেট ও শেয়ার</h4><p>নতুন সংস্করণ এলে অ্যাপের উপরে বড় কমলা ব্যানার উঠবে — “⬇️ এখনই আপডেট করুন” বাটনে এক চাপেই ডাউনলোড হবে, তারপর ফাইল খুলে Install চাপলেই হয়ে গেছে। বন্ধুকে পাঠাতে নিচের “শেয়ার” টাইল বা শেয়ার বাটন ব্যবহার করুন।</p></div></div>
     </div>
 
     <div class="se-sec">
@@ -1626,7 +1638,7 @@
         <li><strong>কিছু খুঁজে পাচ্ছেন না?</strong> উপরে সার্চে অন্য নামে লিখুন — যেমন “লোহা”র বদলে “রড”, “নিয়ম”এর বদলে “রুলস”। জনপ্রিয় খোঁজের চিপগুলোও চাপা যায়।</li>
         <li><strong>হিসাব মিলছে না?</strong> মাপের একক দেখুন — ফুট, ইঞ্চি, মিটার ঠিক বসানো হয়েছে কিনা। প্রতিটি টুলের নিচে সূত্র ও নোট দেওয়া আছে।</li>
         <li><strong>দাম পুরনো দেখাচ্ছে?</strong> “দাম” টাইলে গিয়ে নিজের এলাকার বাজারদর বসিয়ে নিন — সেভ হয়ে থাকবে।</li>
-        <li><strong>আপডেট এসেছে কিনা বুঝবেন কীভাবে?</strong> নতুন সংস্করণ এলে অ্যাপের উপরে কমলা লেখা উঠবে। নিজে দেখতে নিচের “অ্যাপ সম্পর্কে” অংশে “আপডেট চেক করুন” চাপুন।</li>
+        <li><strong>আপডেট এসেছে কিনা বুঝবেন কীভাবে?</strong> নতুন সংস্করণ এলে অ্যাপের উপরে বড় কমলা ব্যানার উঠবে — এক চাপেই আপডেট করা যাবে। নিজে দেখতে নিচের “অ্যাপ সম্পর্কে” অংশে “নতুন আপডেট আছে কিনা দেখুন” চাপুন, বা সরাসরি “⬇️ এখনই আপডেট করুন” বাটনে চাপ দিন।</li>
       </ul>
       <div class="actions">
         <button class="btn" type="button" data-cat="calc">🧮 হিসাব শুরু করুন</button>
@@ -1670,16 +1682,18 @@
     <h3>ℹ️ অ্যাপ সম্পর্কে</h3>
     <div class="ab-rows">
       <div class="ab-row"><span class="k">অ্যাপ</span><span class="v">Civil Calculator (সিভিল ক্যালকুলেটর)</span></div>
-      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">6.2</span></div>
+      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">6.3</span></div>
       <div class="ab-row"><span class="k">Developed by</span><span class="v">Ahasan Ullah</span></div>
       <div class="ab-row"><span class="k">স্থায়ী লিংক</span><span class="v"><a class="share-link" style="display:inline;margin:0" href="https://ahasan-civilhub.github.io/" target="_blank" rel="noopener">ahasan-civilhub.github.io</a></span></div>
       <div class="ab-row"><span class="k">মান ও কোড</span><span class="v">BNBC 2020 · ACI 318 · IS 456 · ASTM · PWD</span></div>
       <div class="ab-row"><span class="k">যা আছে</span><span class="v">১৭টি হিসাবের টুল · ১০০ ভাইভা প্রশ্ন · ৫০ নোট কার্ড · গুরুত্বপূর্ণ রুলস · সাইট ইঞ্জিনিয়ার গাইড · সাহায্য ও সেটিংস</span></div>
     </div>
     <p>হিসাবগুলো প্রাথমিক ধারণা ও বাজেটের জন্য; চূড়ান্ত ডিজাইন অবশ্যই লাইসেন্সপ্রাপ্ত ইঞ্জিনিয়ার দিয়ে BNBC 2020 মেনে যাচাই করিয়ে নিতে হবে। কোনো ভুল চোখে পড়লে বা নতুন টুল চাইলে উপরের শেয়ার বাটনে লিংকসহ মতামত পাঠিয়ে দিন — পরের সংস্করণে ঠিক করে দেওয়া হবে।</p>
-    <div class="update-row">
-      <button class="btn" id="update-check" type="button">🔄 আপডেট চেক করুন</button>
-      <p class="update-status" id="update-status" aria-live="polite">নতুন সংস্করণ এলে অ্যাপ খুললেই উপরে জানিয়ে দেওয়া হবে — সেখানে চাপ দিলেই আপডেট করা যাবে। নিজে দেখতে চাইলে এই বাটনে চাপ দিন।</p>
+    <div class="update-box">
+      <a class="btn update-now-btn" id="update-now" href="https://ahasan-civilhub.github.io/civil-calculator.apk" download="civil-calculator.apk">⬇️ এখনই আপডেট করুন</a>
+      <p class="update-steps"><strong>সহজ ধাপ:</strong> ১) উপরের বাটনে চাপ দিন — নতুন অ্যাপ ডাউনলোড হবে। ২) ডাউনলোড শেষে ফাইলটি খুলুন। ৩) <strong>Install / Update</strong> চাপুন — হয়ে গেছে ✅ পুরোনো অ্যাপ মুছতে হবে না, সব আগের মতোই থাকবে।</p>
+      <button class="btn ghost" id="update-check" type="button">🔄 নতুন আপডেট আছে কিনা দেখুন</button>
+      <p class="update-status" id="update-status" aria-live="polite">নতুন সংস্করণ এলে অ্যাপ খুললেই উপরে বড় করে জানিয়ে দেওয়া হবে — সেখানে এক চাপেই আপডেট করা যাবে। নিজে দেখতে চাইলে উপরের “নতুন আপডেট আছে কিনা দেখুন” বাটনে চাপ দিন।</p>
     </div>
   </div>
 
@@ -4303,11 +4317,15 @@
 
   /* ---------- in-app update check ----------
      নতুন সংস্করণ প্রকাশের সময় ahasan-civilhub.github.io-তে version.json আপডেট
-     করতে হবে, যেমন: {"version":"6.1","apk":"https://ahasan-civilhub.github.io/civil-calculator.apk","notes":"নতুন যা আছে…"}
-     আর এই ফাইলে APP_VERSION বদলে নতুন সংস্করণ বসাতে হবে। */
-  var APP_VERSION = "6.2";
+     করতে হবে, যেমন: {"version":"6.3","apk":"https://ahasan-civilhub.github.io/civil-calculator.apk","notes":"নতুন যা আছে…"}
+     আর এই ফাইলে APP_VERSION বদলে নতুন সংস্করণ বসাতে হবে।
+     চেকের পথ: fetch (cache: no-store) → XMLHttpRequest → cache-bust URL দিয়ে আবার
+     fetch ও XHR। একটা পথ ব্যর্থ হলেই পরেরটা নিজে নিজে চেষ্টা করে, তাই পুরোনো
+     WebView বা ক্যাশের সমস্যায় আপডেট চেক আটকে থাকে না। */
+  var APP_VERSION = "6.3";
   var UPDATE_INFO_URL = "https://ahasan-civilhub.github.io/version.json";
   var DEFAULT_APK_URL = "https://ahasan-civilhub.github.io/civil-calculator.apk";
+  var UPDATE_CHECK_LABEL = "🔄 নতুন আপডেট আছে কিনা দেখুন";
   var updateDismissed = false;
 
   if ($("app-version")) $("app-version").textContent = APP_VERSION;
@@ -4322,69 +4340,145 @@
     }
     return 0;
   }
-  function setUpdateStatus(text, kind){
+  function setUpdateStatus(text, kind, detail){
     var el = $("update-status");
     if (!el) return;
     el.textContent = text;
     el.className = "update-status" + (kind ? " " + kind : "");
+    if (detail){
+      var small = document.createElement("span");
+      small.className = "update-error-detail";
+      small.textContent = detail;
+      el.appendChild(small);
+    }
   }
   function showUpdateBanner(info){
     var banner = $("update-banner"), link = $("update-banner-link");
-    if (!banner || !link) return;
     var apk = (info && typeof info.apk === "string" && /^https:\/\//.test(info.apk))
       ? info.apk : DEFAULT_APK_URL;
+    var nowBtn = $("update-now");
+    if (nowBtn){
+      nowBtn.href = apk;
+      nowBtn.textContent = "⬇️ এখনই আপডেট করুন (v" + info.version + ")";
+    }
+    if (!banner || !link) return;
     link.href = apk;
     $("update-banner-title").textContent =
       "🔔 নতুন আপডেট এসেছে (v" + info.version + ") — আপডেট করুন";
     var notes = (info && typeof info.notes === "string") ? info.notes.trim() : "";
-    $("update-banner-sub").textContent = (notes ? "নতুন যা আছে: " + notes + " " : "") +
-      "চাপ দিলেই নতুন APK ডাউনলোড হবে। ডাউনলোড শেষে ফাইলটি খুলে install করলেই অ্যাপ আপডেট হয়ে যাবে।";
+    $("update-banner-sub").textContent = notes
+      ? "নতুন যা আছে: " + notes
+      : "এক চাপেই নতুন অ্যাপ ডাউনলোড হবে। পুরোনো অ্যাপ মুছতে হবে না।";
     if (!updateDismissed) banner.hidden = false;
+  }
+  function parseUpdateInfo(text){
+    var info;
+    try { info = JSON.parse(text); }
+    catch (e) { throw new Error("version.json পড়া যায়নি"); }
+    if (!info || typeof info.version !== "string" || !info.version.trim())
+      throw new Error("version.json-এ সংস্করণ নেই");
+    info.version = info.version.trim().replace(/^v/i, "");
+    return info;
+  }
+  function fetchUpdateInfo(url){
+    if (typeof fetch !== "function")
+      return Promise.reject(new Error("fetch নেই"));
+    var controller = null, timer = null, opts = { cache: "no-store", credentials: "omit" };
+    if (typeof AbortController === "function"){
+      controller = new AbortController();
+      opts.signal = controller.signal;
+      timer = setTimeout(function(){ controller.abort(); }, 8000);
+    }
+    var request;
+    try { request = fetch(url, opts); }
+    catch (e) { request = fetch(url); }
+    return request.then(function(res){
+      if (timer) clearTimeout(timer);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.text();
+    }).then(parseUpdateInfo).catch(function(err){
+      if (timer) clearTimeout(timer);
+      if (err && err.name === "AbortError") throw new Error("সময় শেষ (timeout)");
+      throw err;
+    });
+  }
+  function xhrUpdateInfo(url){
+    return new Promise(function(resolve, reject){
+      if (typeof XMLHttpRequest !== "function"){
+        reject(new Error("XMLHttpRequest নেই"));
+        return;
+      }
+      var xhr = new XMLHttpRequest();
+      xhr.open("GET", url, true);
+      xhr.timeout = 8000;
+      xhr.onload = function(){
+        if ((xhr.status >= 200 && xhr.status < 300) || (xhr.status === 0 && xhr.responseText)){
+          try { resolve(parseUpdateInfo(xhr.responseText)); }
+          catch (e) { reject(e); }
+        } else {
+          reject(new Error("HTTP " + xhr.status));
+        }
+      };
+      xhr.onerror = function(){ reject(new Error("নেটওয়ার্ক এরর (status " + xhr.status + ")")); };
+      xhr.ontimeout = function(){ reject(new Error("সময় শেষ (timeout)")); };
+      xhr.onabort = function(){ reject(new Error("বাতিল হয়েছে")); };
+      try { xhr.send(); }
+      catch (e) { reject(e); }
+    });
+  }
+  function loadUpdateInfo(){
+    var bustUrl = UPDATE_INFO_URL + "?t=" + Date.now();
+    var attempts = [
+      { label: "fetch", run: function(){ return fetchUpdateInfo(UPDATE_INFO_URL); } },
+      { label: "XHR", run: function(){ return xhrUpdateInfo(UPDATE_INFO_URL); } },
+      { label: "fetch (cache-bust)", run: function(){ return fetchUpdateInfo(bustUrl); } },
+      { label: "XHR (cache-bust)", run: function(){ return xhrUpdateInfo(bustUrl); } }
+    ];
+    var errors = [];
+    function tryNext(index){
+      if (index >= attempts.length){
+        var err = new Error("সব পথ ব্যর্থ");
+        err.detail = errors.join(" · ");
+        return Promise.reject(err);
+      }
+      return attempts[index].run().catch(function(e){
+        errors.push(attempts[index].label + ": " + (e && e.message ? e.message : String(e)));
+        return tryNext(index + 1);
+      });
+    }
+    return tryNext(0);
   }
   function checkForUpdate(manual){
     var btn = $("update-check");
-    if (typeof fetch !== "function"){
-      if (manual){
-        setUpdateStatus("⚠️ এই ব্রাউজারে আপডেট চেক করা যাচ্ছে না। ahasan-civilhub.github.io খুলে নতুন APK ডাউনলোড করে নিন।", "warn");
-        showToast("আপডেট চেক করা যায়নি");
-      }
-      return;
-    }
     if (manual && btn){ btn.disabled = true; btn.textContent = "⏳ আপডেট খোঁজা হচ্ছে…"; }
-    fetch(UPDATE_INFO_URL + "?t=" + Date.now(), { cache: "no-store" })
-      .then(function(res){
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        return res.json();
-      })
+    loadUpdateInfo()
       .then(function(info){
-        if (!info || typeof info.version !== "string" || !info.version.trim())
-          throw new Error("bad version info");
-        info.version = info.version.trim().replace(/^v/i, "");
         if (compareVersions(info.version, APP_VERSION) > 0){
           if (manual) updateDismissed = false;
           showUpdateBanner(info);
-          setUpdateStatus("🔔 নতুন আপডেট (v" + info.version + ") পাওয়া গেছে — অ্যাপের উপরের ব্যানারে চাপ দিয়ে আপডেট করুন। আপনার বর্তমান সংস্করণ v" + APP_VERSION + "।");
-          if (btn) btn.textContent = "🔄 আপডেট চেক করুন";
+          setUpdateStatus("🔔 নতুন আপডেট (v" + info.version + ") পাওয়া গেছে — উপরের “⬇️ এখনই আপডেট করুন” বাটনে এক চাপেই আপডেট করুন। আপনার বর্তমান সংস্করণ v" + APP_VERSION + "।");
           if (manual) showToast("নতুন আপডেট এসেছে (v" + info.version + ")");
         } else {
           var banner = $("update-banner");
           if (banner) banner.hidden = true;
           setUpdateStatus("✅ আপনার অ্যাপ আপ-টু-ডেট আছে — বর্তমান সংস্করণ v" + APP_VERSION + "।", "ok");
-          if (btn) btn.textContent = "✅ আপনার অ্যাপ আপ-টু-ডেট আছে";
           if (manual) showToast("আপনার অ্যাপ আপ-টু-ডেট আছে");
         }
       })
-      .catch(function(){
-        /* অফলাইন বা version.json এখনো না থাকলে অ্যাপ খোলার সময় চুপ থাকবে;
-           নিজে চেক করলে বাংলায় কারণ জানানো হবে। */
+      .catch(function(err){
+        /* অফলাইন হলে অ্যাপ খোলার সময় চুপ থাকবে; নিজে চেক করলে কারণ ও
+           আসল এররের ছোট বিবরণ দেখানো হবে, যাতে সমস্যা বোঝা যায়। */
         if (manual){
-          setUpdateStatus("⚠️ আপডেট চেক করা যায়নি — ইন্টারনেট সংযোগ চালু আছে কিনা দেখে আবার চেষ্টা করুন।", "warn");
-          if (btn) btn.textContent = "🔄 আপডেট চেক করুন";
+          setUpdateStatus(
+            "⚠️ আপডেট চেক করা যায়নি — ইন্টারনেট চালু আছে কিনা দেখে আবার চেষ্টা করুন। তবু আপডেট করতে উপরের “⬇️ এখনই আপডেট করুন” বাটনে চাপ দিন।",
+            "warn",
+            err && err.detail ? "এররের বিবরণ: " + err.detail : ""
+          );
           showToast("আপডেট চেক করা যায়নি — ইন্টারনেট দেখুন");
         }
       })
       .then(function(){
-        if (btn) btn.disabled = false;
+        if (btn){ btn.disabled = false; btn.textContent = UPDATE_CHECK_LABEL; }
       });
   }
   if ($("update-check"))
@@ -4393,7 +4487,7 @@
     $("update-dismiss").addEventListener("click", function(){
       updateDismissed = true;
       $("update-banner").hidden = true;
-      showToast("পরে আপডেট করতে নিচে “অ্যাপ সম্পর্কে” থেকে আপডেট চেক করুন");
+      showToast("পরে আপডেট করতে নিচে “অ্যাপ সম্পর্কে” অংশে যান");
     });
   checkForUpdate(false);
 
