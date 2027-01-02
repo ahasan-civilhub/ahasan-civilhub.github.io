@@ -857,11 +857,7 @@
   #calc-search-wrap{margin:2px 0 4px}
   #calc-search-wrap .inner-search{margin-bottom:8px}
   body[data-group="learn"] .history{display:none}
-  /* হিসাব বিভাগে শুধু হিসাবের টুল, শেখার বিভাগে শুধু শেখার টুল */
-  body[data-group="calc"] .tool-wrap[data-group="learn"],
-  body[data-group="calc"] .group-label[data-group-label="learn"],
-  body[data-group="learn"] .tool-wrap[data-group="calc"],
-  body[data-group="learn"] .group-label[data-group-label="calc"]{display:none}
+  /* সব টুল একই সাথে এক গ্রিডে — হিসাবের টুল সবার আগে, আলাদা ভাগে লুকানো নয় */
   @media (prefers-reduced-motion:reduce){
     .menu-row,.sq-toggle .sq-chev{transition:none}
     .menu-row:hover{transform:none}
@@ -1204,6 +1200,7 @@
     box-shadow:0 8px 20px rgba(160,110,10,.35),inset 0 1px 0 rgba(255,255,255,.55);font-size:21px}
   .mic-btn.listening{background:#c0392b;border-color:#c0392b;color:#fff}
   .voice-status{margin:9px 2px 0;font-size:14px;color:var(--muted);line-height:1.65}
+  .voice-status:empty{display:none}
   .voice-status.live{color:var(--gold-text);font-weight:800}
   .voice-status.ok{color:var(--good);font-weight:700}
   .voice-status.err,.voice-set-status.err{color:var(--danger,#c0392b);font-weight:700}
@@ -1267,7 +1264,7 @@
         <svg class="app-logo" viewBox="0 0 64 64" role="img" aria-label="Civil Calculator লোগো" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg-bg-hero" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a44"/><stop offset=".58" stop-color="#17557f"/><stop offset="1" stop-color="#0e3a5c"/></linearGradient><linearGradient id="lg-hat-hero" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lg-bg-hero)"/><rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><path d="M14 54V36h17v18Z" fill="#eaf3fa"/><path d="M17.5 36v-3h10v3Z" fill="#c9ddef"/><rect x="18" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="24.4" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="18" y="47" width="3.6" height="4" rx=".8" fill="#f97316"/><rect x="24.4" y="47" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="33" y="34" width="18" height="20" rx="3.5" fill="#ffffff"/><rect x="36.5" y="37.5" width="11" height="4" rx="1" fill="#f97316"/><circle cx="38.7" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="42" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="38.7" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="42" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="49.7" r="1.4" fill="#f97316"/><rect x="11" y="54.5" width="42" height="3" rx="1.5" fill="#ffb020"/><rect x="28.5" y="10" width="7" height="12" rx="3" fill="#ffcf5c"/><path d="M19 31c0-10 6-16 13-16s13 6 13 16Z" fill="url(#lg-hat-hero)"/><path d="M24.5 27c.8-5.5 3.4-9 6.8-10.4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.4" stroke-linecap="round"/><rect x="14.5" y="30.5" width="35" height="5.5" rx="2.75" fill="#e85d04"/></svg>
         <div class="hero-title-wrap">
           <h1>সিভিল ক্যালকুলেটর</h1>
-          <p>হিসাব · ভাইভা · নোট · রুলস</p>
+          <p>হিসাব · নোট ও সূত্র · ভাইভা · রুলস</p>
         </div>
       </div>
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">ডার্ক মোড</button>
@@ -1292,19 +1289,7 @@
     <button class="mic-btn" id="mic-btn" type="button" aria-label="ভয়েসে খুঁজুন — মাইকে চাপ দিয়ে বলুন" aria-pressed="false" title="বলে খুঁজুন">🎤</button>
     <button class="search-clear" id="search-clear" type="button" aria-label="খোঁজা মুছুন" hidden>✕</button>
   </div>
-  <p class="voice-status" id="voice-status" role="status" aria-live="polite">🔍 পুরো প্রশ্ন লিখতে হবে না — কয়েকটা শব্দ বা অর্ধেক শব্দ মিললেই প্রশ্ন-উত্তর, নোট ও হিসাব চলে আসবে। 🎤 বলেও খুঁজতে পারেন: সোনালি মাইক বাটনে চাপ দিয়ে বলুন — যেমন: “রডের ল্যাপ”, “কিউব টেস্ট”।</p>
-  <div class="search-hints" aria-label="জনপ্রিয় খোঁজ">
-    <span class="sh-label">দ্রুত খুঁজুন:</span>
-    <button class="hint-chip" type="button" data-hint="রাইজার">রাইজার</button>
-    <button class="hint-chip" type="button" data-hint="রড">রড</button>
-    <button class="hint-chip" type="button" data-hint="সেটব্যাক">সেটব্যাক</button>
-    <button class="hint-chip" type="button" data-hint="কিউরিং">কিউরিং</button>
-    <button class="hint-chip" type="button" data-hint="BNBC">BNBC</button>
-    <button class="hint-chip" type="button" data-hint="রিং">রিং কাটিং</button>
-    <button class="hint-chip" type="button" data-hint="কিউব">কিউব টেস্ট</button>
-    <button class="hint-chip" type="button" data-hint="ল্যাপিং">ল্যাপিংয়ের নিয়ম</button>
-    
-  </div>
+  <p class="voice-status" id="voice-status" role="status" aria-live="polite"></p>
   <div class="suggest-row" id="search-suggest" aria-label="খোঁজার সাজেশন"></div>
   <p class="no-result" id="no-result">কিছু পাওয়া যায়নি — একটা-দুইটা শব্দে আবার লিখুন, যেমন: ল্যাপ, কিউব, শিয়ার।</p>
   <div class="g-results" id="g-results" aria-live="polite"></div>
@@ -1316,26 +1301,6 @@
     <span class="cb-chev" aria-hidden="true">›</span>
   </button>
 
-  <section class="quick-access" id="quick-access" aria-label="দ্রুত খুলুন">
-    <div class="qa-head"><h3>⚡ দ্রুত খুলুন</h3></div>
-    <div class="home-tools" id="home-tools">
-      <div class="home-card fav-card" id="fav-card">
-        <h3>⭐ পছন্দের টুল</h3>
-        <div class="mini-row" id="fav-row"></div>
-        <p class="hint" id="fav-hint">টুলের কোণে ☆ চাপলেই এখানে থাকবে।</p>
-      </div>
-      <div class="home-card most-card" id="most-card">
-        <h3>🔥 সবচেয়ে বেশি ব্যবহৃত</h3>
-        <div class="mini-row" id="most-row"></div>
-        <p class="hint" id="most-hint">বেশি ব্যবহারের টুল এখানে আসবে।</p>
-      </div>
-      <div class="home-card" id="recent-card">
-        <h3>🕘 সাম্প্রতিক</h3>
-        <div class="mini-row" id="recent-row"></div>
-        <p class="hint" id="recent-hint">সর্বশেষ টুল এখানে আসবে।</p>
-      </div>
-    </div>
-  </section>
 
   <div class="view-bar" id="view-bar">
     <button class="view-back" id="view-back" type="button">← হোম</button>
@@ -1345,28 +1310,18 @@
 
   <div class="quick" id="quick">
     <h3 class="sec-title">কী করতে চান?</h3>
-    <p class="menu-group">⭐ আগে জানুন</p>
-    <div class="menu-list">
-      <button class="menu-row menu-row-imp js-cat" type="button" data-cat="mustknow"><span class="ct-ic ic-gold" aria-hidden="true">⭐</span><span class="mr-txt"><span class="ct-t">সবচেয়ে গুরুত্বপূর্ণ</span><span class="ct-d">রুলস, সাইট, ভাইভা ও নোটের মূল বিষয়</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
-    </div>
-    <p class="menu-group">কাজ করুন</p>
     <div class="menu-list">
       <button class="menu-row js-cat" type="button" data-cat="calc"><span class="ct-ic ic-orange" aria-hidden="true">🧮</span><span class="mr-txt"><span class="ct-t">হিসাব</span><span class="ct-d">কংক্রিট, রড, রিং, কিউব, BOQ-বিল</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row js-cat" type="button" data-cat="ref"><span class="ct-ic ic-navy" aria-hidden="true">📐</span><span class="mr-txt"><span class="ct-t">নোট ও সূত্র</span><span class="ct-d">চিত্রসহ নোট, সূত্র ও BNBC 2020</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row js-cat" type="button" data-cat="qa"><span class="ct-ic ic-gold" aria-hidden="true">🎓</span><span class="mr-txt"><span class="ct-t">ভাইভা</span><span class="ct-d">গুরুত্বপূর্ণ প্রশ্ন, বিষয়ভিত্তিক প্রশ্নোত্তর ও কুইজ</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="checklist"><span class="ct-ic ic-green" aria-hidden="true">✅</span><span class="mr-txt"><span class="ct-t">সাইট চেকলিস্ট</span><span class="ct-d">প্রতিদিন সাইটে টিক দিয়ে যাচাই করুন</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="curing"><span class="ct-ic ic-teal" aria-hidden="true">💧</span><span class="mr-txt"><span class="ct-t">কিউরিং রিমাইন্ডার</span><span class="ct-d">প্রতিদিন পানি দেওয়ার রিমাইন্ডার</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="boq"><span class="ct-ic ic-orange" aria-hidden="true">📋</span><span class="mr-txt"><span class="ct-t">BOQ ও বিল</span><span class="ct-d">পরিমাণ, দর, সম্পন্ন কাজ ও কর্তনসহ বিল</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="sitenotes"><span class="ct-ic ic-teal" aria-hidden="true">📝</span><span class="mr-txt"><span class="ct-t">সাইট নোট</span><span class="ct-d">সাইটের কথা লিখে রাখুন</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="pricelist"><span class="ct-ic ic-plum" aria-hidden="true">🏷️</span><span class="mr-txt"><span class="ct-t">দাম / দর তালিকা</span><span class="ct-d">মালামালের নিজের বাজারের দর বসিয়ে রাখুন</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
-    </div>
-    <p class="menu-group">শিখুন</p>
-    <div class="menu-list">
-      <button class="menu-row js-cat" type="button" data-cat="qa"><span class="ct-ic ic-gold" aria-hidden="true">🎓</span><span class="mr-txt"><span class="ct-t">ভাইভা</span><span class="ct-d">গুরুত্বপূর্ণ প্রশ্ন, বিষয়ভিত্তিক প্রশ্নোত্তর ও কুইজ</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
-      <button class="menu-row js-cat" type="button" data-cat="ref"><span class="ct-ic ic-navy" aria-hidden="true">📐</span><span class="mr-txt"><span class="ct-t">নোট ও সূত্র</span><span class="ct-d">চিত্রসহ নোট, সূত্র ও BNBC 2020</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row menu-row-imp js-cat" type="button" data-cat="mustknow"><span class="ct-ic ic-gold" aria-hidden="true">⭐</span><span class="mr-txt"><span class="ct-t">সবচেয়ে গুরুত্বপূর্ণ</span><span class="ct-d">রুলস, সাইট, ভাইভা ও নোটের মূল বিষয়</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="rules"><span class="ct-ic ic-gold" aria-hidden="true">📏</span><span class="mr-txt"><span class="ct-t">রুলস</span><span class="ct-d">সেটব্যাক, কভার, ল্যাপ, স্পেসিং — কতটা ছাড় দিতে হয় টেবিলসহ</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="siteeng"><span class="ct-ic ic-teal" aria-hidden="true">🏗️</span><span class="mr-txt"><span class="ct-t">সাইট ইঞ্জিনিয়ার</span><span class="ct-d">সোনালি নিয়ম, ঢালাই, ল্যাপিং, গাঁথুনি</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
-    </div>
-    <p class="menu-group">অ্যাপ</p>
-    <div class="menu-list">
       <button class="menu-row js-cat" type="button" data-cat="share"><span class="ct-ic ic-navy" aria-hidden="true">↗</span><span class="mr-txt"><span class="ct-t">শেয়ার ও আপডেট</span><span class="ct-d">APK ডাউনলোড, লিংক পাঠানো, আপডেট চেক</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="help"><span class="ct-ic ic-teal" aria-hidden="true">❓</span><span class="mr-txt"><span class="ct-t">সাহায্য ও সেটিংস</span><span class="ct-d">ধাপে ধাপে গাইড · ডার্ক মোড · লেখা বড়-ছোট · 🎤 ভয়েস সার্চ</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
     </div>
@@ -1397,7 +1352,7 @@
 
 
   <div id="calc-search-wrap">
-    <input class="inner-search" id="calc-search" type="search" placeholder="খুঁজুন — কংক্রিট, রড, ভাইভা, নোট, ল্যাপ, জমি…" aria-label="টুল খুঁজুন">
+    <input class="inner-search" id="calc-search" type="search" placeholder="হিসাবের টুল খুঁজুন — কংক্রিট, রড, রিং, ল্যাপ, জমি…" aria-label="টুল খুঁজুন">
     <p class="empty" id="calc-empty" style="display:none">এই নামে কিছু পাওয়া যায়নি। অন্য শব্দে খুঁজে দেখুন।</p>
   </div>
   <nav class="tools" id="tools" aria-label="ক্যালকুলেটর বেছে নিন"></nav>
@@ -2408,9 +2363,9 @@
 
   <!-- Reference -->
   <section class="panel" id="panel-ref">
-    <h2>সূত্র ও নোট</h2>
+    <h2>নোট ও সূত্র</h2>
     <p class="sub">বিষয় বেছে পড়ুন — চিত্র, সূত্র ও উদাহরণসহ। ⭐ চিহ্নিতগুলো সবচেয়ে গুরুত্বপূর্ণ। নোট খুললে 🔖 বুকমার্ক করা যাবে, 🔊 শুনুন চাপলে পড়ে শোনাবে।</p>
-    <input class="inner-search" id="ref-search" type="search" placeholder="কয়েকটা শব্দ লিখুন — ফুটিং, বালি, শিয়ার, ল্যাপিং, SPT" aria-label="সূত্র ও নোট খুঁজুন">
+    <input class="inner-search" id="ref-search" type="search" placeholder="কয়েকটা শব্দ লিখুন — ফুটিং, বালি, শিয়ার, ল্যাপিং, SPT" aria-label="নোট ও সূত্র খুঁজুন">
     <div class="cat-chips" id="ref-cats"></div>
     <div id="ref-list"></div>
     <p class="empty" id="ref-empty" style="display:none">কিছু পাওয়া যায়নি। অন্য শব্দে খুঁজে দেখুন।</p>
@@ -3300,10 +3255,9 @@
       <div class="help-step"><span class="hs-n">২</span><div><h4>“জানুন” চেপে বুঝে নিন</h4><p>প্রতিটি টুল খুললেই উপরে “💡 জানুন” বাটন পাবেন। চাপ দিলে সহজ ভাষায় জানা যাবে — এটা কী, কখন ব্যবহার করবেন, আর একটি উদাহরণ।</p></div></div>
       <div class="help-step"><span class="hs-n">৩</span><div><h4>মাপ বসান, ফল সঙ্গে সঙ্গে</h4><p>হিসাবের টুলে মাপ বসালেই নিচে ফলাফল নিজে নিজে বদলে যাবে — আলাদা বাটন চাপতে হবে না। বাংলা সংখ্যা (১২৩) লিখলেও চলবে।</p></div></div>
       <div class="help-step"><span class="hs-n">৪</span><div><h4>কপি, সেভ, PDF / Excel</h4><p>“ফলাফল কপি করুন” চাপলে হিসাব কপি হবে। “সাম্প্রতিকে যোগ করুন” চাপলে নিচের সাম্প্রতিক হিসাবে জমা হবে, সেখান থেকে PDF বা Excel ডাউনলোড করা যাবে।</p></div></div>
-      <div class="help-step"><span class="hs-n">৫</span><div><h4>⭐ পছন্দ ও 🕘 সাম্প্রতিক</h4><p>যে টুল বেশি ব্যবহার করেন, তার কোণে থাকা ☆ চাপলেই হোমের “পছন্দের টুল”-এ থাকবে। সম্প্রতি ব্যবহার করা টুলও হোমে আসবে — এক চাপেই আবার খুলুন।</p></div></div>
-      <div class="help-step"><span class="hs-n">৬</span><div><h4>নিচের বার দিয়ে ঘুরুন</h4><p>ফোনের নিচে সবসময় হোম, হিসাব, ভাইভা, নোট, শেয়ার বার থাকে — যেখানেই থাকুন, এক চাপে ফিরে যাওয়া যাবে। উপরে উঠতে ডানদিকের ↑ বাটন।</p></div></div>
-      <div class="help-step"><span class="hs-n">৭</span><div><h4>ভাইভা ও কুইজ</h4><p>ভাইভায় বিষয় বেছে প্রশ্নে চাপ দিলে উত্তর খুলবে। কুইজ মোডে ভাইভার প্রশ্ন থেকে ১০, ২০, ৫০ বা সবগুলো প্রশ্ন বেছে নিন — উত্তর লুকানো থাকে, আগে নিজে ভাবুন, তারপর মিলিয়ে “জানতাম / জানতাম না” চাপুন। শেষে ভুল প্রশ্নগুলো উত্তরসহ দেখে শুধু ওগুলো আবার দেওয়া যাবে, স্কোরও জমা থাকবে।</p></div></div>
-      <div class="help-step"><span class="hs-n">৮</span><div><h4>আপডেট ও শেয়ার</h4><p>নতুন সংস্করণ এলে অ্যাপের উপরে বড় ব্যানার উঠবে — “⬇️ এখনই আপডেট করুন” বাটনে এক চাপেই ডাউনলোড হবে, তারপর ফাইল খুলে Install চাপলেই হয়ে গেছে। উপরের সেটিংস থেকে “🔔 আপডেট নোটিফিকেশন” চালু করে রাখলে নতুন আপডেট এলে ফোনেও নোটিফিকেশন আসবে। বন্ধুকে পাঠাতে হোমের “শেয়ার ও আপডেট” বাটন ব্যবহার করুন।</p></div></div>
+      <div class="help-step"><span class="hs-n">৫</span><div><h4>নিচের বার দিয়ে ঘুরুন</h4><p>ফোনের নিচে সবসময় হোম, হিসাব, ভাইভা, নোট, শেয়ার বার থাকে — যেখানেই থাকুন, এক চাপে ফিরে যাওয়া যাবে। উপরে উঠতে ডানদিকের ↑ বাটন।</p></div></div>
+      <div class="help-step"><span class="hs-n">৬</span><div><h4>ভাইভা ও কুইজ</h4><p>ভাইভায় বিষয় বেছে প্রশ্নে চাপ দিলে উত্তর খুলবে। কুইজ মোডে ভাইভার প্রশ্ন থেকে ১০, ২০, ৫০ বা সবগুলো প্রশ্ন বেছে নিন — উত্তর লুকানো থাকে, আগে নিজে ভাবুন, তারপর মিলিয়ে “জানতাম / জানতাম না” চাপুন। শেষে ভুল প্রশ্নগুলো উত্তরসহ দেখে শুধু ওগুলো আবার দেওয়া যাবে, স্কোরও জমা থাকবে।</p></div></div>
+      <div class="help-step"><span class="hs-n">৭</span><div><h4>আপডেট ও শেয়ার</h4><p>নতুন সংস্করণ এলে অ্যাপের উপরে বড় ব্যানার উঠবে — “⬇️ এখনই আপডেট করুন” বাটনে এক চাপেই ডাউনলোড হবে, তারপর ফাইল খুলে Install চাপলেই হয়ে গেছে। উপরের সেটিংস থেকে “🔔 আপডেট নোটিফিকেশন” চালু করে রাখলে নতুন আপডেট এলে ফোনেও নোটিফিকেশন আসবে। বন্ধুকে পাঠাতে হোমের “শেয়ার ও আপডেট” বাটন ব্যবহার করুন।</p></div></div>
     </div>
 
     <div class="se-sec">
@@ -3355,7 +3309,7 @@
         <div class="st-txt"><div class="st-t">🗣️ ভাষা</div><div class="st-d">অ্যাপের সব লেখা সহজ বাংলায়। BNBC, FAR, PCC-এর মতো টেকনিক্যাল শব্দ ইংরেজিতেই রাখা হয়েছে, কারণ সাইটে ও ভাইভায় ওই নামেই বলা হয় — প্রতিটির মানে পাশে বাংলায় বোঝানো আছে।</div></div>
       </div>
       <div class="set-row">
-        <div class="st-txt"><div class="st-t">♻️ সব পছন্দ আগের মতো করুন</div><div class="st-d">থিম, লেখার আকার ও ভয়েসের ভাষা আগের অবস্থায় ফিরবে, আপডেট নোটিফিকেশন বন্ধ হবে। হিসাবের সংখ্যা, পছন্দের টুল ও সাইট নোট মুছবে না।</div></div>
+        <div class="st-txt"><div class="st-t">♻️ সব পছন্দ আগের মতো করুন</div><div class="st-d">থিম, লেখার আকার ও ভয়েসের ভাষা আগের অবস্থায় ফিরবে, আপডেট নোটিফিকেশন বন্ধ হবে। হিসাবের সংখ্যা ও সাইট নোট মুছবে না।</div></div>
         <button class="btn ghost" id="reset-prefs" type="button">পছন্দ রিসেট করুন</button>
       </div>
     </div>
@@ -3453,8 +3407,8 @@
 <nav class="bnav" aria-label="প্রধান মেনু">
   <button class="bnav-btn active" type="button" data-nav="home"><span class="bi">🏠</span>হোম</button>
   <button class="bnav-btn" type="button" data-nav="calc"><span class="bi">🧮</span>হিসাব</button>
-  <button class="bnav-btn" type="button" data-nav="qa"><span class="bi">🎓</span>ভাইভা</button>
   <button class="bnav-btn" type="button" data-nav="ref"><span class="bi">📐</span>নোট</button>
+  <button class="bnav-btn" type="button" data-nav="qa"><span class="bi">🎓</span>ভাইভা</button>
   <button class="bnav-btn" type="button" data-nav="share"><span class="bi">↗</span>শেয়ার</button>
 </nav>
 <button class="to-top" id="to-top" type="button" aria-label="উপরে যান">↑</button>
@@ -3673,15 +3627,14 @@
     {id:"rules", label:"গুরুত্বপূর্ণ রুলস", kw:"rules setback far ground coverage rajuk bnbc building approval parking fire safety earthquake septic soak pit boundary wall occupancy certificate রুলস নিয়ম সেটব্যাক ছাড় কভার ল্যাপ স্পেসিং হুক স্টিরাপ টাই সিঁড়ি রাইজার এফএআর গ্রাউন্ড কভারেজ রাজউক অনুমোদন প্ল্যান পাস পার্কিং অগ্নি নিরাপত্তা ভূমিকম্প সেপটিক সোক পিট সীমানা প্রাচীর অকুপ্যান্সি রাস্তা উচ্চতা bnbc aci is 456", icon:'<path d="M4 17L17 4l3 3L7 20H4zM13 8l3 3M10 11l3 3M7 14l3 3"/>'},
     {id:"qa", label:"ভাইভা প্রশ্ন", kw:"viva interview question quiz প্রশ্ন উত্তর ভাইভা ইন্টারভিউ কুইজ কংক্রিট রাস্তা সেচ এস্টিমেট bnbc ভূমিকম্প প্লাম্বিং স্যানিটারি ইলেকট্রিক্যাল ব্রিজ কালভার্ট autocad ড্রয়িং সেফটি পরিবেশ eia", icon:'<path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7M12 17h.01"/><circle cx="12" cy="12" r="9"/>'},
     {id:"help", label:"সাহায্য ও সেটিংস", kw:"help settings guide how to use dark mode font size language notification update alert সাহায্য সেটিংস গাইড কীভাবে ব্যবহার ডার্ক মোড লেখা বড় ছোট ভাষা জানুন নোটিফিকেশন আপডেট জানান", icon:'<path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7M12 17h.01"/><circle cx="12" cy="12" r="9"/>'},
-    {id:"ref", label:"সূত্র ও নোট", kw:"formula note সূত্র নোট বালি পাথর সিমেন্ট ইট aashto asce rmc tbm একর হেক্টর শতাংশ দৈর্ঘ্য আয়তন ওজন গ্রেড বিম কলাম মাটি শিয়ার shear sfd bmd ক্যান্টিলিভার cantilever simply supported সিম্পলি সাপোর্টেড স্ল্যাব slab punching settlement সেটেলমেন্ট joint জয়েন্ট bbs anchorage অ্যাংকরেজ load লোড নেগেটিভ মোমেন্ট পজিটিভ হগিং স্যাগিং moment negative hogging sagging frame mrf স্থায়িত্ব stability overturning sliding buckling shear crack ফাটল প্রতিরোধ ফাউন্ডেশন সার্ভেয়িং রাস্তা সেচ এস্টিমেট পরীক্ষা ভাইভা bnbc ভূমিকম্প প্লাম্বিং স্যানিটারি ইলেকট্রিক্যাল শাটারিং ভারা সেফটি ppe ব্রিজ কালভার্ট ড্রেনেজ পরিবেশ eia ড্রয়িং autocad পাইল ফাউন্ডেশন গভীর অগভীর কেইসন র‍্যাফট spt মাটি পরীক্ষা ওয়াটারপ্রুফিং waterproofing dpc রিটেইনিং pwd aci ল্যাপিং lapping lap length stagger ছড়িয়ে বেন্ডিং bending contraflexure কন্ট্রাফ্লেক্সার ফাটল crack diagonal লেইট্যান্স laitance সেগ্রিগেশন segregation লিন্টেল lintel ভেন্টিলেটর ventilator সোলিং soling প্রি-স্ট্রেসড পোস্ট-স্ট্রেসড prestressed poststressed স্কাইলাইট skylight সানলাইট sunlight fm fineness modulus স্ফীতি bulking bogue c3s c2s সেটিং setting চুন lime ক্লিয়ার কভার clear cover গ্রানাইট granite চুনাপাথর limestone মার্বেল marble স্লেট slate কিউরিং curing ট্রেমি tremie আর্চ arch খিলান স্ট্রেচার stretcher হেডার header ইংলিশ বন্ড english bond ফ্লেমিশ flemish ডায়াগোনাল diagonal হেরিংবোন herringbone ক্লোজার closer কিং কুইন king queen বেসমেন্ট basement ক্যাপিটাল capital গ্রেড বিম grade beam থিওডোলাইট theodolite মুলিয়ন mullion ট্রানসাম transom পয়েন্টিং pointing flush recessed beaded struck tuck weathered পুষ্পায়ন efflorescence হ্যাকিং hacking শোরিং shoring ডিওয়াটারিং dewatering কফারড্যাম cofferdam স্প্রেড ফুটিং spread footing স্ট্রাপ strap কম্বাইন্ড combined র‍্যাফট raft mat footing অ্যাগ্রিগেট ইমপ্যাক্ট aggregate impact", icon:'<path d="M5 4h14v16H5zM9 4v16M12 8h4M12 12h4M12 16h4"/>'}
+    {id:"ref", label:"নোট ও সূত্র", kw:"formula note সূত্র নোট বালি পাথর সিমেন্ট ইট aashto asce rmc tbm একর হেক্টর শতাংশ দৈর্ঘ্য আয়তন ওজন গ্রেড বিম কলাম মাটি শিয়ার shear sfd bmd ক্যান্টিলিভার cantilever simply supported সিম্পলি সাপোর্টেড স্ল্যাব slab punching settlement সেটেলমেন্ট joint জয়েন্ট bbs anchorage অ্যাংকরেজ load লোড নেগেটিভ মোমেন্ট পজিটিভ হগিং স্যাগিং moment negative hogging sagging frame mrf স্থায়িত্ব stability overturning sliding buckling shear crack ফাটল প্রতিরোধ ফাউন্ডেশন সার্ভেয়িং রাস্তা সেচ এস্টিমেট পরীক্ষা ভাইভা bnbc ভূমিকম্প প্লাম্বিং স্যানিটারি ইলেকট্রিক্যাল শাটারিং ভারা সেফটি ppe ব্রিজ কালভার্ট ড্রেনেজ পরিবেশ eia ড্রয়িং autocad পাইল ফাউন্ডেশন গভীর অগভীর কেইসন র‍্যাফট spt মাটি পরীক্ষা ওয়াটারপ্রুফিং waterproofing dpc রিটেইনিং pwd aci ল্যাপিং lapping lap length stagger ছড়িয়ে বেন্ডিং bending contraflexure কন্ট্রাফ্লেক্সার ফাটল crack diagonal লেইট্যান্স laitance সেগ্রিগেশন segregation লিন্টেল lintel ভেন্টিলেটর ventilator সোলিং soling প্রি-স্ট্রেসড পোস্ট-স্ট্রেসড prestressed poststressed স্কাইলাইট skylight সানলাইট sunlight fm fineness modulus স্ফীতি bulking bogue c3s c2s সেটিং setting চুন lime ক্লিয়ার কভার clear cover গ্রানাইট granite চুনাপাথর limestone মার্বেল marble স্লেট slate কিউরিং curing ট্রেমি tremie আর্চ arch খিলান স্ট্রেচার stretcher হেডার header ইংলিশ বন্ড english bond ফ্লেমিশ flemish ডায়াগোনাল diagonal হেরিংবোন herringbone ক্লোজার closer কিং কুইন king queen বেসমেন্ট basement ক্যাপিটাল capital গ্রেড বিম grade beam থিওডোলাইট theodolite মুলিয়ন mullion ট্রানসাম transom পয়েন্টিং pointing flush recessed beaded struck tuck weathered পুষ্পায়ন efflorescence হ্যাকিং hacking শোরিং shoring ডিওয়াটারিং dewatering কফারড্যাম cofferdam স্প্রেড ফুটিং spread footing স্ট্রাপ strap কম্বাইন্ড combined র‍্যাফট raft mat footing অ্যাগ্রিগেট ইমপ্যাক্ট aggregate impact", icon:'<path d="M5 4h14v16H5zM9 4v16M12 8h4M12 12h4M12 16h4"/>'}
   ];
   var nav = $("tools");
   var LEARN_IDS = {siteeng:1, checklist:1, sitenotes:1, curing:1, mustknow:1, rules:1, qa:1, ref:1, help:1};
-  /* v10.5-এর মতো টাইল দুই ভাগে: হিসাবের টুল, আর সাইট/ভাইভা/শেখা। */
-  var TOOL_GROUPS = [
-    {group:"calc", title:"হিসাবের টুল", ids:["concrete","pcc","brick","plaster","steel","beamsteel","shuttering","lap","tiles","paint","earth","truck","road","stair","slope","tank","land","slabbar","flooring","far","pile","retaining","stirrup","cube","level","bill","boq","cost","pricelist","convert"]},
-    {group:"learn", title:"সাইট, ভাইভা ও শেখা", ids:["qa","mustknow","rules","ref","checklist","curing","sitenotes","siteeng","help"]}
-  ];
+  /* হিসাবের ৩০টা টুল একই সাথে এক গ্রিডে, পিন, নম্বর, তারা বা পিক বাটন ছাড়া — শুধু চিত্র আর নাম।
+     নোট, ভাইভা ও বাকি ফাংশন হিসাবের ভিতরে নয়, বাইরে (হোমে) থাকবে — openTool গ্রিডে
+     শুধু খোলা অংশের টুল দেখায়। */
+  var ALL_TOOL_IDS = ["concrete","pcc","brick","plaster","steel","beamsteel","shuttering","lap","tiles","paint","earth","truck","road","stair","slope","tank","land","slabbar","flooring","far","pile","retaining","stirrup","cube","level","bill","boq","cost","pricelist","convert","ref","qa","mustknow","rules","checklist","curing","sitenotes","siteeng","help"];
   var TOOL_DESC = {concrete:"সিমেন্ট-বালি-খোয়া", pcc:"সোলিং ও বেস", brick:"ইট ও মসলা",
     plaster:"সিমেন্ট-বালি", flooring:"মেঝে ও স্কার্টিং", steel:"কেজি ও টন",
     beamsteel:"বিম-কলামের রড", slabbar:"রডের সংখ্যা", stirrup:"রিং কাটিং দৈর্ঘ্য",
@@ -3693,9 +3646,8 @@
     far:"তলা ও কভারেজ", convert:"ফুট-মিটার-ব্রাস", cost:"মোট খরচ",
     boq:"আইটেম ও বিল", bill:"কর্তনসহ বিল", pricelist:"নিজের বাজারের দর",
     mustknow:"মূল বিষয় আগে", rules:"ছাড় ও মাপের নিয়ম", qa:"প্রশ্নোত্তর ও কুইজ",
-    ref:"চিত্রসহ নোট", siteeng:"সাইটের নিয়ম", checklist:"প্রতিদিনের যাচাই",
+    ref:"চিত্রসহ নোট ও সূত্র", siteeng:"সাইটের নিয়ম", checklist:"প্রতিদিনের যাচাই",
     curing:"পানি দেওয়ার দিন", sitenotes:"লিখে রাখুন", help:"গাইড ও সেটিংস"};
-  var favTools = storeGet("cc-favs", []);
   var recentTools = storeGet("cc-recent", []);
   var usageCount = storeGet("cc-usage", {});
   var TOOL_EMOJI = {concrete:"🧱", pcc:"🧱", brick:"🧱", plaster:"🎨", steel:"🔩", beamsteel:"🏗️",
@@ -3705,13 +3657,7 @@
     for (var i = 0; i < TOOLS.length; i++) if (TOOLS[i].id === id) return TOOLS[i];
     return null;
   }
-  TOOL_GROUPS.forEach(function(g){
-    var gl = document.createElement("div");
-    gl.className = "group-label";
-    gl.setAttribute("data-group-label", g.group);
-    gl.textContent = g.title;
-    nav.appendChild(gl);
-    g.ids.forEach(function(id){
+  ALL_TOOL_IDS.forEach(function(id){
     var t = toolById(id);
     if (!t) return;
     var i = TOOLS.indexOf(t);
@@ -3727,75 +3673,9 @@
     b.setAttribute("aria-label", t.label + (TOOL_DESC[t.id] ? " — " + TOOL_DESC[t.id] : ""));
     b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + t.icon + '</svg><span class="tb-t">' + t.label + '</span>';
     b.addEventListener("click", function(){ openTool(t.id); });
-    var star = document.createElement("button");
-    star.type = "button";
-    star.className = "fav-star" + (favTools.indexOf(t.id) !== -1 ? " on" : "");
-    star.setAttribute("data-fav", t.id);
-    star.setAttribute("aria-label", t.label + " পছন্দের তালিকায় রাখুন/সরান");
-    star.setAttribute("aria-pressed", favTools.indexOf(t.id) !== -1 ? "true" : "false");
-    star.textContent = favTools.indexOf(t.id) !== -1 ? "★" : "☆";
-    star.addEventListener("click", function(){ toggleFav(t.id); });
     wrap.appendChild(b);
-    wrap.appendChild(star);
     nav.appendChild(wrap);
-    });
   });
-  function toggleFav(id){
-    var i = favTools.indexOf(id);
-    if (i === -1){ favTools.push(id); showToast("⭐ পছন্দের টুলে যোগ হয়েছে"); }
-    else { favTools.splice(i, 1); showToast("পছন্দের তালিকা থেকে সরানো হয়েছে"); }
-    storeSet("cc-favs", favTools);
-    nav.querySelectorAll("[data-fav]").forEach(function(st){
-      var on = favTools.indexOf(st.getAttribute("data-fav")) !== -1;
-      st.classList.toggle("on", on);
-      st.textContent = on ? "★" : "☆";
-      st.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-    renderHomeTools();
-  }
-  function renderHomeTools(){
-    function fill(rowId, hintId, ids){
-      var row = $(rowId), valid = ids.filter(function(id){ return toolById(id); });
-      row.innerHTML = valid.map(function(id){
-        var t = toolById(id);
-        return '<button class="mini-btn" type="button" data-home-tool="' + id + '">' +
-          (TOOL_EMOJI[id] || "•") + " " + esc(t.label) + "</button>";
-      }).join("");
-      $(hintId).style.display = valid.length ? "none" : "";
-      row.querySelectorAll("[data-home-tool]").forEach(function(btn){
-        btn.addEventListener("click", function(){
-          var id = btn.getAttribute("data-home-tool");
-          openTool(id);
-          scrollToEl($("panel-" + id));
-        });
-      });
-    }
-    fill("fav-row", "fav-hint", favTools);
-    fill("recent-row", "recent-hint", recentTools);
-    if ($("recent-card"))
-      $("recent-card").style.display =
-        recentTools.filter(function(id){ return toolById(id); }).length ? "" : "none";
-    var mostIds = Object.keys(usageCount).filter(function(id){ return toolById(id) && usageCount[id] > 0; })
-      .sort(function(a, b){ return usageCount[b] - usageCount[a]; }).slice(0, 6);
-    var mostRow = $("most-row");
-    if (mostRow){
-      var showIds = mostIds.length ? mostIds : ["concrete", "steel", "stair", "brick", "cost", "checklist"];
-      mostRow.innerHTML = showIds.map(function(id){
-        var t = toolById(id);
-        return '<button class="mini-btn" type="button" data-home-tool="' + id + '">' +
-          (TOOL_EMOJI[id] || "•") + " " + esc(t.label) + "</button>";
-      }).join("");
-      mostRow.querySelectorAll("[data-home-tool]").forEach(function(btn){
-        btn.addEventListener("click", function(){
-          var id = btn.getAttribute("data-home-tool");
-          openTool(id);
-          scrollToEl($("panel-" + id));
-        });
-      });
-      if ($("most-hint")) $("most-hint").style.display = mostIds.length ? "none" : "";
-    }
-    if ($("home-tools")) $("home-tools").style.display = "";
-  }
   function setView(view, title){
     document.body.setAttribute("data-view", view);
     if (view !== "home"){
@@ -3827,10 +3707,20 @@
     if (!tool) return;
     setView("tool", tool.label);
     document.body.setAttribute("data-group", LEARN_IDS[id] ? "learn" : "calc");
-    /* আগের খোঁজা মুছে সব টুল আবার দেখান — অন্য অংশে গেলে লুকানো টুল যেন না থাকে */
-    if ($("calc-search")) $("calc-search").value = "";
+    /* হিসাবের ভিতরে শুধু হিসাবের টুল — নোট, ভাইভা ও বাকি ফাংশন বাইরে (হোমে) থাকবে।
+       যে অংশ খোলা হয়েছে, গ্রিডে শুধু সেই অংশের টুলই দেখা যাবে। */
+    var grp = LEARN_IDS[id] ? "learn" : "calc";
+    if ($("calc-search")){
+      $("calc-search").value = "";
+      $("calc-search").placeholder = grp === "calc"
+        ? "হিসাবের টুল খুঁজুন — কংক্রিট, রড, রিং, ল্যাপ, জমি…"
+        : "খুঁজুন — নোট, ভাইভা, রুলস, চেকলিস্ট…";
+    }
     if ($("calc-empty")) $("calc-empty").style.display = "none";
-    nav.querySelectorAll(".tool-wrap, .group-label").forEach(function(el){ el.hidden = false; });
+    nav.querySelectorAll(".tool-wrap").forEach(function(el){
+      el.hidden = el.getAttribute("data-group") !== grp;
+    });
+    nav.querySelectorAll(".group-label").forEach(function(el){ el.hidden = true; });
     nav.querySelectorAll(".tool-btn").forEach(function(x){
       var on = x.getAttribute("data-tool") === id;
       x.classList.toggle("active", on);
@@ -3841,14 +3731,12 @@
     storeSet("cc-recent", recentTools);
     usageCount[id] = (usageCount[id] || 0) + 1;
     storeSet("cc-usage", usageCount);
-    renderHomeTools();
     var navKey = id === "qa" ? "qa" : (id === "ref" ? "ref" : (LEARN_IDS[id] ? "" : "calc"));
     document.querySelectorAll(".bnav-btn").forEach(function(b){
       b.classList.toggle("active", b.getAttribute("data-nav") === navKey);
     });
   }
   $("panel-concrete").classList.add("active");
-  renderHomeTools();
   if ($("view-back")) $("view-back").addEventListener("click", goHome);
   window.addEventListener("popstate", function(){
     if (document.body.getAttribute("data-view") !== "home") goHome();
@@ -3915,8 +3803,10 @@
   /* হিসাবের টুল খোঁজা (calc view) + সাইট ইঞ্জিনিয়ার অংশে খোঁজা */
   if ($("calc-search")) $("calc-search").addEventListener("input", function(){
     var q = this.value.trim().toLowerCase(), shown = 0;
+    var grp = document.body.getAttribute("data-group") || "calc";
     nav.querySelectorAll(".tool-wrap").forEach(function(b){
-      var hit = !q || searchMatch(q, b.getAttribute("data-search"));
+      var hit = b.getAttribute("data-group") === grp &&
+        (!q || searchMatch(q, b.getAttribute("data-search")));
       b.hidden = !hit;
       if (hit) shown++;
     });
@@ -9722,6 +9612,9 @@
       $("update-banner").hidden = true;
       showToast("পরে আপডেট করতে নিচে “অ্যাপ সম্পর্কে” অংশে যান");
     });
+  /* অ্যাপ খুললেই একবার, তারপর খোলা থাকলে ১৫ মিনিট পরপর, অন্য অ্যাপ
+     থেকে ফিরে এলে (৫ মিনিটের বেশি হলে) আর ইন্টারনেট ফিরলে আবার চেক —
+     নতুন সংস্করণ এলে ব্যানার উঠবে, নোটিফিকেশন চালু থাকলে ফোনেও যাবে। */
   document.querySelectorAll('a[download="civil-calculator.apk"]').forEach(function(el){
     el.addEventListener("click", function(ev){
       if (window.AndroidDownloader && window.AndroidDownloader.openExternal){
@@ -9733,9 +9626,6 @@
       }
     });
   });
-  /* অ্যাপ খুললেই একবার, তারপর খোলা থাকলে ১৫ মিনিট পরপর, অন্য অ্যাপ
-     থেকে ফিরে এলে (৫ মিনিটের বেশি হলে) আর ইন্টারনেট ফিরলে আবার চেক —
-     নতুন সংস্করণ এলে ব্যানার উঠবে, নোটিফিকেশন চালু থাকলে ফোনেও যাবে। */
   checkForUpdate(false);
   setInterval(function(){
     if (document.visibilityState && document.visibilityState !== "visible") return;
