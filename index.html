@@ -836,7 +836,6 @@
   body[data-view="tool"] #no-result,
   body[data-view="tool"] #g-results,
   body[data-view="tool"] #quick,
-  body[data-view="tool"] #site-quick,
   body[data-view="tool"] #quick-access,
   body[data-view="tool"] #share-section,
   body[data-view="tool"] #about-section{display:none}
@@ -846,7 +845,6 @@
   body[data-view="share"] #no-result,
   body[data-view="share"] #g-results,
   body[data-view="share"] #quick,
-  body[data-view="share"] #site-quick,
   body[data-view="share"] #quick-access,
   body[data-view="share"] #tools,
   body[data-view="share"] .panel,
@@ -856,7 +854,7 @@
   body[data-view="share"] #calc-search-wrap{display:none}
   #calc-search-wrap{margin:2px 0 4px}
   #calc-search-wrap .inner-search{margin-bottom:8px}
-  body[data-group="viva"] .history,body[data-group="site"] .history{display:none}
+  body[data-group="viva"] .history,body[data-group="siteeng"] .history,body[data-group="checklist"] .history,body[data-group="help"] .history{display:none}
   /* সব টুল একই সাথে এক গ্রিডে — হিসাবের টুল সবার আগে, আলাদা ভাগে লুকানো নয় */
   @media (prefers-reduced-motion:reduce){
     .menu-row,.sq-toggle .sq-chev{transition:none}
@@ -1311,41 +1309,15 @@
   <div class="quick" id="quick">
     <h3 class="sec-title">কী করতে চান?</h3>
     <div class="menu-list">
-      <button class="menu-row js-cat" type="button" data-cat="calc"><span class="ct-ic ic-orange" aria-hidden="true">🧮</span><span class="mr-txt"><span class="ct-t">হিসাব</span><span class="ct-d">কংক্রিট, রড, রিং, কিউব, BOQ-বিল</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
-      <button class="menu-row js-cat" type="button" data-cat="qa"><span class="ct-ic ic-gold" aria-hidden="true">🎓</span><span class="mr-txt"><span class="ct-t">ভাইভা</span><span class="ct-d">ভাইভা প্রশ্ন, নোট ও সূত্র, রুলস, সবচেয়ে গুরুত্বপূর্ণ — সব এক জায়গায়</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
-      <button class="menu-row js-cat" type="button" data-cat="checklist"><span class="ct-ic ic-green" aria-hidden="true">✅</span><span class="mr-txt"><span class="ct-t">সাইট চেকলিস্ট</span><span class="ct-d">প্রতিদিন সাইটে টিক দিয়ে যাচাই করুন</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
-      <button class="menu-row js-cat" type="button" data-cat="curing"><span class="ct-ic ic-teal" aria-hidden="true">💧</span><span class="mr-txt"><span class="ct-t">কিউরিং রিমাইন্ডার</span><span class="ct-d">প্রতিদিন পানি দেওয়ার রিমাইন্ডার</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
-      <button class="menu-row js-cat" type="button" data-cat="boq"><span class="ct-ic ic-orange" aria-hidden="true">📋</span><span class="mr-txt"><span class="ct-t">BOQ ও বিল</span><span class="ct-d">পরিমাণ, দর, সম্পন্ন কাজ ও কর্তনসহ বিল</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
-      <button class="menu-row js-cat" type="button" data-cat="sitenotes"><span class="ct-ic ic-teal" aria-hidden="true">📝</span><span class="mr-txt"><span class="ct-t">সাইট নোট</span><span class="ct-d">সাইটের কথা লিখে রাখুন</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
-      <button class="menu-row js-cat" type="button" data-cat="pricelist"><span class="ct-ic ic-plum" aria-hidden="true">🏷️</span><span class="mr-txt"><span class="ct-t">দাম / দর তালিকা</span><span class="ct-d">মালামালের নিজের বাজারের দর বসিয়ে রাখুন</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
-      <button class="menu-row js-cat" type="button" data-cat="siteeng"><span class="ct-ic ic-teal" aria-hidden="true">🏗️</span><span class="mr-txt"><span class="ct-t">সাইট ইঞ্জিনিয়ার</span><span class="ct-d">সোনালি নিয়ম, ঢালাই, ল্যাপিং, গাঁথুনি</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row js-cat" type="button" data-cat="calc"><span class="ct-ic ic-orange" aria-hidden="true">🧮</span><span class="mr-txt"><span class="ct-t">হিসাব</span><span class="ct-d">কংক্রিট, রড, রিং, কিউব, BOQ, দর তালিকা</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row js-cat" type="button" data-cat="qa"><span class="ct-ic ic-gold" aria-hidden="true">🎓</span><span class="mr-txt"><span class="ct-t">ভাইভা</span><span class="ct-d">ভাইভা প্রশ্ন, নোট ও সূত্র — সব এক জায়গায়</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row js-cat" type="button" data-cat="checklist"><span class="ct-ic ic-green" aria-hidden="true">✅</span><span class="mr-txt"><span class="ct-t">সাইট চেকলিস্ট</span><span class="ct-d">দৈনিক চেকলিস্ট ও কিউরিং রিমাইন্ডার — সব এক জায়গায়</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row js-cat" type="button" data-cat="siteeng"><span class="ct-ic ic-teal" aria-hidden="true">🏗️</span><span class="mr-txt"><span class="ct-t">সাইট ইঞ্জিনিয়ার</span><span class="ct-d">সাইট নোট, রুলস, সবচেয়ে গুরুত্বপূর্ণ, সাইটে দ্রুত দরকার</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="share"><span class="ct-ic ic-navy" aria-hidden="true">↗</span><span class="mr-txt"><span class="ct-t">শেয়ার ও আপডেট</span><span class="ct-d">APK ডাউনলোড, লিংক পাঠানো, আপডেট চেক</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="help"><span class="ct-ic ic-teal" aria-hidden="true">❓</span><span class="mr-txt"><span class="ct-t">সাহায্য ও সেটিংস</span><span class="ct-d">ধাপে ধাপে গাইড · ডার্ক মোড · লেখা বড়-ছোট · 🎤 ভয়েস সার্চ</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
     </div>
   </div>
 
-  <div class="site-quick" id="site-quick">
-    <button class="sq-toggle" id="sq-toggle" type="button" aria-expanded="false" aria-controls="sq-body">
-      <span class="sq-ic" aria-hidden="true">🏗️</span>
-      <span class="sq-txt"><span class="sq-tt">সাইটে দ্রুত দরকার</span>
-      <span class="sq-dd">কভার, ল্যাপ, কিউরিংসহ প্রতিদিনের সংখ্যা — দেখতে চাপ দিন</span></span>
-      <span class="sq-chev" aria-hidden="true">▾</span>
-    </button>
-    <div id="sq-body" hidden>
-    <div class="sq-grid">
-      <button class="sq-card" type="button" data-open="beamsteel"><span class="sq-t">কংক্রিট কভার</span><span class="sq-v">স্ল্যাব ২০ · বিম ২৫<br>কলাম ৪০ · ফুটিং ৫০ মিমি</span><span class="sq-d">কভার ব্লক ঠিকমতো বসানো হয়েছে কিনা ঢালাইয়ের আগে দেখুন</span></button>
-      <button class="sq-card" type="button" data-open="lap"><span class="sq-t">রডের ল্যাপ দৈর্ঘ্য</span><span class="sq-v">টানে 50d · চাপে 40d</span><span class="sq-d">d = রডের ব্যাস। যেমন ১২ মিমি রডে টানে ল্যাপ ৬০০ মিমি</span></button>
-      <button class="sq-card" type="button" data-open="curing"><span class="sq-t">কিউরিং</span><span class="sq-v">কমপক্ষে ৭ দিন<br>ভালো ১৪ দিন</span><span class="sq-d">ঢালাইয়ের প্রায় ২৪ ঘণ্টা পর থেকে পানি দেওয়া শুরু</span></button>
-      <button class="sq-card" type="button" data-open="concrete"><span class="sq-t">স্লাম্প ও পানি-সিমেন্ট</span><span class="sq-v">স্লাম্প ৭৫–১০০ মিমি<br>W/C ০.৪–০.৬</span><span class="sq-d">স্লাম্প বেশি মানে পানি বেশি — শক্তি কমবে, বাড়তি পানি নয়</span></button>
-      <button class="sq-card" type="button" data-open="shuttering"><span class="sq-t">শাটারিং খোলা</span><span class="sq-v">কলামের পাশ ১৬–২৪ ঘণ্টা<br>স্ল্যাব প্রপ ৭–১৪ দিন</span><span class="sq-d">বিমের প্রপ ১৪–২১ দিন; তাড়াহুড়ো করলে ফাটল/বসে যাওয়ার ঝুঁকি</span></button>
-      <button class="sq-card" type="button" data-open="steel"><span class="sq-t">রডের ওজন</span><span class="sq-v">ব্যাস² ÷ 162 কেজি/মিটার</span><span class="sq-d">১২ মিমি = ০.৮৮৯ কেজি/মিটার, ৪০ ফুটে প্রায় ১০.৮৪ কেজি</span></button>
-      <button class="sq-card" type="button" data-open="concrete"><span class="sq-t">কংক্রিটের শুকনো আয়তন</span><span class="sq-v">ভেজা × 1.54</span><span class="sq-d">মসলায় × 1.33 · ১ বস্তা সিমেন্ট = ৫০ কেজি ≈ ১.২৫ cft</span></button>
-      <button class="sq-card" type="button" data-open="stair"><span class="sq-t">সিঁড়ির রাইজার-ট্রেড</span><span class="sq-v">রাইজার ৬–৭″ · ট্রেড ১০–১২″<br>2R + T ≈ ২৪–২৬″</span><span class="sq-d">তলার উচ্চতা বসালেই ধাপের সংখ্যা ও ছবিসহ হিসাব</span></button>
-      <button class="sq-card" type="button" data-open="slope"><span class="sq-t">ঢাল (ড্রেনেজ / র‍্যাম্প)</span><span class="sq-v">ড্রেনেজ ১–২%<br>র‍্যাম্প সর্বোচ্চ ১:১২</span><span class="sq-d">উচ্চতার পার্থক্য ও দূরত্ব দিলেই ঢাল %, অনুপাত ও কোণ</span></button>
-      <button class="sq-card" type="button" data-open="convert"><span class="sq-t">জমি ও ব্রাস</span><span class="sq-v">১ কাঠা = ৭২০ sft<br>১ ব্রাস = ১০০ cft</span><span class="sq-d">১ শতাংশ = ৪৩৫.৬ sft · ১ বিঘা = ২০ কাঠা</span></button>
-    </div>
-    </div>
-  </div>
 
 
   <div id="calc-search-wrap">
@@ -3242,13 +3214,32 @@
     </div>
   </section>
 
+
+  <!-- সাইটে দ্রুত দরকার (সাইট ইঞ্জিনিয়ারের ভিতরে) -->
+  <section class="panel" id="panel-sitequick">
+    <h2>সাইটে দ্রুত দরকার</h2>
+    <p class="sub">কভার, ল্যাপ, কিউরিংসহ প্রতিদিনের সংখ্যা — কার্ডে চাপ দিলেই সংশ্লিষ্ট হিসাব খুলবে।</p>
+    <div class="sq-grid">
+      <button class="sq-card" type="button" data-open="beamsteel"><span class="sq-t">কংক্রিট কভার</span><span class="sq-v">স্ল্যাব ২০ · বিম ২৫<br>কলাম ৪০ · ফুটিং ৫০ মিমি</span><span class="sq-d">কভার ব্লক ঠিকমতো বসানো হয়েছে কিনা ঢালাইয়ের আগে দেখুন</span></button>
+      <button class="sq-card" type="button" data-open="lap"><span class="sq-t">রডের ল্যাপ দৈর্ঘ্য</span><span class="sq-v">টানে 50d · চাপে 40d</span><span class="sq-d">d = রডের ব্যাস। যেমন ১২ মিমি রডে টানে ল্যাপ ৬০০ মিমি</span></button>
+      <button class="sq-card" type="button" data-open="curing"><span class="sq-t">কিউরিং</span><span class="sq-v">কমপক্ষে ৭ দিন<br>ভালো ১৪ দিন</span><span class="sq-d">ঢালাইয়ের প্রায় ২৪ ঘণ্টা পর থেকে পানি দেওয়া শুরু</span></button>
+      <button class="sq-card" type="button" data-open="concrete"><span class="sq-t">স্লাম্প ও পানি-সিমেন্ট</span><span class="sq-v">স্লাম্প ৭৫–১০০ মিমি<br>W/C ০.৪–০.৬</span><span class="sq-d">স্লাম্প বেশি মানে পানি বেশি — শক্তি কমবে, বাড়তি পানি নয়</span></button>
+      <button class="sq-card" type="button" data-open="shuttering"><span class="sq-t">শাটারিং খোলা</span><span class="sq-v">কলামের পাশ ১৬–২৪ ঘণ্টা<br>স্ল্যাব প্রপ ৭–১৪ দিন</span><span class="sq-d">বিমের প্রপ ১৪–২১ দিন; তাড়াহুড়ো করলে ফাটল/বসে যাওয়ার ঝুঁকি</span></button>
+      <button class="sq-card" type="button" data-open="steel"><span class="sq-t">রডের ওজন</span><span class="sq-v">ব্যাস² ÷ 162 কেজি/মিটার</span><span class="sq-d">১২ মিমি = ০.৮৮৯ কেজি/মিটার, ৪০ ফুটে প্রায় ১০.৮৪ কেজি</span></button>
+      <button class="sq-card" type="button" data-open="concrete"><span class="sq-t">কংক্রিটের শুকনো আয়তন</span><span class="sq-v">ভেজা × 1.54</span><span class="sq-d">মসলায় × 1.33 · ১ বস্তা সিমেন্ট = ৫০ কেজি ≈ ১.২৫ cft</span></button>
+      <button class="sq-card" type="button" data-open="stair"><span class="sq-t">সিঁড়ির রাইজার-ট্রেড</span><span class="sq-v">রাইজার ৬–৭″ · ট্রেড ১০–১২″<br>2R + T ≈ ২৪–২৬″</span><span class="sq-d">তলার উচ্চতা বসালেই ধাপের সংখ্যা ও ছবিসহ হিসাব</span></button>
+      <button class="sq-card" type="button" data-open="slope"><span class="sq-t">ঢাল (ড্রেনেজ / র‍্যাম্প)</span><span class="sq-v">ড্রেনেজ ১–২%<br>র‍্যাম্প সর্বোচ্চ ১:১২</span><span class="sq-d">উচ্চতার পার্থক্য ও দূরত্ব দিলেই ঢাল %, অনুপাত ও কোণ</span></button>
+      <button class="sq-card" type="button" data-open="convert"><span class="sq-t">জমি ও ব্রাস</span><span class="sq-v">১ কাঠা = ৭২০ sft<br>১ ব্রাস = ১০০ cft</span><span class="sq-d">১ শতাংশ = ৪৩৫.৬ sft · ১ বিঘা = ২০ কাঠা</span></button>
+    </div>
+  </section>
+
   <!-- Help & settings -->
   <section class="panel" id="panel-help">
     <h2>অ্যাপ কীভাবে ব্যবহার করবেন</h2>
     <p class="sub">সবকিছু সহজ বাংলায় — নিচের ধাপগুলো একবার পড়লেই পুরো অ্যাপ ব্যবহার করা যাবে। প্রতিটি টুলের ভিতরে “💡 জানুন” বাটনও আছে — চাপ দিলে ওই টুলটা কী, কখন লাগে আর উদাহরণ দেখা যাবে।</p>
 
     <div class="help-steps">
-      <div class="help-step"><span class="hs-n">১</span><div><h4>খুঁজুন বা বড় বাটন চাপুন</h4><p>উপরে সার্চ বাক্সে একটা-দুইটা শব্দ লিখুন (যেমন: রড, ল্যাপ, সেটব্যাক) — অর্ধেক শব্দ বা বানান একটু ভুল হলেও প্রশ্ন-উত্তর, নোট, রুলস, হিসাব — সব জায়গা থেকে মিল থাকা সব লেখাই আসবে, ধরন অনুযায়ী গ্রুপে সাজানো ও সংখ্যাসহ (যেমন “শিয়ার” লিখলে শিয়ার নিয়ে যত লেখা আছে সবই)। ফলে চাপ দিলেই ঠিক উত্তরটা খুলে যাবে। অথবা হোমের বড় বাটনগুলোতে (হিসাব, ভাইভা…) এক চাপেই যান — শুধু ওই বিভাগটাই খুলবে। ভাইভার ভিতরেই ভাইভা প্রশ্ন, নোট ও সূত্র, রুলস ও সবচেয়ে গুরুত্বপূর্ণ বিষয় আলাদা আলাদা বাটনে পাবেন। ফিরতে উপরে “← হোম” চাপুন।</p></div></div>
+      <div class="help-step"><span class="hs-n">১</span><div><h4>খুঁজুন বা বড় বাটন চাপুন</h4><p>উপরে সার্চ বাক্সে একটা-দুইটা শব্দ লিখুন (যেমন: রড, ল্যাপ, সেটব্যাক) — অর্ধেক শব্দ বা বানান একটু ভুল হলেও প্রশ্ন-উত্তর, নোট, রুলস, হিসাব — সব জায়গা থেকে মিল থাকা সব লেখাই আসবে, ধরন অনুযায়ী গ্রুপে সাজানো ও সংখ্যাসহ (যেমন “শিয়ার” লিখলে শিয়ার নিয়ে যত লেখা আছে সবই)। ফলে চাপ দিলেই ঠিক উত্তরটা খুলে যাবে। অথবা হোমের বড় বাটনগুলোতে (হিসাব, ভাইভা…) এক চাপেই যান — শুধু ওই বিভাগটাই খুলবে। হিসাবের ভিতরে সব হিসাবের টুলের সঙ্গে BOQ ও দর তালিকা, ভাইভার ভিতরে ভাইভা প্রশ্ন আর নোট ও সূত্র, সাইট চেকলিস্টের ভিতরে দৈনিক চেকলিস্ট আর কিউরিং রিমাইন্ডার, আর সাইট ইঞ্জিনিয়ারের ভিতরে সাইট নোট, রুলস, সবচেয়ে গুরুত্বপূর্ণ ও সাইটে দ্রুত দরকার — আলাদা আলাদা বাটনে পাবেন। ফিরতে উপরে “← হোম” চাপুন।</p></div></div>
       <div class="help-step"><span class="hs-n">২</span><div><h4>“জানুন” চেপে বুঝে নিন</h4><p>প্রতিটি টুল খুললেই উপরে “💡 জানুন” বাটন পাবেন। চাপ দিলে সহজ ভাষায় জানা যাবে — এটা কী, কখন ব্যবহার করবেন, আর একটি উদাহরণ।</p></div></div>
       <div class="help-step"><span class="hs-n">৩</span><div><h4>মাপ বসান, ফল সঙ্গে সঙ্গে</h4><p>হিসাবের টুলে মাপ বসালেই নিচে ফলাফল নিজে নিজে বদলে যাবে — আলাদা বাটন চাপতে হবে না। বাংলা সংখ্যা (১২৩) লিখলেও চলবে।</p></div></div>
       <div class="help-step"><span class="hs-n">৪</span><div><h4>কপি, সেভ, PDF / Excel</h4><p>“ফলাফল কপি করুন” চাপলে হিসাব কপি হবে। “সাম্প্রতিকে যোগ করুন” চাপলে নিচের সাম্প্রতিক হিসাবে জমা হবে, সেখান থেকে PDF বা Excel ডাউনলোড করা যাবে।</p></div></div>
@@ -3319,7 +3310,7 @@
       <ul class="se-list plain">
         <li><strong>কিছু খুঁজে পাচ্ছেন না?</strong> উপরে সার্চে অন্য নামে লিখুন — যেমন “লোহা”র বদলে “রড”, “নিয়ম”এর বদলে “রুলস”। জনপ্রিয় খোঁজের চিপগুলোও চাপা যায়।</li>
         <li><strong>হিসাব মিলছে না?</strong> মাপের একক দেখুন — ফুট, ইঞ্চি, মিটার ঠিক বসানো হয়েছে কিনা। প্রতিটি টুলের নিচে সূত্র ও নোট দেওয়া আছে।</li>
-        <li><strong>দাম পুরনো দেখাচ্ছে?</strong> “দাম / দর তালিকা” বাটনে গিয়ে নিজের এলাকার বাজারদর বসিয়ে নিন — সেভ হয়ে থাকবে।</li>
+        <li><strong>দাম পুরনো দেখাচ্ছে?</strong> হিসাবের ভিতরে “দর তালিকা” টুলে গিয়ে নিজের এলাকার বাজারদর বসিয়ে নিন — সেভ হয়ে থাকবে।</li>
         <li><strong>ইন্টারনেট ছাড়া চলবে?</strong> হ্যাঁ — অ্যাপ একবার ফোনে থাকলে সব হিসাব, ভাইভা, নোট ও সাইট নোট অফলাইনেই চলবে। শুধু নতুন আপডেট দেখতে ইন্টারনেট লাগবে। উপরে “📴 অফলাইনেও চলবে” লেখাটাই তার সূচক।</li>
         <li><strong>আগের হিসাবের সংখ্যা থাকবে তো?</strong> হ্যাঁ — বসানো সংখ্যা এই ফোনেই অটো-সেভ থাকে। মুছতে চাইলে উপরে সেটিংসে “সব হিসাবের সংখ্যা মুছুন” চাপুন।</li>
         <li><strong>আপডেট এসেছে কিনা বুঝবেন কীভাবে?</strong> নতুন সংস্করণ এলে অ্যাপের উপরে বড় ব্যানার উঠবে — এক চাপেই আপডেট করা যাবে। সেটিংসে “🔔 আপডেট নোটিফিকেশন” চালু থাকলে ফোনেও নোটিফিকেশন আসবে। নিজে দেখতে নিচের “অ্যাপ সম্পর্কে” অংশে “নতুন আপডেট আছে কিনা দেখুন” চাপুন, বা সরাসরি “⬇️ এখনই আপডেট করুন” বাটনে চাপ দিন।</li>
@@ -3618,6 +3609,7 @@
     {id:"siteeng", label:"সাইট ইঞ্জিনিয়ার", kw:"site engineer dpr daily progress report material receiving cube test slump curing measurement book mb toolbox safety layout level drawing indent labour quality documentation handover snag mobilization excavation foundation pour day cold joint variation running bill সাইট ইঞ্জিনিয়ার দৈনিক দায়িত্ব রিপোর্ট মালামাল গ্রহণ কিউব টেস্ট স্লাম্প কিউরিং মেজারমেন্ট বুক টুলবক্স ঢালাই যাচাই লেআউট লেভেল ড্রয়িং ইনডেন্ট শ্রমিক মান যাচাই খাতাপত্র হ্যান্ডওভার সমস্যা সমাধান কাজ শুরুর প্রস্তুতি খনন ফাউন্ডেশন ঢালাইয়ের দিন কোল্ড জয়েন্ট বিল যাচাই সময় খরচ নিয়ন্ত্রণ সোনালি নিয়ম কলাম ঢালাই বিম ঢালাই স্ল্যাব ঢালাই ল্যাপিং জোন কোথায় ল্যাপ গাঁথুনি ইটের কাজ মিস্ত্রি দিনে কতটুকু masonry brickwork output per day column beam slab casting lapping zone ছাদ ছাদের রড ছাদের রডের ল্যাপিং স্ল্যাবের ল্যাপিং roof slab lapping stagger ল্যাপিং জোন মিডল স্ট্রিপ কলাম স্ট্রিপ ক্র্যাঙ্ক বার টপ বার ডিস্ট্রিবিউশন বার মেইন বার স্ট্রেইট বার টু-ওয়ে স্ল্যাব lap splicing zone middle strip column strip crank bar top bar distribution bar main bar straight bar two way slab", icon:'<path d="M4 21h16M6 21V10l6-6 6 6v11M10 21v-5h4v5M4 10h16"/>'},
     {id:"checklist", label:"সাইট চেকলিস্ট", kw:"checklist site daily চেকলিস্ট সাইট দৈনিক যাচাই নিরাপত্তা", icon:'<path d="M9 6h11M9 12h11M9 18h11M4 5l1.5 1.5L8 4M4 11l1.5 1.5L8 10M4 17l1.5 1.5L8 16"/>'},
     {id:"sitenotes", label:"সাইট নোট", kw:"site note diary daily note save সাইট নোট ডায়েরি লিখে রাখুন সেভ", icon:'<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/>'},
+    {id:"sitequick", label:"সাইটে দ্রুত দরকার", kw:"site quick cover lap curing slump shuttering steel weight dry volume stair riser tread slope katha brass সাইটে দ্রুত দরকার কভার ল্যাপ কিউরিং স্লাম্প শাটারিং রডের ওজন শুকনো আয়তন সিঁড়ি ঢাল কাঠা ব্রাস প্রতিদিনের সংখ্যা", icon:'<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>'},
     {id:"curing", label:"কিউরিং রিমাইন্ডার", kw:"curing reminder record water casting date schedule কিউরিং রিমাইন্ডার রেকর্ড পানি ঢালাই তারিখ মনে করিয়ে দিন", icon:'<path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.5-6.8 6-11z"/>'},
     {id:"mustknow", label:"⭐ সবচেয়ে গুরুত্বপূর্ণ", kw:"must know important engineer knowledge সবচেয়ে গুরুত্বপূর্ণ অবশ্যই জানতে হবে ইঞ্জিনিয়ার জ্ঞান মূল বিষয় আগে জানুন bnbc", icon:'<path d="M12 4l2.2 4.6L19 9.3l-3.5 3.4.8 4.9L12 15.3l-4.3 2.3.8-4.9L5 9.3l4.8-.7z"/>'},
     {id:"rules", label:"গুরুত্বপূর্ণ রুলস", kw:"rules setback far ground coverage rajuk bnbc building approval parking fire safety earthquake septic soak pit boundary wall occupancy certificate রুলস নিয়ম সেটব্যাক ছাড় কভার ল্যাপ স্পেসিং হুক স্টিরাপ টাই সিঁড়ি রাইজার এফএআর গ্রাউন্ড কভারেজ রাজউক অনুমোদন প্ল্যান পাস পার্কিং অগ্নি নিরাপত্তা ভূমিকম্প সেপটিক সোক পিট সীমানা প্রাচীর অকুপ্যান্সি রাস্তা উচ্চতা bnbc aci is 456", icon:'<path d="M4 17L17 4l3 3L7 20H4zM13 8l3 3M10 11l3 3M7 14l3 3"/>'},
@@ -3626,15 +3618,23 @@
     {id:"ref", label:"নোট ও সূত্র", kw:"formula note সূত্র নোট বালি পাথর সিমেন্ট ইট aashto asce rmc tbm একর হেক্টর শতাংশ দৈর্ঘ্য আয়তন ওজন গ্রেড বিম কলাম মাটি শিয়ার shear sfd bmd ক্যান্টিলিভার cantilever simply supported সিম্পলি সাপোর্টেড স্ল্যাব slab punching settlement সেটেলমেন্ট joint জয়েন্ট bbs anchorage অ্যাংকরেজ load লোড নেগেটিভ মোমেন্ট পজিটিভ হগিং স্যাগিং moment negative hogging sagging frame mrf স্থায়িত্ব stability overturning sliding buckling shear crack ফাটল প্রতিরোধ ফাউন্ডেশন সার্ভেয়িং রাস্তা সেচ এস্টিমেট পরীক্ষা ভাইভা bnbc ভূমিকম্প প্লাম্বিং স্যানিটারি ইলেকট্রিক্যাল শাটারিং ভারা সেফটি ppe ব্রিজ কালভার্ট ড্রেনেজ পরিবেশ eia ড্রয়িং autocad পাইল ফাউন্ডেশন গভীর অগভীর কেইসন র‍্যাফট spt মাটি পরীক্ষা ওয়াটারপ্রুফিং waterproofing dpc রিটেইনিং pwd aci ল্যাপিং lapping lap length stagger ছড়িয়ে বেন্ডিং bending contraflexure কন্ট্রাফ্লেক্সার ফাটল crack diagonal লেইট্যান্স laitance সেগ্রিগেশন segregation লিন্টেল lintel ভেন্টিলেটর ventilator সোলিং soling প্রি-স্ট্রেসড পোস্ট-স্ট্রেসড prestressed poststressed স্কাইলাইট skylight সানলাইট sunlight fm fineness modulus স্ফীতি bulking bogue c3s c2s সেটিং setting চুন lime ক্লিয়ার কভার clear cover গ্রানাইট granite চুনাপাথর limestone মার্বেল marble স্লেট slate কিউরিং curing ট্রেমি tremie আর্চ arch খিলান স্ট্রেচার stretcher হেডার header ইংলিশ বন্ড english bond ফ্লেমিশ flemish ডায়াগোনাল diagonal হেরিংবোন herringbone ক্লোজার closer কিং কুইন king queen বেসমেন্ট basement ক্যাপিটাল capital গ্রেড বিম grade beam থিওডোলাইট theodolite মুলিয়ন mullion ট্রানসাম transom পয়েন্টিং pointing flush recessed beaded struck tuck weathered পুষ্পায়ন efflorescence হ্যাকিং hacking শোরিং shoring ডিওয়াটারিং dewatering কফারড্যাম cofferdam স্প্রেড ফুটিং spread footing স্ট্রাপ strap কম্বাইন্ড combined র‍্যাফট raft mat footing অ্যাগ্রিগেট ইমপ্যাক্ট aggregate impact", icon:'<path d="M5 4h14v16H5zM9 4v16M12 8h4M12 12h4M12 16h4"/>'}
   ];
   var nav = $("tools");
-  /* ভাইভার ভিতরের ফাংশন: ভাইভা প্রশ্ন, নোট ও সূত্র, সবচেয়ে গুরুত্বপূর্ণ, রুলস।
-     নোট ও সূত্রের আলাদা বাটন নেই — ভাইভা খুললেই উপরে এই ফাংশনগুলো দেখা যাবে। */
-  var VIVA_IDS = {qa:1, ref:1, mustknow:1, rules:1};
-  var SITE_IDS = {siteeng:1, checklist:1, sitenotes:1, curing:1, help:1};
-  function groupOf(id){ return VIVA_IDS[id] ? "viva" : (SITE_IDS[id] ? "site" : "calc"); }
+  /* ভাইভার ভিতরের ফাংশন: ভাইভা প্রশ্ন, নোট ও সূত্র।
+     সাইট ইঞ্জিনিয়ারের ভিতরের ফাংশন: সাইট ইঞ্জিনিয়ার, সাইট নোট, রুলস,
+     সবচেয়ে গুরুত্বপূর্ণ, সাইটে দ্রুত দরকার।
+     সাইট চেকলিস্টের ভিতরের ফাংশন: দৈনিক চেকলিস্ট, কিউরিং রিমাইন্ডার।
+     ভিতরে থাকা ফাংশনের আলাদা বাইরের বাটন নেই — বড় ফাংশনটি খুললেই
+     উপরে ভিতরের ফাংশনগুলো দেখা যাবে। সাহায্য আলাদা একক ফাংশন। */
+  var VIVA_IDS = {qa:1, ref:1};
+  var SITEENG_IDS = {siteeng:1, sitenotes:1, rules:1, mustknow:1, sitequick:1};
+  var CHECKLIST_IDS = {checklist:1, curing:1};
+  var SINGLE_IDS = {help:1};
+  function groupOf(id){ return VIVA_IDS[id] ? "viva" : (SITEENG_IDS[id] ? "siteeng" : (CHECKLIST_IDS[id] ? "checklist" : (SINGLE_IDS[id] ? id : "calc"))); }
   /* হিসাবের ৩০টা টুল একই সাথে এক গ্রিডে, পিন, নম্বর, তারা বা পিক বাটন ছাড়া — শুধু চিত্র আর নাম।
-     হিসাবের ভিতরে শুধু হিসাব; ভাইভার ভিতরে ভাইভা প্রশ্ন, নোট ও সূত্র, সবচেয়ে গুরুত্বপূর্ণ
-     ও রুলস — openTool গ্রিডে শুধু খোলা অংশের ফাংশনই দেখায়। */
-  var ALL_TOOL_IDS = ["concrete","pcc","brick","plaster","steel","beamsteel","shuttering","lap","tiles","paint","earth","truck","road","stair","slope","tank","land","slabbar","flooring","far","pile","retaining","stirrup","cube","level","bill","boq","cost","pricelist","convert","qa","ref","mustknow","rules","checklist","curing","sitenotes","siteeng","help"];
+     হিসাবের ভিতরে শুধু হিসাব; ভাইভার ভিতরে ভাইভা প্রশ্ন ও নোট ও সূত্র;
+     সাইট ইঞ্জিনিয়ারের ভিতরে সাইট নোট, রুলস, সবচেয়ে গুরুত্বপূর্ণ ও সাইটে
+     দ্রুত দরকার; সাইট চেকলিস্টের ভিতরে দৈনিক চেকলিস্ট ও কিউরিং রিমাইন্ডার
+     — openTool গ্রিডে শুধু খোলা অংশের ফাংশনই দেখায়। */
+  var ALL_TOOL_IDS = ["concrete","pcc","brick","plaster","steel","beamsteel","shuttering","lap","tiles","paint","earth","truck","road","stair","slope","tank","land","slabbar","flooring","far","pile","retaining","stirrup","cube","level","bill","boq","cost","pricelist","convert","qa","ref","siteeng","sitenotes","rules","mustknow","sitequick","checklist","curing","help"];
   var TOOL_DESC = {concrete:"সিমেন্ট-বালি-খোয়া", pcc:"সোলিং ও বেস", brick:"ইট ও মসলা",
     plaster:"সিমেন্ট-বালি", flooring:"মেঝে ও স্কার্টিং", steel:"কেজি ও টন",
     beamsteel:"বিম-কলামের রড", slabbar:"রডের সংখ্যা", stirrup:"রিং কাটিং দৈর্ঘ্য",
@@ -3647,12 +3647,12 @@
     boq:"আইটেম ও বিল", bill:"কর্তনসহ বিল", pricelist:"নিজের বাজারের দর",
     mustknow:"মূল বিষয় আগে", rules:"ছাড় ও মাপের নিয়ম", qa:"প্রশ্নোত্তর ও কুইজ",
     ref:"চিত্রসহ নোট ও সূত্র", siteeng:"সাইটের নিয়ম", checklist:"প্রতিদিনের যাচাই",
-    curing:"পানি দেওয়ার দিন", sitenotes:"লিখে রাখুন", help:"গাইড ও সেটিংস"};
+    curing:"পানি দেওয়ার দিন", sitenotes:"লিখে রাখুন", sitequick:"কভার, ল্যাপ, কিউরিং", help:"গাইড ও সেটিংস"};
   var recentTools = storeGet("cc-recent", []);
   var usageCount = storeGet("cc-usage", {});
   var TOOL_EMOJI = {concrete:"🧱", pcc:"🧱", brick:"🧱", plaster:"🎨", steel:"🔩", beamsteel:"🏗️",
     tiles:"⬜", paint:"🎨", earth:"⛏️", truck:"🚚", road:"🛣️", stair:"🪜", tank:"🛢️", land:"🗺️",
-    shuttering:"🪵", lap:"🔗", slabbar:"🔩", slope:"📐", flooring:"⬜", far:"🏢", pile:"🕳️", retaining:"🧱", stirrup:"⭕", cube:"🧊", level:"📏", bill:"🧾", boq:"📋", curing:"💧", sitenotes:"📝", cost:"💰", pricelist:"🏷️", convert:"⇅", siteeng:"🏗️", checklist:"✅", mustknow:"⭐", rules:"📏", qa:"🎓", ref:"📐", help:"❓"};
+    shuttering:"🪵", lap:"🔗", slabbar:"🔩", slope:"📐", flooring:"⬜", far:"🏢", pile:"🕳️", retaining:"🧱", stirrup:"⭕", cube:"🧊", level:"📏", bill:"🧾", boq:"📋", curing:"💧", sitenotes:"📝", cost:"💰", pricelist:"🏷️", convert:"⇅", siteeng:"🏗️", checklist:"✅", mustknow:"⭐", rules:"📏", qa:"🎓", ref:"📐", sitequick:"⚡", help:"❓"};
   function toolById(id){
     for (var i = 0; i < TOOLS.length; i++) if (TOOLS[i].id === id) return TOOLS[i];
     return null;
@@ -3708,18 +3708,25 @@
     setView("tool", tool.label);
     var grp = groupOf(id);
     document.body.setAttribute("data-group", grp);
-    /* হিসাবের ভিতরে শুধু হিসাবের টুল; ভাইভার ভিতরে ভাইভা প্রশ্ন, নোট ও সূত্র,
-       সবচেয়ে গুরুত্বপূর্ণ ও রুলস। যে অংশ খোলা হয়েছে, গ্রিডে শুধু সেই অংশের
-       ফাংশনই দেখা যাবে। */
+    /* হিসাবের ভিতরে শুধু হিসাবের টুল; ভাইভার ভিতরে ভাইভা প্রশ্ন ও নোট ও সূত্র;
+       সাইট ইঞ্জিনিয়ারের ভিতরে সাইট নোট, রুলস, সবচেয়ে গুরুত্বপূর্ণ ও সাইটে
+       দ্রুত দরকার; সাইট চেকলিস্টের ভিতরে দৈনিক চেকলিস্ট ও কিউরিং রিমাইন্ডার।
+       যে অংশ খোলা হয়েছে, গ্রিডে শুধু সেই অংশের ফাংশনই দেখা যাবে।
+       একক ফাংশনে (সাহায্য) গ্রিড ও খোঁজার বাক্স নেই। */
     if ($("calc-search")){
       $("calc-search").value = "";
       $("calc-search").placeholder = grp === "calc"
         ? "হিসাবের টুল খুঁজুন — কংক্রিট, রড, রিং, ল্যাপ, জমি…"
         : (grp === "viva"
-          ? "ভাইভার ভিতরে খুঁজুন — প্রশ্ন, নোট, সূত্র, রুলস…"
-          : "খুঁজুন — চেকলিস্ট, কিউরিং, সাইট নোট…");
+          ? "ভাইভার ভিতরে খুঁজুন — প্রশ্ন, নোট, সূত্র…"
+          : (grp === "checklist"
+            ? "চেকলিস্টের ভিতরে খুঁজুন — চেকলিস্ট, কিউরিং…"
+            : "সাইট ইঞ্জিনিয়ারের ভিতরে খুঁজুন — সাইট নোট, রুলস, দ্রুত দরকার…"));
     }
     if ($("calc-empty")) $("calc-empty").style.display = "none";
+    var single = !!SINGLE_IDS[id];
+    nav.style.display = single ? "none" : "";
+    if ($("calc-search-wrap")) $("calc-search-wrap").style.display = single ? "none" : "";
     nav.querySelectorAll(".tool-wrap").forEach(function(el){
       el.hidden = el.getAttribute("data-group") !== grp;
     });
@@ -3770,15 +3777,6 @@
       goHome();
       setTimeout(function(){ var inp = $("tool-search"); if (inp) inp.focus(); }, 350);
     }
-  });
-  if ($("sq-toggle")) $("sq-toggle").addEventListener("click", function(ev){
-    var btn = this, body = $("sq-body");
-    if (ev && ev.detail > 0 && btn.blur) btn.blur();
-    withPinnedScroll(function(){
-      var open = body.hidden;
-      body.hidden = !open;
-      btn.setAttribute("aria-expanded", open ? "true" : "false");
-    });
   });
   $("tool-search").addEventListener("input", function(){
     var q = this.value.trim().toLowerCase();
@@ -8158,6 +8156,7 @@
     pricelist:{what:"সিমেন্ট, রড, ইটসহ মালামালের নিজের বাজারের দর বসিয়ে রাখার তালিকা — দর সেভ হয়ে থাকে, সেখান থেকে সরাসরি খরচে যোগ করা যায়।",when:"খরচের হিসাবের আগে নিজের এলাকার দর ঠিক করে রাখতে।",ex:"রডের দর বদলালে এখানে নতুন দর বসিয়ে রাখুন — পরের হিসাবেও ওই দরই পাবেন।"},
     convert:{what:"ফুট-মিটার, কাঠা-শতাংশ, ব্রাস-ঘনফুটসহ দৈর্ঘ্য, ক্ষেত্রফল, জমি ও আয়তনের একক বদলে দেয়।",when:"ড্রয়িং বা দলিলের মাপ অন্য এককে বুঝতে, সাইটে মাপ মেলাতে।",ex:"১ মিটার = প্রায় ৩.২৮ ফুট; ১ ব্রাস = ১০০ ঘনফুট।"},
     siteeng:{what:"সাইট ইঞ্জিনিয়ারের ১২টি সোনালি নিয়ম, কাজ শুরুর প্রস্তুতি, প্রতিদিনের দায়িত্ব, লেআউট-লেভেল, খনন-ফাউন্ডেশন, ড্রয়িং পড়া, ইনডেন্ট, ঢালাইয়ের দিন, মান যাচাই, খাতাপত্র, সময়-খরচ-বিল নিয়ন্ত্রণ আর সমস্যার সমাধান — সহজ ভাষায় সাজানো গাইড।",when:"সাইটে কাজ শেখা, প্রতিদিনের কাজ গোছানো আর ভাইভা-ইন্টারভিউর প্রস্তুতিতে।",ex:"উপরে “প্রতিদিনের দায়িত্ব” চাপ দিলে সকাল থেকে বিকালের কাজের তালিকা পাবেন।"},
+    sitequick:{what:"সাইটে প্রতিদিন লাগে এমন সংখ্যাগুলো এক জায়গায় — কংক্রিট কভার, রডের ল্যাপ, কিউরিংয়ের দিন, স্লাম্প, শাটারিং খোলার সময়, রডের ওজন, শুকনো আয়তন, সিঁড়ির রাইজার-ট্রেড, ঢাল আর জমি-ব্রাসের মাপ।",when:"সাইটে দাঁড়িয়ে কোনো সংখ্যা দ্রুত মনে করতে; কার্ডে চাপ দিলে সংশ্লিষ্ট হিসাব খুলবে।",ex:"কভার কার্ডে স্ল্যাব ২০, বিম ২৫, কলাম ৪০, ফুটিং ৫০ মিমি — ঢালাইয়ের আগে মিলিয়ে নিন।"},
     checklist:{what:"প্রতিদিন সাইটে কাজ শুরুর আগে ও শেষে টিক দিয়ে যাচাই করার তালিকা — নিরাপত্তা, ঢালাই, কিউরিংসহ সব দরকারি বিষয়।",when:"প্রতিদিন সকালে ও কাজ শেষে — কিছু বাদ গেছে কিনা নিশ্চিত হতে।",ex:"ঢালাইয়ের দিন রড, কভার, শাটারিংয়ের টিকগুলো আগে মিলিয়ে নিন।"},
     mustknow:{what:"একজন সিভিল ইঞ্জিনিয়ারের সবচেয়ে জানা দরকার মূল ক্ষেত্রগুলো — সংক্ষেপে মূল কথা আর সংশ্লিষ্ট প্রশ্ন-নোট-টুলের লিংকসহ।",when:"কী কী জানতেই হবে বুঝতে, পড়ার পরিকল্পনা সাজাতে।",ex:"⭐ চিহ্নিত কার্ডগুলো আগে পড়ুন — ওগুলোই সবচেয়ে গুরুত্বপূর্ণ।"},
     rules:{what:"বাড়ি বানানোর নিয়ম সহজ ভাষায় — সেটব্যাক, FAR, গ্রাউন্ড কভারেজ, রাস্তা ও উচ্চতা, পার্কিং, প্ল্যান অনুমোদন।",when:"জমি কেনা, প্ল্যান করা বা অনুমোদনের আগে নিয়ম বুঝতে।",ex:"সেটব্যাক মানে জমির সীমানা থেকে ছাড় দিয়ে ভবন বসানো — ছবিসহ বোঝানো আছে।"},
@@ -9614,9 +9613,6 @@
       $("update-banner").hidden = true;
       showToast("পরে আপডেট করতে নিচে “অ্যাপ সম্পর্কে” অংশে যান");
     });
-  /* অ্যাপ খুললেই একবার, তারপর খোলা থাকলে ১৫ মিনিট পরপর, অন্য অ্যাপ
-     থেকে ফিরে এলে (৫ মিনিটের বেশি হলে) আর ইন্টারনেট ফিরলে আবার চেক —
-     নতুন সংস্করণ এলে ব্যানার উঠবে, নোটিফিকেশন চালু থাকলে ফোনেও যাবে। */
   document.querySelectorAll('a[download="civil-calculator.apk"]').forEach(function(el){
     el.addEventListener("click", function(ev){
       if (window.AndroidDownloader && window.AndroidDownloader.openExternal){
@@ -9628,6 +9624,9 @@
       }
     });
   });
+  /* অ্যাপ খুললেই একবার, তারপর খোলা থাকলে ১৫ মিনিট পরপর, অন্য অ্যাপ
+     থেকে ফিরে এলে (৫ মিনিটের বেশি হলে) আর ইন্টারনেট ফিরলে আবার চেক —
+     নতুন সংস্করণ এলে ব্যানার উঠবে, নোটিফিকেশন চালু থাকলে ফোনেও যাবে। */
   checkForUpdate(false);
   setInterval(function(){
     if (document.visibilityState && document.visibilityState !== "visible") return;
