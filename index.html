@@ -1417,8 +1417,8 @@
   .group-label{font-size:15px;font-weight:800;color:var(--ink);margin:16px 0 2px;letter-spacing:0}
   .group-label:first-child{margin-top:8px}
   .group-label::after{height:1px;background:var(--line)}
-  .tool-btn{min-height:94px;padding:24px 4px 9px;border:1px solid var(--line);border-radius:10px;
-    background:var(--surface);box-shadow:none;gap:4px;font-size:14px;justify-content:flex-start}
+  .tool-btn{min-height:96px;padding:12px 6px 10px;border:1px solid var(--line);border-radius:10px;
+    background:var(--surface);box-shadow:none;gap:5px;font-size:14px;justify-content:flex-start}
   .tool-btn:hover{transform:none;border-color:var(--accent);box-shadow:none}
   .tool-btn.active{border:1.5px solid var(--accent);background:var(--accent-soft);box-shadow:none}
   .tool-btn svg{width:32px;height:32px;padding:6px;border-radius:8px;background:var(--surface2);stroke:var(--navy)}
@@ -1426,17 +1426,8 @@
   @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tool-btn svg{stroke:var(--ink)}}
   .tool-btn.active svg{background:var(--surface)}
   .tool-btn .tb-t{font-size:14px;font-weight:700;line-height:1.4}
-  .tool-btn .tb-d{display:none}
-  .tb-serial{top:5px;min-width:0;height:auto;padding:0;border:none;background:transparent;
-    color:var(--muted);font-size:12px;font-weight:700}
-  .tool-btn.active .tb-serial{background:transparent;color:var(--gold-text);box-shadow:none}
-  .tb-pick{margin-top:1px;min-height:0;padding:0;border:none;background:transparent;
-    color:var(--muted);font-size:11.5px;font-weight:700}
-  .tool-btn.active .tb-pick{background:transparent;color:var(--gold-text)}
-  .tool-pin{top:0;left:0;width:40px;height:34px;font-size:11.5px;font-weight:800;
-    color:var(--muted);opacity:.75;border-radius:10px 0 8px 0}
-  .tool-pin.on{opacity:1;color:var(--gold-text);background:var(--gold-soft);border-radius:10px 0 8px 0}
-  .fav-star{top:0;right:0;width:38px;height:34px;font-size:16px;opacity:.6}
+  .tool-btn .tb-d{display:block;font-size:11.5px;font-weight:500;color:var(--muted);line-height:1.45}
+  .tb-serial,.tb-pick,.tool-pin,.fav-star{display:none!important}
   /* sections below, step by step */
   .quick{margin-top:6px}
   .menu-sec,.menu-sec.sec-gold,.menu-sec.sec-work,.menu-sec.sec-learn,.menu-sec.sec-app{
@@ -1523,6 +1514,229 @@
     .theme-btn{min-height:40px;padding:0 11px;font-size:12.5px}
     .hero-brand{gap:11px}
   }
+
+  /* ===== v10.16 নতুন ফরম্যাট: অফিসিয়াল অ্যাপের মতো সাদা, সহজ লিস্ট ===== */
+  :root{
+    --bg:#f4f5f6; --surface:#ffffff; --surface2:#f4f5f6; --ink:#1d2733; --muted:#6a7684;
+    --line:#e2e6ea; --accent:#173a56; --accent2:#173a56; --accent-ink:#ffffff;
+    --accent-soft:#eef2f5; --navy:#173a56; --good:#1d6b45;
+    --gold:#173a56; --gold-soft:#eef2f5; --gold-text:#173a56; --accent-text:#173a56;
+    --shadow:none; --shadow-sm:none; --grid:transparent; --glass:#ffffff;
+    --grad:linear-gradient(#173a56,#173a56);
+    --grad-navy:linear-gradient(#173a56,#173a56);
+    --grad-gold:linear-gradient(#173a56,#173a56);
+  }
+  /* সিস্টেম ডার্ক হলেও প্রথমে হালকা পরিষ্কার রূপ; ডার্ক শুধু বাটনে চাপলে */
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="dark"]){
+      --bg:#f4f5f6; --surface:#ffffff; --surface2:#f4f5f6; --ink:#1d2733; --muted:#6a7684;
+      --line:#e2e6ea; --accent:#173a56; --accent2:#173a56; --accent-soft:#eef2f5;
+      --navy:#173a56; --good:#1d6b45; --gold:#173a56; --gold-soft:#eef2f5;
+      --gold-text:#173a56; --accent-text:#173a56; --glass:#ffffff;
+      --grad:linear-gradient(#173a56,#173a56);
+      --grad-navy:linear-gradient(#173a56,#173a56);
+      --grad-gold:linear-gradient(#173a56,#173a56);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#10161d; --surface:#161f29; --surface2:#1b2733; --ink:#e7edf2; --muted:#9aa9b7;
+    --line:#2a3745; --accent:#a9c6de; --accent2:#a9c6de; --accent-soft:#1e2e3f;
+    --navy:#2c4d6e; --good:#5cb98a; --gold:#a9c6de; --gold-soft:#1e2e3f;
+    --gold-text:#c3d9ec; --accent-text:#c3d9ec; --glass:#161f29;
+    --grad:linear-gradient(#2c4d6e,#2c4d6e);
+    --grad-navy:linear-gradient(#2c4d6e,#2c4d6e);
+    --grad-gold:linear-gradient(#2c4d6e,#2c4d6e);
+  }
+  body{background:var(--bg);line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px 100px;background:var(--surface);
+    border-left:1px solid var(--line);border-right:1px solid var(--line);min-height:100vh}
+  /* header: সাদা, শুধু নাম */
+  header.hero{background:transparent;border:none;border-radius:0;box-shadow:none;
+    padding:24px 0 16px;border-bottom:2px solid var(--navy)}
+  header.hero::after,header.hero::before{display:none}
+  .app-logo{display:none}
+  header.hero h1{background:none;-webkit-text-fill-color:var(--ink);color:var(--ink);
+    font-size:24px;font-weight:800;margin:0;line-height:1.3}
+  header.hero p{color:var(--muted);font-size:13.5px;margin-top:3px}
+  .theme-btn{min-height:40px;border:1px solid var(--line);background:var(--surface);
+    color:var(--ink);border-radius:6px;padding:0 13px;font-size:13px;font-weight:600}
+  /* search: একটাই, সহজ */
+  .searchbar{margin:16px 0 2px}
+  .searchbar input{min-height:50px;font-size:16px;border:1px solid var(--line);
+    border-radius:8px;box-shadow:none;background:var(--surface2);color:var(--ink);
+    text-align:left;padding-left:44px;padding-right:56px}
+  .searchbar>svg{z-index:1;stroke:var(--muted)}
+  .searchbar input:focus{outline:none;border-color:var(--navy);box-shadow:none;background:var(--surface)}
+  .mic-btn{width:40px;height:40px;background:var(--navy);color:#fff;border:none;border-radius:6px;box-shadow:none}
+  .search-clear{border-radius:6px}
+  .g-results{border:1px solid var(--line);border-radius:8px;box-shadow:none;background:var(--surface)}
+  #calc-search-wrap{display:none}
+  /* বাড়তি জিনিস বাদ */
+  .step-no{display:none!important}
+  .quick-access{display:none}
+  .chips{display:none}
+  /* বিভাগ: বাক্স নয়, শুধু শিরোনাম ও লাইন */
+  .calc-home,.menu-sec,.menu-sec.sec-gold,.menu-sec.sec-work,.menu-sec.sec-learn,.menu-sec.sec-app{
+    background:transparent;border:none;border-radius:0;box-shadow:none;padding:0;margin-top:28px}
+  body[data-view="tool"] .calc-home{margin-top:0}
+  .calc-head,.menu-sec-head{display:flex;align-items:center;gap:0;margin:0 0 2px;
+    padding-bottom:8px;border-bottom:1.5px solid var(--navy)}
+  .calc-head h2,.menu-sec-head .ms-t{margin:0;font-size:17px;font-weight:800;color:var(--navy);line-height:1.4}
+  :root[data-theme="dark"] .calc-head h2,:root[data-theme="dark"] .menu-sec-head .ms-t{color:var(--ink)}
+  /* পিন করা: হিসাবের ভিতরে, সহজ */
+  .pinned-sec{margin:12px 0 2px}
+  .pinned-sec h3{margin:0 0 8px;font-size:13px;color:var(--muted);font-weight:700}
+  .pin-chip .pin-open{min-height:40px;border:1px solid var(--line);border-radius:6px;
+    background:var(--surface2);padding:0 13px;font-size:14px;font-weight:600}
+  .pin-chip .pin-x{width:40px;height:40px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+  /* হিসাবের তালিকা: টাইল নয়, এক লাইনে একটা */
+  .tools{display:block;margin:0}
+  body[data-view="home"] #tools{display:block}
+  .tool-wrap{display:block}
+  .tool-wrap[hidden]{display:none}
+  /* আলাদা ভাগ নয় — সব হিসাব একটানা এক লিস্টে */
+  .group-label{display:none!important}
+  .tool-btn{display:flex;flex-direction:row;align-items:center;gap:10px;width:100%;
+    min-height:54px;padding:10px 4px;border:none;border-bottom:1px solid var(--line);
+    border-radius:0;background:transparent;box-shadow:none;text-align:left;justify-content:flex-start}
+  .tool-btn[hidden]{display:none}
+  .tool-btn:hover{transform:none;background:var(--surface2);border-color:var(--line);box-shadow:none}
+  .tool-btn.active{border:none;border-bottom:1px solid var(--line);background:var(--surface2);box-shadow:none}
+  .tool-btn svg{display:none}
+  .tool-btn .tb-t{font-size:16px;font-weight:600;color:var(--ink);line-height:1.45}
+  .tool-btn.active .tb-t{font-weight:800;color:var(--navy)}
+  :root[data-theme="dark"] .tool-btn.active .tb-t{color:var(--ink)}
+  .tool-btn .tb-d{display:block;margin-left:auto;font-size:13px;font-weight:500;
+    color:var(--muted);line-height:1.45;text-align:right}
+  .tool-btn::after{content:none}
+  .tb-serial,.tb-pick,.tool-pin,.fav-star,.mr-chev,.sq-chev,.cb-chev,.chev{display:none!important}
+  /* ভাইভা, নোট, বিভিন্ন: একই লিস্ট */
+  .quick{margin-top:0}
+  .menu-list{display:block}
+  .menu-row,.menu-row-imp{display:flex;align-items:center;gap:10px;width:100%;
+    min-height:56px;padding:10px 4px;border:none;border-bottom:1px solid var(--line);
+    border-radius:0;background:transparent;box-shadow:none;text-align:left}
+  .menu-row:hover{transform:none;background:var(--surface2);border-color:var(--line);box-shadow:none}
+  .menu-row .mr-txt{display:flex;align-items:baseline;gap:12px;flex:1;min-width:0}
+  .menu-row .ct-t,.menu-row-imp .ct-t{font-size:16px;font-weight:600;color:var(--ink)}
+  .menu-row .ct-d{margin-left:auto;font-size:13px;color:var(--muted);text-align:right}
+  .menu-row .mr-chev{font-size:20px;color:var(--muted)}
+  /* সাইটে দ্রুত দরকার */
+  .site-quick{margin-top:28px}
+  .sq-toggle{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;
+    padding:10px 4px;border:none;border-bottom:1px solid var(--line);border-radius:0;
+    background:transparent;box-shadow:none;text-align:left}
+  .sq-toggle .sq-tt{font-size:16px;font-weight:600;color:var(--ink)}
+  .sq-toggle .sq-dd{font-size:13px;color:var(--muted)}
+  .sq-grid{display:block}
+  .sq-card{display:block;width:100%;text-align:left;padding:12px 4px;border:none;
+    border-bottom:1px solid var(--line);border-radius:0;background:transparent;box-shadow:none}
+  .sq-card .sq-t{display:block;font-size:15.5px;font-weight:700;color:var(--ink)}
+  .sq-card .sq-v{display:block;font-size:14.5px;font-weight:600;color:var(--navy);margin-top:2px}
+  :root[data-theme="dark"] .sq-card .sq-v{color:var(--ink)}
+  .sq-card .sq-d{display:block;font-size:13px;color:var(--muted);margin-top:2px}
+  .cure-banner,.update-banner{border:1px solid var(--line);border-radius:8px;
+    background:var(--surface2);box-shadow:none}
+  /* ভিতরের পেজ */
+  .panel,.history,.share-bar,.about{background:transparent;border:none;border-radius:0;
+    box-shadow:none;padding:20px 0}
+  .panel h2{font-size:21px;font-weight:800;color:var(--navy);margin:0 0 4px}
+  :root[data-theme="dark"] .panel h2{color:var(--ink)}
+  .panel h2::after{display:none}
+  .history h3::after,.share-bar h3::after,.about h3::after{display:none}
+  .panel .sub{color:var(--muted);font-size:14.5px}
+  input,select{border:1px solid var(--line);border-radius:6px;background:var(--surface);
+    box-shadow:none;min-height:48px;color:var(--ink)}
+  input:focus,select:focus{outline:none;border-color:var(--navy);box-shadow:none}
+  .result{border:1px solid var(--line);border-radius:8px;background:var(--surface2)}
+  .result .row,.result .row.big{border:1px solid var(--line);border-radius:6px;
+    background:var(--surface);box-shadow:none}
+  .row.big .v{color:var(--navy)}
+  :root[data-theme="dark"] .row.big .v{color:var(--ink)}
+  .btn{min-height:48px;border-radius:6px;background:var(--navy);color:#fff;box-shadow:none;font-weight:700}
+  .btn:hover{filter:none;transform:none}
+  .btn.ghost{background:var(--surface);border:1px solid var(--line);color:var(--ink);box-shadow:none}
+  .cat-chip,.imp-tab,.preset-btn,.seg-btn,.act-chip{min-height:42px;border-radius:6px;box-shadow:none;
+    border:1px solid var(--line);background:var(--surface);color:var(--ink)}
+  .cat-chip.active,.preset-btn.active,.act-chip.on,.seg-btn.active,.mode-chip[aria-pressed="true"]{
+    background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:none}
+  .qa-item,.ref-card,.must-card{border:none;border-bottom:1px solid var(--line);
+    border-radius:0;background:transparent;box-shadow:none}
+  .qa-item.open,.ref-card.open,.must-card.open,.must-card.imp.open{border-color:var(--line);box-shadow:none}
+  .qa-item.imp,.ref-card.imp{border:none;border-bottom:1px solid var(--line);box-shadow:none}
+  .qa-q,.ref-head,.must-head{min-height:54px;padding:14px 4px;font-size:16px;font-weight:600}
+  .qa-q .chev,.ref-head .chev,.must-head .chev{width:auto;height:auto;border-radius:0;
+    background:transparent;color:var(--muted);font-size:16px}
+  .qa-cat,.tag,.imp-badge{background:var(--surface2);color:var(--muted);border:none;border-radius:4px}
+  .key-box,.top-imp,.quiz-box{background:var(--surface2);border:1px solid var(--line);border-radius:8px}
+  .formula{border-radius:6px;background:var(--surface2)}
+  .se-sec,.set-row,.help-step,.cure-card,.boq-item,.cost-item,.check-item,.easy-step,.learn-body{
+    border:1px solid var(--line);border-radius:8px;box-shadow:none;background:var(--surface)}
+  .help-step .hs-n{background:transparent;color:var(--navy);border:1px solid var(--line)}
+  .view-bar{margin:16px 0 6px}
+  .view-back{min-height:44px;border-radius:6px;background:var(--surface);color:var(--ink);
+    border:1px solid var(--line);box-shadow:none;padding:0 16px;font-size:15px;font-weight:700}
+  .view-search{min-height:44px;border-radius:6px;background:var(--surface);color:var(--ink);
+    border:1px solid var(--line);box-shadow:none;padding:0 16px;font-weight:700}
+  .view-title{font-size:16px;font-weight:700}
+  .toast{background:var(--navy);border:none;border-radius:6px;box-shadow:none}
+  .to-top{background:var(--navy);box-shadow:none;border-radius:6px}
+  .ab-row{border-bottom:1px solid var(--line)}
+  /* নিচের মেনু: শুধু লেখা */
+  .bnav{background:var(--surface);backdrop-filter:none;border-top:1px solid var(--line);box-shadow:none}
+  .bnav-btn{min-height:56px;border-radius:0;margin:0;font-size:14.5px;font-weight:600;color:var(--muted)}
+  .bnav-btn .bi{display:none}
+  .bnav-btn.active{color:var(--navy);font-weight:800;background:transparent;
+    box-shadow:inset 0 2px 0 var(--navy)}
+  :root[data-theme="dark"] .bnav-btn.active{color:var(--ink)}
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);
+    font-size:13px;line-height:1.8;color:var(--muted);text-align:center}
+  @media (max-width:560px){
+    .wrap{padding:0 16px 96px;border-left:none;border-right:none}
+    header.hero{padding:20px 0 14px}
+    header.hero h1{font-size:22px}
+    header.hero p{font-size:13px}
+    .theme-btn{min-height:38px;padding:0 11px;font-size:12.5px}
+    .menu-row .mr-txt{flex-direction:column;gap:1px}
+    .menu-row .ct-d{margin-left:0;text-align:left}
+    .tool-btn .tb-t{font-size:15.5px}
+    .tool-btn .tb-d{font-size:12.5px}
+    .panel,.history,.share-bar,.about{padding:18px 0}
+  }
+  @media print{.wrap{border:none}.calc-home{border:none;padding:0}}
+
+  /* ===== v10.17 সামনে রাখুন: ছোট সাধারণ লেখা, কোনো চিহ্ন নয় ===== */
+  .tool-wrap{display:flex;align-items:stretch;border-bottom:1px solid var(--line)}
+  .tool-wrap[hidden]{display:none}
+  .tool-btn{flex:1 1 auto;min-width:0;width:auto;border-bottom:none}
+  .tool-btn .tb-t{min-width:0}
+  .tool-btn .tb-d{min-width:0}
+  .keep-btn{flex:0 0 auto;align-self:center;appearance:none;background:none;border:none;
+    cursor:pointer;font:inherit;font-size:12.5px;font-weight:600;color:var(--muted);
+    min-height:44px;padding:10px 2px 10px 14px;white-space:nowrap;
+    text-decoration:underline;text-underline-offset:3px}
+  .keep-btn.on{color:var(--navy);font-weight:800}
+  :root[data-theme="dark"] .keep-btn.on{color:var(--ink)}
+  .keep-btn:focus-visible{outline:2px solid var(--navy);outline-offset:-2px}
+  .pinned-sec{margin:10px 0 6px;padding:0 0 10px;border-bottom:1px solid var(--line)}
+  .pinned-sec h3{margin:0 0 8px;font-size:13px;font-weight:700;color:var(--muted)}
+  .pin-row{display:flex;flex-wrap:wrap;gap:6px 14px}
+  .pin-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%}
+  .pin-chip .pin-open{appearance:none;cursor:pointer;font:inherit;font-size:14px;font-weight:700;
+    color:var(--navy);background:none;border:none;min-height:40px;padding:6px 0;
+    text-decoration:underline;text-underline-offset:3px;max-width:calc(100vw - 130px);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  :root[data-theme="dark"] .pin-chip .pin-open{color:var(--ink)}
+  .pin-chip .pin-x{appearance:none;cursor:pointer;font:inherit;font-size:12px;font-weight:600;
+    color:var(--muted);background:none;border:none;width:auto;height:auto;min-height:40px;
+    padding:6px 2px;text-decoration:underline;text-underline-offset:3px}
+  .pin-chip .pin-open:focus-visible,.pin-chip .pin-x:focus-visible{
+    outline:2px solid var(--navy);outline-offset:-2px}
+  @media (max-width:560px){
+    .keep-btn{font-size:12px;padding-left:10px}
+    .tool-btn .tb-d{font-size:12px}
+  }
+  @media print{.keep-btn,.pinned-sec{display:none!important}}
 </style>
 </head>
 <body data-view="home" data-group="calc">
@@ -1577,8 +1791,8 @@
 
   <section class="calc-home" id="calc-home" aria-label="হিসাব">
     <div class="calc-head"><span class="step-no" aria-hidden="true">১</span><h2>হিসাব</h2></div>
-    <section class="pinned-sec" id="pinned-sec" aria-label="পিন করা" hidden>
-      <h3>পিন করা</h3>
+    <section class="pinned-sec" id="pinned-sec" aria-label="সামনে রাখা" hidden>
+      <h3>সামনে রাখা</h3>
       <div class="pin-row" id="pin-row"></div>
     </section>
     <section class="quick-access" id="quick-access" aria-label="দ্রুত খুলুন">
@@ -1586,7 +1800,7 @@
         <div class="home-card fav-card" id="fav-card">
           <h3>পছন্দের</h3>
           <div class="mini-row" id="fav-row"></div>
-          <p class="hint" id="fav-hint">টুলের কোণে ☆ চাপলেই এখানে থাকবে।</p>
+          <p class="hint" id="fav-hint">পছন্দের টুল এখানে থাকবে।</p>
         </div>
         <div class="home-card most-card" id="most-card">
           <h3>বেশি ব্যবহৃত</h3>
@@ -1626,14 +1840,14 @@
     <section class="menu-sec" aria-label="বিভিন্ন">
     <div class="menu-sec-head"><span class="step-no" aria-hidden="true">৪</span><span class="ms-t">বিভিন্ন</span></div>
     <div class="menu-list">
-      <button class="menu-row menu-row-imp js-cat" type="button" data-cat="mustknow"><span class="mr-txt"><span class="ct-t">সবচেয়ে গুরুত্বপূর্ণ</span><span class="ct-d">মূল বিষয়গুলো আগে</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row menu-row-imp js-cat" type="button" data-cat="mustknow"><span class="mr-txt"><span class="ct-t">সবচেয়ে গুরুত্বপূর্ণ</span><span class="ct-d">মূল বিষয় সংক্ষেপে</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="rules"><span class="mr-txt"><span class="ct-t">রুলস</span><span class="ct-d">সেটব্যাক, কভার, ল্যাপ, স্পেসিংয়ের নিয়ম</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="checklist"><span class="mr-txt"><span class="ct-t">সাইট চেকলিস্ট</span><span class="ct-d">প্রতিদিন সাইটে টিক দিয়ে যাচাই করুন</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="curing"><span class="mr-txt"><span class="ct-t">কিউরিং রিমাইন্ডার</span><span class="ct-d">প্রতিদিন পানি দেওয়ার রিমাইন্ডার</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="sitenotes"><span class="mr-txt"><span class="ct-t">সাইট নোট</span><span class="ct-d">সাইটের কথা লিখে রাখুন</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
-      <button class="menu-row js-cat" type="button" data-cat="siteeng"><span class="mr-txt"><span class="ct-t">সাইট ইঞ্জিনিয়ার</span><span class="ct-d">সোনালি নিয়ম, ঢালাই, ল্যাপিং, গাঁথুনি</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="share"><span class="mr-txt"><span class="ct-t">শেয়ার ও আপডেট</span><span class="ct-d">APK ডাউনলোড, লিংক পাঠানো, আপডেট চেক</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="help"><span class="mr-txt"><span class="ct-t">সাহায্য ও সেটিংস</span><span class="ct-d">গাইড ও সেটিংস</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row js-cat" type="button" data-cat="siteeng"><span class="mr-txt"><span class="ct-t">সাইট ইঞ্জিনিয়ার</span><span class="ct-d">সোনালি নিয়ম, ঢালাই, ল্যাপিং, গাঁথুনি</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
     </div>
     </section>
   </div>
@@ -2460,14 +2674,14 @@
 
   <!-- Must know -->
   <section class="panel" id="panel-mustknow">
-    <h2>⭐ সবচেয়ে গুরুত্বপূর্ণ</h2>
+    <h2>সবচেয়ে গুরুত্বপূর্ণ</h2>
     <p class="sub">মূল বিষয়গুলো সংক্ষেপে, সঙ্গে সংশ্লিষ্ট প্রশ্ন, নোট ও টুলের লিংক।</p>
     <div class="imp-tabs" aria-label="অন্য বিভাগের সবচেয়ে গুরুত্বপূর্ণ অংশ">
-      <button class="imp-tab" type="button" data-open="rules">📏 রুলসের সেরা ৬টি</button>
-      <button class="imp-tab" type="button" data-open="siteeng">🏗️ সাইটের ১২ সোনালি নিয়ম</button>
-      <button class="imp-tab" type="button" data-imp="qa">🎓 ভাইভার ⭐ প্রশ্ন</button>
-      <button class="imp-tab" type="button" data-imp="ref">📐 নোটের ⭐ বিষয়</button>
-      <button class="imp-tab" type="button" data-open="checklist">✅ দৈনিক চেকলিস্ট</button>
+      <button class="imp-tab" type="button" data-open="rules">রুলস</button>
+      <button class="imp-tab" type="button" data-open="siteeng">সাইটের সোনালি নিয়ম</button>
+      <button class="imp-tab" type="button" data-imp="qa">ভাইভা প্রশ্ন</button>
+      <button class="imp-tab" type="button" data-imp="ref">নোট</button>
+      <button class="imp-tab" type="button" data-open="checklist">সাইট চেকলিস্ট</button>
     </div>
     <input class="inner-search" id="must-search" type="search" placeholder="খুঁজুন — যেমন: মাটি, BNBC, সার্ভেয়িং, নিরাপত্তা" aria-label="অবশ্যই জানতে হবে খুঁজুন">
     <div id="must-list"></div>
@@ -2480,7 +2694,7 @@
     <p class="sub">সেটব্যাক, FAR, কভারেজ, পার্কিং ও অনুমোদন — টেবিলসহ।</p>
 
     <div class="top-imp">
-      <h3>⭐ সবচেয়ে গুরুত্বপূর্ণ — আগে এগুলো মনে রাখুন</h3>
+      <h3>মূল নিয়ম</h3>
       <ol>
         <li><strong>সেটব্যাক:</strong> জমির সীমানা থেকে ছাড় দিয়ে ভবন বসাতে হয় — পুরো জমি জুড়ে বাড়ি তোলা যায় না।</li>
         <li><strong>FAR ও গ্রাউন্ড কভারেজ:</strong> এই দুটোই ঠিক করে দেয় মোট কত বর্গফুট আর কয় তলা বানানো যাবে।</li>
@@ -2629,7 +2843,7 @@
   <!-- Q&A -->
   <section class="panel" id="panel-qa">
     <h2>🎓 ভাইভার জন্য গুরুত্বপূর্ণ ২০০ প্রশ্ন</h2>
-    <p class="sub">আগে গুরুত্বপূর্ণ প্রশ্নগুলো পড়ুন, তারপর বিষয়ভিত্তিক প্রশ্নোত্তর ও কুইজে অনুশীলন করুন। উত্তর খুললে 📌 পিন ও 🔖 বুকমার্ক করে রাখা যাবে, 🔊 শুনুন চাপলে পড়ে শোনাবে। পিন করা প্রশ্ন হোমের একদম উপরে থাকবে।</p>
+    <p class="sub">গুরুত্বপূর্ণ প্রশ্ন, বিষয়ভিত্তিক প্রশ্নোত্তর ও কুইজ। উত্তর খুললে “সামনে রাখুন” ও বুকমার্ক করে রাখা যাবে, শুনুন চাপলে পড়ে শোনাবে। সামনে রাখা প্রশ্ন হিসাব অংশের উপরে থাকবে।</p>
     <div class="qa-toolbar" role="group" aria-label="মোড বেছে নিন">
       <button class="cat-chip mode-chip" id="qa-mode-list" type="button" aria-pressed="true">🎓 গুরুত্বপূর্ণ ২০০ প্রশ্ন</button>
       <button class="cat-chip mode-chip" id="qa-mode-extra" type="button" aria-pressed="false">📚 আরও প্রশ্নোত্তর — বিষয়ভিত্তিক সাজানো</button>
@@ -2669,7 +2883,7 @@
   <!-- Reference -->
   <section class="panel" id="panel-ref">
     <h2>সূত্র ও নোট</h2>
-    <p class="sub">বিষয় বেছে পড়ুন — চিত্র, সূত্র ও উদাহরণসহ। ⭐ চিহ্নিতগুলো সবচেয়ে গুরুত্বপূর্ণ। নোট খুললে 📌 পিন ও 🔖 বুকমার্ক করা যাবে, 🔊 শুনুন চাপলে পড়ে শোনাবে। পিন করা নোট হোমের একদম উপরে থাকবে।</p>
+    <p class="sub">বিষয় বেছে পড়ুন — চিত্র, সূত্র ও উদাহরণসহ। নোট খুললে “সামনে রাখুন” ও বুকমার্ক করা যাবে, শুনুন চাপলে পড়ে শোনাবে। সামনে রাখা নোট হিসাব অংশের উপরে থাকবে।</p>
     <input class="inner-search" id="ref-search" type="search" placeholder="কয়েকটা শব্দ লিখুন — ফুটিং, বালি, শিয়ার, ল্যাপিং, SPT" aria-label="সূত্র ও নোট খুঁজুন">
     <div class="cat-chips" id="ref-cats"></div>
     <div id="ref-list"></div>
@@ -2725,7 +2939,7 @@
     </div>
 
     <div class="se-sec" id="se-prep">
-      <h3>🧭 কাজ শুরুর আগে সাইট প্রস্তুতি<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <h3>🧭 কাজ শুরুর আগে সাইট প্রস্তুতি</h3>
       <p>ভালো শুরু মানেই অর্ধেক কাজ শেষ। খননের আগেই এই বিষয়গুলো গুছিয়ে নিন — পরে প্রতিটা ভুলের খরচ অনেক বেশি।</p>
       <ul class="se-list">
         <li>অনুমোদিত প্ল্যান ও সব ড্রয়িং হাতে আছে; জমির সীমানা, সেটব্যাক ও রাস্তার লেভেল মিলিয়ে দেখা হয়েছে</li>
@@ -2742,7 +2956,7 @@
     </div>
 
     <div class="se-sec" id="se-daily">
-      <h3>🌅 প্রতিদিনের দায়িত্ব — সকাল থেকে বিকাল<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <h3>🌅 প্রতিদিনের দায়িত্ব — সকাল থেকে বিকাল</h3>
       <ul class="se-list plain">
         <li><strong>কাজ শুরুর আগে:</strong> আজকের কাজের পরিকল্পনা দেখুন, ড্রয়িং ও মালামাল প্রস্তুত আছে কিনা যাচাই করুন, শ্রমিক হাজিরা নিন, ৫ মিনিটের সেফটি টুলবক্স টক করুন</li>
         <li><strong>সকালে:</strong> লেআউট/মাপ বুঝিয়ে দিন, আগের দিনের কাজের মান দেখুন, কিউরিংয়ে পানি দেওয়া হচ্ছে কিনা নিশ্চিত করুন</li>
@@ -2754,7 +2968,7 @@
     </div>
 
     <div class="se-sec" id="se-layout">
-      <h3>📏 লেআউট ও লেভেল যাচাই<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <h3>📏 লেআউট ও লেভেল যাচাই</h3>
       <ul class="se-list">
         <li>বেঞ্চমার্ক (স্থায়ী লেভেল বিন্দু) থেকে লেভেল তুলুন; প্রতিদিন কাজের আগে যন্ত্র ঠিক আছে কিনা দেখুন</li>
         <li>গ্রিড লাইন ও কলামের কেন্দ্র সুতো/চুন দিয়ে চিহ্নিত করুন; কর্ণ (diagonal) মেপে কোণ ৯০° আছে কিনা যাচাই করুন</li>
@@ -2766,7 +2980,7 @@
     </div>
 
     <div class="se-sec" id="se-foundation">
-      <h3>🕳️ খনন ও ফাউন্ডেশন — সাইটে গুরুত্বপূর্ণ বিষয়<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <h3>🕳️ খনন ও ফাউন্ডেশন — সাইটে গুরুত্বপূর্ণ বিষয়</h3>
       <ul class="se-list">
         <li>খননের আগে মাটির নিচের লাইন (পানি, গ্যাস, বিদ্যুৎ, ড্রেন) কোথায় আছে জেনে নিন — কেটে ফেললে বিপদ ও জরিমানা</li>
         <li>গভীর গর্তে শোরিং (পাশের মাটি ঠেকানো) ও বেড়া; খননের মাটি গর্তের ধার থেকে দূরে রাখুন, ধারে ভার রাখলে পাশ ধসে পড়ে</li>
@@ -2780,7 +2994,7 @@
     </div>
 
     <div class="se-sec" id="se-drawing">
-      <h3>🗺️ ড্রয়িং পড়া — সাইটে যা বুঝতেই হবে<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <h3>🗺️ ড্রয়িং পড়া — সাইটে যা বুঝতেই হবে</h3>
       <ul class="se-list plain">
         <li><strong>প্ল্যান:</strong> উপর থেকে দেখা — ঘরের মাপ, দেয়াল, দরজা-জানালা, কলামের অবস্থান</li>
         <li><strong>সেকশন:</strong> কেটে দেখা — তলার উচ্চতা, বিম-স্ল্যাবের পুরুত্ব, সিঁড়ির ধাপ</li>
@@ -2794,7 +3008,7 @@
     </div>
 
     <div class="se-sec" id="se-indent">
-      <h3>🧮 মালামালের হিসাব ও ইনডেন্ট (চাহিদাপত্র)<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <h3>🧮 মালামালের হিসাব ও ইনডেন্ট (চাহিদাপত্র)</h3>
       <ul class="se-list plain">
         <li>কাজ শুরুর আগেই ড্রয়িং থেকে পরিমাণ বের করুন: কংক্রিট ঘনফুটে, রড কেজিতে, ইট সংখ্যায়, সিমেন্ট বস্তায়</li>
         <li>অপচয় যোগ করুন: ইটে প্রায় ৫%, টাইলসে প্রায় ১০%, বালি-খোয়ায় পরিবহন ও ছড়ানো বাবদ কিছুটা</li>
@@ -2824,7 +3038,7 @@
     </div>
 
     <div class="se-sec" id="se-quality">
-      <h3>🔍 মান যাচাই (কোয়ালিটি চেক) — ধাপে ধাপে<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <h3>🔍 মান যাচাই (কোয়ালিটি চেক) — ধাপে ধাপে</h3>
       <ul class="se-list">
         <li><strong>মাটি ও ফাউন্ডেশন:</strong> মাটি পরীক্ষার রিপোর্ট অনুযায়ী গভীরতা; খননের তলা সমান ও শক্ত কিনা</li>
         <li><strong>রড বাঁধা:</strong> ব্যাস, সংখ্যা, ব্যবধান, ল্যাপ, কভার ব্লক, স্টিরাপের হুক — ঢালাইয়ের আগেই যাচাই</li>
@@ -2838,7 +3052,7 @@
     </div>
 
     <div class="se-sec" id="se-pour">
-      <h3>🚧 ঢালাইয়ের দিন — যেভাবে সামলাবেন<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <h3>🚧 ঢালাইয়ের দিন — যেভাবে সামলাবেন</h3>
       <p>ঢালাইয়ের দিনের ভুল শোধরানো সবচেয়ে কঠিন। আগের দিন প্রস্তুতি, ঢালাইয়ের সময় নজর, শেষে কিউরিংয়ের ব্যবস্থা — তিন ধাপেই মনোযোগ দিন।</p>
       <ul class="se-list">
         <li>আগের দিন: রড-শাটারিং যাচাই শেষ, মাল মজুত (সিমেন্ট, বালি, খোয়া, পানি), মিক্সার-ভাইব্রেটর পরীক্ষা, বাড়তি ভাইব্রেটর ও জেনারেটরের ব্যবস্থা</li>
@@ -2856,7 +3070,7 @@
 
 
     <div class="se-sec" id="se-column">
-      <h3>🏛️ কলাম ঢালাই — বিস্তারিত চেকলিস্ট<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <h3>🏛️ কলাম ঢালাই — বিস্তারিত চেকলিস্ট</h3>
       <p>কলাম ভবনের ভার বহন করে — এখানে হানিকম্ব, বাঁকা (খাড়া না থাকা) বা কভার কম হলে পুরো কাঠামো দুর্বল হয়। ঢালাইয়ের আগে, সময়ে ও পরে — তিন ধাপেই যাচাই করুন।</p>
       <ul class="se-list">
         <li><strong>আগে — জায়গা ও মাপ:</strong> গ্রিড লাইন অনুযায়ী কলামের কেন্দ্র ও মাপ ড্রয়িংমতো; নিচের কলামের সঙ্গে এক লাইনে আছে, সরে যায়নি</li>
@@ -2876,7 +3090,7 @@
     </div>
 
     <div class="se-sec" id="se-beam">
-      <h3>🔩 বিম ঢালাই — বিস্তারিত চেকলিস্ট<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <h3>🔩 বিম ঢালাই — বিস্তারিত চেকলিস্ট</h3>
       <p>বিমে সবচেয়ে বেশি ভুল হয় রডের অবস্থানে — নিচের রড মাঝখানে টানে, উপরের রড সাপোর্টে টানে। রড উল্টো বসলে বিম ফাটবেই।</p>
       <ul class="se-list">
         <li><strong>আগে — মাপ ও লেভেল:</strong> বিমের প্রস্থ, গভীরতা ও তলার লেভেল ড্রয়িংমতো; শাটারিংয়ের তলা সমান, প্রপ সোজা ও শক্ত ভিত্তিতে, স্প্যান বড় হলে মাঝখানে সামান্য ক্যাম্বার (ড্রয়িং অনুযায়ী)</li>
@@ -2895,7 +3109,7 @@
     </div>
 
     <div class="se-sec" id="se-slab">
-      <h3>🟫 স্ল্যাব ঢালাই — যত্ন ও চেকলিস্ট<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <h3>🟫 স্ল্যাব ঢালাই — যত্ন ও চেকলিস্ট</h3>
       <p>স্ল্যাবে ফাটলের প্রধান কারণ কিউরিং কম, রড পায়ের চাপে নিচে বসে যাওয়া আর পুরুত্ব কম হওয়া। এই তিনটিতেই সবচেয়ে বেশি নজর দিন।</p>
       <ul class="se-list">
         <li><strong>আগে — শাটারিং ও লেভেল:</strong> পুরো স্ল্যাবের লেভেল এক সমতলে, প্রপ সোজা ও টাইট, জোড়ায় ফাঁক নেই; বাথরুম/বারান্দায় ড্রেনের দিকে ঢাল ও নিচু (সানকেন) অংশ ড্রয়িংমতো</li>
@@ -2915,7 +3129,7 @@
     </div>
 
     <div class="se-sec" id="se-lap">
-      <h3>🔗 ছাদের রডের ল্যাপিং ও ল্যাপিং জোন — কোথায় ল্যাপ দেওয়া যাবে, কোথায় নয়<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <h3>🔗 ছাদের রডের ল্যাপিং ও ল্যাপিং জোন — কোথায় ল্যাপ দেওয়া যাবে, কোথায় নয়</h3>
       <p>মূল নীতি একটাই: <strong>যেখানে রডে টান সবচেয়ে বেশি, সেখানে ল্যাপ নয়।</strong> ল্যাপ দিতে হয় কম টানের জায়গায়। নিচের ছবিতে সবুজ = ল্যাপ দেওয়া যাবে, লাল = দেওয়া যাবে না। চূড়ান্ত জায়গা সবসময় ড্রয়িং ও ডিজাইন ইঞ্জিনিয়ারের নির্দেশ অনুযায়ী।</p>
       <div class="lap-legend"><span class="lg-ok">✅ সবুজ জোনে ল্যাপ দেওয়া যাবে</span><span class="lg-no">✕ লাল জোনে ল্যাপ নয়</span></div>
 
@@ -3262,7 +3476,7 @@
     </div>
 
     <div class="se-sec" id="se-structure">
-      <h3>🏗️ সাইট ইঞ্জিনিয়ারের অবশ্যই জানা — কাঠামো, মোমেন্ট ও স্থায়িত্ব<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <h3>🏗️ সাইট ইঞ্জিনিয়ারের অবশ্যই জানা — কাঠামো, মোমেন্ট ও স্থায়িত্ব</h3>
       <p>ঢালাইয়ের আগে এই বিষয়গুলো নিজে যাচাই করুন — বিস্তারিত ছবিসহ নোট আছে <strong>নোট ও সূত্র → কাঠামো ও স্থায়িত্ব</strong> বিভাগে (⭐ বিষয়গুলো)।</p>
       <ul class="se-list">
         <li><strong>রড কোথায়:</strong> মাঝখানে নিচে (পজিটিভ মোমেন্ট), সাপোর্টের উপরে ও বারান্দার গোড়ায় উপরে (নেগেটিভ মোমেন্ট) — উপরের রড ড্রয়িংয়ের দৈর্ঘ্যে, ল্যাপ নয়</li>
@@ -3276,7 +3490,7 @@
     </div>
 
     <div class="se-sec" id="se-masonry">
-      <h3>🧱 গাঁথুনি (ইটের কাজ) — নিয়ম, যাচাই ও দিনে কতটুকু<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <h3>🧱 গাঁথুনি (ইটের কাজ) — নিয়ম, যাচাই ও দিনে কতটুকু</h3>
       <p>ভালো গাঁথুনি মানে সোজা লাইন, সমান জয়েন্ট আর ঠিকমতো কিউরিং। তাড়াহুড়ো করে বেশি কাজ তুলতে গেলে দেয়াল বাঁকা হয়, জয়েন্ট ফাঁকা থাকে — পরে প্লাস্টারে ঢাকা পড়লেও ফাটল ধরে।</p>
       <ul class="se-list">
         <li><strong>ইট ভিজিয়ে নিন:</strong> গাঁথুনির আগে ইট পানিতে ভিজিয়ে রাখুন (শুকনো ইট মসলার পানি শুষে নেয়, জোড়া দুর্বল হয়); তবে গায়ে পানি ঝরঝরে থাকবে না</li>
@@ -3427,7 +3641,7 @@
     </div>
 
     <div class="se-sec" id="se-docs">
-      <h3>🗂️ খাতাপত্র ও ডকুমেন্টেশন — কোন খাতায় কী<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <h3>🗂️ খাতাপত্র ও ডকুমেন্টেশন — কোন খাতায় কী</h3>
       <ul class="se-list plain">
         <li><strong>DPR (দৈনিক রিপোর্ট):</strong> আজকের কাজ, শ্রমিক, মালামাল, সমস্যা ও আগামীকালের পরিকল্পনা</li>
         <li><strong>মেজারমেন্ট বুক (MB):</strong> সম্পন্ন কাজের মাপ — বিলের ভিত্তি, ঢেকে যাওয়া কাজের মাপ আগেই তুলুন</li>
@@ -3443,7 +3657,7 @@
     </div>
 
     <div class="se-sec" id="se-control">
-      <h3>⏱️ সময়, খরচ ও বিল নিয়ন্ত্রণ<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <h3>⏱️ সময়, খরচ ও বিল নিয়ন্ত্রণ</h3>
       <ul class="se-list plain">
         <li><strong>সাপ্তাহিক অগ্রগতি মেলান:</strong> সূচি অনুযায়ী কতটা হওয়ার কথা, হয়েছে কতটা — পিছিয়ে থাকলে কারণ (মাল, শ্রমিক, বৃষ্টি, ড্রয়িং) ও ব্যবস্থা লিখুন</li>
         <li><strong>অপচয় কমান:</strong> রডের কাটিং পরিকল্পনা করে কাটুন, সিমেন্টের বস্তা গুনে ব্যবহার করুন, বালি-খোয়া ঢেকে রাখুন — অপচয়ই লাভ খেয়ে ফেলে</li>
@@ -3470,7 +3684,7 @@
     </div>
 
     <div class="se-sec" id="se-stair">
-      <h3>🪜 সিঁড়ি সেটিং-আউট — ধাপ মেলানো<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <h3>🪜 সিঁড়ি সেটিং-আউট — ধাপ মেলানো</h3>
       <p>সিঁড়িতে সবচেয়ে বেশি ভুল হয় ধাপের মাপে। ঢালাইয়ের আগে মেঝে থেকে মেঝে উচ্চতা নিজে মেপে ধাপ ভাগ করে নিন।</p>
       <ul class="se-list">
         <li>মোট উচ্চতা মেপে রাইজারের সংখ্যা ঠিক করুন — <strong>সব রাইজার হুবহু সমান</strong>, প্রথম ও শেষ ধাপেও (মেঝের ফিনিশিংয়ের পুরুত্ব ধরতে ভুলবেন না)</li>
@@ -3511,7 +3725,7 @@
     </div>
 
     <div class="se-sec" id="se-problems">
-      <h3>🧩 সাধারণ সমস্যা ও সমাধান<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <h3>🧩 সাধারণ সমস্যা ও সমাধান</h3>
       <ul class="se-list plain">
         <li><strong>কংক্রিটে ফাটল:</strong> কারণ — কিউরিং কম, বাড়তি পানি, তাড়াতাড়ি শাটারিং খোলা। সমাধান — নিয়মিত কিউরিং, অনুপাত ঠিক রাখা, বড় ফাটলে ইঞ্জিনিয়ারের পরামর্শ</li>
         <li><strong>হানিকম্ব (ঢালাইয়ে ফাঁকা গর্ত):</strong> কারণ — ভাইব্রেটর কম, শাটারিংয়ে ফাঁক। সমাধান — টাইট শাটারিং, ঠিকমতো কমপ্যাকশন; হয়ে গেলে আলগা অংশ ভেঙে মেরামত</li>
@@ -3544,8 +3758,8 @@
       </ul>
       <div class="actions">
         <button class="btn ghost" type="button" data-open="rules">📏 গুরুত্বপূর্ণ রুলস পড়ুন</button>
-        <button class="btn ghost" type="button" data-open="mustknow">⭐ সবচেয়ে গুরুত্বপূর্ণ</button>
-        <button class="btn ghost" type="button" data-open="checklist">✅ দৈনিক চেকলিস্ট</button>
+        <button class="btn ghost" type="button" data-open="mustknow">সবচেয়ে গুরুত্বপূর্ণ</button>
+        <button class="btn ghost" type="button" data-open="checklist">সাইট চেকলিস্ট</button>
       </div>
     </div>
   </section>
@@ -3679,11 +3893,25 @@
     <div class="about-head"><svg class="app-logo" viewBox="0 0 64 64" role="img" aria-label="Civil Calculator লোগো" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg-bg-about" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a44"/><stop offset=".58" stop-color="#17557f"/><stop offset="1" stop-color="#0e3a5c"/></linearGradient><linearGradient id="lg-hat-about" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lg-bg-about)"/><rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><path d="M14 54V36h17v18Z" fill="#eaf3fa"/><path d="M17.5 36v-3h10v3Z" fill="#c9ddef"/><rect x="18" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="24.4" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="18" y="47" width="3.6" height="4" rx=".8" fill="#f97316"/><rect x="24.4" y="47" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="33" y="34" width="18" height="20" rx="3.5" fill="#ffffff"/><rect x="36.5" y="37.5" width="11" height="4" rx="1" fill="#f97316"/><circle cx="38.7" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="42" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="38.7" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="42" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="49.7" r="1.4" fill="#f97316"/><rect x="11" y="54.5" width="42" height="3" rx="1.5" fill="#ffb020"/><rect x="28.5" y="10" width="7" height="12" rx="3" fill="#ffcf5c"/><path d="M19 31c0-10 6-16 13-16s13 6 13 16Z" fill="url(#lg-hat-about)"/><path d="M24.5 27c.8-5.5 3.4-9 6.8-10.4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.4" stroke-linecap="round"/><rect x="14.5" y="30.5" width="35" height="5.5" rx="2.75" fill="#e85d04"/></svg><h3>অ্যাপ সম্পর্কে</h3></div>
     <div class="ab-rows">
       <div class="ab-row"><span class="k">অ্যাপ</span><span class="v">Civil Calculator (সিভিল ক্যালকুলেটর)</span></div>
-      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">10.14</span></div>
+      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">10.17</span></div>
       <div class="ab-row"><span class="k">Developed by</span><span class="v">Ahasan Ullah</span></div>
     </div>
     <div class="whats-new">
-      <h4>নতুন সংস্করণ — v10.14</h4>
+      <h4>নতুন সংস্করণ — v10.17</h4>
+      <ul>
+        <li>যে হিসাব বেশি দরকার, তার পাশের ছোট “সামনে রাখুন” লেখায় চাপ দিলেই সেটা হিসাবের উপরে “সামনে রাখা” অংশে থাকবে। কোনো চিহ্ন নয়, শুধু সাধারণ লেখা; সরাতে চাইলে “সরান” চাপুন</li>
+        <li>সাইট ইঞ্জিনিয়ারের আলোচনা একদম শেষে — গুরুত্বপূর্ণ বিষয়গুলো সামনে, তারপর বাকি সব, সবার শেষে সাইট ইঞ্জিনিয়ার</li>
+        <li>বাড়তি লেবেল লেখা বাদ — শুধু বিষয়ের নাম থাকবে</li>
+      </ul>
+      <h4>আগের সংস্করণ — v10.16</h4>
+      <ul>
+        <li>পুরো নতুন ফরম্যাট — অফিসিয়াল অ্যাপের মতো সাদা, পরিষ্কার ও সহজ। টাইল, বাক্স, আইকন, নম্বর ও বাড়তি চিহ্ন বাদ। সব হিসাব একটানা এক লিস্টে, প্রতিটি লাইনে কাজের নাম; তারপর ভাইভা, নোট ও সূত্র, শেষে বিভিন্ন</li>
+      </ul>
+      <h4>আগের সংস্করণ — v10.15</h4>
+      <ul>
+        <li>হিসাবের টাইল পরিষ্কার ও ফরমাল — ১, ২, ৩ নম্বর, পিন, তারা ও “পিক করুন” লেখা বাদ। শুধু বেশি দরকারি হিসাবগুলো সবার আগে আলাদা ভাগে, তারপর বাকিগুলো বিষয় অনুযায়ী আলাদা আলাদা ভাগে</li>
+      </ul>
+      <h4>আগের সংস্করণ — v10.14</h4>
       <ul>
         <li>হোম সাজানো হয়েছে ধাপে ধাপে — প্রথমে হিসাবের সব টুল একসঙ্গে, পিন করা জিনিস হিসাব অংশের ভিতরেই; তারপর ভাইভা, নোট ও সূত্র, শেষে সাইট ইঞ্জিনিয়ারসহ বাকি সব। বাড়তি লেখা ও চিহ্ন বাদ দিয়ে ফরমাল, পরিষ্কার রূপ</li>
       </ul>
@@ -3703,7 +3931,7 @@
       <h4>আগের সংস্করণ — v10.10</h4>
       <ul>
         <li>🔔 আপডেট নোটিফিকেশন — নতুন সংস্করণ এলে অ্যাপের উপরে ব্যানার উঠবে, এক চাপেই আপডেট; অ্যাপ খোলা থাকলে নিজে নিজেই মাঝে মাঝে চেক হবে, আর সেটিংস থেকে নোটিফিকেশন চালু করলে ফোনেও জানান দেবে</li>
-        <li>🗂️ সবকিছু আলাদা ভাগে সাজানো — হোমে আগে জানুন, কাজ করুন, শিখুন ও অ্যাপ আলাদা আলাদা অংশে; হিসাবের টুল বিষয় অনুযায়ী ভাগে ভাগে শিরোনামসহ; ভাইভা ও নোটেও বিষয়ের শিরোনাম ধরে সাজানো — যা দরকার সহজেই পাওয়া যাবে</li>
+        <li>🗂️ সবকিছু আলাদা ভাগে সাজানো — হিসাবের টুল বিষয় অনুযায়ী ভাগে ভাগে শিরোনামসহ; ভাইভা ও নোটেও বিষয়ের শিরোনাম ধরে সাজানো — যা দরকার সহজেই পাওয়া যাবে</li>
         <li>🔖 বুকমার্ক ও 🔊 পড়ে শোনানো — প্রশ্ন ও নোট বুকমার্ক করে রাখুন, “🔖 বুকমার্ক” চিপে একসঙ্গে পাবেন; উত্তর পড়ে শোনাবে। সার্চে সাজেশন, আগে খোঁজা শব্দ আর ফলাফলের ধরন অনুযায়ী ফিল্টারও এসেছে</li>
         <li>🎁 সবকিছু এক অ্যাপেই সম্পূর্ণ ফ্রি — কোনো লক নেই</li>
         <li>📌 পিন — যেকোনো টুল, প্রশ্ন, নোট বা রুলস পিন করলে হোমের একদম উপরে “📌 পিন করা” অংশে থাকবে, এক চাপেই খুলবে</li>
@@ -3860,7 +4088,7 @@
   function pinBtn(kind, val){
     var on = isPinned(kind, val);
     return '<button class="act-chip pin-btn' + (on ? " on" : "") + '" type="button" data-pin-' + kind + '="' + val +
-      '" aria-pressed="' + (on ? "true" : "false") + '">' + (on ? "পিন করা আছে" : "পিন করুন") + '</button>';
+      '" aria-pressed="' + (on ? "true" : "false") + '">' + (on ? "সামনে রাখা আছে" : "সামনে রাখুন") + '</button>';
   }
   function copyText(text, msg){
     function done(){ showToast(msg || "কপি হয়েছে"); }
@@ -3977,7 +4205,7 @@
     {id:"checklist", label:"সাইট চেকলিস্ট", kw:"checklist site daily চেকলিস্ট সাইট দৈনিক যাচাই নিরাপত্তা", icon:'<path d="M9 6h11M9 12h11M9 18h11M4 5l1.5 1.5L8 4M4 11l1.5 1.5L8 10M4 17l1.5 1.5L8 16"/>'},
     {id:"sitenotes", label:"সাইট নোট", kw:"site note diary daily note save সাইট নোট ডায়েরি লিখে রাখুন সেভ", icon:'<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/>'},
     {id:"curing", label:"কিউরিং রিমাইন্ডার", kw:"curing reminder record water casting date schedule কিউরিং রিমাইন্ডার রেকর্ড পানি ঢালাই তারিখ মনে করিয়ে দিন", icon:'<path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.5-6.8 6-11z"/>'},
-    {id:"mustknow", label:"সবচেয়ে গুরুত্বপূর্ণ", kw:"must know important engineer knowledge সবচেয়ে গুরুত্বপূর্ণ অবশ্যই জানতে হবে ইঞ্জিনিয়ার জ্ঞান মূল বিষয় আগে জানুন bnbc", icon:'<path d="M12 4l2.2 4.6L19 9.3l-3.5 3.4.8 4.9L12 15.3l-4.3 2.3.8-4.9L5 9.3l4.8-.7z"/>'},
+    {id:"mustknow", label:"সবচেয়ে গুরুত্বপূর্ণ", kw:"must know important engineer knowledge সবচেয়ে গুরুত্বপূর্ণ অবশ্যই জানতে হবে ইঞ্জিনিয়ার জ্ঞান মূল বিষয় bnbc", icon:'<path d="M12 4l2.2 4.6L19 9.3l-3.5 3.4.8 4.9L12 15.3l-4.3 2.3.8-4.9L5 9.3l4.8-.7z"/>'},
     {id:"rules", label:"গুরুত্বপূর্ণ রুলস", kw:"rules setback far ground coverage rajuk bnbc building approval parking fire safety earthquake septic soak pit boundary wall occupancy certificate রুলস নিয়ম সেটব্যাক ছাড় কভার ল্যাপ স্পেসিং হুক স্টিরাপ টাই সিঁড়ি রাইজার এফএআর গ্রাউন্ড কভারেজ রাজউক অনুমোদন প্ল্যান পাস পার্কিং অগ্নি নিরাপত্তা ভূমিকম্প সেপটিক সোক পিট সীমানা প্রাচীর অকুপ্যান্সি রাস্তা উচ্চতা bnbc aci is 456", icon:'<path d="M4 17L17 4l3 3L7 20H4zM13 8l3 3M10 11l3 3M7 14l3 3"/>'},
     {id:"qa", label:"ভাইভা প্রশ্ন", kw:"viva interview question quiz প্রশ্ন উত্তর ভাইভা ইন্টারভিউ কুইজ কংক্রিট রাস্তা সেচ এস্টিমেট bnbc ভূমিকম্প প্লাম্বিং স্যানিটারি ইলেকট্রিক্যাল ব্রিজ কালভার্ট autocad ড্রয়িং সেফটি পরিবেশ eia", icon:'<path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7M12 17h.01"/><circle cx="12" cy="12" r="9"/>'},
     {id:"help", label:"সাহায্য ও সেটিংস", kw:"help settings guide how to use dark mode font size language notification update alert সাহায্য সেটিংস গাইড কীভাবে ব্যবহার ডার্ক মোড লেখা বড় ছোট ভাষা জানুন নোটিফিকেশন আপডেট জানান", icon:'<path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7M12 17h.01"/><circle cx="12" cy="12" r="9"/>'},
@@ -3988,15 +4216,17 @@
   /* টুলগুলো বিষয় অনুযায়ী আলাদা ভাগে — প্রতিটি ভাগের নিজের শিরোনাম,
      যাতে দরকারি টুলটা চোখে পড়লেই পাওয়া যায়। */
   var TOOL_GROUPS = [
-    {group:"calc", title:"কংক্রিট ও গাঁথুনি", ids:["concrete","pcc","brick","plaster","flooring"]},
-    {group:"calc", title:"রড ও কাঠামো", ids:["steel","beamsteel","slabbar","stirrup","lap","shuttering","cube"]},
+    {group:"calc", title:"হিসাব", ids:["concrete","steel","brick","plaster","lap","stirrup"]},
+    {group:"calc", title:"কংক্রিট ও গাঁথুনি", ids:["pcc","flooring"]},
+    {group:"calc", title:"রড ও কাঠামো", ids:["beamsteel","slabbar","shuttering","cube"]},
     {group:"calc", title:"মাটি, ফাউন্ডেশন ও রাস্তা", ids:["earth","truck","pile","retaining","road","level","slope"]},
     {group:"calc", title:"ফিনিশিং, মাপ ও জমি", ids:["tiles","paint","stair","tank","land","far","convert"]},
     {group:"calc", title:"খরচ, বিল ও দর", ids:["cost","boq","bill","pricelist"]},
-    {group:"learn", title:"আগে জানুন", ids:["mustknow","rules"]},
-    {group:"learn", title:"শিখুন", ids:["qa","ref","siteeng"]},
-    {group:"learn", title:"সাইটের প্রতিদিনের কাজ", ids:["checklist","curing","sitenotes"]},
-    {group:"learn", title:"সাহায্য ও সেটিংস", ids:["help"]}
+    {group:"learn", title:"বিভিন্ন", ids:["mustknow","rules"]},
+    {group:"learn", title:"বিভিন্ন", ids:["qa","ref"]},
+    {group:"learn", title:"বিভিন্ন", ids:["checklist","curing","sitenotes"]},
+    {group:"learn", title:"সাহায্য ও সেটিংস", ids:["help"]},
+    {group:"learn", title:"বিভিন্ন", ids:["siteeng"]}
   ];
   var TOOL_DESC = {concrete:"সিমেন্ট-বালি-খোয়া", pcc:"সোলিং ও বেস", brick:"ইট ও মসলা",
     plaster:"সিমেন্ট-বালি", flooring:"মেঝে ও স্কার্টিং", steel:"কেজি ও টন",
@@ -4008,7 +4238,7 @@
     stair:"রাইজার-ট্রেড", tank:"পানি ও সেপটিক", land:"কাঠা-শতাংশ-বিঘা",
     far:"তলা ও কভারেজ", convert:"ফুট-মিটার-ব্রাস", cost:"মোট খরচ",
     boq:"আইটেম ও বিল", bill:"কর্তনসহ বিল", pricelist:"নিজের বাজারের দর",
-    mustknow:"মূল বিষয় আগে", rules:"ছাড় ও মাপের নিয়ম", qa:"প্রশ্নোত্তর ও কুইজ",
+    mustknow:"মূল বিষয় সংক্ষেপে", rules:"ছাড় ও মাপের নিয়ম", qa:"প্রশ্নোত্তর ও কুইজ",
     ref:"চিত্রসহ নোট", siteeng:"সাইটের নিয়ম", checklist:"প্রতিদিনের যাচাই",
     curing:"পানি দেওয়ার দিন", sitenotes:"লিখে রাখুন", help:"গাইড ও সেটিংস"};
   var TOOL_GROUP_OF = {};
@@ -4031,7 +4261,7 @@
     gl.setAttribute("data-group-label", g.group);
     gl.textContent = g.title;
     nav.appendChild(gl);
-    g.ids.forEach(function(id, idx){
+    g.ids.forEach(function(id){
     var t = toolById(id);
     if (!t) return;
     var i = TOOLS.indexOf(t);
@@ -4044,33 +4274,22 @@
     b.className = "tool-btn" + (i === 0 ? " active" : "");
     b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
     b.setAttribute("data-tool", t.id);
-    var serial = bnNum(idx + 1);
-    b.setAttribute("data-serial", serial);
-    b.setAttribute("aria-label", serial + " নম্বর: " + t.label +
-      (TOOL_DESC[t.id] ? " — " + TOOL_DESC[t.id] : "") + "। পিক করতে চাপুন");
-    b.innerHTML = '<span class="tb-serial" aria-hidden="true">' + serial + '</span>' +
+    b.setAttribute("aria-label", t.label +
+      (TOOL_DESC[t.id] ? " — " + TOOL_DESC[t.id] : ""));
+    b.innerHTML =
       '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + t.icon + '</svg><span class="tb-t">' + t.label + '</span>' +
-      (TOOL_DESC[t.id] ? '<span class="tb-d">' + TOOL_DESC[t.id] + '</span>' : '') +
-      '<span class="tb-pick" aria-hidden="true"><span class="pick-off">পিক করুন</span><span class="pick-on">✓ পিক করা</span></span>';
+      (TOOL_DESC[t.id] ? '<span class="tb-d">' + TOOL_DESC[t.id] + '</span>' : '');
     b.addEventListener("click", function(){ openTool(t.id); scrollToEl($("panel-" + t.id)); });
-    var star = document.createElement("button");
-    star.type = "button";
-    star.className = "fav-star" + (favTools.indexOf(t.id) !== -1 ? " on" : "");
-    star.setAttribute("data-fav", t.id);
-    star.setAttribute("aria-label", t.label + " পছন্দের তালিকায় রাখুন/সরান");
-    star.setAttribute("aria-pressed", favTools.indexOf(t.id) !== -1 ? "true" : "false");
-    star.textContent = favTools.indexOf(t.id) !== -1 ? "★" : "☆";
-    star.addEventListener("click", function(){ toggleFav(t.id); });
-    var pinB = document.createElement("button");
-    pinB.type = "button";
-    pinB.className = "tool-pin" + (isPinned("tool", t.id) ? " on" : "");
-    pinB.setAttribute("data-pin-tool", t.id);
-    pinB.setAttribute("aria-label", t.label + " পিন করুন/সরান");
-    pinB.setAttribute("aria-pressed", isPinned("tool", t.id) ? "true" : "false");
-    pinB.textContent = "পিন";
     wrap.appendChild(b);
-    wrap.appendChild(star);
-    wrap.appendChild(pinB);
+    var kb = document.createElement("button");
+    kb.type = "button";
+    var kept = isPinned("tool", t.id);
+    kb.className = "keep-btn" + (kept ? " on" : "");
+    kb.setAttribute("data-pin-tool", t.id);
+    kb.setAttribute("aria-pressed", kept ? "true" : "false");
+    kb.setAttribute("aria-label", t.label + " সামনে রাখুন");
+    kb.textContent = kept ? "সামনে রাখা আছে" : "সামনে রাখুন";
+    wrap.appendChild(kb);
     nav.appendChild(wrap);
     });
   });
@@ -4160,7 +4379,7 @@
   function openTool(id){
     var tool = toolById(id);
     if (!tool) return;
-    setView("tool", (TOOL_GROUP_OF[id] ? TOOL_GROUP_OF[id] + " › " : "") + tool.label);
+    setView("tool", tool.label);
     document.body.setAttribute("data-group", LEARN_IDS[id] ? "learn" : "calc");
     /* আগের খোঁজা মুছে সব টুল আবার দেখান — অন্য অংশে গেলে লুকানো টুল যেন না থাকে */
     if ($("calc-search")) $("calc-search").value = "";
@@ -4345,11 +4564,6 @@
       }
     }
     function begin(lang, isFallback){
-      if (window.AndroidDownloader && window.AndroidDownloader.startVoiceSearch){
-        setVoiceStatus("🔴 শুনছি… এখন বলুন — যেমন: “শিয়ার ফোর্স কাকে বলে”।", "live");
-        window.AndroidDownloader.startVoiceSearch(voiceLang());
-        return;
-      }
       var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       var my = ++session;
       rec = new SR();
@@ -5092,7 +5306,7 @@
     $("must-list").innerHTML = MUSTKNOW.map(function(m, i){
       return '<div class="must-card' + (m.imp ? " imp" : "") + '" data-must="' + i + '">' +
         '<button class="must-head" type="button" aria-expanded="false"><span>' + esc(m.title) +
-        (m.imp ? '<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span>' : "") +
+        (m.imp ? '' : "") +
         '</span><span class="chev">▾</span></button>' +
         '<div class="must-body"><p>' + esc(m.summary) + "</p><ul>" +
         m.points.map(function(pt){ return "<li>" + esc(pt) + "</li>"; }).join("") + "</ul>" +
@@ -5204,7 +5418,7 @@
     $("rules-list").innerHTML = RULES.map(function(m, i){
       return '<div class="must-card' + (m.imp ? " imp" : "") + '" data-rule="' + i + '">' +
         '<button class="must-head" type="button" aria-expanded="false"><span>' + esc(m.title) +
-        (m.imp ? '<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span>' : "") +
+        (m.imp ? '' : "") +
         '</span><span class="chev">▾</span></button>' +
         '<div class="must-body"><p>' + esc(m.summary) + "</p><ul>" +
         m.points.map(function(pt){ return "<li>" + esc(pt) + "</li>"; }).join("") + "</ul>" +
@@ -7534,7 +7748,7 @@
       '" data-viva="' + (item.viva ? "1" : "0") +
       '" data-search="' + esc((item.cat + " " + item.q + " " + item.a.replace(/<[^>]+>/g, " ")).toLowerCase()) + '">' +
       '<button class="qa-q" type="button" aria-expanded="false"><span>' + no + '. ' + esc(item.q) +
-      (item.imp ? '<span class="imp-badge">⭐ গুরুত্বপূর্ণ</span>' : '') + '</span><span class="chev">▾</span></button>' +
+       '</span><span class="chev">▾</span></button>' +
       '<div class="qa-a"><span class="qa-cat">' + esc(item.cat) + (item.viva ? ' · 🎓 ভাইভার গুরুত্বপূর্ণ ২০০ প্রশ্ন' : ' · 📚 আরও প্রশ্নোত্তর') + '</span>' +
       '<div class="item-actions">' + pinBtn("qa", qaIdx) + bookmarkBtn("qa", qaIdx) + readBtn("qa", qaIdx) + '</div>' + item.a + '</div></div>';
   }).join("");
@@ -7765,7 +7979,7 @@
   filterQa();
 
   /* ---------- reference: formulas & notes ---------- */
-  var REF_CATS = ["সব", "⭐ সবচেয়ে গুরুত্বপূর্ণ", "বিষয়ভিত্তিক নোট — চিত্রসহ", "সূত্র", "কংক্রিট গ্রেড", "বিম-কলাম", "কাঠামো ও স্থায়িত্ব", "মাটি ও ফাউন্ডেশন", "BNBC ও ভূমিকম্প", "প্লাম্বিং ও স্যানিটারি", "ইলেকট্রিক্যাল", "শাটারিং ও সেফটি", "ব্রিজ ও কালভার্ট", "ড্রেনেজ ও পরিবেশ", "ড্রয়িং ও AutoCAD", "সার্ভেয়িং", "রাস্তা ও হাইওয়ে", "পানি ও সেচ", "এস্টিমেটিং", "মালামাল পরীক্ষা", "ভাইভা সংখ্যা"];
+  var REF_CATS = ["সব", "সবচেয়ে গুরুত্বপূর্ণ", "বিষয়ভিত্তিক নোট — চিত্রসহ", "সূত্র", "কংক্রিট গ্রেড", "বিম-কলাম", "কাঠামো ও স্থায়িত্ব", "মাটি ও ফাউন্ডেশন", "BNBC ও ভূমিকম্প", "প্লাম্বিং ও স্যানিটারি", "ইলেকট্রিক্যাল", "শাটারিং ও সেফটি", "ব্রিজ ও কালভার্ট", "ড্রেনেজ ও পরিবেশ", "ড্রয়িং ও AutoCAD", "সার্ভেয়িং", "রাস্তা ও হাইওয়ে", "পানি ও সেচ", "এস্টিমেটিং", "মালামাল পরীক্ষা", "ভাইভা সংখ্যা"];
   var REF = [
     {"cat": "বিষয়ভিত্তিক নোট — চিত্রসহ", "imp": true, "title": "সিভিল ইঞ্জিনিয়ারিং Basic First — দৈর্ঘ্য (Length)", "body": "<p>দৈর্ঘ্যের বেসিক একক রূপান্তর:</p><div class='table-wrap'><table class='chart'><thead><tr><th>ক্রম</th><th>রূপান্তর</th></tr></thead><tbody><tr><td>১</td><td><strong>1 ইঞ্চি = 2.54 cm</strong></td></tr><tr><td>২</td><td><strong>1 ফুট = 0.3048 m</strong></td></tr><tr><td>৩</td><td><strong>1 মিটার = 3.281 ft</strong></td></tr><tr><td>৪</td><td><strong>1 মিটার = 39.37 inch</strong></td></tr><tr><td>৫</td><td><strong>3 ফুট = 0.9144 m</strong></td></tr><tr><td>৬</td><td><strong>1টি রড = 12 m → 39.37 ফুট</strong> (প্রায় 40 ফুট)</td></tr></tbody></table></div><div class='key-box green'><strong>মনে রাখুন:</strong> মিটার থেকে ফুটে যেতে 3.281 দিয়ে গুণ, ফুট থেকে মিটারে যেতে 0.3048 দিয়ে গুণ। অ্যাপের <strong>একক রূপান্তর</strong> টুলে ধাপসহ হিসাবও পাবেন।</div>"},
     {"cat": "বিষয়ভিত্তিক নোট — চিত্রসহ", "imp": true, "title": "Short Form → Full Meaning (প্রতিষ্ঠান ও কোড)", "body": "<div class='table-wrap'><table class='chart'><thead><tr><th>ক্রম</th><th>Short form</th><th>Full meaning</th></tr></thead><tbody><tr><td>১</td><td><strong>ACI</strong></td><td>American Concrete Institute</td></tr><tr><td>২</td><td><strong>BSTI</strong></td><td>Bangladesh Standards and Testing Institution</td></tr><tr><td>৩</td><td><strong>BNBC</strong></td><td>Bangladesh National Building Code</td></tr><tr><td>৪</td><td><strong>ASTM</strong></td><td>American Society for Testing and Materials</td></tr><tr><td>৫</td><td><strong>ASCE</strong></td><td>American Society of Civil Engineers</td></tr><tr><td>৬</td><td><strong>AASHTO</strong></td><td>American Association of State Highway and Transportation Officials</td></tr><tr><td>৭</td><td><strong>IS</strong></td><td>Indian Standard</td></tr></tbody></table></div><p>BNBC বাংলাদেশের ভবন নির্মাণের কোড; ACI ও ASTM কংক্রিট ও মালামাল পরীক্ষায়, AASHTO রাস্তা-হাইওয়ের কাজে বেশি আসে।</p>"},
@@ -7952,7 +8166,7 @@
   var activeCat = "সব";
   function buildRefCats(){
     refCats.innerHTML = REF_CATS.map(function(c){
-      var chip = '<button class="cat-chip' + (c.indexOf("⭐") === 0 ? " imp-chip" : "") + (c === activeCat ? " active" : "") + '" type="button" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
+      var chip = '<button class="cat-chip' + (c === "সবচেয়ে গুরুত্বপূর্ণ" ? " imp-chip" : "") + (c === activeCat ? " active" : "") + '" type="button" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
       if (c === "সব") chip += '<button class="cat-chip' + (activeCat === "🔖 বুকমার্ক" ? " active" : "") + '" type="button" data-cat="🔖 বুকমার্ক">🔖 বুকমার্ক (' + bnNum(bookmarks.ref.length) + ')</button>';
       return chip;
     }).join("");
@@ -7984,7 +8198,7 @@
     return head + '<div class="ref-card' + (item.imp ? " imp" : "") + '" data-ref-idx="' + entry.idx + '" data-cat="' + esc(item.cat) + '" data-imp="' + (item.imp ? "1" : "0") + '" data-search="' +
       esc((item.cat + " " + item.title + " " + item.body.replace(/<[^>]+>/g, " ")).toLowerCase()) + '">' +
       '<button class="ref-head" type="button" aria-expanded="false"><span>' + bnNum(refSerial[item.cat]) + '. ' + esc(item.title) +
-      (item.imp ? '<span class="imp-badge">⭐ গুরুত্বপূর্ণ</span>' : '') + '</span><span class="chev">▾</span></button>' +
+       '</span><span class="chev">▾</span></button>' +
       '<div class="ref-body"><span class="tag">' + esc(item.cat) + '</span>' +
       '<div class="item-actions">' + pinBtn("ref", entry.idx) + bookmarkBtn("ref", entry.idx) + readBtn("ref", entry.idx) + '</div>' + item.body + '</div></div>';
   }).join("");
@@ -7996,7 +8210,7 @@
     var shown = 0;
     refList.querySelectorAll(".ref-card").forEach(function(card){
       var hitCat = activeCat === "🔖 বুকমার্ক" ? isBookmarked("ref", parseInt(card.getAttribute("data-ref-idx"), 10)) :
-        (!!q || activeCat === "সব" || (activeCat.indexOf("⭐") === 0 ? card.getAttribute("data-imp") === "1" : card.getAttribute("data-cat") === activeCat));
+        (!!q || activeCat === "সব" || (activeCat === "সবচেয়ে গুরুত্বপূর্ণ" ? card.getAttribute("data-imp") === "1" : card.getAttribute("data-cat") === activeCat));
       var hitQ = !q || searchMatch(q, card.getAttribute("data-search"));
       var hit = hitCat && hitQ;
       card.style.display = hit ? "" : "none";
@@ -8084,20 +8298,19 @@
     row.innerHTML = items.map(function(it){
       return '<span class="pin-chip"><button class="pin-open" type="button" data-pin-open-' + it.kind + '="' + it.idx + '">' +
         esc(it.title) + '</button>' +
-        '<button class="pin-x" type="button" data-pin-remove-' + it.kind + '="' + it.idx + '" aria-label="পিন সরান: ' + esc(it.title) + '">✕</button></span>';
+        '<button class="pin-x" type="button" data-pin-remove-' + it.kind + '="' + it.idx + '" aria-label="সামনে থেকে সরান: ' + esc(it.title) + '">সরান</button></span>';
     }).join("");
   }
   function togglePin(kind, idx){
     var list = pins[kind], i = list.indexOf(idx);
-    if (i === -1){ list.unshift(idx); showToast("পিন করা হয়েছে — হিসাব অংশে থাকবে"); }
-    else { list.splice(i, 1); showToast("পিন সরিয়ে দেওয়া হয়েছে"); }
+    if (i === -1){ list.unshift(idx); showToast("সামনে রাখা হয়েছে — হিসাবের উপরে থাকবে"); }
+    else { list.splice(i, 1); showToast("সামনে থেকে সরিয়ে দেওয়া হয়েছে"); }
     storeSet("cc-pins", pins);
     document.querySelectorAll("[data-pin-" + kind + '="' + idx + '"]').forEach(function(b){
       var on = isPinned(kind, idx);
       b.classList.toggle("on", on);
       b.setAttribute("aria-pressed", on ? "true" : "false");
-      if (!b.classList.contains("tool-pin"))
-        b.textContent = on ? "পিন করা আছে" : "পিন করুন";
+      b.textContent = on ? "সামনে রাখা আছে" : "সামনে রাখুন";
     });
     renderPins();
   }
@@ -8723,7 +8936,7 @@
     convert:{what:"ফুট-মিটার, কাঠা-শতাংশ, ব্রাস-ঘনফুটসহ দৈর্ঘ্য, ক্ষেত্রফল, জমি ও আয়তনের একক বদলে দেয়।",when:"ড্রয়িং বা দলিলের মাপ অন্য এককে বুঝতে, সাইটে মাপ মেলাতে।",ex:"১ মিটার = প্রায় ৩.২৮ ফুট; ১ ব্রাস = ১০০ ঘনফুট।"},
     siteeng:{what:"সাইট ইঞ্জিনিয়ারের ১২টি সোনালি নিয়ম, কাজ শুরুর প্রস্তুতি, প্রতিদিনের দায়িত্ব, লেআউট-লেভেল, খনন-ফাউন্ডেশন, ড্রয়িং পড়া, ইনডেন্ট, ঢালাইয়ের দিন, মান যাচাই, খাতাপত্র, সময়-খরচ-বিল নিয়ন্ত্রণ আর সমস্যার সমাধান — সহজ ভাষায় সাজানো গাইড।",when:"সাইটে কাজ শেখা, প্রতিদিনের কাজ গোছানো আর ভাইভা-ইন্টারভিউর প্রস্তুতিতে।",ex:"উপরে “প্রতিদিনের দায়িত্ব” চাপ দিলে সকাল থেকে বিকালের কাজের তালিকা পাবেন।"},
     checklist:{what:"প্রতিদিন সাইটে কাজ শুরুর আগে ও শেষে টিক দিয়ে যাচাই করার তালিকা — নিরাপত্তা, ঢালাই, কিউরিংসহ সব দরকারি বিষয়।",when:"প্রতিদিন সকালে ও কাজ শেষে — কিছু বাদ গেছে কিনা নিশ্চিত হতে।",ex:"ঢালাইয়ের দিন রড, কভার, শাটারিংয়ের টিকগুলো আগে মিলিয়ে নিন।"},
-    mustknow:{what:"একজন সিভিল ইঞ্জিনিয়ারের সবচেয়ে জানা দরকার মূল ক্ষেত্রগুলো — সংক্ষেপে মূল কথা আর সংশ্লিষ্ট প্রশ্ন-নোট-টুলের লিংকসহ।",when:"কী কী জানতেই হবে বুঝতে, পড়ার পরিকল্পনা সাজাতে।",ex:"⭐ চিহ্নিত কার্ডগুলো আগে পড়ুন — ওগুলোই সবচেয়ে গুরুত্বপূর্ণ।"},
+    mustknow:{what:"একজন সিভিল ইঞ্জিনিয়ারের সবচেয়ে জানা দরকার মূল ক্ষেত্রগুলো — সংক্ষেপে মূল কথা আর সংশ্লিষ্ট প্রশ্ন-নোট-টুলের লিংকসহ।",when:"কী কী জানতেই হবে বুঝতে, পড়ার পরিকল্পনা সাজাতে।",ex:"কার্ড খুললেই মূল কথা ও সংশ্লিষ্ট প্রশ্ন, নোট ও টুলের লিংক পাবেন।"},
     rules:{what:"বাড়ি বানানোর নিয়ম সহজ ভাষায় — সেটব্যাক, FAR, গ্রাউন্ড কভারেজ, রাস্তা ও উচ্চতা, পার্কিং, প্ল্যান অনুমোদন।",when:"জমি কেনা, প্ল্যান করা বা অনুমোদনের আগে নিয়ম বুঝতে।",ex:"সেটব্যাক মানে জমির সীমানা থেকে ছাড় দিয়ে ভবন বসানো — ছবিসহ বোঝানো আছে।"},
     qa:{what:"🎓 ভাইভার জন্য গুরুত্বপূর্ণ ২০০ প্রশ্ন, আর 📚 আরও প্রশ্নোত্তর — বিভিন্ন বিষয়ে সাজানো প্রশ্নোত্তর, সঙ্গে কুইজ মোড — প্রশ্ন বেছে উত্তর লুকিয়ে নিজেকে যাচাই করা যায়, শেষে ভুলগুলো আবার দেওয়া যায়।",when:"ভাইভা, ইন্টারভিউ ও চাকরির পরীক্ষার প্রস্তুতিতে।",ex:"কুইজ মোডে ২০টি বেছে প্রশ্ন দেখে আগে নিজে ভাবুন, তারপর উত্তর মিলিয়ে স্কোর দেখুন।"},
     ref:{what:"সূত্র ও নোটের কার্ড — বিষয়ভিত্তিক নোট — চিত্রসহ, গভীর-অগভীর ফাউন্ডেশন ও সব ধরনের পাইল, মাটি পরীক্ষা-SPT, ওয়াটারপ্রুফিং, নেগেটিভ মোমেন্ট, মোমেন্ট প্রতিরোধ ব্যবস্থা, কাঠামোর স্থায়িত্ব, BNBC 2020সহ সব মূল বিষয়।",when:"কোনো সূত্র বা নিয়ম দ্রুত দেখে নিতে, পড়াশোনা ও ভাইভার প্রস্তুতিতে।",ex:"উপরে খুঁজুন বাক্সে “পাইল” বা “SPT” লিখলেই ছবিসহ ওই নোট আসবে।"},
@@ -9240,16 +9453,6 @@
     return new Blob(chunks, {type:"application/pdf"});
   }
   function downloadBlob(blob, filename){
-    if (window.AndroidDownloader && window.AndroidDownloader.saveBase64) {
-      var reader = new FileReader();
-      reader.onload = function(){
-        var b64 = String(reader.result).split(",")[1] || "";
-        window.AndroidDownloader.saveBase64(filename, blob.type || "application/octet-stream", b64);
-      };
-      reader.onerror = function(){ showToast("ডাউনলোড হয়নি"); };
-      reader.readAsDataURL(blob);
-      return;
-    }
     try {
       var url = URL.createObjectURL(blob);
       var a = document.createElement("a");
@@ -9826,7 +10029,7 @@
      চেকের পথ: fetch (cache: no-store) → XMLHttpRequest → cache-bust URL দিয়ে আবার
      fetch ও XHR। একটা পথ ব্যর্থ হলেই পরেরটা নিজে নিজে চেষ্টা করে, তাই পুরোনো
      WebView বা ক্যাশের সমস্যায় আপডেট চেক আটকে থাকে না। */
-  var APP_VERSION = "10.14";
+  var APP_VERSION = "10.17";
   var UPDATE_INFO_URL = "https://ahasan-civilhub.github.io/version.json";
   var DEFAULT_APK_URL = "https://ahasan-civilhub.github.io/civil-calculator.apk";
   var UPDATE_CHECK_LABEL = "🔄 নতুন আপডেট আছে কিনা দেখুন";
@@ -9889,14 +10092,7 @@
      যাবে, বারবার বিরক্ত করবে না। অ্যাপ বন্ধ থাকলে পরেরবার খুললেই উপরের
      ব্যানারে জানিয়ে দেওয়া হবে। */
   function notifySupported(){
-    return typeof window !== "undefined" &&
-      ((window.AndroidDownloader && window.AndroidDownloader.showNotification) ||
-       "Notification" in window);
-  }
-  function notifyPerm(){
-    if (window.AndroidDownloader && window.AndroidDownloader.notificationPermission)
-      return window.AndroidDownloader.notificationPermission();
-    return ("Notification" in window) ? Notification.permission : "denied";
+    return typeof window !== "undefined" && "Notification" in window;
   }
   function notifyOptedIn(){
     return storeGet("cc-update-notify", "0") === "1";
@@ -9917,7 +10113,7 @@
       setNotifyStatus("এই অ্যাপে ফোনের নোটিফিকেশন পাওয়া যাচ্ছে না — তবে নতুন আপডেট এলে অ্যাপের উপরেই বড় ব্যানার উঠবে, এক চাপেই আপডেট করা যাবে।");
       return;
     }
-    var perm = notifyPerm();
+    var perm = Notification.permission;
     var on = notifyOptedIn() && perm === "granted";
     enableBtn.hidden = on;
     if (testBtn) testBtn.hidden = !on;
@@ -9933,11 +10129,7 @@
     }
   }
   function fireUpdateNotification(title, body, isTest){
-    if (!notifySupported() || notifyPerm() !== "granted") return Promise.resolve(false);
-    if (window.AndroidDownloader && window.AndroidDownloader.showNotification){
-      try { window.AndroidDownloader.showNotification(title, body, !!isTest); return Promise.resolve(true); }
-      catch(e){ return Promise.resolve(false); }
-    }
+    if (!notifySupported() || Notification.permission !== "granted") return Promise.resolve(false);
     var opts = {
       body: body,
       tag: isTest ? "civil-calculator-test" : "civil-calculator-update",
@@ -9993,7 +10185,7 @@
   if ($("notify-enable")) $("notify-enable").addEventListener("click", function(){
     var btn = $("notify-enable");
     if (!notifySupported()){ syncNotifyUI(); return; }
-    if (notifyPerm() === "denied"){ syncNotifyUI(); showToast("অনুমতি বন্ধ আছে — ব্রাউজারের 🔒/ⓘ থেকে Notifications Allow করুন"); return; }
+    if (Notification.permission === "denied"){ syncNotifyUI(); showToast("অনুমতি বন্ধ আছে — ব্রাউজারের 🔒/ⓘ থেকে Notifications Allow করুন"); return; }
     btn.disabled = true;
     btn.textContent = "⏳ অনুমতি চাওয়া হচ্ছে…";
     var done = function(perm){
@@ -10010,36 +10202,20 @@
         ).then(function(sent){
           if (!sent) setNotifyStatus("✅ নোটিফিকেশন চালু আছে। এই ব্রাউজারে পরীক্ষার নোটিফিকেশন পাঠানো যায়নি — নতুন আপডেট এলে অ্যাপের উপরে ব্যানার তো উঠবেই।", "ok");
         });
-        document.querySelectorAll('a[download="civil-calculator.apk"]').forEach(function(el){
-    el.addEventListener("click", function(ev){
-      if (window.AndroidDownloader && window.AndroidDownloader.openExternal){
-        ev.preventDefault();
-        var href = el.getAttribute("href") || "";
-        var url = /^https?:\/\//.test(href) ? href : DEFAULT_APK_URL;
-        window.AndroidDownloader.openExternal(url);
-        showToast("ডাউনলোড শুরু হচ্ছে…");
-      }
-    });
-  });
-  checkForUpdate(false);
+        checkForUpdate(false);
       } else {
         storeSet("cc-update-notify", "0");
         syncNotifyUI();
         showToast("নোটিফিকেশন চালু হয়নি — আপডেটের ব্যানার অ্যাপের উপরেই উঠবে");
       }
     };
-    if (window.AndroidDownloader && window.AndroidDownloader.requestNotificationPermission){
-      window.__ccNotifyDone = done;
-      window.AndroidDownloader.requestNotificationPermission();
-      return;
-    }
     try {
       var req = Notification.requestPermission();
-      if (req && typeof req.then === "function") req.then(done).catch(function(){ done(notifyPerm()); });
-      else done(notifyPerm());
+      if (req && typeof req.then === "function") req.then(done).catch(function(){ done(Notification.permission); });
+      else done(Notification.permission);
     } catch(e){
       try { Notification.requestPermission(done); }
-      catch(e2){ done(notifyPerm()); }
+      catch(e2){ done(Notification.permission); }
     }
   });
   if ($("notify-test")) $("notify-test").addEventListener("click", function(){
