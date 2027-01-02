@@ -838,7 +838,6 @@
   body[data-view="tool"] #quick,
   body[data-view="tool"] #site-quick,
   body[data-view="tool"] #quick-access,
-  body[data-view="tool"] #pinned-sec,
   body[data-view="tool"] #share-section,
   body[data-view="tool"] #about-section{display:none}
   body[data-view="share"] header.hero,
@@ -849,7 +848,6 @@
   body[data-view="share"] #quick,
   body[data-view="share"] #site-quick,
   body[data-view="share"] #quick-access,
-  body[data-view="share"] #pinned-sec,
   body[data-view="share"] #tools,
   body[data-view="share"] .panel,
   body[data-view="share"] .history{display:none}
@@ -1211,49 +1209,24 @@
   .voice-status.err,.voice-set-status.err{color:var(--danger,#c0392b);font-weight:700}
   .voice-set-status.live{color:var(--gold-text);font-weight:800}
   .voice-set-status.ok{color:var(--good);font-weight:700}
-  body[data-view="tool"] .voice-status,body[data-view="share"] .voice-status{display:none!important}
+  body[data-view="tool"] .voice-status,body[data-view="share"] .voice-status,
+  body[data-view="tool"] #search-suggest,body[data-view="share"] #search-suggest{display:none!important}
   .qa-item.flash,.ref-card.flash,.must-card.flash{outline:3px solid var(--gold);outline-offset:2px}
   @media print{.voice-status{display:none!important}}
 
-  /* ===== v10.10 সাজানো-গোছানো: আলাদা বিভাগ, আলাদা প্যাটার্ন ===== */
-  .menu-sec{border:1.5px solid var(--line);border-radius:22px;padding:16px 14px 14px;margin-top:16px}
-  .menu-sec.sec-gold{background:linear-gradient(160deg,var(--gold-soft),var(--surface) 78%);border-color:var(--gold)}
-  .menu-sec.sec-work{background:linear-gradient(160deg,var(--accent-soft),var(--surface) 78%)}
-  .menu-sec.sec-learn{background:linear-gradient(160deg,rgba(20,145,155,.14),var(--surface) 78%)}
-  .menu-sec.sec-app{background:linear-gradient(160deg,var(--surface2),var(--surface) 78%)}
-  .menu-sec-head{display:flex;align-items:center;gap:12px;margin:0 2px 12px}
-  .menu-sec-head .ms-ic{flex:0 0 auto;width:44px;height:44px;border-radius:14px;display:flex;
-    align-items:center;justify-content:center;font-size:23px;line-height:1;color:#fff;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 14px rgba(12,39,64,.18)}
-  .menu-sec-head .ms-t{display:block;font-size:19px;font-weight:800;line-height:1.4}
-  .menu-sec-head .ms-d{display:block;color:var(--muted);font-size:13.5px;line-height:1.55}
-  .menu-sec .menu-list{gap:10px}
-  .menu-sec .menu-row{background:var(--surface)}
+  /* ===== v10.5-এর মতো সহজ গ্রুপ ও টাইল ===== */
   .quick-access .home-card{border-radius:18px}
-  .group-label{font-size:16px;font-weight:800;color:var(--ink);margin:18px 2px 4px}
+  .group-label{font-size:15px;font-weight:800;color:var(--gold-text);margin:18px 2px 4px}
   .group-label:first-child{margin-top:2px}
   .group-label::after{height:2px;border-radius:99px;background:linear-gradient(90deg,var(--gold),transparent)}
   .tool-btn .tb-t{display:block;font-weight:800;line-height:1.45}
-  .tool-btn .tb-d{display:block;margin-top:2px;font-size:12px;font-weight:600;color:var(--muted);line-height:1.5}
-  .tool-btn.active .tb-d{color:inherit;opacity:.85}
-  .list-cat-head{display:flex;align-items:center;gap:10px;margin:20px 2px 10px;
-    font-size:17px;font-weight:800;line-height:1.45}
-  .list-cat-head:first-child{margin-top:2px}
-  .list-cat-head::after{content:"";flex:1;height:2px;border-radius:99px;
-    background:linear-gradient(90deg,var(--gold),transparent)}
-  .list-cat-head[hidden]{display:none}
   .set-subhead{display:flex;align-items:center;gap:10px;margin:22px 2px 4px;
     font-size:16.5px;font-weight:800;line-height:1.45}
   .set-subhead:first-of-type{margin-top:6px}
   .set-subhead::after{content:"";flex:1;height:2px;border-radius:99px;
     background:linear-gradient(90deg,var(--gold),transparent)}
-  @media (max-width:560px){
-    .menu-sec{padding:14px 11px 12px;border-radius:20px}
-    .tool-btn .tb-d{font-size:11.5px}
-  }
-  @media print{.menu-sec,.list-cat-head{display:none!important}}
 
-  /* ===== v10.10 বুকমার্ক, পড়ে শোনানো, সাজেশন, ফিল্টার ===== */
+  /* ===== বুকমার্ক, পড়ে শোনানো, সাজেশন, ফিল্টার ===== */
   .item-actions{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 12px}
   .act-chip{appearance:none;cursor:pointer;font:inherit;font-weight:800;font-size:14px;
     color:var(--ink);background:var(--surface2);border:1.5px solid var(--line);
@@ -1267,27 +1240,6 @@
   .suggest-row .sg-label{font-size:13.5px;font-weight:800;color:var(--muted)}
   .g-filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
   @media print{.item-actions,.suggest-row,.g-filters{display:none!important}}
-  .pinned-sec{margin-top:14px;border:1.5px solid var(--gold);border-radius:20px;padding:14px 16px;
-    background:linear-gradient(160deg,var(--gold-soft),var(--surface) 80%)}
-  .pinned-sec[hidden]{display:none}
-  .pinned-sec h3{margin:0 0 4px;font-size:18px}
-  .pinned-sec .pin-sub{margin:0 0 10px;color:var(--muted);font-size:13.5px;line-height:1.6}
-  .pin-row{display:flex;flex-wrap:wrap;gap:8px}
-  .pin-chip{display:inline-flex;align-items:center;gap:2px;max-width:100%}
-  .pin-chip .pin-open{appearance:none;cursor:pointer;font:inherit;font-weight:800;font-size:14px;
-    color:var(--ink);background:var(--surface);border:1.5px solid var(--gold);
-    border-radius:999px;min-height:46px;padding:0 8px 0 16px;max-width:calc(100vw - 90px);
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .pin-chip .pin-x{appearance:none;cursor:pointer;font:inherit;font-weight:800;font-size:14px;
-    color:var(--muted);background:var(--surface);border:1.5px solid var(--line);
-    border-radius:50%;width:38px;height:38px;flex:0 0 auto}
-  .pin-chip .pin-open:active,.pin-chip .pin-x:active{transform:scale(.97)}
-  @media print{.pinned-sec{display:none!important}}
-  .tool-pin{position:absolute;top:0;left:0;width:44px;height:44px;border:none;background:transparent;
-    cursor:pointer;font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;
-    opacity:.45;z-index:2}
-  .tool-pin.on{opacity:1;background:var(--gold-soft);border-radius:0 0 14px 0}
-  .tool-pin:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 
   /* ===== v10.4 easy search: few letters / any word / fuzzy ===== */
   .g-item{align-items:flex-start}
@@ -1297,7 +1249,7 @@
   .g-item .gt{margin-top:2px}
   .se-sec.flash,.check-item.flash{outline:3px solid var(--gold);outline-offset:3px;border-radius:12px}
 
-  /* ===== v10.12 সার্চে সব ফলাফল: ধরন অনুযায়ী গ্রুপ + সংখ্যা ===== */
+  /* ===== সার্চে সব ফলাফল: ধরন অনুযায়ী গ্রুপ + সংখ্যা ===== */
   .g-results h4 .g-total{color:var(--ink)}
   .g-group-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:16px 8px 2px;font-size:15px;font-weight:900;color:var(--ink)}
   .g-group-head .g-count{font-size:12.5px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 10px}
@@ -1305,26 +1257,6 @@
   .g-end{margin:14px 8px 6px;color:var(--muted);font-size:13.5px;font-weight:700;text-align:center}
   @media print{.g-end{display:none!important}}
 
-  /* ===== v10.13 টুল টাইলে সিরিয়াল নম্বর + পিক অপশন ===== */
-  .tool-btn{position:relative;padding-top:34px}
-  .tb-serial{position:absolute;top:7px;left:50%;transform:translateX(-50%);
-    min-width:27px;height:27px;padding:0 7px;border-radius:999px;
-    display:inline-flex;align-items:center;justify-content:center;
-    background:var(--surface);border:1.5px solid var(--gold);color:var(--gold-text);
-    font-size:14px;font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
-  .tool-btn.active .tb-serial{background:var(--grad-gold);border-color:var(--gold);color:#231600;
-    box-shadow:0 4px 10px rgba(160,110,10,.35)}
-  .tb-pick{margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:4px;
-    min-height:27px;padding:3px 12px;border-radius:999px;white-space:nowrap;
-    border:1.5px solid var(--gold);background:var(--surface);color:var(--gold-text);
-    font-size:12.5px;font-weight:900;line-height:1.4}
-  .tb-pick .pick-on{display:none}
-  .tool-btn.active{border-width:2.5px;box-shadow:0 0 0 3px var(--gold-soft),0 10px 24px rgba(160,110,10,.25)}
-  .tool-btn.active .tb-pick{background:var(--grad-gold);border-color:var(--gold);color:#231600}
-  .tool-btn.active .tb-pick .pick-off{display:none}
-  .tool-btn.active .tb-pick .pick-on{display:inline}
-  @media (max-width:560px){.tb-pick{font-size:11.5px;padding:3px 9px}}
-  @media print{.tb-pick{display:none!important}}
 </style>
 </head>
 <body data-view="home" data-group="calc">
@@ -1340,14 +1272,9 @@
       </div>
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">ডার্ক মোড</button>
     </div>
-    <div class="hero-credit"><span class="hc-seg">🎁 সবকিছু ফ্রি, একসাথে সব সুবিধা।</span><span class="hc-seg">সংস্করণ <span id="hero-version">v10.13</span></span><span class="hc-seg" id="net-status" role="status">📴 অফলাইনেও চলবে</span></div>
+    <div class="hero-credit"><span class="hc-seg">সংস্করণ <span id="hero-version">v10.5</span></span><span class="hc-seg" id="net-status" role="status">📴 অফলাইনেও চলবে</span></div>
   </header>
 
-  <section class="pinned-sec" id="pinned-sec" aria-label="পিন করা" hidden>
-    <h3>📌 পিন করা</h3>
-    <p class="pin-sub">পিন করা টুল, প্রশ্ন, নোট ও রুলস সবার উপরে — এক চাপেই খুলুন। সরাতে ✕ চাপুন।</p>
-    <div class="pin-row" id="pin-row"></div>
-  </section>
 
   <div class="update-banner" id="update-banner" role="alert" hidden>
     <a id="update-banner-link" href="https://ahasan-civilhub.github.io/civil-calculator.apk" download="civil-calculator.apk">
@@ -1390,7 +1317,7 @@
   </button>
 
   <section class="quick-access" id="quick-access" aria-label="দ্রুত খুলুন">
-    <div class="qa-head"><h3>⚡ দ্রুত খুলুন</h3><p>পছন্দের, বেশি ব্যবহৃত ও সাম্প্রতিক টুল — এক চাপেই খুলুন</p></div>
+    <div class="qa-head"><h3>⚡ দ্রুত খুলুন</h3></div>
     <div class="home-tools" id="home-tools">
       <div class="home-card fav-card" id="fav-card">
         <h3>⭐ পছন্দের টুল</h3>
@@ -1418,15 +1345,11 @@
 
   <div class="quick" id="quick">
     <h3 class="sec-title">কী করতে চান?</h3>
-    <section class="menu-sec sec-gold" aria-label="আগে জানুন">
-    <div class="menu-sec-head"><span class="ms-ic ic-gold" aria-hidden="true">⭐</span><span><span class="ms-t">আগে জানুন</span><span class="ms-d">সবচেয়ে দরকারি বিষয় সবার আগে</span></span></div>
+    <p class="menu-group">⭐ আগে জানুন</p>
     <div class="menu-list">
       <button class="menu-row menu-row-imp js-cat" type="button" data-cat="mustknow"><span class="ct-ic ic-gold" aria-hidden="true">⭐</span><span class="mr-txt"><span class="ct-t">সবচেয়ে গুরুত্বপূর্ণ</span><span class="ct-d">রুলস, সাইট, ভাইভা ও নোটের মূল বিষয়</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
     </div>
-    </section>
-
-    <section class="menu-sec sec-work" aria-label="কাজ করুন">
-    <div class="menu-sec-head"><span class="ms-ic ic-orange" aria-hidden="true">🧮</span><span><span class="ms-t">কাজ করুন</span><span class="ms-d">হিসাব, চেকলিস্ট, বিল ও দর — প্রতিদিনের কাজ</span></span></div>
+    <p class="menu-group">কাজ করুন</p>
     <div class="menu-list">
       <button class="menu-row js-cat" type="button" data-cat="calc"><span class="ct-ic ic-orange" aria-hidden="true">🧮</span><span class="mr-txt"><span class="ct-t">হিসাব</span><span class="ct-d">কংক্রিট, রড, রিং, কিউব, BOQ-বিল</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="checklist"><span class="ct-ic ic-green" aria-hidden="true">✅</span><span class="mr-txt"><span class="ct-t">সাইট চেকলিস্ট</span><span class="ct-d">প্রতিদিন সাইটে টিক দিয়ে যাচাই করুন</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
@@ -1435,25 +1358,18 @@
       <button class="menu-row js-cat" type="button" data-cat="sitenotes"><span class="ct-ic ic-teal" aria-hidden="true">📝</span><span class="mr-txt"><span class="ct-t">সাইট নোট</span><span class="ct-d">সাইটের কথা লিখে রাখুন</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="pricelist"><span class="ct-ic ic-plum" aria-hidden="true">🏷️</span><span class="mr-txt"><span class="ct-t">দাম / দর তালিকা</span><span class="ct-d">মালামালের নিজের বাজারের দর বসিয়ে রাখুন</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
     </div>
-    </section>
-
-    <section class="menu-sec sec-learn" aria-label="শিখুন">
-    <div class="menu-sec-head"><span class="ms-ic ic-teal" aria-hidden="true">🎓</span><span><span class="ms-t">শিখুন</span><span class="ms-d">ভাইভা, নোট, রুলস ও সাইটের নিয়ম</span></span></div>
+    <p class="menu-group">শিখুন</p>
     <div class="menu-list">
       <button class="menu-row js-cat" type="button" data-cat="qa"><span class="ct-ic ic-gold" aria-hidden="true">🎓</span><span class="mr-txt"><span class="ct-t">ভাইভা</span><span class="ct-d">গুরুত্বপূর্ণ প্রশ্ন, বিষয়ভিত্তিক প্রশ্নোত্তর ও কুইজ</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="ref"><span class="ct-ic ic-navy" aria-hidden="true">📐</span><span class="mr-txt"><span class="ct-t">নোট ও সূত্র</span><span class="ct-d">চিত্রসহ নোট, সূত্র ও BNBC 2020</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="rules"><span class="ct-ic ic-gold" aria-hidden="true">📏</span><span class="mr-txt"><span class="ct-t">রুলস</span><span class="ct-d">সেটব্যাক, কভার, ল্যাপ, স্পেসিং — কতটা ছাড় দিতে হয় টেবিলসহ</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="siteeng"><span class="ct-ic ic-teal" aria-hidden="true">🏗️</span><span class="mr-txt"><span class="ct-t">সাইট ইঞ্জিনিয়ার</span><span class="ct-d">সোনালি নিয়ম, ঢালাই, ল্যাপিং, গাঁথুনি</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
     </div>
-    </section>
-
-    <section class="menu-sec sec-app" aria-label="অ্যাপ">
-    <div class="menu-sec-head"><span class="ms-ic ic-navy" aria-hidden="true">⚙️</span><span><span class="ms-t">অ্যাপ</span><span class="ms-d">শেয়ার, আপডেট, সাহায্য ও সেটিংস</span></span></div>
+    <p class="menu-group">অ্যাপ</p>
     <div class="menu-list">
       <button class="menu-row js-cat" type="button" data-cat="share"><span class="ct-ic ic-navy" aria-hidden="true">↗</span><span class="mr-txt"><span class="ct-t">শেয়ার ও আপডেট</span><span class="ct-d">APK ডাউনলোড, লিংক পাঠানো, আপডেট চেক</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
-      <button class="menu-row js-cat" type="button" data-cat="help"><span class="ct-ic ic-teal" aria-hidden="true">❓</span><span class="mr-txt"><span class="ct-t">সাহায্য ও সেটিংস</span><span class="ct-d">ধাপে ধাপে গাইড · ডার্ক মোড · লেখা বড়-ছোট · 🎤 ভয়েস সার্চ · 🔔 নোটিফিকেশন</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row js-cat" type="button" data-cat="help"><span class="ct-ic ic-teal" aria-hidden="true">❓</span><span class="mr-txt"><span class="ct-t">সাহায্য ও সেটিংস</span><span class="ct-d">ধাপে ধাপে গাইড · ডার্ক মোড · লেখা বড়-ছোট · 🎤 ভয়েস সার্চ</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
     </div>
-    </section>
   </div>
 
   <div class="site-quick" id="site-quick">
@@ -2453,7 +2369,7 @@
   <!-- Q&A -->
   <section class="panel" id="panel-qa">
     <h2>🎓 ভাইভার জন্য গুরুত্বপূর্ণ ২০০ প্রশ্ন</h2>
-    <p class="sub">আগে গুরুত্বপূর্ণ প্রশ্নগুলো পড়ুন, তারপর বিষয়ভিত্তিক প্রশ্নোত্তর ও কুইজে অনুশীলন করুন। উত্তর খুললে 📌 পিন ও 🔖 বুকমার্ক করে রাখা যাবে, 🔊 শুনুন চাপলে পড়ে শোনাবে। পিন করা প্রশ্ন হোমের একদম উপরে থাকবে।</p>
+    <p class="sub">আগে গুরুত্বপূর্ণ প্রশ্নগুলো পড়ুন, তারপর বিষয়ভিত্তিক প্রশ্নোত্তর ও কুইজে অনুশীলন করুন। উত্তর খুললে 🔖 বুকমার্ক করে রাখা যাবে, 🔊 শুনুন চাপলে পড়ে শোনাবে।</p>
     <div class="qa-toolbar" role="group" aria-label="মোড বেছে নিন">
       <button class="cat-chip mode-chip" id="qa-mode-list" type="button" aria-pressed="true">🎓 গুরুত্বপূর্ণ ২০০ প্রশ্ন</button>
       <button class="cat-chip mode-chip" id="qa-mode-extra" type="button" aria-pressed="false">📚 আরও প্রশ্নোত্তর — বিষয়ভিত্তিক সাজানো</button>
@@ -2493,7 +2409,7 @@
   <!-- Reference -->
   <section class="panel" id="panel-ref">
     <h2>সূত্র ও নোট</h2>
-    <p class="sub">বিষয় বেছে পড়ুন — চিত্র, সূত্র ও উদাহরণসহ। ⭐ চিহ্নিতগুলো সবচেয়ে গুরুত্বপূর্ণ। নোট খুললে 📌 পিন ও 🔖 বুকমার্ক করা যাবে, 🔊 শুনুন চাপলে পড়ে শোনাবে। পিন করা নোট হোমের একদম উপরে থাকবে।</p>
+    <p class="sub">বিষয় বেছে পড়ুন — চিত্র, সূত্র ও উদাহরণসহ। ⭐ চিহ্নিতগুলো সবচেয়ে গুরুত্বপূর্ণ। নোট খুললে 🔖 বুকমার্ক করা যাবে, 🔊 শুনুন চাপলে পড়ে শোনাবে।</p>
     <input class="inner-search" id="ref-search" type="search" placeholder="কয়েকটা শব্দ লিখুন — ফুটিং, বালি, শিয়ার, ল্যাপিং, SPT" aria-label="সূত্র ও নোট খুঁজুন">
     <div class="cat-chips" id="ref-cats"></div>
     <div id="ref-list"></div>
@@ -3503,50 +3419,15 @@
     <div class="about-head"><svg class="app-logo" viewBox="0 0 64 64" role="img" aria-label="Civil Calculator লোগো" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg-bg-about" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a44"/><stop offset=".58" stop-color="#17557f"/><stop offset="1" stop-color="#0e3a5c"/></linearGradient><linearGradient id="lg-hat-about" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lg-bg-about)"/><rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><path d="M14 54V36h17v18Z" fill="#eaf3fa"/><path d="M17.5 36v-3h10v3Z" fill="#c9ddef"/><rect x="18" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="24.4" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="18" y="47" width="3.6" height="4" rx=".8" fill="#f97316"/><rect x="24.4" y="47" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="33" y="34" width="18" height="20" rx="3.5" fill="#ffffff"/><rect x="36.5" y="37.5" width="11" height="4" rx="1" fill="#f97316"/><circle cx="38.7" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="42" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="38.7" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="42" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="49.7" r="1.4" fill="#f97316"/><rect x="11" y="54.5" width="42" height="3" rx="1.5" fill="#ffb020"/><rect x="28.5" y="10" width="7" height="12" rx="3" fill="#ffcf5c"/><path d="M19 31c0-10 6-16 13-16s13 6 13 16Z" fill="url(#lg-hat-about)"/><path d="M24.5 27c.8-5.5 3.4-9 6.8-10.4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.4" stroke-linecap="round"/><rect x="14.5" y="30.5" width="35" height="5.5" rx="2.75" fill="#e85d04"/></svg><h3>অ্যাপ সম্পর্কে</h3></div>
     <div class="ab-rows">
       <div class="ab-row"><span class="k">অ্যাপ</span><span class="v">Civil Calculator (সিভিল ক্যালকুলেটর)</span></div>
-      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">10.13</span></div>
+      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">10.5</span></div>
       <div class="ab-row"><span class="k">Developed by</span><span class="v">Ahasan Ullah</span></div>
     </div>
     <div class="whats-new">
-      <h4>নতুন সংস্করণ — v10.13</h4>
-      <ul>
-        <li>🔢 টুলে সিরিয়াল ও পিক অপশন — প্রতিটি ভাগের টুলে ১, ২, ৩ করে সিরিয়াল নম্বর; প্রতিটি টাইলের নিচে “👆 পিক করুন”, আর যেটা পিক করা সেটায় “✓ পিক করা” ও সোনালি বর্ডার — দেখলেই বোঝা যাবে কোনটা বাছা হয়েছে</li>
-      </ul>
-      <h4>আগের সংস্করণ — v10.12</h4>
-      <ul>
-        <li>🔍 সার্চে সব ফলাফল — “শিয়ার” লিখলেই শিয়ার নিয়ে যত লেখা আছে সবই আসবে, কোনো সীমা ছাড়া; প্রশ্নোত্তর, নোট, রুলস, টুল — ধরন অনুযায়ী গ্রুপে সাজানো, মোট ও প্রতি গ্রুপের সংখ্যাসহ, মিল থাকা শব্দটা চিহ্নিত করে</li>
-      </ul>
-      <h4>আগের সংস্করণ — v10.11</h4>
-      <ul>
-        <li>🔢 প্রশ্ন ও নোটে পরিষ্কার সিরিয়াল — প্রতিটি বিভাগে ১, ২, ৩ করে সাজানো; পুরনো নম্বর বাদ, খুঁজে পাওয়া আরও সহজ</li>
-        <li>🔍 সব জায়গায় সার্চ — হিসাবের টুলে ও সাইট ইঞ্জিনিয়ার অংশেও এখন খুঁজে পাওয়া যাবে; হোম, ভাইভা, নোট, রুলসের সার্চ আগের মতোই</li>
-      </ul>
-      <h4>আগের সংস্করণ — v10.10</h4>
-      <ul>
-        <li>🔔 আপডেট নোটিফিকেশন — নতুন সংস্করণ এলে অ্যাপের উপরে ব্যানার উঠবে, এক চাপেই আপডেট; অ্যাপ খোলা থাকলে নিজে নিজেই মাঝে মাঝে চেক হবে, আর সেটিংস থেকে নোটিফিকেশন চালু করলে ফোনেও জানান দেবে</li>
-        <li>🗂️ সবকিছু আলাদা ভাগে সাজানো — হোমে আগে জানুন, কাজ করুন, শিখুন ও অ্যাপ আলাদা আলাদা অংশে; হিসাবের টুল বিষয় অনুযায়ী ভাগে ভাগে শিরোনামসহ; ভাইভা ও নোটেও বিষয়ের শিরোনাম ধরে সাজানো — যা দরকার সহজেই পাওয়া যাবে</li>
-        <li>🔖 বুকমার্ক ও 🔊 পড়ে শোনানো — প্রশ্ন ও নোট বুকমার্ক করে রাখুন, “🔖 বুকমার্ক” চিপে একসঙ্গে পাবেন; উত্তর পড়ে শোনাবে। সার্চে সাজেশন, আগে খোঁজা শব্দ আর ফলাফলের ধরন অনুযায়ী ফিল্টারও এসেছে</li>
-        <li>🎁 সবকিছু এক অ্যাপেই সম্পূর্ণ ফ্রি — কোনো লক নেই</li>
-        <li>📌 পিন — যেকোনো টুল, প্রশ্ন, নোট বা রুলস পিন করলে হোমের একদম উপরে “📌 পিন করা” অংশে থাকবে, এক চাপেই খুলবে</li>
-      </ul>
-      <h4>আগের সংস্করণ — v10.9</h4>
-      <ul>
-        <li>📖 বেন্ডিং মোমেন্ট — সংজ্ঞা, বেন্ডিং মোমেন্ট = বল × দূরত্ব ও উদাহরণসহ নোটে; পুরনো ডাবল বাদ</li>
-      </ul>
-      <h4>আগের সংস্করণ — v10.8</h4>
-      <ul>
-        <li>📖 শিয়ার ফোর্স — সংজ্ঞা, উদাহরণসহ নোটে; পুরনো ডাবল বাদ</li>
-      </ul>
-      <h4>আগের সংস্করণ — v10.7</h4>
-      <ul>
-        <li>📖 সেকশন মডুলাস — সংজ্ঞা, Z = I/y সূত্রসহ নোটে; পুরনো ডাবল বাদ</li>
-      </ul>
-      <h4>আগের সংস্করণ — v10.6</h4>
-      <ul>
-        <li>📖 স্লেন্ডারনেস রেশিও — সংজ্ঞা, λ = Le/r ও r = √(I/A) সূত্রসহ নোটে</li>
-      </ul>
-      <h4>আগের সংস্করণ — v10.5</h4>
+      <h4>সংস্করণ — v10.5</h4>
       <ul>
         <li>📖 মোমেন্ট অব ইনার্শিয়া — সংজ্ঞা, I = ∫y²dA সূত্র ও একক m⁴ / cm⁴ সহ নোটে</li>
+        <li>📖 স্লেন্ডারনেস রেশিও, সেকশন মডুলাস, শিয়ার ফোর্স ও বেন্ডিং মোমেন্ট — সংজ্ঞা, সূত্র, উদাহরণ ও চিত্রসহ নোটে</li>
+        <li>🔍 সার্চে সব ফলাফল — প্রশ্নোত্তর, নোট, রুলস ও টুলে মিল থাকা সব লেখাই ধরন অনুযায়ী গ্রুপে আসবে; হিসাবের টুল ও সাইট ইঞ্জিনিয়ার অংশেও খুঁজে পাওয়া যাবে</li>
       </ul>
       <h4>আগের সংস্করণ — v10.4</h4>
       <ul>
@@ -3567,7 +3448,7 @@
     </div>
   </div>
 
-  <footer><strong>🎁 সবকিছু ফ্রি, একসাথে সব সুবিধা।</strong><br><span class="credit">Developed by Ahasan Ullah</span><br>হিসাব BNBC 2020, ACI 318, IS 456, ASTM ও PWD অনুযায়ী আনুমানিক।<br><strong>চূড়ান্ত ডিজাইন লাইসেন্সপ্রাপ্ত ইঞ্জিনিয়ার দিয়ে যাচাই করিয়ে নিন।</strong></footer>
+  <footer><span class="credit">Developed by Ahasan Ullah</span><br>হিসাব BNBC 2020, ACI 318, IS 456, ASTM ও PWD অনুযায়ী আনুমানিক।<br><strong>চূড়ান্ত ডিজাইন লাইসেন্সপ্রাপ্ত ইঞ্জিনিয়ার দিয়ে যাচাই করিয়ে নিন।</strong></footer>
 </div>
 <nav class="bnav" aria-label="প্রধান মেনু">
   <button class="bnav-btn active" type="button" data-nav="home"><span class="bi">🏠</span>হোম</button>
@@ -3672,15 +3553,6 @@
     toast.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(function(){ toast.classList.remove("show"); }, 2000);
-  }
-  var pins = storeGet("cc-pins", {tool:[], qa:[], ref:[], must:[], rules:[]});
-  if (!pins || typeof pins !== "object") pins = {tool:[], qa:[], ref:[], must:[], rules:[]};
-  ["tool","qa","ref","must","rules"].forEach(function(k){ if (!Array.isArray(pins[k])) pins[k] = []; });
-  function isPinned(kind, val){ return pins[kind].indexOf(val) !== -1; }
-  function pinBtn(kind, val){
-    var on = isPinned(kind, val);
-    return '<button class="act-chip pin-btn' + (on ? " on" : "") + '" type="button" data-pin-' + kind + '="' + val +
-      '" aria-pressed="' + (on ? "true" : "false") + '">' + (on ? "📌 পিন করা আছে" : "📌 পিন করুন") + '</button>';
   }
   function copyText(text, msg){
     function done(){ showToast(msg || "কপি হয়েছে"); }
@@ -3805,18 +3677,10 @@
   ];
   var nav = $("tools");
   var LEARN_IDS = {siteeng:1, checklist:1, sitenotes:1, curing:1, mustknow:1, rules:1, qa:1, ref:1, help:1};
-  /* টুলগুলো বিষয় অনুযায়ী আলাদা ভাগে — প্রতিটি ভাগের নিজের শিরোনাম,
-     যাতে দরকারি টুলটা চোখে পড়লেই পাওয়া যায়। */
+  /* v10.5-এর মতো টাইল দুই ভাগে: হিসাবের টুল, আর সাইট/ভাইভা/শেখা। */
   var TOOL_GROUPS = [
-    {group:"calc", title:"🧱 কংক্রিট ও গাঁথুনি", ids:["concrete","pcc","brick","plaster","flooring"]},
-    {group:"calc", title:"🔩 রড ও কাঠামো", ids:["steel","beamsteel","slabbar","stirrup","lap","shuttering","cube"]},
-    {group:"calc", title:"⛏️ মাটি, ফাউন্ডেশন ও রাস্তা", ids:["earth","truck","pile","retaining","road","level","slope"]},
-    {group:"calc", title:"🏠 ফিনিশিং, মাপ ও জমি", ids:["tiles","paint","stair","tank","land","far","convert"]},
-    {group:"calc", title:"💰 খরচ, বিল ও দর", ids:["cost","boq","bill","pricelist"]},
-    {group:"learn", title:"⭐ আগে জানুন", ids:["mustknow","rules"]},
-    {group:"learn", title:"🎓 শিখুন", ids:["qa","ref","siteeng"]},
-    {group:"learn", title:"✅ সাইটের প্রতিদিনের কাজ", ids:["checklist","curing","sitenotes"]},
-    {group:"learn", title:"❓ সাহায্য ও সেটিংস", ids:["help"]}
+    {group:"calc", title:"হিসাবের টুল", ids:["concrete","pcc","brick","plaster","steel","beamsteel","shuttering","lap","tiles","paint","earth","truck","road","stair","slope","tank","land","slabbar","flooring","far","pile","retaining","stirrup","cube","level","bill","boq","cost","pricelist","convert"]},
+    {group:"learn", title:"সাইট, ভাইভা ও শেখা", ids:["qa","mustknow","rules","ref","checklist","curing","sitenotes","siteeng","help"]}
   ];
   var TOOL_DESC = {concrete:"সিমেন্ট-বালি-খোয়া", pcc:"সোলিং ও বেস", brick:"ইট ও মসলা",
     plaster:"সিমেন্ট-বালি", flooring:"মেঝে ও স্কার্টিং", steel:"কেজি ও টন",
@@ -3831,10 +3695,6 @@
     mustknow:"মূল বিষয় আগে", rules:"ছাড় ও মাপের নিয়ম", qa:"প্রশ্নোত্তর ও কুইজ",
     ref:"চিত্রসহ নোট", siteeng:"সাইটের নিয়ম", checklist:"প্রতিদিনের যাচাই",
     curing:"পানি দেওয়ার দিন", sitenotes:"লিখে রাখুন", help:"গাইড ও সেটিংস"};
-  var TOOL_GROUP_OF = {};
-  TOOL_GROUPS.forEach(function(g){
-    g.ids.forEach(function(id){ TOOL_GROUP_OF[id] = g.title.replace(/^\S+\s+/, ""); });
-  });
   var favTools = storeGet("cc-favs", []);
   var recentTools = storeGet("cc-recent", []);
   var usageCount = storeGet("cc-usage", {});
@@ -3851,7 +3711,7 @@
     gl.setAttribute("data-group-label", g.group);
     gl.textContent = g.title;
     nav.appendChild(gl);
-    g.ids.forEach(function(id, idx){
+    g.ids.forEach(function(id){
     var t = toolById(id);
     if (!t) return;
     var i = TOOLS.indexOf(t);
@@ -3864,14 +3724,8 @@
     b.className = "tool-btn" + (i === 0 ? " active" : "");
     b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
     b.setAttribute("data-tool", t.id);
-    var serial = bnNum(idx + 1);
-    b.setAttribute("data-serial", serial);
-    b.setAttribute("aria-label", serial + " নম্বর: " + t.label +
-      (TOOL_DESC[t.id] ? " — " + TOOL_DESC[t.id] : "") + "। পিক করতে চাপুন");
-    b.innerHTML = '<span class="tb-serial" aria-hidden="true">' + serial + '</span>' +
-      '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + t.icon + '</svg><span class="tb-t">' + t.label + '</span>' +
-      (TOOL_DESC[t.id] ? '<span class="tb-d">' + TOOL_DESC[t.id] + '</span>' : '') +
-      '<span class="tb-pick" aria-hidden="true"><span class="pick-off">👆 পিক করুন</span><span class="pick-on">✓ পিক করা</span></span>';
+    b.setAttribute("aria-label", t.label + (TOOL_DESC[t.id] ? " — " + TOOL_DESC[t.id] : ""));
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + t.icon + '</svg><span class="tb-t">' + t.label + '</span>';
     b.addEventListener("click", function(){ openTool(t.id); });
     var star = document.createElement("button");
     star.type = "button";
@@ -3881,16 +3735,8 @@
     star.setAttribute("aria-pressed", favTools.indexOf(t.id) !== -1 ? "true" : "false");
     star.textContent = favTools.indexOf(t.id) !== -1 ? "★" : "☆";
     star.addEventListener("click", function(){ toggleFav(t.id); });
-    var pinB = document.createElement("button");
-    pinB.type = "button";
-    pinB.className = "tool-pin" + (isPinned("tool", t.id) ? " on" : "");
-    pinB.setAttribute("data-pin-tool", t.id);
-    pinB.setAttribute("aria-label", t.label + " পিন করুন/সরান");
-    pinB.setAttribute("aria-pressed", isPinned("tool", t.id) ? "true" : "false");
-    pinB.textContent = "📌";
     wrap.appendChild(b);
     wrap.appendChild(star);
-    wrap.appendChild(pinB);
     nav.appendChild(wrap);
     });
   });
@@ -3979,7 +3825,7 @@
   function openTool(id){
     var tool = toolById(id);
     if (!tool) return;
-    setView("tool", (TOOL_GROUP_OF[id] ? TOOL_GROUP_OF[id] + " › " : "") + tool.label);
+    setView("tool", tool.label);
     document.body.setAttribute("data-group", LEARN_IDS[id] ? "learn" : "calc");
     /* আগের খোঁজা মুছে সব টুল আবার দেখান — অন্য অংশে গেলে লুকানো টুল যেন না থাকে */
     if ($("calc-search")) $("calc-search").value = "";
@@ -4916,7 +4762,6 @@
         '</span><span class="chev">▾</span></button>' +
         '<div class="must-body"><p>' + esc(m.summary) + "</p><ul>" +
         m.points.map(function(pt){ return "<li>" + esc(pt) + "</li>"; }).join("") + "</ul>" +
-        '<div class="item-actions">' + pinBtn("must", i) + '</div>' +
         '<div class="must-links">' +
         '<button class="mini-btn" type="button" data-qa-cat="' + esc(m.qa) + '">🎓 ভাইভা প্রশ্ন</button>' +
         '<button class="mini-btn" type="button" data-ref-cat="' + esc(m.ref) + '">📐 নোট পড়ুন</button>' +
@@ -5028,7 +4873,6 @@
         '</span><span class="chev">▾</span></button>' +
         '<div class="must-body"><p>' + esc(m.summary) + "</p><ul>" +
         m.points.map(function(pt){ return "<li>" + esc(pt) + "</li>"; }).join("") + "</ul>" +
-        '<div class="item-actions">' + pinBtn("rules", i) + '</div>' +
         '<div class="must-links"><button class="mini-btn" type="button" data-open="' + m.tool + '">' +
         esc(m.toolLabel) + "</button></div></div></div>";
     }).join("");
@@ -7288,20 +7132,6 @@
   function readBtn(kind, idx){
     return '<button class="act-chip read-btn" type="button" data-read-' + kind + '="' + idx + '">🔊 শুনুন</button>';
   }
-  function syncListHeads(listEl, itemSel){
-    if (!listEl) return;
-    var head = null, anyVisible = false;
-    function flush(){ if (head) head.hidden = !anyVisible; }
-    Array.prototype.forEach.call(listEl.children, function(el){
-      if (el.classList && el.classList.contains("list-cat-head")){
-        flush();
-        head = el; anyVisible = false;
-      } else if (el.matches && el.matches(itemSel)){
-        if (el.style.display !== "none") anyVisible = true;
-      }
-    });
-    flush();
-  }
   var qaList = $("qa-list"), qaCats = $("qa-cats");
   var activeQaCat = "সব", qaMode = "list", activeQaSection = "viva";
   function qaSectionItems(){
@@ -7326,7 +7156,6 @@
       });
     });
   }
-  var qaSerial = {};
   var qaCatRank = {};
   QA.forEach(function(item){
     var key = (item.viva ? "v:" : "e:") + item.cat;
@@ -7339,24 +7168,15 @@
       var rb = qaCatRank[(b.item.viva ? "v:" : "e:") + b.item.cat];
       return ra !== rb ? ra - rb : a.idx - b.idx;
     });
-  var qaLastHead = "";
   qaList.innerHTML = qaOrdered.map(function(entry){
     var item = entry.item, qaIdx = entry.idx;
-    var headKey = (item.viva ? "v:" : "e:") + item.cat;
-    qaSerial[headKey] = (qaSerial[headKey] || 0) + 1;
-    var no = bnNum(qaSerial[headKey]);
-    var head = "";
-    if (headKey !== qaLastHead){
-      qaLastHead = headKey;
-      head = '<div class="list-cat-head">' + esc(item.cat) + '</div>';
-    }
-    return head + '<div class="qa-item' + (item.imp ? " imp" : "") + '" data-qa-idx="' + qaIdx + '" data-cat="' + esc(item.cat) + '" data-imp="' + (item.imp ? "1" : "0") +
+    return '<div class="qa-item' + (item.imp ? " imp" : "") + '" data-qa-idx="' + qaIdx + '" data-cat="' + esc(item.cat) + '" data-imp="' + (item.imp ? "1" : "0") +
       '" data-viva="' + (item.viva ? "1" : "0") +
       '" data-search="' + esc((item.cat + " " + item.q + " " + item.a.replace(/<[^>]+>/g, " ")).toLowerCase()) + '">' +
-      '<button class="qa-q" type="button" aria-expanded="false"><span>' + no + '. ' + esc(item.q) +
+      '<button class="qa-q" type="button" aria-expanded="false"><span>' + esc(item.q) +
       (item.imp ? '<span class="imp-badge">⭐ গুরুত্বপূর্ণ</span>' : '') + '</span><span class="chev">▾</span></button>' +
       '<div class="qa-a"><span class="qa-cat">' + esc(item.cat) + (item.viva ? ' · 🎓 ভাইভার গুরুত্বপূর্ণ ২০০ প্রশ্ন' : ' · 📚 আরও প্রশ্নোত্তর') + '</span>' +
-      '<div class="item-actions">' + pinBtn("qa", qaIdx) + bookmarkBtn("qa", qaIdx) + readBtn("qa", qaIdx) + '</div>' + item.a + '</div></div>';
+      '<div class="item-actions">' + bookmarkBtn("qa", qaIdx) + readBtn("qa", qaIdx) + '</div>' + item.a + '</div></div>';
   }).join("");
   qaList.querySelectorAll(".qa-q").forEach(function(btn){
     btn.addEventListener("click", function(ev){ toggleAccordion(btn, ev); });
@@ -7382,7 +7202,6 @@
       item.style.display = hit ? "" : "none";
       if (hit) shown++;
     });
-    syncListHeads(qaList, ".qa-item");
     $("qa-empty").textContent = activeQaCat === "🔖 বুকমার্ক"
       ? "এখনো কোনো প্রশ্ন বুকমার্ক করা হয়নি — প্রশ্ন খুলে “🔖 বুকমার্ক করুন” চাপলেই এখানে জমা থাকবে।"
       : "এই নামে কোনো প্রশ্ন পাওয়া যায়নি।";
@@ -7792,21 +7611,14 @@
       if (rb === -1) rb = REF_CATS.length;
       return ra !== rb ? ra - rb : a.idx - b.idx;
     });
-  var refLastHead = "", refSerial = {};
   refList.innerHTML = refOrdered.map(function(entry){
     var item = entry.item;
-    refSerial[item.cat] = (refSerial[item.cat] || 0) + 1;
-    var head = "";
-    if (item.cat !== refLastHead){
-      refLastHead = item.cat;
-      head = '<div class="list-cat-head">' + esc(item.cat) + '</div>';
-    }
-    return head + '<div class="ref-card' + (item.imp ? " imp" : "") + '" data-ref-idx="' + entry.idx + '" data-cat="' + esc(item.cat) + '" data-imp="' + (item.imp ? "1" : "0") + '" data-search="' +
+    return '<div class="ref-card' + (item.imp ? " imp" : "") + '" data-ref-idx="' + entry.idx + '" data-cat="' + esc(item.cat) + '" data-imp="' + (item.imp ? "1" : "0") + '" data-search="' +
       esc((item.cat + " " + item.title + " " + item.body.replace(/<[^>]+>/g, " ")).toLowerCase()) + '">' +
-      '<button class="ref-head" type="button" aria-expanded="false"><span>' + bnNum(refSerial[item.cat]) + '. ' + esc(item.title) +
+      '<button class="ref-head" type="button" aria-expanded="false"><span>' + esc(item.title) +
       (item.imp ? '<span class="imp-badge">⭐ গুরুত্বপূর্ণ</span>' : '') + '</span><span class="chev">▾</span></button>' +
       '<div class="ref-body"><span class="tag">' + esc(item.cat) + '</span>' +
-      '<div class="item-actions">' + pinBtn("ref", entry.idx) + bookmarkBtn("ref", entry.idx) + readBtn("ref", entry.idx) + '</div>' + item.body + '</div></div>';
+      '<div class="item-actions">' + bookmarkBtn("ref", entry.idx) + readBtn("ref", entry.idx) + '</div>' + item.body + '</div></div>';
   }).join("");
   refList.querySelectorAll(".ref-head").forEach(function(btn){
     btn.addEventListener("click", function(ev){ toggleAccordion(btn, ev); });
@@ -7822,7 +7634,6 @@
       card.style.display = hit ? "" : "none";
       if (hit) shown++;
     });
-    syncListHeads(refList, ".ref-card");
     $("ref-empty").textContent = activeCat === "🔖 বুকমার্ক"
       ? "এখনো কোনো নোট বুকমার্ক করা হয়নি — নোট খুলে “🔖 বুকমার্ক করুন” চাপলেই এখানে জমা থাকবে।"
       : "কিছু পাওয়া যায়নি। অন্য শব্দে খুঁজে দেখুন।";
@@ -7891,94 +7702,7 @@
     });
     showToast("🔊 পড়ে শোনানো হচ্ছে — থামাতে আবার চাপুন");
   }
-  function renderPins(){
-    var sec = $("pinned-sec"), row = $("pin-row");
-    if (!sec || !row) return;
-    var items = [];
-    pins.tool.forEach(function(id){ var t = toolById(id); if (t) items.push({kind:"tool", idx:id, icon:"🧮", title:t.label}); });
-    pins.qa.forEach(function(idx){ if (QA[idx]) items.push({kind:"qa", idx:idx, icon:"🎓", title:QA[idx].q}); });
-    pins.ref.forEach(function(idx){ if (REF[idx]) items.push({kind:"ref", idx:idx, icon:"📐", title:REF[idx].title}); });
-    pins.must.forEach(function(idx){ if (MUSTKNOW[idx]) items.push({kind:"must", idx:idx, icon:"⭐", title:MUSTKNOW[idx].title}); });
-    pins.rules.forEach(function(idx){ if (RULES[idx]) items.push({kind:"rules", idx:idx, icon:"📏", title:RULES[idx].title}); });
-    sec.hidden = !items.length;
-    row.innerHTML = items.map(function(it){
-      return '<span class="pin-chip"><button class="pin-open" type="button" data-pin-open-' + it.kind + '="' + it.idx + '">📌 ' +
-        it.icon + " " + esc(it.title) + '</button>' +
-        '<button class="pin-x" type="button" data-pin-remove-' + it.kind + '="' + it.idx + '" aria-label="পিন সরান: ' + esc(it.title) + '">✕</button></span>';
-    }).join("");
-  }
-  function togglePin(kind, idx){
-    var list = pins[kind], i = list.indexOf(idx);
-    if (i === -1){ list.unshift(idx); showToast("📌 পিন করা হয়েছে — হোমের একদম উপরে থাকবে"); }
-    else { list.splice(i, 1); showToast("পিন সরিয়ে দেওয়া হয়েছে"); }
-    storeSet("cc-pins", pins);
-    document.querySelectorAll("[data-pin-" + kind + '="' + idx + '"]').forEach(function(b){
-      var on = isPinned(kind, idx);
-      b.classList.toggle("on", on);
-      b.setAttribute("aria-pressed", on ? "true" : "false");
-      if (!b.classList.contains("tool-pin"))
-        b.textContent = on ? "📌 পিন করা আছে" : "📌 পিন করুন";
-    });
-    renderPins();
-  }
-  renderPins();
   document.addEventListener("click", function(ev){
-    var pinQa = ev.target.closest ? ev.target.closest("[data-pin-qa]") : null;
-    var pinRef = ev.target.closest ? ev.target.closest("[data-pin-ref]") : null;
-    var pinOpenQa = ev.target.closest ? ev.target.closest("[data-pin-open-qa]") : null;
-    var pinOpenRef = ev.target.closest ? ev.target.closest("[data-pin-open-ref]") : null;
-    var pinRmQa = ev.target.closest ? ev.target.closest("[data-pin-remove-qa]") : null;
-    var pinRmRef = ev.target.closest ? ev.target.closest("[data-pin-remove-ref]") : null;
-    var pinTool = ev.target.closest ? ev.target.closest("[data-pin-tool]") : null;
-    var pinMust = ev.target.closest ? ev.target.closest("[data-pin-must]") : null;
-    var pinRules = ev.target.closest ? ev.target.closest("[data-pin-rules]") : null;
-    var pinOpenTool = ev.target.closest ? ev.target.closest("[data-pin-open-tool]") : null;
-    var pinOpenMust = ev.target.closest ? ev.target.closest("[data-pin-open-must]") : null;
-    var pinOpenRules = ev.target.closest ? ev.target.closest("[data-pin-open-rules]") : null;
-    var pinRmTool = ev.target.closest ? ev.target.closest("[data-pin-remove-tool]") : null;
-    var pinRmMust = ev.target.closest ? ev.target.closest("[data-pin-remove-must]") : null;
-    var pinRmRules = ev.target.closest ? ev.target.closest("[data-pin-remove-rules]") : null;
-    if (pinTool){ togglePin("tool", pinTool.getAttribute("data-pin-tool")); return; }
-    if (pinMust){ togglePin("must", parseInt(pinMust.getAttribute("data-pin-must"), 10)); return; }
-    if (pinRules){ togglePin("rules", parseInt(pinRules.getAttribute("data-pin-rules"), 10)); return; }
-    if (pinRmTool){ togglePin("tool", pinRmTool.getAttribute("data-pin-remove-tool")); return; }
-    if (pinRmMust){ togglePin("must", parseInt(pinRmMust.getAttribute("data-pin-remove-must"), 10)); return; }
-    if (pinRmRules){ togglePin("rules", parseInt(pinRmRules.getAttribute("data-pin-remove-rules"), 10)); return; }
-    if (pinOpenTool){ openTool(pinOpenTool.getAttribute("data-pin-open-tool")); window.scrollTo(0,0); return; }
-    if (pinOpenMust){
-      var pmi = parseInt(pinOpenMust.getAttribute("data-pin-open-must"), 10);
-      openTool("mustknow");
-      openExactCard($("must-list"), $("must-list").querySelector('[data-must="' + pmi + '"]'));
-      return;
-    }
-    if (pinOpenRules){
-      var pri2 = parseInt(pinOpenRules.getAttribute("data-pin-open-rules"), 10);
-      openTool("rules");
-      openExactCard($("rules-list"), $("rules-list").querySelector('[data-rule="' + pri2 + '"]'));
-      return;
-    }
-    if (pinQa){ togglePin("qa", parseInt(pinQa.getAttribute("data-pin-qa"), 10)); return; }
-    if (pinRef){ togglePin("ref", parseInt(pinRef.getAttribute("data-pin-ref"), 10)); return; }
-    if (pinRmQa){ togglePin("qa", parseInt(pinRmQa.getAttribute("data-pin-remove-qa"), 10)); return; }
-    if (pinRmRef){ togglePin("ref", parseInt(pinRmRef.getAttribute("data-pin-remove-ref"), 10)); return; }
-    if (pinOpenQa){
-      var pqi = parseInt(pinOpenQa.getAttribute("data-pin-open-qa"), 10);
-      openTool("qa");
-      setQaSection(QA[pqi] && QA[pqi].viva ? "viva" : "extra");
-      setQaMode("list");
-      filterQa();
-      openExactCard(qaList, qaList.querySelector('[data-qa-idx="' + pqi + '"]'));
-      return;
-    }
-    if (pinOpenRef){
-      var pri = parseInt(pinOpenRef.getAttribute("data-pin-open-ref"), 10);
-      openTool("ref");
-      activeCat = "সব";
-      buildRefCats();
-      filterRef();
-      openExactCard(refList, refList.querySelector('[data-ref-idx="' + pri + '"]'));
-      return;
-    }
     var bmQa = ev.target.closest ? ev.target.closest("[data-bm-qa]") : null;
     var bmRef = ev.target.closest ? ev.target.closest("[data-bm-ref]") : null;
     var rdQa = ev.target.closest ? ev.target.closest("[data-read-qa]") : null;
@@ -8325,7 +8049,7 @@
     });
   }
   renderSuggestions("");
-  /* v10.12: সার্চে মিল থাকা সব লেখাই দেখাবে — সংখ্যার সীমা নেই, একই
+  /* সার্চে মিল থাকা সব লেখাই দেখাবে — সংখ্যার সীমা নেই, একই
      ধরনের লেখাও বাদ যাবে না। ধরন অনুযায়ী গ্রুপে সাজানো থাকবে,
      মোট সংখ্যা ও প্রতি গ্রুপের সংখ্যাসহ। যেমন “শিয়ার” লিখলেই শিয়ার
      নিয়ে যত প্রশ্ন, নোট, রুলস ও টুল আছে সবই আসবে। */
@@ -9646,7 +9370,7 @@
      চেকের পথ: fetch (cache: no-store) → XMLHttpRequest → cache-bust URL দিয়ে আবার
      fetch ও XHR। একটা পথ ব্যর্থ হলেই পরেরটা নিজে নিজে চেষ্টা করে, তাই পুরোনো
      WebView বা ক্যাশের সমস্যায় আপডেট চেক আটকে থাকে না। */
-  var APP_VERSION = "10.13";
+  var APP_VERSION = "10.5";
   var UPDATE_INFO_URL = "https://ahasan-civilhub.github.io/version.json";
   var DEFAULT_APK_URL = "https://ahasan-civilhub.github.io/civil-calculator.apk";
   var UPDATE_CHECK_LABEL = "🔄 নতুন আপডেট আছে কিনা দেখুন";
@@ -9813,7 +9537,7 @@
   if ($("notify-enable")) $("notify-enable").addEventListener("click", function(){
     var btn = $("notify-enable");
     if (!notifySupported()){ syncNotifyUI(); return; }
-    if (Notification.permission === "denied"){ syncNotifyUI(); showToast("অনুমতি বন্ধ আছে — ব্রাউজারের 🔒/ⓘ থেকে Notifications Allow করুন"); return; }
+    if (notifyPerm() === "denied"){ syncNotifyUI(); showToast("অনুমতি বন্ধ আছে — ব্রাউজারের 🔒/ⓘ থেকে Notifications Allow করুন"); return; }
     btn.disabled = true;
     btn.textContent = "⏳ অনুমতি চাওয়া হচ্ছে…";
     var done = function(perm){
