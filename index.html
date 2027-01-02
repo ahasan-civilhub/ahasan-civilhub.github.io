@@ -228,6 +228,8 @@
   .tool-btn{border-radius:16px;box-shadow:0 2px 8px rgba(20,48,74,.05)}
   .tool-btn.active{box-shadow:0 6px 16px rgba(232,93,4,.18)}
   .imp-badge{display:inline-block;background:var(--gold-soft);color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:1px 9px;font-size:12px;font-weight:800;margin-left:6px;vertical-align:middle;white-space:nowrap}
+  .serial-no{flex:0 0 auto;min-width:40px;height:40px;padding:0 9px;border-radius:999px;background:var(--gold-soft);color:var(--gold-text);border:1.5px solid var(--gold);display:inline-flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;line-height:1}
+  .item-title{flex:1 1 auto;min-width:0}
   .qa-item.imp,.ref-card.imp{border:2px solid var(--gold);box-shadow:0 8px 22px rgba(201,138,18,.20)}
   .ref-card.imp .ref-head,.qa-item.imp .qa-q{background:linear-gradient(90deg,var(--gold-soft),transparent 78%)}
   .key-box{background:var(--gold-soft);border:1.5px solid var(--gold);border-radius:14px;padding:12px 14px;margin:0 0 14px;line-height:1.75}
@@ -258,7 +260,7 @@
     color:var(--ink);font:inherit;text-align:left;padding:12px 8px;border-top:1px solid var(--line);cursor:pointer;font-size:15px;font-weight:600;line-height:1.5;min-height:48px}
   .g-item .gt{flex:0 0 auto;font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px}
   .bnav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--surface);border-top:1.5px solid var(--line);
-    display:grid;grid-template-columns:repeat(5,1fr);
+    display:grid;grid-template-columns:repeat(3,1fr);
     padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));box-shadow:0 -6px 20px rgba(20,48,74,.10)}
   .bnav-btn{appearance:none;border:none;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:13px;
     min-height:60px;padding:8px 2px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
@@ -827,31 +829,16 @@
   body[data-view="home"] .view-bar,
   body[data-view="home"] #tools,
   body[data-view="home"] .panel,
-  body[data-view="home"] .history,
-  body[data-view="home"] #share-section,
-  body[data-view="home"] #about-section{display:none}
+  body[data-view="home"] .history{display:none}
   body[data-view="tool"] header.hero,
   body[data-view="tool"] .searchbar,
   body[data-view="tool"] .search-hints,
   body[data-view="tool"] #no-result,
   body[data-view="tool"] #g-results,
   body[data-view="tool"] #quick,
-  body[data-view="tool"] #quick-access,
-  body[data-view="tool"] #share-section,
-  body[data-view="tool"] #about-section{display:none}
-  body[data-view="share"] header.hero,
-  body[data-view="share"] .searchbar,
-  body[data-view="share"] .search-hints,
-  body[data-view="share"] #no-result,
-  body[data-view="share"] #g-results,
-  body[data-view="share"] #quick,
-  body[data-view="share"] #quick-access,
-  body[data-view="share"] #tools,
-  body[data-view="share"] .panel,
-  body[data-view="share"] .history{display:none}
+  body[data-view="tool"] #quick-access{display:none}
   body[data-view="tool"] .tools{margin-top:2px}
-  body[data-view="home"] #calc-search-wrap,
-  body[data-view="share"] #calc-search-wrap{display:none}
+  body[data-view="home"] #calc-search-wrap{display:none}
   #calc-search-wrap{margin:2px 0 4px}
   #calc-search-wrap .inner-search{margin-bottom:8px}
   body[data-group="viva"] .history,body[data-group="siteeng"] .history,body[data-group="checklist"] .history,body[data-group="help"] .history{display:none}
@@ -1204,8 +1191,8 @@
   .voice-status.err,.voice-set-status.err{color:var(--danger,#c0392b);font-weight:700}
   .voice-set-status.live{color:var(--gold-text);font-weight:800}
   .voice-set-status.ok{color:var(--good);font-weight:700}
-  body[data-view="tool"] .voice-status,body[data-view="share"] .voice-status,
-  body[data-view="tool"] #search-suggest,body[data-view="share"] #search-suggest{display:none!important}
+  body[data-view="tool"] .voice-status,
+  body[data-view="tool"] #search-suggest{display:none!important}
   .qa-item.flash,.ref-card.flash,.must-card.flash{outline:3px solid var(--gold);outline-offset:2px}
   @media print{.voice-status{display:none!important}}
 
@@ -1272,7 +1259,7 @@
 
 
   <div class="update-banner" id="update-banner" role="alert" hidden>
-    <a id="update-banner-link" href="https://ahasan-civilhub.github.io/civil-calculator.apk" download="civil-calculator.apk">
+    <a id="update-banner-link" href="civil-calculator.apk" download="civil-calculator.apk">
       <span class="ub-title" id="update-banner-title">🔔 নতুন আপডেট এসেছে — আপডেট করুন</span>
       <span class="ub-sub" id="update-banner-sub">এক চাপেই নতুন অ্যাপ ডাউনলোড হবে। পুরোনো অ্যাপ মুছতে হবে না।</span>
       <span class="ub-steps">সহজ ধাপ: ১) নিচের বাটনে চাপ দিন — ডাউনলোড হবে &nbsp;→&nbsp; ২) ডাউনলোড শেষে ফাইলটি খুলুন &nbsp;→&nbsp; ৩) Install / Update চাপুন — হয়ে গেছে ✅</span>
@@ -1311,10 +1298,9 @@
     <div class="menu-list">
       <button class="menu-row js-cat" type="button" data-cat="calc"><span class="ct-ic ic-orange" aria-hidden="true">🧮</span><span class="mr-txt"><span class="ct-t">হিসাব</span><span class="ct-d">কংক্রিট, রড, রিং, কিউব, BOQ, দর তালিকা</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="qa"><span class="ct-ic ic-gold" aria-hidden="true">🎓</span><span class="mr-txt"><span class="ct-t">ভাইভা</span><span class="ct-d">ভাইভা প্রশ্ন, নোট ও সূত্র — সব এক জায়গায়</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
-      <button class="menu-row js-cat" type="button" data-cat="checklist"><span class="ct-ic ic-green" aria-hidden="true">✅</span><span class="mr-txt"><span class="ct-t">সাইট চেকলিস্ট</span><span class="ct-d">দৈনিক চেকলিস্ট ও কিউরিং রিমাইন্ডার — সব এক জায়গায়</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
       <button class="menu-row js-cat" type="button" data-cat="siteeng"><span class="ct-ic ic-teal" aria-hidden="true">🏗️</span><span class="mr-txt"><span class="ct-t">সাইট ইঞ্জিনিয়ার</span><span class="ct-d">সাইট নোট, রুলস, সবচেয়ে গুরুত্বপূর্ণ, সাইটে দ্রুত দরকার</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
-      <button class="menu-row js-cat" type="button" data-cat="share"><span class="ct-ic ic-navy" aria-hidden="true">↗</span><span class="mr-txt"><span class="ct-t">শেয়ার ও আপডেট</span><span class="ct-d">APK ডাউনলোড, লিংক পাঠানো, আপডেট চেক</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
-      <button class="menu-row js-cat" type="button" data-cat="help"><span class="ct-ic ic-teal" aria-hidden="true">❓</span><span class="mr-txt"><span class="ct-t">সাহায্য ও সেটিংস</span><span class="ct-d">ধাপে ধাপে গাইড · ডার্ক মোড · লেখা বড়-ছোট · 🎤 ভয়েস সার্চ</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row js-cat" type="button" data-cat="checklist"><span class="ct-ic ic-green" aria-hidden="true">✅</span><span class="mr-txt"><span class="ct-t">সাইট চেকলিস্ট</span><span class="ct-d">দৈনিক চেকলিস্ট ও কিউরিং রিমাইন্ডার — সব এক জায়গায়</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
+      <button class="menu-row js-cat" type="button" data-cat="help"><span class="ct-ic ic-teal" aria-hidden="true">❓</span><span class="mr-txt"><span class="ct-t">সাহায্য ও সেটিংস</span><span class="ct-d">গাইড, সেটিংস, শেয়ার ও আপডেট — সব এক জায়গায়</span></span><span class="mr-chev" aria-hidden="true">›</span></button>
     </div>
   </div>
 
@@ -2293,7 +2279,7 @@
   <!-- Q&A -->
   <section class="panel" id="panel-qa">
     <h2>🎓 ভাইভার জন্য গুরুত্বপূর্ণ ২০০ প্রশ্ন</h2>
-    <p class="sub">আগে গুরুত্বপূর্ণ প্রশ্নগুলো পড়ুন, তারপর বিষয়ভিত্তিক প্রশ্নোত্তর ও কুইজে অনুশীলন করুন। উত্তর খুললে 🔖 বুকমার্ক করে রাখা যাবে, 🔊 শুনুন চাপলে পড়ে শোনাবে।</p>
+    <p class="sub">প্রশ্নগুলো সিরিয়াল নম্বর (১, ২, ৩…) দিয়ে সাজানো — আগে গুরুত্বপূর্ণ প্রশ্নগুলো পড়ুন, তারপর বিষয়ভিত্তিক প্রশ্নোত্তর ও কুইজে অনুশীলন করুন। উত্তর খুললে 🔖 বুকমার্ক করে রাখা যাবে, 🔊 শুনুন চাপলে পড়ে শোনাবে।</p>
     <div class="qa-toolbar" role="group" aria-label="মোড বেছে নিন">
       <button class="cat-chip mode-chip" id="qa-mode-list" type="button" aria-pressed="true">🎓 গুরুত্বপূর্ণ ২০০ প্রশ্ন</button>
       <button class="cat-chip mode-chip" id="qa-mode-extra" type="button" aria-pressed="false">📚 আরও প্রশ্নোত্তর — বিষয়ভিত্তিক সাজানো</button>
@@ -2333,7 +2319,7 @@
   <!-- Reference -->
   <section class="panel" id="panel-ref">
     <h2>নোট ও সূত্র</h2>
-    <p class="sub">বিষয় বেছে পড়ুন — চিত্র, সূত্র ও উদাহরণসহ। ⭐ চিহ্নিতগুলো সবচেয়ে গুরুত্বপূর্ণ। নোট খুললে 🔖 বুকমার্ক করা যাবে, 🔊 শুনুন চাপলে পড়ে শোনাবে।</p>
+    <p class="sub">নোটগুলো সিরিয়াল নম্বর (১, ২, ৩…) দিয়ে সাজানো। বিষয় বেছে পড়ুন — চিত্র, সূত্র ও উদাহরণসহ। ⭐ চিহ্নিতগুলো সবচেয়ে গুরুত্বপূর্ণ। নোট খুললে 🔖 বুকমার্ক করা যাবে, 🔊 শুনুন চাপলে পড়ে শোনাবে।</p>
     <input class="inner-search" id="ref-search" type="search" placeholder="কয়েকটা শব্দ লিখুন — ফুটিং, বালি, শিয়ার, ল্যাপিং, SPT" aria-label="নোট ও সূত্র খুঁজুন">
     <div class="cat-chips" id="ref-cats"></div>
     <div id="ref-list"></div>
@@ -3239,13 +3225,13 @@
     <p class="sub">সবকিছু সহজ বাংলায় — নিচের ধাপগুলো একবার পড়লেই পুরো অ্যাপ ব্যবহার করা যাবে। প্রতিটি টুলের ভিতরে “💡 জানুন” বাটনও আছে — চাপ দিলে ওই টুলটা কী, কখন লাগে আর উদাহরণ দেখা যাবে।</p>
 
     <div class="help-steps">
-      <div class="help-step"><span class="hs-n">১</span><div><h4>খুঁজুন বা বড় বাটন চাপুন</h4><p>উপরে সার্চ বাক্সে একটা-দুইটা শব্দ লিখুন (যেমন: রড, ল্যাপ, সেটব্যাক) — অর্ধেক শব্দ বা বানান একটু ভুল হলেও প্রশ্ন-উত্তর, নোট, রুলস, হিসাব — সব জায়গা থেকে মিল থাকা সব লেখাই আসবে, ধরন অনুযায়ী গ্রুপে সাজানো ও সংখ্যাসহ (যেমন “শিয়ার” লিখলে শিয়ার নিয়ে যত লেখা আছে সবই)। ফলে চাপ দিলেই ঠিক উত্তরটা খুলে যাবে। অথবা হোমের বড় বাটনগুলোতে (হিসাব, ভাইভা…) এক চাপেই যান — শুধু ওই বিভাগটাই খুলবে। হিসাবের ভিতরে সব হিসাবের টুলের সঙ্গে BOQ ও দর তালিকা, ভাইভার ভিতরে ভাইভা প্রশ্ন আর নোট ও সূত্র, সাইট চেকলিস্টের ভিতরে দৈনিক চেকলিস্ট আর কিউরিং রিমাইন্ডার, আর সাইট ইঞ্জিনিয়ারের ভিতরে সাইট নোট, রুলস, সবচেয়ে গুরুত্বপূর্ণ ও সাইটে দ্রুত দরকার — আলাদা আলাদা বাটনে পাবেন। ফিরতে উপরে “← হোম” চাপুন।</p></div></div>
+      <div class="help-step"><span class="hs-n">১</span><div><h4>খুঁজুন বা বড় বাটন চাপুন</h4><p>উপরে সার্চ বাক্সে একটা-দুইটা শব্দ লিখুন (যেমন: রড, ল্যাপ, সেটব্যাক) — অর্ধেক শব্দ বা বানান একটু ভুল হলেও প্রশ্ন-উত্তর, নোট, রুলস, হিসাব — সব জায়গা থেকে মিল থাকা সব লেখাই আসবে, ধরন অনুযায়ী গ্রুপে সাজানো ও সংখ্যাসহ (যেমন “শিয়ার” লিখলে শিয়ার নিয়ে যত লেখা আছে সবই)। ফলে চাপ দিলেই ঠিক উত্তরটা খুলে যাবে। অথবা হোমের বড় বাটনগুলোতে (হিসাব, ভাইভা…) এক চাপেই যান — শুধু ওই বিভাগটাই খুলবে। হিসাবের ভিতরে সব হিসাবের টুলের সঙ্গে BOQ ও দর তালিকা, ভাইভার ভিতরে ভাইভা প্রশ্ন আর নোট ও সূত্র, সাইট চেকলিস্টের ভিতরে দৈনিক চেকলিস্ট আর কিউরিং রিমাইন্ডার, সাইট ইঞ্জিনিয়ারের ভিতরে সাইট নোট, রুলস, সবচেয়ে গুরুত্বপূর্ণ ও সাইটে দ্রুত দরকার, আর সাহায্য ও সেটিংসের ভিতরে শেয়ার ও আপডেট — আলাদা আলাদা বাটনে পাবেন। ফিরতে উপরে “← হোম” চাপুন।</p></div></div>
       <div class="help-step"><span class="hs-n">২</span><div><h4>“জানুন” চেপে বুঝে নিন</h4><p>প্রতিটি টুল খুললেই উপরে “💡 জানুন” বাটন পাবেন। চাপ দিলে সহজ ভাষায় জানা যাবে — এটা কী, কখন ব্যবহার করবেন, আর একটি উদাহরণ।</p></div></div>
       <div class="help-step"><span class="hs-n">৩</span><div><h4>মাপ বসান, ফল সঙ্গে সঙ্গে</h4><p>হিসাবের টুলে মাপ বসালেই নিচে ফলাফল নিজে নিজে বদলে যাবে — আলাদা বাটন চাপতে হবে না। বাংলা সংখ্যা (১২৩) লিখলেও চলবে।</p></div></div>
       <div class="help-step"><span class="hs-n">৪</span><div><h4>কপি, সেভ, PDF / Excel</h4><p>“ফলাফল কপি করুন” চাপলে হিসাব কপি হবে। “সাম্প্রতিকে যোগ করুন” চাপলে নিচের সাম্প্রতিক হিসাবে জমা হবে, সেখান থেকে PDF বা Excel ডাউনলোড করা যাবে।</p></div></div>
-      <div class="help-step"><span class="hs-n">৫</span><div><h4>নিচের বার দিয়ে ঘুরুন</h4><p>ফোনের নিচে সবসময় হোম, হিসাব, ভাইভা, শেয়ার বার থাকে — যেখানেই থাকুন, এক চাপে ফিরে যাওয়া যাবে। উপরে উঠতে ডানদিকের ↑ বাটন।</p></div></div>
+      <div class="help-step"><span class="hs-n">৫</span><div><h4>নিচের বার দিয়ে ঘুরুন</h4><p>ফোনের নিচে সবসময় হোম, হিসাব, ভাইভা বার থাকে — যেখানেই থাকুন, এক চাপে ফিরে যাওয়া যাবে। উপরে উঠতে ডানদিকের ↑ বাটন।</p></div></div>
       <div class="help-step"><span class="hs-n">৬</span><div><h4>ভাইভা ও কুইজ</h4><p>ভাইভায় বিষয় বেছে প্রশ্নে চাপ দিলে উত্তর খুলবে। কুইজ মোডে ভাইভার প্রশ্ন থেকে ১০, ২০, ৫০ বা সবগুলো প্রশ্ন বেছে নিন — উত্তর লুকানো থাকে, আগে নিজে ভাবুন, তারপর মিলিয়ে “জানতাম / জানতাম না” চাপুন। শেষে ভুল প্রশ্নগুলো উত্তরসহ দেখে শুধু ওগুলো আবার দেওয়া যাবে, স্কোরও জমা থাকবে।</p></div></div>
-      <div class="help-step"><span class="hs-n">৭</span><div><h4>আপডেট ও শেয়ার</h4><p>নতুন সংস্করণ এলে অ্যাপের উপরে বড় ব্যানার উঠবে — “⬇️ এখনই আপডেট করুন” বাটনে এক চাপেই ডাউনলোড হবে, তারপর ফাইল খুলে Install চাপলেই হয়ে গেছে। উপরের সেটিংস থেকে “🔔 আপডেট নোটিফিকেশন” চালু করে রাখলে নতুন আপডেট এলে ফোনেও নোটিফিকেশন আসবে। বন্ধুকে পাঠাতে হোমের “শেয়ার ও আপডেট” বাটন ব্যবহার করুন।</p></div></div>
+      <div class="help-step"><span class="hs-n">৭</span><div><h4>আপডেট ও শেয়ার</h4><p>নতুন সংস্করণ এলে অ্যাপের উপরে বড় ব্যানার উঠবে — “⬇️ এখনই আপডেট করুন” বাটনে এক চাপেই ডাউনলোড হবে, তারপর ফাইল খুলে Install চাপলেই হয়ে গেছে। উপরের সেটিংস থেকে “🔔 আপডেট নোটিফিকেশন” চালু করে রাখলে নতুন আপডেট এলে ফোনেও নোটিফিকেশন আসবে। বন্ধুকে পাঠাতে এই সাহায্য ও সেটিংসের ভিতরে উপরে “শেয়ার ও আপডেট” বাটন ব্যবহার করুন।</p></div></div>
     </div>
 
     <div class="se-sec">
@@ -3313,7 +3299,7 @@
         <li><strong>দাম পুরনো দেখাচ্ছে?</strong> হিসাবের ভিতরে “দর তালিকা” টুলে গিয়ে নিজের এলাকার বাজারদর বসিয়ে নিন — সেভ হয়ে থাকবে।</li>
         <li><strong>ইন্টারনেট ছাড়া চলবে?</strong> হ্যাঁ — অ্যাপ একবার ফোনে থাকলে সব হিসাব, ভাইভা, নোট ও সাইট নোট অফলাইনেই চলবে। শুধু নতুন আপডেট দেখতে ইন্টারনেট লাগবে। উপরে “📴 অফলাইনেও চলবে” লেখাটাই তার সূচক।</li>
         <li><strong>আগের হিসাবের সংখ্যা থাকবে তো?</strong> হ্যাঁ — বসানো সংখ্যা এই ফোনেই অটো-সেভ থাকে। মুছতে চাইলে উপরে সেটিংসে “সব হিসাবের সংখ্যা মুছুন” চাপুন।</li>
-        <li><strong>আপডেট এসেছে কিনা বুঝবেন কীভাবে?</strong> নতুন সংস্করণ এলে অ্যাপের উপরে বড় ব্যানার উঠবে — এক চাপেই আপডেট করা যাবে। সেটিংসে “🔔 আপডেট নোটিফিকেশন” চালু থাকলে ফোনেও নোটিফিকেশন আসবে। নিজে দেখতে নিচের “অ্যাপ সম্পর্কে” অংশে “নতুন আপডেট আছে কিনা দেখুন” চাপুন, বা সরাসরি “⬇️ এখনই আপডেট করুন” বাটনে চাপ দিন।</li>
+        <li><strong>আপডেট এসেছে কিনা বুঝবেন কীভাবে?</strong> নতুন সংস্করণ এলে অ্যাপের উপরে বড় ব্যানার উঠবে — এক চাপেই আপডেট করা যাবে। সেটিংসে “🔔 আপডেট নোটিফিকেশন” চালু থাকলে ফোনেও নোটিফিকেশন আসবে। নিজে দেখতে উপরে “শেয়ার ও আপডেট” বাটনে গিয়ে “নতুন আপডেট আছে কিনা দেখুন” চাপুন, বা সরাসরি “⬇️ এখনই আপডেট করুন” বাটনে চাপ দিন।</li>
         <li><strong>নোটিফিকেশন আসছে না?</strong> উপরে সেটিংসে “🔔 নোটিফিকেশন চালু করুন” চাপ দিয়ে অনুমতি চাইলে Allow করুন, তারপর “পরীক্ষা করুন” চাপ দিয়ে দেখুন। অনুমতি বন্ধ থাকলে ব্রাউজারের ঠিকানা বারের 🔒/ⓘ চাপ দিয়ে Notifications → Allow করুন। নোটিফিকেশন না এলেও আপডেটের ব্যানার অ্যাপের উপরেই উঠবে — কিছুই মিস হবে না।</li>
       </ul>
       <div class="actions">
@@ -3341,6 +3327,10 @@
     <div id="hist-list"><p class="empty">এখনো কোনো হিসাব যোগ করা হয়নি।</p></div>
   </div>
 
+  <!-- Share & update: সাহায্য ও সেটিংসের ভিতরের ফাংশন -->
+  <section class="panel" id="panel-share">
+    <h2>শেয়ার ও আপডেট</h2>
+    <p class="sub">APK ডাউনলোড, বন্ধুকে লিংক পাঠানো আর নতুন আপডেট আছে কিনা দেখা — সব এখানে।</p>
   <div class="share-bar" id="share-section">
     <div class="txt">
       <h3>অ্যাপটি ডাউনলোড ও শেয়ার করুন</h3>
@@ -3348,7 +3338,7 @@
       <a class="share-link" href="https://ahasan-civilhub.github.io/" target="_blank" rel="noopener">https://ahasan-civilhub.github.io/</a>
     </div>
     <div class="share-actions">
-      <a class="btn" href="civil-calculator.apk" download="civil-calculator.apk">⬇ APK ডাউনলোড করুন</a>
+      <a class="btn" href="https://ahasan-civilhub.github.io/civil-calculator.apk" download="civil-calculator.apk">⬇ APK ডাউনলোড করুন</a>
       <button class="btn ghost" id="share-app" type="button">শেয়ার করুন</button>
       <button class="btn ghost" id="copy-link" type="button">লিংক কপি করুন</button>
     </div>
@@ -3389,6 +3379,7 @@
       <p class="update-status" id="update-status" aria-live="polite">নতুন সংস্করণ এলে অ্যাপ খুললেই উপরে বড় করে জানিয়ে দেওয়া হবে — সেখানে এক চাপেই আপডেট করা যাবে। অ্যাপ খোলা থাকলেও মাঝে মাঝে নিজে নিজে চেক হবে। সেটিংস থেকে নোটিফিকেশন চালু থাকলে ফোনেও জানান দেবে। নিজে দেখতে চাইলে উপরের “নতুন আপডেট আছে কিনা দেখুন” বাটনে চাপ দিন।</p>
     </div>
   </div>
+  </section>
 
   <footer><span class="credit">Developed by Ahasan Ullah</span><br>হিসাব BNBC 2020, ACI 318, IS 456, ASTM ও PWD অনুযায়ী আনুমানিক।<br><strong>চূড়ান্ত ডিজাইন লাইসেন্সপ্রাপ্ত ইঞ্জিনিয়ার দিয়ে যাচাই করিয়ে নিন।</strong></footer>
 </div>
@@ -3396,7 +3387,6 @@
   <button class="bnav-btn active" type="button" data-nav="home"><span class="bi">🏠</span>হোম</button>
   <button class="bnav-btn" type="button" data-nav="calc"><span class="bi">🧮</span>হিসাব</button>
   <button class="bnav-btn" type="button" data-nav="qa"><span class="bi">🎓</span>ভাইভা</button>
-  <button class="bnav-btn" type="button" data-nav="share"><span class="bi">↗</span>শেয়ার</button>
 </nav>
 <button class="to-top" id="to-top" type="button" aria-label="উপরে যান">↑</button>
 <div class="toast" id="toast" role="status">কপি হয়েছে</div>
@@ -3615,6 +3605,7 @@
     {id:"rules", label:"গুরুত্বপূর্ণ রুলস", kw:"rules setback far ground coverage rajuk bnbc building approval parking fire safety earthquake septic soak pit boundary wall occupancy certificate রুলস নিয়ম সেটব্যাক ছাড় কভার ল্যাপ স্পেসিং হুক স্টিরাপ টাই সিঁড়ি রাইজার এফএআর গ্রাউন্ড কভারেজ রাজউক অনুমোদন প্ল্যান পাস পার্কিং অগ্নি নিরাপত্তা ভূমিকম্প সেপটিক সোক পিট সীমানা প্রাচীর অকুপ্যান্সি রাস্তা উচ্চতা bnbc aci is 456", icon:'<path d="M4 17L17 4l3 3L7 20H4zM13 8l3 3M10 11l3 3M7 14l3 3"/>'},
     {id:"qa", label:"ভাইভা প্রশ্ন", kw:"viva interview question quiz প্রশ্ন উত্তর ভাইভা ইন্টারভিউ কুইজ কংক্রিট রাস্তা সেচ এস্টিমেট bnbc ভূমিকম্প প্লাম্বিং স্যানিটারি ইলেকট্রিক্যাল ব্রিজ কালভার্ট autocad ড্রয়িং সেফটি পরিবেশ eia", icon:'<path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7M12 17h.01"/><circle cx="12" cy="12" r="9"/>'},
     {id:"help", label:"সাহায্য ও সেটিংস", kw:"help settings guide how to use dark mode font size language notification update alert সাহায্য সেটিংস গাইড কীভাবে ব্যবহার ডার্ক মোড লেখা বড় ছোট ভাষা জানুন নোটিফিকেশন আপডেট জানান", icon:'<path d="M9.5 9a2.5 2.5 0 1 1 3.4 2.3c-.8.3-.9 1-.9 1.7M12 17h.01"/><circle cx="12" cy="12" r="9"/>'},
+    {id:"share", label:"শেয়ার ও আপডেট", kw:"share update apk download install link version new শেয়ার আপডেট ডাউনলোড ইনস্টল লিংক সংস্করণ নতুন ভার্সন বন্ধুকে পাঠানো অ্যাপ সম্পর্কে", icon:'<path d="M7 17L17 7M9 7h8v8"/>'},
     {id:"ref", label:"নোট ও সূত্র", kw:"formula note সূত্র নোট বালি পাথর সিমেন্ট ইট aashto asce rmc tbm একর হেক্টর শতাংশ দৈর্ঘ্য আয়তন ওজন গ্রেড বিম কলাম মাটি শিয়ার shear sfd bmd ক্যান্টিলিভার cantilever simply supported সিম্পলি সাপোর্টেড স্ল্যাব slab punching settlement সেটেলমেন্ট joint জয়েন্ট bbs anchorage অ্যাংকরেজ load লোড নেগেটিভ মোমেন্ট পজিটিভ হগিং স্যাগিং moment negative hogging sagging frame mrf স্থায়িত্ব stability overturning sliding buckling shear crack ফাটল প্রতিরোধ ফাউন্ডেশন সার্ভেয়িং রাস্তা সেচ এস্টিমেট পরীক্ষা ভাইভা bnbc ভূমিকম্প প্লাম্বিং স্যানিটারি ইলেকট্রিক্যাল শাটারিং ভারা সেফটি ppe ব্রিজ কালভার্ট ড্রেনেজ পরিবেশ eia ড্রয়িং autocad পাইল ফাউন্ডেশন গভীর অগভীর কেইসন র‍্যাফট spt মাটি পরীক্ষা ওয়াটারপ্রুফিং waterproofing dpc রিটেইনিং pwd aci ল্যাপিং lapping lap length stagger ছড়িয়ে বেন্ডিং bending contraflexure কন্ট্রাফ্লেক্সার ফাটল crack diagonal লেইট্যান্স laitance সেগ্রিগেশন segregation লিন্টেল lintel ভেন্টিলেটর ventilator সোলিং soling প্রি-স্ট্রেসড পোস্ট-স্ট্রেসড prestressed poststressed স্কাইলাইট skylight সানলাইট sunlight fm fineness modulus স্ফীতি bulking bogue c3s c2s সেটিং setting চুন lime ক্লিয়ার কভার clear cover গ্রানাইট granite চুনাপাথর limestone মার্বেল marble স্লেট slate কিউরিং curing ট্রেমি tremie আর্চ arch খিলান স্ট্রেচার stretcher হেডার header ইংলিশ বন্ড english bond ফ্লেমিশ flemish ডায়াগোনাল diagonal হেরিংবোন herringbone ক্লোজার closer কিং কুইন king queen বেসমেন্ট basement ক্যাপিটাল capital গ্রেড বিম grade beam থিওডোলাইট theodolite মুলিয়ন mullion ট্রানসাম transom পয়েন্টিং pointing flush recessed beaded struck tuck weathered পুষ্পায়ন efflorescence হ্যাকিং hacking শোরিং shoring ডিওয়াটারিং dewatering কফারড্যাম cofferdam স্প্রেড ফুটিং spread footing স্ট্রাপ strap কম্বাইন্ড combined র‍্যাফট raft mat footing অ্যাগ্রিগেট ইমপ্যাক্ট aggregate impact", icon:'<path d="M5 4h14v16H5zM9 4v16M12 8h4M12 12h4M12 16h4"/>'}
   ];
   var nav = $("tools");
@@ -3622,19 +3613,21 @@
      সাইট ইঞ্জিনিয়ারের ভিতরের ফাংশন: সাইট ইঞ্জিনিয়ার, সাইট নোট, রুলস,
      সবচেয়ে গুরুত্বপূর্ণ, সাইটে দ্রুত দরকার।
      সাইট চেকলিস্টের ভিতরের ফাংশন: দৈনিক চেকলিস্ট, কিউরিং রিমাইন্ডার।
+     সাহায্য ও সেটিংসের ভিতরের ফাংশন: সাহায্য ও সেটিংস, শেয়ার ও আপডেট।
      ভিতরে থাকা ফাংশনের আলাদা বাইরের বাটন নেই — বড় ফাংশনটি খুললেই
-     উপরে ভিতরের ফাংশনগুলো দেখা যাবে। সাহায্য আলাদা একক ফাংশন। */
+     উপরে ভিতরের ফাংশনগুলো দেখা যাবে। */
   var VIVA_IDS = {qa:1, ref:1};
   var SITEENG_IDS = {siteeng:1, sitenotes:1, rules:1, mustknow:1, sitequick:1};
   var CHECKLIST_IDS = {checklist:1, curing:1};
-  var SINGLE_IDS = {help:1};
-  function groupOf(id){ return VIVA_IDS[id] ? "viva" : (SITEENG_IDS[id] ? "siteeng" : (CHECKLIST_IDS[id] ? "checklist" : (SINGLE_IDS[id] ? id : "calc"))); }
+  var HELP_IDS = {help:1, share:1};
+  function groupOf(id){ return VIVA_IDS[id] ? "viva" : (SITEENG_IDS[id] ? "siteeng" : (CHECKLIST_IDS[id] ? "checklist" : (HELP_IDS[id] ? "help" : "calc"))); }
   /* হিসাবের ৩০টা টুল একই সাথে এক গ্রিডে, পিন, নম্বর, তারা বা পিক বাটন ছাড়া — শুধু চিত্র আর নাম।
      হিসাবের ভিতরে শুধু হিসাব; ভাইভার ভিতরে ভাইভা প্রশ্ন ও নোট ও সূত্র;
      সাইট ইঞ্জিনিয়ারের ভিতরে সাইট নোট, রুলস, সবচেয়ে গুরুত্বপূর্ণ ও সাইটে
-     দ্রুত দরকার; সাইট চেকলিস্টের ভিতরে দৈনিক চেকলিস্ট ও কিউরিং রিমাইন্ডার
+     দ্রুত দরকার; সাইট চেকলিস্টের ভিতরে দৈনিক চেকলিস্ট ও কিউরিং রিমাইন্ডার;
+     সাহায্য ও সেটিংসের ভিতরে শেয়ার ও আপডেট
      — openTool গ্রিডে শুধু খোলা অংশের ফাংশনই দেখায়। */
-  var ALL_TOOL_IDS = ["concrete","pcc","brick","plaster","steel","beamsteel","shuttering","lap","tiles","paint","earth","truck","road","stair","slope","tank","land","slabbar","flooring","far","pile","retaining","stirrup","cube","level","bill","boq","cost","pricelist","convert","qa","ref","siteeng","sitenotes","rules","mustknow","sitequick","checklist","curing","help"];
+  var ALL_TOOL_IDS = ["concrete","pcc","brick","plaster","steel","beamsteel","shuttering","lap","tiles","paint","earth","truck","road","stair","slope","tank","land","slabbar","flooring","far","pile","retaining","stirrup","cube","level","bill","boq","cost","pricelist","convert","qa","ref","siteeng","sitenotes","rules","mustknow","sitequick","checklist","curing","help","share"];
   var TOOL_DESC = {concrete:"সিমেন্ট-বালি-খোয়া", pcc:"সোলিং ও বেস", brick:"ইট ও মসলা",
     plaster:"সিমেন্ট-বালি", flooring:"মেঝে ও স্কার্টিং", steel:"কেজি ও টন",
     beamsteel:"বিম-কলামের রড", slabbar:"রডের সংখ্যা", stirrup:"রিং কাটিং দৈর্ঘ্য",
@@ -3647,12 +3640,12 @@
     boq:"আইটেম ও বিল", bill:"কর্তনসহ বিল", pricelist:"নিজের বাজারের দর",
     mustknow:"মূল বিষয় আগে", rules:"ছাড় ও মাপের নিয়ম", qa:"প্রশ্নোত্তর ও কুইজ",
     ref:"চিত্রসহ নোট ও সূত্র", siteeng:"সাইটের নিয়ম", checklist:"প্রতিদিনের যাচাই",
-    curing:"পানি দেওয়ার দিন", sitenotes:"লিখে রাখুন", sitequick:"কভার, ল্যাপ, কিউরিং", help:"গাইড ও সেটিংস"};
+    curing:"পানি দেওয়ার দিন", sitenotes:"লিখে রাখুন", sitequick:"কভার, ল্যাপ, কিউরিং", help:"গাইড ও সেটিংস", share:"APK, লিংক ও আপডেট"};
   var recentTools = storeGet("cc-recent", []);
   var usageCount = storeGet("cc-usage", {});
   var TOOL_EMOJI = {concrete:"🧱", pcc:"🧱", brick:"🧱", plaster:"🎨", steel:"🔩", beamsteel:"🏗️",
     tiles:"⬜", paint:"🎨", earth:"⛏️", truck:"🚚", road:"🛣️", stair:"🪜", tank:"🛢️", land:"🗺️",
-    shuttering:"🪵", lap:"🔗", slabbar:"🔩", slope:"📐", flooring:"⬜", far:"🏢", pile:"🕳️", retaining:"🧱", stirrup:"⭕", cube:"🧊", level:"📏", bill:"🧾", boq:"📋", curing:"💧", sitenotes:"📝", cost:"💰", pricelist:"🏷️", convert:"⇅", siteeng:"🏗️", checklist:"✅", mustknow:"⭐", rules:"📏", qa:"🎓", ref:"📐", sitequick:"⚡", help:"❓"};
+    shuttering:"🪵", lap:"🔗", slabbar:"🔩", slope:"📐", flooring:"⬜", far:"🏢", pile:"🕳️", retaining:"🧱", stirrup:"⭕", cube:"🧊", level:"📏", bill:"🧾", boq:"📋", curing:"💧", sitenotes:"📝", cost:"💰", pricelist:"🏷️", convert:"⇅", siteeng:"🏗️", checklist:"✅", mustknow:"⭐", rules:"📏", qa:"🎓", ref:"📐", sitequick:"⚡", help:"❓", share:"↗"};
   function toolById(id){
     for (var i = 0; i < TOOLS.length; i++) if (TOOLS[i].id === id) return TOOLS[i];
     return null;
@@ -3695,13 +3688,6 @@
     });
     window.scrollTo(0,0);
   }
-  function openShare(){
-    setView("share", "শেয়ার ও আপডেট");
-    document.querySelectorAll(".bnav-btn").forEach(function(b){
-      b.classList.toggle("active", b.getAttribute("data-nav") === "share");
-    });
-    window.scrollTo(0,0);
-  }
   function openTool(id){
     var tool = toolById(id);
     if (!tool) return;
@@ -3710,9 +3696,9 @@
     document.body.setAttribute("data-group", grp);
     /* হিসাবের ভিতরে শুধু হিসাবের টুল; ভাইভার ভিতরে ভাইভা প্রশ্ন ও নোট ও সূত্র;
        সাইট ইঞ্জিনিয়ারের ভিতরে সাইট নোট, রুলস, সবচেয়ে গুরুত্বপূর্ণ ও সাইটে
-       দ্রুত দরকার; সাইট চেকলিস্টের ভিতরে দৈনিক চেকলিস্ট ও কিউরিং রিমাইন্ডার।
-       যে অংশ খোলা হয়েছে, গ্রিডে শুধু সেই অংশের ফাংশনই দেখা যাবে।
-       একক ফাংশনে (সাহায্য) গ্রিড ও খোঁজার বাক্স নেই। */
+       দ্রুত দরকার; সাইট চেকলিস্টের ভিতরে দৈনিক চেকলিস্ট ও কিউরিং রিমাইন্ডার;
+       সাহায্য ও সেটিংসের ভিতরে শেয়ার ও আপডেট।
+       যে অংশ খোলা হয়েছে, গ্রিডে শুধু সেই অংশের ফাংশনই দেখা যাবে। */
     if ($("calc-search")){
       $("calc-search").value = "";
       $("calc-search").placeholder = grp === "calc"
@@ -3721,12 +3707,13 @@
           ? "ভাইভার ভিতরে খুঁজুন — প্রশ্ন, নোট, সূত্র…"
           : (grp === "checklist"
             ? "চেকলিস্টের ভিতরে খুঁজুন — চেকলিস্ট, কিউরিং…"
-            : "সাইট ইঞ্জিনিয়ারের ভিতরে খুঁজুন — সাইট নোট, রুলস, দ্রুত দরকার…"));
+            : (grp === "help"
+              ? "সাহায্যের ভিতরে খুঁজুন — সেটিংস, শেয়ার, আপডেট…"
+              : "সাইট ইঞ্জিনিয়ারের ভিতরে খুঁজুন — সাইট নোট, রুলস, দ্রুত দরকার…")));
     }
     if ($("calc-empty")) $("calc-empty").style.display = "none";
-    var single = !!SINGLE_IDS[id];
-    nav.style.display = single ? "none" : "";
-    if ($("calc-search-wrap")) $("calc-search-wrap").style.display = single ? "none" : "";
+    nav.style.display = "";
+    if ($("calc-search-wrap")) $("calc-search-wrap").style.display = "";
     nav.querySelectorAll(".tool-wrap").forEach(function(el){
       el.hidden = el.getAttribute("data-group") !== grp;
     });
@@ -5256,7 +5243,7 @@
       "cat": "ইট/মসলা",
       "imp": true,
       "q": "মসলার অনুপাত কোথায় কোনটা ব্যবহার হয়?",
-      "a": "<ul><li><strong>1:4</strong> — প্লাস্টার (ভেতর), পয়েন্টিং</li><li><strong>1:6</strong> — ইটের গাঁথুনি, বাইরের প্লাস্টার</li><li><strong>1:3</strong> — ওয়াটারপ্রুফিং, বিশেষ মেরামত</li></ul><p>অনুপাত সিমেন্ট : বালি।</p>",
+      "a": "<ul><li><strong>1:4</strong> — প্লাস্টার (ভেতর), পয়েন্টিং, পানির ট্যাংক জাতীয় কাজে</li><li><strong>1:6</strong> — ইটের গাঁথুনি, বাইরের প্লাস্টার</li><li><strong>1:3</strong> — ওয়াটারপ্রুফিং, বিশেষ মেরামত</li></ul><p>অনুপাত সিমেন্ট : বালি। বালি পরিষ্কার ও কাদামুক্ত হতে হবে; নোংরা বালিতে মসলা দুর্বল হয়।</p>",
       "viva": true
     },
     {
@@ -5277,7 +5264,7 @@
       "cat": "সার্ভেয়িং",
       "imp": true,
       "q": "লেভেলিংয়ে HI ও RL বের করার সূত্র কী?",
-      "a": "<span class='formula'>HI = বেঞ্চমার্কের RL + ব্যাক সাইট (BS)</span><span class='formula'>বিন্দুর RL = HI − ওই বিন্দুর স্টাফ রিডিং</span><p>RL = Reduced Level, BM = Benchmark (জানা উচ্চতার বিন্দু)।</p>",
+      "a": "<span class='formula'>HI = বেঞ্চমার্কের RL + ব্যাক সাইট (BS)</span><span class='formula'>বিন্দুর RL = HI − ওই বিন্দুর স্টাফ রিডিং (FS/IS)</span><p>RL = Reduced Level (সমুদ্রপৃষ্ঠ বা ধরা তল থেকে উচ্চতা), BM = Benchmark (জানা উচ্চতার বিন্দু)। কাজ শেষে আবার BM-এ ফিরে মিলিয়ে দেখা (closing) ভালো অভ্যাস।</p>",
       "viva": true
     },
     {
@@ -6625,13 +6612,6 @@
       "viva": false
     },
     {
-      "cat": "RCC/বিম-কলাম",
-      "imp": false,
-      "q": "স্ল্যাব ও বিমের আন্দাজ মাপ (thumb rule) কী?",
-      "a": "<ul><li>স্ল্যাবের পুরুত্ব ≈ স্প্যানের 1/28–1/32 (বাসাবাড়িতে ৫″ প্রচলিত)</li><li>বিমের গভীরতা ≈ স্প্যানের 1/10–1/12</li></ul><p>শুধু প্রাথমিক ধারণার জন্য — আসল মাপ ডিজাইন করে ঠিক করতে হবে।</p>",
-      "viva": false
-    },
-    {
       "cat": "রাস্তা/হাইওয়ে",
       "imp": false,
       "q": "শোল্ডার (shoulder) কী?",
@@ -6877,13 +6857,6 @@
       "viva": false
     },
     {
-      "cat": "RCC/বিম-কলাম",
-      "imp": false,
-      "q": "স্ল্যাবের পুরুত্বের আন্দাজ নিয়ম কী?",
-      "a": "<p>একমুখী স্ল্যাবে স্প্যানের প্রায় 1/25–1/30, সাধারণ বাসাবাড়িতে 4.5–6 ইঞ্চি। বেশি স্প্যানে ডিজাইন ছাড়া পুরুত্ব ঠিক করা যাবে না।</p>",
-      "viva": false
-    },
-    {
       "cat": "মাটি/ফাউন্ডেশন",
       "imp": false,
       "q": "কোহেশন ও ঘর্ষণ কোণ (friction angle) কী?",
@@ -7014,6 +6987,28 @@
   if (!bookmarks || typeof bookmarks !== "object") bookmarks = {qa:[], ref:[]};
   if (!Array.isArray(bookmarks.qa)) bookmarks.qa = [];
   if (!Array.isArray(bookmarks.ref)) bookmarks.ref = [];
+  /* ডাবল প্রশ্ন (আগের ২৪১ নম্বর) মোছার পর পুরোনো বুকমার্কের নম্বর ঠিক রাখা */
+  if (!storeGet("cc-qa-dedup-slab-thumb", false)){
+    bookmarks.qa = bookmarks.qa.filter(function(idx){ return idx !== 241; })
+      .map(function(idx){ return idx > 241 ? idx - 1 : idx; });
+    storeSet("cc-bookmarks", bookmarks);
+    storeSet("cc-qa-dedup-slab-thumb", true);
+  }
+  /* সিরিয়াল করার সময় ডাবল বাদ: প্রশ্নের আগের ২০৫ নম্বর (thumb rule, নোটে আছে)
+     ও নোটের আগের ১০০, ১০১, ১১১, ১২২ নম্বর মোছার পর বুকমার্কের নম্বর ঠিক রাখা */
+  if (!storeGet("cc-dedup-serial", false)){
+    bookmarks.qa = bookmarks.qa.filter(function(idx){ return idx !== 205; })
+      .map(function(idx){ return idx > 205 ? idx - 1 : idx; });
+    var refDeleted = [100, 101, 111, 122];
+    bookmarks.ref = bookmarks.ref.filter(function(idx){ return refDeleted.indexOf(idx) === -1; })
+      .map(function(idx){
+        var shift = 0;
+        refDeleted.forEach(function(d){ if (idx > d) shift++; });
+        return idx - shift;
+      });
+    storeSet("cc-bookmarks", bookmarks);
+    storeSet("cc-dedup-serial", true);
+  }
   function isBookmarked(kind, idx){ return bookmarks[kind].indexOf(idx) !== -1; }
   function bookmarkBtn(kind, idx){
     var on = isBookmarked(kind, idx);
@@ -7059,12 +7054,14 @@
       var rb = qaCatRank[(b.item.viva ? "v:" : "e:") + b.item.cat];
       return ra !== rb ? ra - rb : a.idx - b.idx;
     });
-  qaList.innerHTML = qaOrdered.map(function(entry){
-    var item = entry.item, qaIdx = entry.idx;
-    return '<div class="qa-item' + (item.imp ? " imp" : "") + '" data-qa-idx="' + qaIdx + '" data-cat="' + esc(item.cat) + '" data-imp="' + (item.imp ? "1" : "0") +
+  var qaSerialByIdx = {};
+  qaOrdered.forEach(function(entry, pos){ qaSerialByIdx[entry.idx] = pos + 1; });
+  qaList.innerHTML = qaOrdered.map(function(entry, pos){
+    var item = entry.item, qaIdx = entry.idx, serial = pos + 1;
+    return '<div class="qa-item' + (item.imp ? " imp" : "") + '" data-qa-idx="' + qaIdx + '" data-serial="' + serial + '" data-cat="' + esc(item.cat) + '" data-imp="' + (item.imp ? "1" : "0") +
       '" data-viva="' + (item.viva ? "1" : "0") +
       '" data-search="' + esc((item.cat + " " + item.q + " " + item.a.replace(/<[^>]+>/g, " ")).toLowerCase()) + '">' +
-      '<button class="qa-q" type="button" aria-expanded="false"><span>' + esc(item.q) +
+      '<button class="qa-q" type="button" aria-expanded="false" aria-label="সিরিয়াল ' + bnNum(serial) + ': ' + esc(item.q) + '"><span class="serial-no" aria-hidden="true">' + bnNum(serial) + '</span><span class="item-title">' + esc(item.q) +
       (item.imp ? '<span class="imp-badge">⭐ গুরুত্বপূর্ণ</span>' : '') + '</span><span class="chev">▾</span></button>' +
       '<div class="qa-a"><span class="qa-cat">' + esc(item.cat) + (item.viva ? ' · 🎓 ভাইভার গুরুত্বপূর্ণ ২০০ প্রশ্ন' : ' · 📚 আরও প্রশ্নোত্তর') + '</span>' +
       '<div class="item-actions">' + bookmarkBtn("qa", qaIdx) + readBtn("qa", qaIdx) + '</div>' + item.a + '</div></div>';
@@ -7213,7 +7210,7 @@
         res += '<div class="qr-wrong"><h3>✕ যেগুলো জানতেন না (' + quizWrong.length +
           'টি) — প্রশ্নে চাপ দিলে উত্তর খুলবে</h3>' +
           quizWrong.map(function(it){
-            return '<details><summary>' + esc(it.q) + '</summary>' +
+            return '<details><summary>' + bnNum(qaSerialByIdx[QA.indexOf(it)] || "") + '. ' + esc(it.q) + '</summary>' +
               '<div class="qr-a"><span class="qr-cat">' + esc(it.cat) +
               (it.imp ? ' · ⭐ গুরুত্বপূর্ণ' : '') + '</span>' + it.a + '</div></details>';
           }).join("") + '</div>' +
@@ -7251,7 +7248,7 @@
          Math.round(quizKnown / quizDone * 100) + "%)" +
          (quizStreak >= 3 ? "  🔥 " + quizStreak : ""))
       : "";
-    $("quiz-cat").textContent = item.cat + (item.imp ? "  ⭐ গুরুত্বপূর্ণ" : "");
+    $("quiz-cat").textContent = "সিরিয়াল " + bnNum(qaSerialByIdx[QA.indexOf(item)] || "") + " · " + item.cat + (item.imp ? "  ⭐ গুরুত্বপূর্ণ" : "");
     $("quiz-q").textContent = item.q;
     $("quiz-a").innerHTML = item.a;
     $("quiz-a").hidden = true;
@@ -7404,18 +7401,15 @@
       "<tr><td><strong>M25</strong></td><td>1 : 1 : 2</td><td>25</td><td>ভারী RCC</td></tr>" +
       "<tr><td><strong>M30+</strong></td><td>ডিজাইন মিক্স</td><td>30+</td><td>বড় কাঠামো, ব্রিজ</td></tr>" +
       "</tbody></table></div><p>শক্তি ২৮ দিনের কিউব টেস্টে মাপা হয়। M25-এর উপরে নামমাত্র অনুপাত না ধরে ডিজাইন মিক্স করা হয়।</p>"},
-    {cat:"কংক্রিট গ্রেড", title:"মসলার অনুপাত কোথায় কোনটা", body:"<ul><li><strong>1 : 4</strong> — প্লাস্টার (ভেতর), পয়েন্টিং, পানির ট্যাংক জাতীয় কাজে</li><li><strong>1 : 6</strong> — ইটের গাঁথুনি, বাইরের প্লাস্টারে প্রচলিত</li><li><strong>1 : 3</strong> — ওয়াটারপ্রুফিং ও বিশেষ মেরামতে</li></ul><p>অনুপাত সিমেন্ট : বালি। বালি পরিষ্কার ও কাদামুক্ত হতে হবে; নোংরা বালিতে মসলা দুর্বল হয়।</p>"},
-    {cat:"বিম-কলাম", title:"বিমের বেন্ডিং মোমেন্টের সূত্র", body:"<span class='formula'>সিম্পলি সাপোর্টেড বিম, সমবণ্টিত ভার w: M = wL² ÷ 8</span><span class='formula'>সিম্পলি সাপোর্টেড বিম, মাঝখানে ভার P: M = PL ÷ 4</span><span class='formula'>ক্যান্টিলিভার, সমবণ্টিত ভার w: M = wL² ÷ 2</span><span class='formula'>ক্যান্টিলিভার, প্রান্তে ভার P: M = PL</span><span class='formula'>দুই প্রান্ত ফিক্সড, সমবণ্টিত ভার w: প্রান্তে M = wL² ÷ 12</span><p>L = স্প্যান, w = প্রতি একক দৈর্ঘ্যে ভার।</p>"},
     {cat:"বিম-কলাম", title:"ডিফ্লেকশন (ঝুলে যাওয়া) সূত্র", body:"<span class='formula'>সিম্পলি সাপোর্টেড, সমবণ্টিত ভার: δ = 5wL⁴ ÷ (384EI)</span><span class='formula'>সিম্পলি সাপোর্টেড, মাঝখানে ভার P: δ = PL³ ÷ (48EI)</span><span class='formula'>ক্যান্টিলিভার, প্রান্তে ভার P: δ = PL³ ÷ (3EI)</span><p>E = স্থিতিস্থাপক গুণাঙ্ক, I = মোমেন্ট অব ইনার্শিয়া। স্প্যান বাড়লে ডিফ্লেকশন L⁴ হারে বাড়ে — এজন্যই লম্বা স্প্যানে গভীর বিম লাগে।</p>"},
     {cat:"বিম-কলাম", title:"কলামের মূল কথা", body:"<ul><li>কলাম মূলত চাপের (compression) সদস্য; সঙ্গে বেন্ডিংও থাকে</li><li>স্লেন্ডারনেস অনুপাত = কার্যকর দৈর্ঘ্য (Le) ÷ সবচেয়ে ছোট মাপ (প্রকৃত দৈর্ঘ্য নয় — কার্যকর দৈর্ঘ্যই ধরতে হবে); ১২-এর কম হলে ছোট (short) কলাম</li><li>রডের পরিমাণ সাধারণত কংক্রিটের ক্ষেত্রফলের প্রায় ১–৪% (ডিজাইন অনুযায়ী)</li><li>কলামের রড জয়েন্টে ল্যাপ একই তলায় না দিয়ে ছড়িয়ে দিতে হয়</li><li>টাই/স্টিরাপ কলামের রড বেঁকে যাওয়া ঠেকায়</li></ul>"},
-    {cat:"বিম-কলাম", title:"স্ল্যাব ও বিমের আন্দাজ মাপ (thumb rule)", body:"<ul><li>স্ল্যাবের পুরুত্ব: স্প্যানের প্রায় 1/28 থেকে 1/32 অংশ (সাধারণ বাসাবাড়িতে ৫ ইঞ্চি প্রচলিত)</li><li>বিমের গভীরতা: স্প্যানের প্রায় 1/10 থেকে 1/12 অংশ</li><li>বিমের প্রস্থ: গভীরতার প্রায় অর্ধেক থেকে দুই-তৃতীয়াংশ</li></ul><p>এগুলো শুধু প্রাথমিক ধারণার জন্য — আসল মাপ অবশ্যই ডিজাইন করে ঠিক করতে হবে।</p>"},
+    {cat:"বিম-কলাম", title:"স্ল্যাব ও বিমের আন্দাজ মাপ (thumb rule)", body:"<ul><li>স্ল্যাবের পুরুত্ব: স্প্যানের প্রায় 1/28 থেকে 1/32 অংশ (একমুখী স্ল্যাবে প্রায় 1/25 থেকে 1/30; সাধারণ বাসাবাড়িতে 4.5–6 ইঞ্চি, প্রচলিত ৫ ইঞ্চি)</li><li>বিমের গভীরতা: স্প্যানের প্রায় 1/10 থেকে 1/12 অংশ</li><li>বিমের প্রস্থ: গভীরতার প্রায় অর্ধেক থেকে দুই-তৃতীয়াংশ</li></ul><p>এগুলো শুধু প্রাথমিক ধারণার জন্য — বেশি স্প্যানে ডিজাইন ছাড়া পুরুত্ব ঠিক করা যাবে না, আসল মাপ অবশ্যই ডিজাইন করে ঠিক করতে হবে।</p>"},
     {"cat": "কাঠামো ও স্থায়িত্ব", "imp": true, "title": "⭐ SFD-BMD পড়ার নিয়ম ও হাতে-কলমে হিসাবের উদাহরণ", "body": "<p><strong>SFD</strong> = Shear Force Diagram (শিয়ারের ছবি), <strong>BMD</strong> = Bending Moment Diagram (মোমেন্টের ছবি)। এই দুই ছবি পড়তে পারলেই বোঝা যায় স্টিরাপ কোথায় ঘন, রড কোথায় বেশি, ল্যাপ কোথায় নিরাপদ।</p><figure class='mom-fig'><svg viewBox='0 0 460 375' role='img' aria-label='মাঝখানে পয়েন্ট লোডে শিয়ার ডায়াগ্রাম ধাপের মতো ও মোমেন্ট ত্রিভুজ; ক্যান্টিলিভারে শিয়ার সমান ও মোমেন্ট গোড়ায় সবচেয়ে বেশি। দুই ডায়াগ্রামেই উপরে ধনাত্মক, নিচে ঋণাত্মক'><text x='120' y='24' text-anchor='middle' font-size='14' font-weight='800' fill='var(--ink)'>মাঝখানে ভার P</text><path d='M120 34 L120 58' stroke='#c0392b' stroke-width='3.5'/><polygon points='111,52 129,52 120,68' fill='#c0392b'/><rect x='40' y='70' width='160' height='14' fill='var(--surface2)' stroke='var(--line)'/><polygon points='44,98 60,98 52,84' fill='var(--muted)'/><polygon points='180,98 196,98 188,84' fill='var(--muted)'/><line x1='40' y1='140' x2='200' y2='140' stroke='var(--muted)' stroke-dasharray='5 4'/><path d='M40 140 L40 116 L120 116 L120 164 L200 164 L200 140' fill='rgba(230,126,34,.20)' stroke='#e67e22' stroke-width='2.5'/><text x='120' y='108' text-anchor='middle' font-size='12.5' font-weight='800' fill='#e67e22'>SFD: +P/2 → −P/2 (লাফ)</text><line x1='40' y1='250' x2='200' y2='250' stroke='var(--muted)' stroke-dasharray='5 4'/><polygon points='40,250 120,190 200,250' fill='rgba(29,158,95,.16)' stroke='#177245' stroke-width='2.5'/><text x='120' y='282' text-anchor='middle' font-size='12.5' font-weight='800' fill='#177245'>BMD: ত্রিভুজ, M = +PL/4</text><text x='345' y='24' text-anchor='middle' font-size='14' font-weight='800' fill='var(--ink)'>ক্যান্টিলিভার, প্রান্তে P</text><rect x='262' y='34' width='22' height='66' fill='var(--surface2)' stroke='var(--line)'/><rect x='284' y='62' width='140' height='14' fill='var(--surface2)' stroke='var(--line)'/><path d='M414 34 L414 56' stroke='#c0392b' stroke-width='3.5'/><polygon points='405,50 423,50 414,66' fill='#c0392b'/><line x1='284' y1='140' x2='424' y2='140' stroke='var(--muted)' stroke-dasharray='5 4'/><rect x='284' y='114' width='140' height='26' fill='rgba(230,126,34,.20)' stroke='#e67e22' stroke-width='2.5'/><text x='354' y='106' text-anchor='middle' font-size='12.5' font-weight='800' fill='#e67e22'>SFD: V = +P সমান</text><line x1='284' y1='250' x2='424' y2='250' stroke='var(--muted)' stroke-dasharray='5 4'/><polygon points='284,250 284,306 424,250' fill='rgba(214,69,69,.14)' stroke='#c0392b' stroke-width='2.5'/><text x='354' y='332' text-anchor='middle' font-size='12.5' font-weight='800' fill='#c0392b'>BMD: গোড়ায় M = −PL</text><text x='230' y='360' text-anchor='middle' font-size='13' font-weight='700' fill='var(--muted)'>দুই ডায়াগ্রামেই উপরে +, নিচে − · সমবণ্টিত ভারে SFD ঢালু রেখা, BMD প্যারাবোলা</text></svg><figcaption>পয়েন্ট লোডে SFD-তে হঠাৎ লাফ, BMD ত্রিভুজ। ক্যান্টিলিভারে মোমেন্ট গোড়ায় সবচেয়ে বেশি — তাই উপরের রড গোড়ায় সবচেয়ে জরুরি।</figcaption></figure><p><strong>ছবি পড়ার ৫টি নিয়ম:</strong></p><ul><li><strong>পয়েন্ট লোড</strong> এলে SFD-তে ঠিক ওই পরিমাণ <strong>লাফ</strong> হয়</li><li><strong>সমবণ্টিত ভার</strong> থাকলে SFD ঢালু সরলরেখা, BMD প্যারাবোলা</li><li>যেখানে <strong>শিয়ার শূন্য (V = 0)</strong>, সেখানে মোমেন্ট সবচেয়ে বেশি বা সবচেয়ে কম</li><li><strong>V = dM/dx</strong> — শিয়ার ধনাত্মক হলে মোমেন্ট বাড়ে, ঋণাত্মক হলে কমে</li><li>SFD-র ক্ষেত্রফল = দুই বিন্দুর মোমেন্টের পার্থক্য</li></ul><div class='key-box'><strong>✏️ হাতে-কলমে উদাহরণ:</strong> সিম্পলি সাপোর্টেড বিম, স্প্যান L = 6 m, সমবণ্টিত ভার w = 20 kN/m (নিজের ওজনসহ)।<br><strong>ধাপ ১ — রিঅ্যাকশন:</strong> প্রতিটি সাপোর্টে R = wL ÷ 2 = 20 × 6 ÷ 2 = <strong>60 kN</strong><br><strong>ধাপ ২ — সর্বোচ্চ শিয়ার:</strong> বাম সাপোর্টে V = <strong>+60 kN</strong>, মাঝখানে V = 0, ডান সাপোর্টে V = <strong>−60 kN</strong><br><strong>ধাপ ৩ — সর্বোচ্চ মোমেন্ট:</strong> মাঝখানে M = wL² ÷ 8 = 20 × 36 ÷ 8 = <strong>+90 kN·m</strong> (Sagging, নিচে টান)<br><strong>ধাপ ৪ — মাঝামাঝি জায়গায় (সাপোর্ট থেকে 1.5 m):</strong> V = 60 − 20 × 1.5 = <strong>30 kN</strong>; M = 60 × 1.5 − 20 × 1.5² ÷ 2 = 90 − 22.5 = <strong>67.5 kN·m</strong><br>অর্থাৎ সাপোর্টে স্টিরাপের চাহিদা সবচেয়ে বেশি, মাঝখানে নিচের রডের চাহিদা সবচেয়ে বেশি।</div><p class='rt-src'>এটি শেখার জন্য সরল হিসাব। আসল ডিজাইনে লোড ফ্যাক্টর, BNBC/ACI 318-এর নিয়ম ও ডিজাইন ইঞ্জিনিয়ারের হিসাবই চূড়ান্ত।</p>"},
     {"cat": "কাঠামো ও স্থায়িত্ব", "imp": true, "title": "⭐ ল্যাপিং দেওয়ার নিয়ম — চিত্রসহ (কোথায়, কতটুকু, কীভাবে)", "body": "<div class='key-box'><strong>ল্যাপিং কাকে বলে:</strong> রড সাধারণত 12 m (প্রায় 40 ফুট) লম্বা পাওয়া যায়। তার চেয়ে লম্বা দরকার হলে দুটি রডকে <strong>পাশাপাশি নির্দিষ্ট দৈর্ঘ্য জুড়ে ওভারল্যাপ করে বেঁধে</strong> জোড়া দেওয়াই ল্যাপিং। এক রডের টান কংক্রিটের বন্ডের মাধ্যমে অন্য রডে যায় — তাই ল্যাপের দৈর্ঘ্য ও জায়গা দুটোই ঠিক থাকতে হবে।</div><figure class='mom-fig'><svg viewBox='0 0 460 340' role='img' aria-label='ল্যাপ ছড়িয়ে দেওয়ার চিত্র: সব ল্যাপ এক সেকশনে ভুল, ছড়িয়ে স্তরে স্তরে দেওয়া ঠিক'><text x='40' y='28' font-size='15' font-weight='800' fill='#c0392b'>✕ ভুল: সব ল্যাপ একই জায়গায়</text><g stroke='var(--accent)' stroke-width='4'><path d='M40 52 L220 52 M240 52 L420 52'/><path d='M40 78 L220 78 M240 78 L420 78'/><path d='M40 104 L220 104 M240 104 L420 104'/></g><g stroke='#c0392b' stroke-width='4'><path d='M196 46 L264 46 M196 72 L264 72 M196 98 L264 98'/></g><line x1='230' y1='38' x2='230' y2='118' stroke='#c0392b' stroke-width='2.5' stroke-dasharray='6 4'/><text x='230' y='140' text-anchor='middle' font-size='13' font-weight='700' fill='#c0392b'>এক সেকশনেই সব জোড়া — ওই জায়গাটাই সবচেয়ে দুর্বল</text><text x='40' y='182' font-size='15' font-weight='800' fill='#177245'>✅ ঠিক: ল্যাপ ছড়িয়ে (stagger) দেওয়া</text><g stroke='var(--accent)' stroke-width='4'><path d='M40 206 L170 206 M190 206 L420 206'/><path d='M40 232 L250 232 M270 232 L420 232'/><path d='M40 258 L330 258 M350 258 L420 258'/></g><g stroke='#177245' stroke-width='4'><path d='M146 200 L214 200 M226 226 L294 226 M306 252 L374 252'/></g><g stroke='var(--muted)' stroke-width='2'><path d='M158 194 L158 212 M202 194 L202 212 M238 220 L238 238 M282 220 L282 238 M318 246 L318 264 M362 246 L362 264'/></g><text x='230' y='292' text-anchor='middle' font-size='13' font-weight='700' fill='var(--muted)'>সবুজ অংশ = ল্যাপের দৈর্ঘ্য (Ld), ছোট দাগ = বাঁধার তার</text><text x='230' y='318' text-anchor='middle' font-size='13.5' font-weight='800' fill='#177245'>এক সেকশনে অর্ধেকের বেশি রডের ল্যাপ নয়</text></svg><figcaption>ল্যাপ ছড়িয়ে দিলে কোনো এক জায়গায় সব রড একসঙ্গে দুর্বল হয় না। পাশাপাশি ল্যাপের মাঝে যথেষ্ট দূরত্ব রাখুন।</figcaption></figure><p><strong>ল্যাপের দৈর্ঘ্য কত?</strong> সাধারণ নিয়ম — <strong>টানে প্রায় 50d, চাপে প্রায় 40d</strong> (d = রডের ব্যাস):</p><div class='table-wrap'><table class='chart'><thead><tr><th>রডের ব্যাস</th><th>টানে ল্যাপ (50d)</th><th>চাপে ল্যাপ (40d)</th></tr></thead><tbody><tr><td>10 mm</td><td>500 mm (প্রায় 20″)</td><td>400 mm (প্রায় 16″)</td></tr><tr><td>12 mm</td><td>600 mm (প্রায় 24″)</td><td>480 mm (প্রায় 19″)</td></tr><tr><td>16 mm</td><td>800 mm (প্রায় 32″)</td><td>640 mm (প্রায় 25″)</td></tr><tr><td>20 mm</td><td>1000 mm (প্রায় 40″)</td><td>800 mm (প্রায় 32″)</td></tr><tr><td>25 mm</td><td>1250 mm (প্রায় 50″)</td><td>1000 mm (প্রায় 40″)</td></tr></tbody></table></div><p>দুই রডের ব্যাস আলাদা হলে <strong>ছোট ব্যাস</strong> ধরে হিসাব। অ্যাপের <strong>ল্যাপ দৈর্ঘ্যের হিসাব</strong> টুলে বসালেই বেরিয়ে আসবে। ড্রয়িংয়ে আলাদা দৈর্ঘ্য দেওয়া থাকলে সেটাই মানতে হবে।</p><p><strong>কোথায় ল্যাপ দেবেন, কোথায় নয়</strong> — মূল নীতি: <strong>যেখানে টান সবচেয়ে বেশি, সেখানে ল্যাপ নয়</strong>:</p><div class='table-wrap'><table class='chart'><thead><tr><th>সদস্য / রড</th><th>✅ ল্যাপ দেওয়া যাবে</th><th>✕ ল্যাপ নয়</th></tr></thead><tbody><tr><td><strong>কলাম</strong></td><td>তলার মাঝের অংশে</td><td>বিম-কলাম জয়েন্টে, দুই প্রান্তের ঘন টাইয়ের জোনে</td></tr><tr><td><strong>বিম — নিচের রড</strong></td><td>সাপোর্টের কাছাকাছি, জয়েন্টের বাইরে</td><td>স্প্যানের মাঝখানে, জয়েন্টের ভিতরে</td></tr><tr><td><strong>বিম — উপরের রড</strong></td><td>স্প্যানের মাঝখানের দিকে</td><td>সাপোর্ট/কলামের উপরে</td></tr><tr><td><strong>স্ল্যাব — নিচের রড</strong></td><td>সাপোর্টের কাছাকাছি</td><td>স্প্যানের মাঝখানে</td></tr><tr><td><strong>স্ল্যাব — উপরের রড</strong></td><td>মাঝখানের দিকে</td><td>সাপোর্ট/বিমের উপরে</td></tr><tr><td><strong>ক্যান্টিলিভার — উপরের রড</strong></td><td>ল্যাপ না দেওয়াই নিয়ম</td><td>পুরো রডেই, বিশেষ করে গোড়ায়</td></tr><tr><td><strong>ফুটিংয়ের স্টার্টার রড</strong></td><td>ফুটিংয়ের উপরে, ছড়িয়ে</td><td>সব রডের ল্যাপ একই তলায়</td></tr></tbody></table></div><p>ছবিসহ বিস্তারিত জোন দেখুন <strong>সাইট ইঞ্জিনিয়ার → ল্যাপিং জোন</strong> অংশে।</p><div class='key-box green'><strong>✅ সাইটে ল্যাপের চেকলিস্ট:</strong><ul><li>ল্যাপের দৈর্ঘ্য মেপে দেখুন — আন্দাজে নয়, টেপ দিয়ে</li><li>দুই রড <strong>গায়ে গায়ে ঠেকিয়ে</strong> বাঁধুন; মাঝে ফাঁক বা ইটের টুকরো নয়, কভার ঠিক রাখুন</li><li>ল্যাপ <strong>ছড়িয়ে</strong> দিন — এক সেকশনে অর্ধেকের বেশি রডের ল্যাপ নয়</li><li>কলামের ল্যাপের জায়গায় <strong>টাই আরও ঘন</strong> বসান (ড্রয়িং অনুযায়ী)</li><li>হুক/বাঁকের উপর ল্যাপ নয় — সোজা অংশে দিন</li><li>36 mm-এর বড় রডে ল্যাপ নয় — <strong>মেকানিক্যাল কাপলার</strong>, ইঞ্জিনিয়ারের নির্দেশে</li><li>ইঞ্জিনিয়ারের লিখিত নির্দেশ ও পরীক্ষা ছাড়া রড <strong>ওয়েল্ডিং</strong> করে জোড়া নয়</li></ul></div>"},
     {"cat": "কাঠামো ও স্থায়িত্ব", "imp": true, "title": "বিমে কোথায় কী হয় — প্রতিরোধ ব্যবস্থা", "body": "<figure class='mom-fig'><svg viewBox='0 0 460 280' role='img' aria-label='বিমের বিভিন্ন জায়গায় কী হয়: মাঝখানে নিচে ফ্লেক্সার ফাটল, সাপোর্টের কাছে তির্যক শিয়ার ফাটল, সাপোর্টের উপরে নেগেটিভ মোমেন্টের ফাটল'><rect x='50' y='70' width='360' height='64' fill='var(--surface)' stroke='var(--line)' stroke-width='1.5'/><line x1='62' y1='82' x2='398' y2='82' stroke='#c0392b' stroke-width='3'/><line x1='62' y1='122' x2='398' y2='122' stroke='var(--accent)' stroke-width='3'/><g stroke='var(--muted)' stroke-width='2'><line x1='90' y1='78' x2='90' y2='126'/><line x1='112' y1='78' x2='112' y2='126'/><line x1='138' y1='78' x2='138' y2='126'/><line x1='322' y1='78' x2='322' y2='126'/><line x1='348' y1='78' x2='348' y2='126'/><line x1='370' y1='78' x2='370' y2='126'/></g><g stroke='#c0392b' stroke-width='3' fill='none'><path d='M150 34v28M141 52l9 10 9-10M230 34v28M221 52l9 10 9-10M310 34v28M301 52l9 10 9-10'/></g><rect x='58' y='134' width='28' height='40' fill='var(--surface2)' stroke='var(--line)'/><rect x='374' y='134' width='28' height='40' fill='var(--surface2)' stroke='var(--line)'/><path d='M230 134 L226 104 M248 134 L252 108 M212 134 L208 110' stroke='#c0392b' stroke-width='2.5' fill='none'/><path d='M105 134 L135 96 M355 134 L325 96' stroke='#e67e22' stroke-width='2.5' fill='none'/><path d='M72 70 L76 92 M388 70 L384 92' stroke='#c0392b' stroke-width='2.5' fill='none'/><text x='230' y='24' text-anchor='middle' font-size='15' font-weight='800' fill='var(--ink)'>বিমে কোথায় কী হয়</text><text x='230' y='200' text-anchor='middle' font-size='13.5' font-weight='800' fill='#c0392b'>মাঝখানে: নিচে টান → খাড়া ফাটল</text><text x='230' y='224' text-anchor='middle' font-size='13.5' font-weight='800' fill='#e67e22'>সাপোর্টের কাছে: শিয়ার → তির্যক (৪৫°) ফাটল</text><text x='230' y='248' text-anchor='middle' font-size='13.5' font-weight='800' fill='#c0392b'>সাপোর্টের উপরে: নেগেটিভ মোমেন্ট → উপর থেকে ফাটল</text><text x='230' y='270' text-anchor='middle' font-size='12.5' font-weight='700' fill='var(--muted)'>খাড়া ছোট রেখা = স্টিরাপ (সাপোর্টের কাছে ঘন)</text></svg><figcaption>ফাটলের জায়গা আর ধরন দেখেই বোঝা যায় সমস্যা কোথায়: মাঝখানে খাড়া ফাটল = ফ্লেক্সার, সাপোর্টের কাছে তির্যক ফাটল = শিয়ার (বিপজ্জনক), উপরে ফাটল = নেগেটিভ মোমেন্ট।</figcaption></figure><div class='table-wrap'><table class='chart'><thead><tr><th>জায়গা</th><th>কী হয়</th><th>প্রতিরোধ ব্যবস্থা</th></tr></thead><tbody><tr><td><strong>স্প্যানের মাঝখান</strong></td><td>পজিটিভ মোমেন্ট, নিচে টান, ঝুলে যাওয়া (deflection)</td><td>নিচে মেইন রড, যথেষ্ট বিমের গভীরতা, ক্যাম্বার</td></tr><tr><td><strong>সাপোর্টের উপরে</strong></td><td>নেগেটিভ মোমেন্ট, উপরে টান</td><td>উপরে এক্সট্রা টপ রড ড্রয়িংয়ের দৈর্ঘ্যে, অ্যাংকরেজ</td></tr><tr><td><strong>সাপোর্টের কাছাকাছি</strong></td><td>শিয়ার সবচেয়ে বেশি, তির্যক ফাটল</td><td>ঘন স্টিরাপ, হুক ঠিকমতো (135°), স্টিরাপ বাদ নয়</td></tr><tr><td><strong>বিম-কলাম জয়েন্ট</strong></td><td>মোমেন্ট হস্তান্তর, ভূমিকম্পে সবচেয়ে চাপ</td><td>জয়েন্টে হুপ/টাই, রডের অ্যাংকরেজ, ল্যাপ নয়</td></tr><tr><td><strong>প্রান্তের (এজ) বিম</strong></td><td>টরশন (মোচড়) — স্ল্যাব একদিকে</td><td>বন্ধ স্টিরাপ, পাশে স্কিন রড (ড্রয়িং অনুযায়ী)</td></tr><tr><td><strong>পুরো বিম</strong></td><td>অতিরিক্ত ঝুলে যাওয়া, কম্পন</td><td>স্প্যান অনুযায়ী গভীরতা, শাটারিং দেরিতে খোলা, কিউরিং</td></tr></tbody></table></div><p><strong>সেফটি নিয়ম:</strong> তির্যক শিয়ার ফাটল দেখলে সেটা হঠাৎ ভাঙনের আগাম চিহ্ন হতে পারে — ভার কমিয়ে সঙ্গে সঙ্গে ইঞ্জিনিয়ারকে জানাতে হবে। নিজে রড কাটা, স্টিরাপ ফাঁক করা বা বিমের গভীরতা কমানো যাবে না।</p>"},
     {"cat": "কাঠামো ও স্থায়িত্ব", "imp": true, "title": "মোমেন্ট প্রতিরোধ ব্যবস্থা (Moment Resisting Frame)", "body": "<p><strong>Moment Resisting Frame (MRF)</strong> হলো বিম-কলামের শক্ত (rigid) জয়েন্ট দিয়ে তৈরি কাঠামো, যেখানে জয়েন্ট মোমেন্ট হস্তান্তর করে। বাতাস/ভূমিকম্পের পাশের ধাক্কা (lateral load) এলে ফ্রেম বেঁকে প্রতিরোধ করে — দেয়াল না থাকলেও কাঠামো দাঁড়িয়ে থাকে।</p><figure class='mom-fig'><svg viewBox='0 0 460 300' role='img' aria-label='মোমেন্ট রেজিস্টিং ফ্রেম: পাশ থেকে ধাক্কা এলে বিম-কলাম জয়েন্টে মোমেন্ট তৈরি হয়'><text x='230' y='24' text-anchor='middle' font-size='15' font-weight='800' fill='var(--ink)'>পাশের ধাক্কায় ফ্রেমের প্রতিরোধ</text><path d='M40 90 L105 90' stroke='#c0392b' stroke-width='4'/><path d='M92 78 L108 90 L92 102' fill='none' stroke='#c0392b' stroke-width='4'/><text x='70' y='70' text-anchor='middle' font-size='13.5' font-weight='800' fill='#c0392b'>বাতাস / ভূমিকম্প</text><rect x='120' y='70' width='26' height='180' fill='var(--surface2)' stroke='var(--line)' stroke-width='1.5'/><rect x='314' y='70' width='26' height='180' fill='var(--surface2)' stroke='var(--line)' stroke-width='1.5'/><rect x='120' y='70' width='220' height='26' fill='var(--surface2)' stroke='var(--line)' stroke-width='1.5'/><rect x='120' y='160' width='220' height='22' fill='var(--surface2)' stroke='var(--line)' stroke-width='1.5'/><g fill='none' stroke='var(--accent)' stroke-width='3'><path d='M165 118 A26 26 0 0 1 188 96'/><path d='M295 118 A26 26 0 0 0 272 96'/><path d='M165 205 A24 24 0 0 1 186 184'/><path d='M295 205 A24 24 0 0 0 274 184'/></g><g fill='var(--accent)'><polygon points='188,88 196,102 180,102'/><polygon points='272,88 264,102 280,102'/><polygon points='186,176 194,190 178,190'/><polygon points='274,176 266,190 282,190'/></g><line x1='90' y1='250' x2='370' y2='250' stroke='var(--muted)' stroke-width='2'/><path d='M120 250l-10 12M160 250l-10 12M200 250l-10 12M240 250l-10 12M280 250l-10 12M320 250l-10 12M360 250l-10 12' stroke='var(--muted)' stroke-width='2' fill='none'/><text x='230' y='276' text-anchor='middle' font-size='13.5' font-weight='800' fill='var(--accent)'>বাঁকানো তির = জয়েন্টে মোমেন্ট</text><text x='230' y='294' text-anchor='middle' font-size='12.5' font-weight='700' fill='var(--muted)'>শক্ত জয়েন্টই ফ্রেমকে পাশের ধাক্কায় দাঁড় করিয়ে রাখে</text></svg><figcaption>জয়েন্ট শক্ত বলেই বিমের মোমেন্ট কলামে যায়, কলাম থেকে ফাউন্ডেশনে। জয়েন্ট দুর্বল হলে পুরো ফ্রেমই দুর্বল।</figcaption></figure><div class='table-wrap'><table class='chart'><thead><tr><th>ব্যবস্থা</th><th>কীভাবে প্রতিরোধ করে</th><th>কোথায়</th></tr></thead><tbody><tr><td><strong>Moment frame (MRF)</strong></td><td>বিম-কলাম জয়েন্টের মোমেন্টে</td><td>সাধারণ RCC ভবন</td></tr><tr><td><strong>Shear wall</strong></td><td>খাড়া দেয়ালের শক্ততায়</td><td>উঁচু ভবন, লিফট/সিঁড়ির কোর</td></tr><tr><td><strong>Braced frame</strong></td><td>তির্যক ব্রেসিংয়ে (স্টিল)</td><td>স্টিল শেড, গুদাম</td></tr><tr><td><strong>Dual system</strong></td><td>ফ্রেম + শিয়ার ওয়াল একসঙ্গে</td><td>বড়/উঁচু ভবন (BNBC অনুযায়ী)</td></tr></tbody></table></div><ul><li><strong>Strong column, weak beam:</strong> ভূমিকম্পে বিম আগে বাঁকবে (হিঞ্জ), কলাম ভাঙবে না — কলাম ভাঙলেই ভবন ধসে</li><li><strong>Ductile detailing:</strong> জয়েন্ট ও প্রান্তে ঘন টাই/হুপ, 135° হুক — BNBC 2020 / ACI 318 অনুযায়ী</li><li><strong>লোড পথ:</strong> স্ল্যাব → বিম → কলাম → ফুটিং → মাটি; পাশের ভার ডায়াফ্রাম (স্ল্যাব) হয়ে ফ্রেম/শিয়ার ওয়ালে যায়</li><li>জয়েন্টে ল্যাপ নয়, রডের অ্যাংকরেজ পুরোপুরি — সাইটে এগুলো বদলানো যাবে না</li></ul>"},
     {"cat": "কাঠামো ও স্থায়িত্ব", "imp": true, "title": "মোমেন্ট হিসাবের মূল ভিত্তি", "body": "<span class='formula'>মোমেন্ট M = বল × লম্ব দূরত্ব (একক: kN·m)</span><span class='formula'>সাম্য: ΣF = 0 এবং ΣM = 0 (রিঅ্যাকশন বের করার ভিত্তি)</span><span class='formula'>শিয়ার V = dM/dx — মোমেন্ট ডায়াগ্রামের ঢালই শিয়ার</span><div class='table-wrap'><table class='chart'><thead><tr><th>অবস্থা</th><th>সর্বোচ্চ মোমেন্ট</th><th>কোথায়</th></tr></thead><tbody><tr><td>সিম্পলি সাপোর্টেড, সমবণ্টিত ভার w</td><td><strong>wL² ÷ 8</strong></td><td>মাঝখানে (+)</td></tr><tr><td>সিম্পলি সাপোর্টেড, মাঝখানে ভার P</td><td><strong>PL ÷ 4</strong></td><td>মাঝখানে (+)</td></tr><tr><td>ক্যান্টিলিভার, সমবণ্টিত ভার w</td><td><strong>wL² ÷ 2</strong></td><td>গোড়ায় (−)</td></tr><tr><td>ক্যান্টিলিভার, প্রান্তে ভার P</td><td><strong>PL</strong></td><td>গোড়ায় (−)</td></tr><tr><td>দুই প্রান্ত ফিক্সড, সমবণ্টিত ভার w</td><td><strong>wL² ÷ 12</strong> প্রান্তে, wL² ÷ 24 মাঝখানে</td><td>প্রান্তে (−), মাঝখানে (+)</td></tr><tr><td>কন্টিনিউয়াস বিম (আন্দাজ, ACI)</td><td>সাপোর্টে প্রায় <strong>−wL² ÷ 10</strong>, মাঝখানে প্রায় <strong>+wL² ÷ 14</strong></td><td>শর্ত মিললেই প্রযোজ্য</td></tr></tbody></table></div><p><strong>উদাহরণ:</strong> w = 20 kN/m, L = 5 m হলে সিম্পলি সাপোর্টেড বিমে M = 20 × 25 ÷ 8 = <strong>62.5 kN·m</strong>। একই ভার ক্যান্টিলিভারে হলে গোড়ায় M = 20 × 25 ÷ 2 = <strong>250 kN·m</strong> — চার গুণ! তাই ক্যান্টিলিভার ছোট রাখা হয়।</p><span class='formula'>প্রতিরোধ ক্ষমতা (ধারণা): Mu ≈ φ × As × fy × (d − a/2)</span><p>অর্থাৎ রডের পরিমাণ (As), রডের শক্তি (fy) আর বিমের কার্যকর গভীরতা (d) বাড়লে মোমেন্ট নেওয়ার ক্ষমতা বাড়ে — গভীর বিম মানেই বেশি শক্তি। ডিজাইনে ভার বাড়িয়ে (factored load, যেমন 1.2D + 1.6L) হিসাব করা হয় BNBC 2020 / ACI 318 অনুযায়ী। <strong>চূড়ান্ত ডিজাইন লাইসেন্সপ্রাপ্ত ইঞ্জিনিয়ারের — এই নোট ধারণার জন্য।</strong></p>"},
     {"cat": "কাঠামো ও স্থায়িত্ব", "imp": true, "title": "কাঠামোর স্থায়িত্ব (structural stability)", "body": "<p>স্থায়িত্ব মানে কাঠামো <strong>উল্টে যাবে না, পিছলাবে না, অতিরিক্ত হেলবে/দুলবে না</strong> — শুধু শক্ত হলেই হয় না, ভারসাম্যও থাকতে হয়।</p><figure class='mom-fig'><svg viewBox='0 0 460 290' role='img' aria-label='ফুটিংয়ে মোমেন্ট এলে মাটির চাপ একদিকে বেশি হয়; রেজাল্ট্যান্ট মাঝের এক-তৃতীয়াংশের ভিতরে থাকলে নিরাপদ'><text x='230' y='24' text-anchor='middle' font-size='15' font-weight='800' fill='var(--ink)'>মোমেন্টে ফুটিংয়ের নিচে মাটির চাপ</text><rect x='205' y='44' width='50' height='70' fill='var(--surface2)' stroke='var(--line)' stroke-width='1.5'/><text x='230' y='84' text-anchor='middle' font-size='13' font-weight='800' fill='var(--muted)'>কলাম</text><path d='M230 40 L230 58' stroke='#c0392b' stroke-width='4'/><path d='M222 52 L230 62 L238 52' fill='none' stroke='#c0392b' stroke-width='3'/><path d='M268 52 A24 24 0 0 1 252 76' fill='none' stroke='var(--accent)' stroke-width='3'/><text x='292' y='62' font-size='13.5' font-weight='800' fill='var(--accent)'>মোমেন্ট M</text><rect x='90' y='114' width='280' height='30' fill='var(--surface2)' stroke='var(--line)' stroke-width='1.5'/><text x='230' y='134' text-anchor='middle' font-size='13' font-weight='800' fill='var(--muted)'>ফুটিং</text><polygon points='90,196 370,164 370,144 90,144' fill='rgba(214,69,69,.18)' stroke='#d64545' stroke-width='1.5'/><text x='105' y='220' font-size='13.5' font-weight='800' fill='#c0392b'>চাপ বেশি</text><text x='330' y='220' font-size='13.5' font-weight='800' fill='#177245'>চাপ কম</text><line x1='183' y1='144' x2='183' y2='240' stroke='var(--muted)' stroke-dasharray='4 4'/><line x1='277' y1='144' x2='277' y2='240' stroke='var(--muted)' stroke-dasharray='4 4'/><text x='230' y='258' text-anchor='middle' font-size='13.5' font-weight='800' fill='var(--ink)'>রেজাল্ট্যান্ট মাঝের ⅓ অংশের ভিতরে = নিরাপদ</text><text x='230' y='278' text-anchor='middle' font-size='12.5' font-weight='700' fill='var(--muted)'>বাইরে গেলে একদিক উঠে যাবে (uplift), চাপ এক কোণে জমবে</text></svg><figcaption>খাড়া ভার P-এর সঙ্গে মোমেন্ট M এলে মাটির চাপ সমান থাকে না। e = M ÷ P মাঝের এক-তৃতীয়াংশের (B/6) ভিতরে রাখাই নিয়ম।</figcaption></figure><span class='formula'>উল্টে যাওয়ার নিরাপত্তা = প্রতিরোধী মোমেন্ট ÷ উল্টানো মোমেন্ট (সাধারণত ≥ 1.5)</span><span class='formula'>পিছলানোর নিরাপত্তা = (ঘর্ষণ + প্যাসিভ চাপ) ÷ পাশের ধাক্কা (সাধারণত ≥ 1.5)</span><span class='formula'>e = M ÷ P ; নিরাপদ হলে e ≤ B ÷ 6 (middle-third rule)</span><span class='formula'>মাটির চাপ q = P/A ± M/S</span><ul><li><strong>উল্টে যাওয়া (overturning):</strong> রিটেইনিং ওয়াল, উঁচু সরু ভবন, সাইনবোর্ড/ট্যাংকে ঝুঁকি বেশি</li><li><strong>পিছলানো (sliding):</strong> ভিত্তির নিচে ঘর্ষণ কম হলে; শিয়ার কী/গভীর ভিত্তি প্রতিরোধ বাড়ায়</li><li><strong>বাঁকিয়ে ভাঙা (buckling):</strong> লম্বা সরু কলাম/প্রপ চাপে পাশে বেঁকে যায় — কার্যকর দৈর্ঘ্য কমানো ও ব্রেসিং জরুরি</li><li><strong>দুলুনি ও হেলা (sway/drift, P-delta):</strong> ভূমিকম্পে তলা বেশি সরলে অতিরিক্ত মোমেন্ট তৈরি হয়</li><li><strong>মোচড় (torsion):</strong> পরিকল্পনা অসম হলে ভবন ঘুরতে চায় — শিয়ার ওয়াল প্রতিসমভাবে বসাতে হয়</li><li><strong>সফট স্টোরি ও শর্ট কলাম:</strong> দুর্বল নিচতলা বা আংশিক দেয়ালে আটকানো কলাম ভূমিকম্পে আগে ভাঙে</li></ul><p><strong>স্থায়িত্ব বাড়ানোর উপায়:</strong> শিয়ার ওয়াল/কোর, ব্রেসিং, সরল প্রতিসম প্ল্যান, মজবুত ডায়াফ্রাম (স্ল্যাব), টাই বিম, যথেষ্ট গভীর ও চওড়া ফাউন্ডেশন, নির্মাণের সময় প্রপ ও ব্রেসিং ঠিক রাখা। কলাম/দেয়াল নিজে ভেঙে ফেলা বা কাটা স্থায়িত্ব নষ্ট করে — ইঞ্জিনিয়ারের অনুমতি ছাড়া নয়।</p>"},
-{"cat": "কাঠামো ও স্থায়িত্ব", "imp": true, "title": "শিয়ার ফোর্স ও SFD-BMD ডায়াগ্রাম", "body": "<p><strong>শিয়ার ফোর্স (V)</strong> হলো বিমের যে-কোনো সেকশনে এক পাশের লম্ব বলগুলোর বীজগাণিতিক যোগফল — সাপোর্টের কাছে সবচেয়ে বেশি। <strong>বেন্ডিং মোমেন্ট (M)</strong> হলো ওই সেকশন সাপেক্ষে এক পাশের বলগুলোর মোমেন্টের বীজগাণিতিক যোগফল। <strong>SFD</strong> = শিয়ারের ছবি, <strong>BMD</strong> = মোমেন্টের ছবি; দুটোতেই <strong>উপরে +, নিচে −</strong>। দুটো দেখলেই বোঝা যায় স্টিরাপ কোথায় ঘন আর রড কোথায় বেশি লাগবে।</p><figure class='mom-fig'><svg viewBox='0 0 460 360' role='img' aria-label='সিম্পলি সাপোর্টেড বিমে সমবণ্টিত ভারে শিয়ার ডায়াগ্রাম সরলরেখা ও মোমেন্ট ডায়াগ্রাম প্যারাবোলা'><text x='230' y='22' text-anchor='middle' font-size='15' font-weight='800' fill='var(--ink)'>সিম্পলি সাপোর্টেড বিম, সমবণ্টিত ভার w</text><g stroke='#c0392b' stroke-width='2.5'><path d='M90 34 L90 54 M140 34 L140 54 M190 34 L190 54 M240 34 L240 54 M290 34 L290 54 M340 34 L340 54 M390 34 L390 54'/></g><rect x='70' y='58' width='320' height='20' fill='var(--surface2)' stroke='var(--line)' stroke-width='1.5'/><polygon points='82,92 98,92 90,78' fill='var(--muted)'/><polygon points='362,92 378,92 370,78' fill='var(--muted)'/><text x='230' y='112' text-anchor='middle' font-size='13' font-weight='700' fill='var(--muted)'>স্প্যান L</text><line x1='70' y1='150' x2='390' y2='150' stroke='var(--muted)' stroke-dasharray='5 4'/><polygon points='70,122 390,178 390,150 70,150' fill='rgba(230,126,34,.20)' stroke='#e67e22' stroke-width='2.5'/><text x='74' y='116' font-size='13.5' font-weight='800' fill='#e67e22'>SFD: +wL/2</text><text x='318' y='196' font-size='13.5' font-weight='800' fill='#e67e22'>−wL/2</text><text x='230' y='140' text-anchor='middle' font-size='12.5' font-weight='800' fill='var(--ink)'>মাঝখানে V = 0</text><line x1='70' y1='300' x2='390' y2='300' stroke='var(--muted)' stroke-dasharray='5 4'/><path d='M70 300 Q230 210 390 300' fill='rgba(29,158,95,.16)' stroke='#177245' stroke-width='3'/><text x='230' y='290' text-anchor='middle' font-size='14' font-weight='800' fill='#177245'>BMD: মাঝখানে M = +wL²/8 (সবচেয়ে বেশি)</text><text x='230' y='332' text-anchor='middle' font-size='12.5' font-weight='700' fill='var(--muted)'>যেখানে শিয়ার শূন্য, সেখানে মোমেন্ট সবচেয়ে বেশি</text></svg><figcaption>শিয়ার সাপোর্টে সবচেয়ে বেশি বলে স্টিরাপ সেখানে ঘন; মোমেন্ট মাঝখানে সবচেয়ে বেশি বলে নিচের রড সেখানে সবচেয়ে জরুরি।</figcaption></figure><ul><li><strong>পয়েন্ট লোডে</strong> SFD-তে হঠাৎ লাফ (jump) হয়, BMD ত্রিভুজের মতো ওঠে</li><li><strong>সমবণ্টিত ভারে</strong> SFD ঢালু সরলরেখা, BMD প্যারাবোলা (বাঁকানো)</li><li>V = dM/dx — শিয়ার ধনাত্মক হলে মোমেন্ট বাড়ে, ঋণাত্মক হলে কমে</li><li>শিয়ার প্রতিরোধে <strong>স্টিরাপ</strong> প্রধান; কংক্রিটও কিছুটা নেয়। স্টিরাপ কম হলে তির্যক ফাটল — হঠাৎ ভাঙনের ঝুঁকি</li></ul>"},
     {"cat": "কাঠামো ও স্থায়িত্ব", "imp": true, "title": "সিম্পলি সাপোর্টেড বিমের সূত্র", "body": "<p>দুই প্রান্তে শুধু ঠেকা (pin/roller) — প্রান্ত ঘুরতে পারে, তাই <strong>প্রান্তে মোমেন্ট শূন্য, মাঝখানে পজিটিভ মোমেন্ট সবচেয়ে বেশি</strong>। রড প্রধানত নিচে।</p><div class='table-wrap'><table class='chart'><thead><tr><th>ভার</th><th>রিঅ্যাকশন</th><th>সর্বোচ্চ শিয়ার</th><th>সর্বোচ্চ মোমেন্ট</th><th>ডিফ্লেকশন</th></tr></thead><tbody><tr><td><strong>সমবণ্টিত w</strong></td><td>wL/2 করে</td><td>wL/2</td><td><strong>wL²/8</strong></td><td>5wL⁴/(384EI)</td></tr><tr><td><strong>মাঝখানে P</strong></td><td>P/2 করে</td><td>P/2</td><td><strong>PL/4</strong></td><td>PL³/(48EI)</td></tr><tr><td><strong>যেকোনো জায়গায় P</strong> (বাম থেকে a, ডান থেকে b)</td><td>বামে Pb/L, ডানে Pa/L</td><td>বড় রিঅ্যাকশনটাই</td><td><strong>Pab/L</strong> (ভারের নিচে)</td><td>অবস্থান অনুযায়ী</td></tr></tbody></table></div><p><strong>উদাহরণ:</strong> L = 6 m, w = 15 kN/m হলে রিঅ্যাকশন = 45 kN করে, M = 15 × 36 ÷ 8 = <strong>67.5 kN·m</strong>। স্প্যান দ্বিগুণ হলে মোমেন্ট <strong>চার গুণ</strong> (L²) আর ডিফ্লেকশন <strong>ষোলো গুণ</strong> (L⁴) — তাই বড় স্প্যানে গভীর বিম লাগে।</p><ul><li>সাপোর্টে বসার দৈর্ঘ্য (bearing) যথেষ্ট না হলে প্রান্তে কংক্রিট গুঁড়ো হয়ে যেতে পারে</li><li>নিচের রড প্রান্তে যথেষ্ট অ্যাংকরেজসহ সাপোর্টের ভিতরে ঢুকতে হবে</li></ul>"},
     {"cat": "কাঠামো ও স্থায়িত্ব", "imp": true, "title": "ক্যান্টিলিভার: সাপোর্ট, মোমেন্ট ও রড", "body": "<p>এক প্রান্ত <strong>ফিক্সড</strong> (শক্ত করে আটকানো), অন্য প্রান্ত মুক্ত — বারান্দা, ছাউনি, ওভারহ্যাং। ফিক্সড সাপোর্ট খাড়া রিঅ্যাকশনের সঙ্গে <strong>মোমেন্টও</strong> দেয়; সেই মোমেন্টই ক্যান্টিলিভারকে ধরে রাখে। নিচের ভারে <strong>গোড়ায় নেগেটিভ মোমেন্ট সবচেয়ে বেশি, টান উপরে</strong>।</p><figure class='mom-fig'><svg viewBox='0 0 460 315' role='img' aria-label='ক্যান্টিলিভার বিমের মোমেন্ট ডায়াগ্রাম গোড়ায় নেগেটিভ সবচেয়ে বেশি ও প্রান্তে শূন্য, উপরের রড টানে থাকে'><rect x='40' y='40' width='46' height='170' fill='var(--surface2)' stroke='var(--line)' stroke-width='1.5'/><text x='63' y='232' text-anchor='middle' font-size='12.5' font-weight='700' fill='var(--muted)'>ফিক্সড সাপোর্ট</text><rect x='86' y='78' width='320' height='34' fill='var(--surface)' stroke='var(--line)' stroke-width='1.5'/><line x1='58' y1='88' x2='394' y2='88' stroke='#c0392b' stroke-width='4'/><line x1='98' y1='102' x2='394' y2='102' stroke='var(--accent)' stroke-width='2.5'/><path d='M390 44 L390 70' stroke='#c0392b' stroke-width='4'/><path d='M381 60 L390 74 L399 60' fill='none' stroke='#c0392b' stroke-width='3'/><text x='390' y='36' text-anchor='middle' font-size='13.5' font-weight='800' fill='#c0392b'>ভার P</text><text x='250' y='66' text-anchor='middle' font-size='14' font-weight='800' fill='#c0392b'>উপরের রড টানে — ল্যাপ নয়</text><line x1='86' y1='170' x2='406' y2='170' stroke='var(--muted)' stroke-dasharray='5 4'/><polygon points='86,170 406,170 86,220' fill='rgba(214,69,69,.16)' stroke='#d64545' stroke-width='2.5'/><text x='110' y='205' font-size='14' font-weight='800' fill='#c0392b'>−M সবচেয়ে বেশি</text><text x='360' y='160' font-size='13' font-weight='800' fill='var(--muted)'>M = 0</text><text x='246' y='248' text-anchor='middle' font-size='13.5' font-weight='800' fill='var(--ink)'>BMD: গোড়া থেকে প্রান্তে কমতে থাকে</text><text x='246' y='272' text-anchor='middle' font-size='12.5' font-weight='700' fill='var(--muted)'>প্রান্ত সবচেয়ে বেশি ঝুলে (deflection)</text><text x='246' y='298' text-anchor='middle' font-size='13' font-weight='800' fill='#177245'>রড ভিতরের স্প্যানে যথেষ্ট দূর পর্যন্ত অ্যাংকরেজ</text></svg><figcaption>ক্যান্টিলিভারের সব শক্তি গোড়ায়। উপরের রড ছোট করে কাটা বা ল্যাপ দেওয়া মানেই বারান্দা ভেঙে পড়ার ঝুঁকি।</figcaption></figure><div class='table-wrap'><table class='chart'><thead><tr><th>ভার</th><th>গোড়ায় শিয়ার</th><th>গোড়ায় মোমেন্ট</th><th>প্রান্তে ডিফ্লেকশন</th></tr></thead><tbody><tr><td><strong>প্রান্তে P</strong></td><td>P</td><td><strong>PL</strong></td><td>PL³/(3EI)</td></tr><tr><td><strong>সমবণ্টিত w</strong></td><td>wL</td><td><strong>wL²/2</strong></td><td>wL⁴/(8EI)</td></tr></tbody></table></div><ul><li>উপরের রড <strong>একটানা</strong>, ভিতরের বিম/স্ল্যাবে ড্রয়িং অনুযায়ী যথেষ্ট অ্যাংকরেজ (সাধারণত ব্যাক-স্প্যানে অনেকটা ভিতরে)</li><li>ঢালাইয়ের সময় প্রান্তে প্রপ ঠিকমতো; শক্তি না আসা পর্যন্ত প্রপ খোলা নয়, প্রান্তে মাল জমা নয়</li><li>পানি জমলে ভার বাড়ে — বারান্দায় বাইরের দিকে ঢাল ও ড্রেন ঠিক রাখুন</li><li>প্রান্তে ভারী দেয়াল/ট্যাংক বসানো যাবে না ডিজাইন ছাড়া</li></ul>"},
     {"cat": "কাঠামো ও স্থায়িত্ব", "imp": true, "title": "ভার (load) ও লোড পথ", "body": "<div class='table-wrap'><table class='chart'><thead><tr><th>ভার</th><th>কী</th><th>মনে রাখুন</th></tr></thead><tbody><tr><td><strong>Dead load</strong></td><td>কাঠামোর নিজের ওজন, দেয়াল, ফিনিশিং</td><td>RCC প্রায় 24 kN/m³</td></tr><tr><td><strong>Live load</strong></td><td>মানুষ, আসবাব, মালামাল</td><td>বাসাবাড়িতে সাধারণত প্রায় 2 kN/m² ধরা হয় (BNBC অনুযায়ী ব্যবহারভেদে বদলায়)</td></tr><tr><td><strong>Wind / Seismic</strong></td><td>বাতাস ও ভূমিকম্পের পাশের ধাক্কা</td><td>ফ্রেম/শিয়ার ওয়াল প্রতিরোধ করে</td></tr><tr><td><strong>Soil / Water</strong></td><td>মাটি ও পানির চাপ</td><td>রিটেইনিং ওয়াল, বেজমেন্টে প্রধান</td></tr></tbody></table></div><span class='formula'>লোড পথ: স্ল্যাব → বিম → কলাম → ফুটিং → মাটি</span><ul><li><strong>Tributary area:</strong> একটা কলাম যতটুকু এলাকার ভার নেয় — মাঝের কলামে সবচেয়ে বেশি, কোণার কলামে সবচেয়ে কম</li><li>দেয়াল বিমের উপরে না থাকলে স্ল্যাবে বাড়তি ভার আসে — ড্রয়িংয়ে দেয়ালের অবস্থান মেলাতে হবে</li><li>ছাদে পানির ট্যাংক, মাল জমা — ডিজাইনের বাইরে ভার দিলে স্ল্যাব-বিম দুটোই ঝুঁকিতে</li><li>ডিজাইনে ভার গুণক দিয়ে বাড়িয়ে ধরা হয় (যেমন 1.2D + 1.6L) — BNBC 2020 / ACI 318 অনুযায়ী</li></ul>"},
@@ -7433,7 +7427,6 @@
       "<tr><td>ঘন বালি</td><td>প্রায় ৩০০ kN/m²</td></tr>" +
       "<tr><td>পাথর</td><td>৩৩০ kN/m² বা বেশি</td></tr>" +
       "</tbody></table></div><p>এগুলো শুধু ধারণার জন্য। ভবনের আগে মাটি পরীক্ষা (soil test / SPT) করাই নিয়ম — রিপোর্ট ছাড়া ফাউন্ডেশন ডিজাইন করা যাবে না।</p>"},
-    {cat:"সার্ভেয়িং", title:"লেভেলিংয়ের মূল সূত্র", body:"<span class='formula'>যন্ত্রের উচ্চতা (HI) = বেঞ্চমার্কের RL + ব্যাক সাইট (BS)</span><span class='formula'>যেকোনো বিন্দুর RL = HI − ওই বিন্দুর স্টাফ রিডিং (FS/IS)</span><p>RL = Reduced Level (সমুদ্রপৃষ্ঠ বা ধরা তল থেকে উচ্চতা), BM = Benchmark (জানা উচ্চতার বিন্দু)। কাজ শেষে আবার BM-এ ফিরে মিলিয়ে দেখা (closing) ভালো অভ্যাস।</p>"},
     {cat:"সার্ভেয়িং", title:"সার্ভেয়িং যন্ত্রপাতি", body:"<ul><li><strong>চেইন/টেপ:</strong> দূরত্ব মাপা (মেট্রিক চেইন ২০ বা ৩০ মিটার)</li><li><strong>ডাম্পি/অটো লেভেল:</strong> উচ্চতা ও লেভেল মাপা</li><li><strong>থিওডোলাইট:</strong> অনুভূমিক ও উল্লম্ব কোণ মাপা</li><li><strong>টোটাল স্টেশন:</strong> কোণ + দূরত্ব একসঙ্গে, ডিজিটাল রেকর্ড</li><li><strong>কম্পাস:</strong> দিক/বিয়ারিং মাপা</li><li><strong>GPS/GNSS:</strong> অবস্থান ও সীমানা নির্ধারণ</li></ul>"},
     {cat:"সার্ভেয়িং", title:"বিয়ারিং, গ্রেডিয়েন্ট ও কনট্যুর", body:"<ul><li><strong>হোল সার্কেল বিয়ারিং:</strong> উত্তর দিক থেকে ঘড়ির কাঁটার দিকে ০°–৩৬০°</li><li><strong>গ্রেডিয়েন্ট:</strong> ঢালের হার — যেমন 1:100 মানে ১০০ মিটারে ১ মিটার ওঠা/নামা</li><li><strong>কনট্যুর:</strong> সমান উচ্চতার বিন্দু যোগ করা রেখা; কাছাকাছি কনট্যুর মানে খাড়া ঢাল</li><li><strong>অফসেট:</strong> চেইন লাইন থেকে পাশের দূরত্ব মেপে জমির আকার তোলা</li></ul>"},
     {cat:"রাস্তা ও হাইওয়ে", title:"রাস্তার স্তর ও মূল শব্দ", body:"<ul><li><strong>সাবগ্রেড:</strong> তৈরি করা মাটির তল</li><li><strong>সাব-বেস ও বেস:</strong> খোয়া/পাথরের স্তর, ভার ছড়ায়</li><li><strong>সারফেস কোর্স:</strong> পিচ বা কংক্রিটের উপরের স্তর</li><li><strong>ক্যাম্বার:</strong> মাঝখান উঁচু, পানি নামার জন্য</li><li><strong>সুপার এলিভেশন:</strong> বাঁকের বাইরের দিক উঁচু</li><li><strong>CBR:</strong> সাবগ্রেডের শক্তির সূচক — পেভমেন্টের পুরুত্ব ঠিক করে</li></ul>"},
@@ -7502,11 +7495,13 @@
       if (rb === -1) rb = REF_CATS.length;
       return ra !== rb ? ra - rb : a.idx - b.idx;
     });
-  refList.innerHTML = refOrdered.map(function(entry){
-    var item = entry.item;
-    return '<div class="ref-card' + (item.imp ? " imp" : "") + '" data-ref-idx="' + entry.idx + '" data-cat="' + esc(item.cat) + '" data-imp="' + (item.imp ? "1" : "0") + '" data-search="' +
+  var refSerialByIdx = {};
+  refOrdered.forEach(function(entry, pos){ refSerialByIdx[entry.idx] = pos + 1; });
+  refList.innerHTML = refOrdered.map(function(entry, pos){
+    var item = entry.item, serial = pos + 1;
+    return '<div class="ref-card' + (item.imp ? " imp" : "") + '" data-ref-idx="' + entry.idx + '" data-serial="' + serial + '" data-cat="' + esc(item.cat) + '" data-imp="' + (item.imp ? "1" : "0") + '" data-search="' +
       esc((item.cat + " " + item.title + " " + item.body.replace(/<[^>]+>/g, " ")).toLowerCase()) + '">' +
-      '<button class="ref-head" type="button" aria-expanded="false"><span>' + esc(item.title) +
+      '<button class="ref-head" type="button" aria-expanded="false" aria-label="সিরিয়াল ' + bnNum(serial) + ': ' + esc(item.title) + '"><span class="serial-no" aria-hidden="true">' + bnNum(serial) + '</span><span class="item-title">' + esc(item.title) +
       (item.imp ? '<span class="imp-badge">⭐ গুরুত্বপূর্ণ</span>' : '') + '</span><span class="chev">▾</span></button>' +
       '<div class="ref-body"><span class="tag">' + esc(item.cat) + '</span>' +
       '<div class="item-actions">' + bookmarkBtn("ref", entry.idx) + readBtn("ref", entry.idx) + '</div>' + item.body + '</div></div>';
@@ -7627,7 +7622,6 @@
       if (k === "home"){ goHome(); }
       else if (k === "calc"){ openTool("concrete"); window.scrollTo(0,0); }
       else if (k === "qa"){ openTool("qa"); window.scrollTo(0,0); }
-      else if (k === "share"){ openShare(); }
     });
   });
   var toTop = $("to-top");
@@ -7857,7 +7851,7 @@
     }
     QA.forEach(function(item, i){
       entries.push({kind:"qa", type: item.viva ? "🎓 ভাইভা প্রশ্ন" : "📚 প্রশ্নোত্তর",
-        title:item.q, tool:"qa", idx:i, body:item.cat + " " + stripTags(item.a),
+        title:bnNum(qaSerialByIdx[i] || "") + ". " + item.q, tool:"qa", idx:i, body:item.cat + " " + stripTags(item.a),
         snip:snippetOf(item.a), weight:13,
         bonus:(item.imp ? 1.5 : 0) + (item.viva ? 0.5 : 0) + 1});
     });
@@ -7879,7 +7873,7 @@
       });
     });
     REF.forEach(function(item, i){
-      entries.push({kind:"ref", type:"📐 নোট", title:item.title, tool:"ref", idx:i,
+      entries.push({kind:"ref", type:"📐 নোট", title:bnNum(refSerialByIdx[i] || "") + ". " + item.title, tool:"ref", idx:i,
         body:item.cat + " " + stripTags(item.body), snip:snippetOf(item.body),
         weight:11, bonus:0.8});
     });
@@ -8096,7 +8090,6 @@
     b.addEventListener("click", function(){
       var k = b.getAttribute("data-cat");
       if (k === "calc"){ openTool("concrete"); }
-      else if (k === "share"){ openShare(); return; }
       else { openTool(k); }
       window.scrollTo(0,0);
     });
@@ -8162,7 +8155,8 @@
     rules:{what:"বাড়ি বানানোর নিয়ম সহজ ভাষায় — সেটব্যাক, FAR, গ্রাউন্ড কভারেজ, রাস্তা ও উচ্চতা, পার্কিং, প্ল্যান অনুমোদন।",when:"জমি কেনা, প্ল্যান করা বা অনুমোদনের আগে নিয়ম বুঝতে।",ex:"সেটব্যাক মানে জমির সীমানা থেকে ছাড় দিয়ে ভবন বসানো — ছবিসহ বোঝানো আছে।"},
     qa:{what:"🎓 ভাইভার জন্য গুরুত্বপূর্ণ ২০০ প্রশ্ন, আর 📚 আরও প্রশ্নোত্তর — বিভিন্ন বিষয়ে সাজানো প্রশ্নোত্তর, সঙ্গে কুইজ মোড — প্রশ্ন বেছে উত্তর লুকিয়ে নিজেকে যাচাই করা যায়, শেষে ভুলগুলো আবার দেওয়া যায়।",when:"ভাইভা, ইন্টারভিউ ও চাকরির পরীক্ষার প্রস্তুতিতে।",ex:"কুইজ মোডে ২০টি বেছে প্রশ্ন দেখে আগে নিজে ভাবুন, তারপর উত্তর মিলিয়ে স্কোর দেখুন।"},
     ref:{what:"সূত্র ও নোটের কার্ড — বিষয়ভিত্তিক নোট — চিত্রসহ, গভীর-অগভীর ফাউন্ডেশন ও সব ধরনের পাইল, মাটি পরীক্ষা-SPT, ওয়াটারপ্রুফিং, নেগেটিভ মোমেন্ট, মোমেন্ট প্রতিরোধ ব্যবস্থা, কাঠামোর স্থায়িত্ব, BNBC 2020সহ সব মূল বিষয়।",when:"কোনো সূত্র বা নিয়ম দ্রুত দেখে নিতে, পড়াশোনা ও ভাইভার প্রস্তুতিতে।",ex:"উপরে খুঁজুন বাক্সে “পাইল” বা “SPT” লিখলেই ছবিসহ ওই নোট আসবে।"},
-    help:{what:"অ্যাপ ব্যবহারের সহজ গাইড আর সেটিংস — ডার্ক/লাইট মোড, লেখার আকার, ভাষার ব্যাখ্যা।",when:"কিছু বুঝতে অসুবিধা হলে, বা লেখা বড়-ছোট করতে চাইলে।",ex:"লেখা ছোট লাগলে নিচে সেটিংস থেকে “A+ বড়” চাপুন — পুরো অ্যাপের লেখা বড় হয়ে যাবে।"}
+    help:{what:"অ্যাপ ব্যবহারের সহজ গাইড আর সেটিংস — ডার্ক/লাইট মোড, লেখার আকার, ভাষার ব্যাখ্যা। শেয়ার ও আপডেটও এর ভিতরেই — উপরে “শেয়ার ও আপডেট” বাটনে।",when:"কিছু বুঝতে অসুবিধা হলে, লেখা বড়-ছোট করতে চাইলে, বা অ্যাপ শেয়ার/আপডেট করতে চাইলে।",ex:"লেখা ছোট লাগলে নিচে সেটিংস থেকে “A+ বড়” চাপুন — পুরো অ্যাপের লেখা বড় হয়ে যাবে।"},
+    share:{what:"অ্যাপ ডাউনলোড ও শেয়ার করার জায়গা — APK ডাউনলোড, স্থায়ী লিংক কপি/পাঠানো, আর নতুন আপডেট আছে কিনা দেখে এক চাপে আপডেট করা।",when:"বন্ধুকে অ্যাপ পাঠাতে, নতুন ফোনে ইনস্টল করতে, বা নতুন সংস্করণ এসেছে কিনা দেখতে।",ex:"“শেয়ার করুন” চাপলেই লিংক পাঠানো যাবে; “নতুন আপডেট আছে কিনা দেখুন” চাপলে এখনই যাচাই হবে।"}
   };
   TOOLS.forEach(function(t){
     var info = LEARN_INFO[t.id], panel = $("panel-" + t.id);
@@ -9611,7 +9605,7 @@
       updateDismissed = true;
       dismissedVersion = pendingUpdateInfo ? pendingUpdateInfo.version : "";
       $("update-banner").hidden = true;
-      showToast("পরে আপডেট করতে নিচে “অ্যাপ সম্পর্কে” অংশে যান");
+      showToast("পরে আপডেট করতে সাহায্য ও সেটিংসের ভিতরে “শেয়ার ও আপডেট” অংশে যান");
     });
   document.querySelectorAll('a[download="civil-calculator.apk"]').forEach(function(el){
     el.addEventListener("click", function(ev){
