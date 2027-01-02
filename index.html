@@ -1202,6 +1202,14 @@
   body[data-view="tool"] .voice-status,body[data-view="share"] .voice-status{display:none!important}
   .qa-item.flash,.ref-card.flash,.must-card.flash{outline:3px solid var(--gold);outline-offset:2px}
   @media print{.voice-status{display:none!important}}
+
+  /* ===== v10.4 easy search: few letters / any word / fuzzy ===== */
+  .g-item{align-items:flex-start}
+  .g-main{flex:1 1 auto;min-width:0}
+  .g-title{display:block}
+  .g-snip{display:block;margin-top:3px;font-size:13px;font-weight:500;color:var(--muted);line-height:1.6}
+  .g-item .gt{margin-top:2px}
+  .se-sec.flash,.check-item.flash{outline:3px solid var(--gold);outline-offset:3px;border-radius:12px}
 </style>
 </head>
 <body data-view="home" data-group="calc">
@@ -1217,7 +1225,7 @@
       </div>
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">ডার্ক মোড</button>
     </div>
-    <div class="hero-credit"><span class="hc-seg">সংস্করণ <span id="hero-version">v10.3</span></span><span class="hc-seg" id="net-status" role="status">📴 অফলাইনেও চলবে</span></div>
+    <div class="hero-credit"><span class="hc-seg">সংস্করণ <span id="hero-version">v10.4</span></span><span class="hc-seg" id="net-status" role="status">📴 অফলাইনেও চলবে</span></div>
   </header>
 
   <div class="update-banner" id="update-banner" role="alert" hidden>
@@ -1232,11 +1240,11 @@
 
   <div class="searchbar">
     <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-    <input id="tool-search" type="search" placeholder="যা খুঁজছেন লিখুন…" aria-label="সবকিছু খুঁজুন" enterkeyhint="search">
+    <input id="tool-search" type="search" placeholder="একটা-দুইটা শব্দ লিখুন — ল্যাপ, শিয়ার, কিউব…" aria-label="সবকিছু খুঁজুন" enterkeyhint="search">
     <button class="mic-btn" id="mic-btn" type="button" aria-label="ভয়েসে খুঁজুন — মাইকে চাপ দিয়ে বলুন" aria-pressed="false" title="বলে খুঁজুন">🎤</button>
     <button class="search-clear" id="search-clear" type="button" aria-label="খোঁজা মুছুন" hidden>✕</button>
   </div>
-  <p class="voice-status" id="voice-status" role="status" aria-live="polite">🎤 বলে খুঁজতে সার্চ বাক্সের ডানদিকের সোনালি মাইক বাটনে চাপ দিয়ে বলুন — যেমন: “শিয়ার ফোর্স কাকে বলে”, “রডের ল্যাপ”, “কিউব টেস্ট”।</p>
+  <p class="voice-status" id="voice-status" role="status" aria-live="polite">🔍 পুরো প্রশ্ন লিখতে হবে না — কয়েকটা শব্দ বা অর্ধেক শব্দ মিললেই প্রশ্ন-উত্তর, নোট ও হিসাব চলে আসবে। 🎤 বলেও খুঁজতে পারেন: সোনালি মাইক বাটনে চাপ দিয়ে বলুন — যেমন: “রডের ল্যাপ”, “কিউব টেস্ট”।</p>
   <div class="search-hints" aria-label="জনপ্রিয় খোঁজ">
     <span class="sh-label">দ্রুত খুঁজুন:</span>
     <button class="hint-chip" type="button" data-hint="রাইজার">রাইজার</button>
@@ -1249,7 +1257,7 @@
     <button class="hint-chip" type="button" data-hint="ল্যাপিং">ল্যাপিংয়ের নিয়ম</button>
     
   </div>
-  <p class="no-result" id="no-result">কিছু পাওয়া যায়নি। অন্য নামে খুঁজে দেখুন।</p>
+  <p class="no-result" id="no-result">কিছু পাওয়া যায়নি — একটা-দুইটা শব্দে আবার লিখুন, যেমন: ল্যাপ, কিউব, শিয়ার।</p>
   <div class="g-results" id="g-results" aria-live="polite"></div>
 
   <button class="cure-banner" id="cure-banner" type="button" data-open="curing" style="display:none">
@@ -2318,7 +2326,7 @@
       <button class="cat-chip mode-chip" id="qa-mode-quiz" type="button" aria-pressed="false">কুইজ মোড</button>
       <span class="qa-count" id="qa-count"></span>
     </div>
-    <input class="inner-search" id="qa-search" type="search" placeholder="প্রশ্ন খুঁজুন — যেমন: ল্যাপ, CBR, শিয়ার, ফুল মিনিং" aria-label="প্রশ্ন খুঁজুন">
+    <input class="inner-search" id="qa-search" type="search" placeholder="কয়েকটা শব্দ লিখুন — ল্যাপ, CBR, শিয়ার, অর্ধেক শব্দও চলবে" aria-label="প্রশ্ন খুঁজুন">
     <div class="cat-chips" id="qa-cats" aria-label="বিষয় বেছে নিন"></div>
     <div class="quiz-box" id="quiz-box" hidden>
       <div class="quiz-setup" role="group" aria-label="কুইজে কয়টি প্রশ্ন থাকবে">
@@ -2352,7 +2360,7 @@
   <section class="panel" id="panel-ref">
     <h2>সূত্র ও নোট</h2>
     <p class="sub">বিষয় বেছে পড়ুন — চিত্র, সূত্র ও উদাহরণসহ। ⭐ চিহ্নিতগুলো সবচেয়ে গুরুত্বপূর্ণ।</p>
-    <input class="inner-search" id="ref-search" type="search" placeholder="খুঁজুন — যেমন: অগভীর ফুটিং, বালি, ইটের মাপ, AASHTO, শিয়ার ফোর্স, ল্যাপিং, SPT" aria-label="সূত্র ও নোট খুঁজুন">
+    <input class="inner-search" id="ref-search" type="search" placeholder="কয়েকটা শব্দ লিখুন — ফুটিং, বালি, শিয়ার, ল্যাপিং, SPT" aria-label="সূত্র ও নোট খুঁজুন">
     <div class="cat-chips" id="ref-cats"></div>
     <div id="ref-list"></div>
     <p class="empty" id="ref-empty" style="display:none">কিছু পাওয়া যায়নি। অন্য শব্দে খুঁজে দেখুন।</p>
@@ -3236,7 +3244,7 @@
     <p class="sub">সবকিছু সহজ বাংলায় — নিচের ধাপগুলো একবার পড়লেই পুরো অ্যাপ ব্যবহার করা যাবে। প্রতিটি টুলের ভিতরে “💡 জানুন” বাটনও আছে — চাপ দিলে ওই টুলটা কী, কখন লাগে আর উদাহরণ দেখা যাবে।</p>
 
     <div class="help-steps">
-      <div class="help-step"><span class="hs-n">১</span><div><h4>খুঁজুন বা বড় বাটন চাপুন</h4><p>উপরে সার্চ বাক্সে যা দরকার লিখুন (যেমন: রড, সেটব্যাক, BNBC) — প্রশ্ন, নোট, হিসাব সব জায়গা থেকে ফল আসবে। অথবা হোমের বড় বাটনগুলোতে (হিসাব, ভাইভা, নোট, রুলস…) এক চাপেই যান — শুধু ওই বিভাগটাই খুলবে। ফিরতে উপরে “← হোম” চাপুন।</p></div></div>
+      <div class="help-step"><span class="hs-n">১</span><div><h4>খুঁজুন বা বড় বাটন চাপুন</h4><p>উপরে সার্চ বাক্সে একটা-দুইটা শব্দ লিখুন (যেমন: রড, ল্যাপ, সেটব্যাক) — অর্ধেক শব্দ বা বানান একটু ভুল হলেও প্রশ্ন-উত্তর, নোট, হিসাব সব জায়গা থেকে সবচেয়ে মিল আছে এমন ফল আগে আসবে। ফলে চাপ দিলেই ঠিক উত্তরটা খুলে যাবে। অথবা হোমের বড় বাটনগুলোতে (হিসাব, ভাইভা, নোট, রুলস…) এক চাপেই যান — শুধু ওই বিভাগটাই খুলবে। ফিরতে উপরে “← হোম” চাপুন।</p></div></div>
       <div class="help-step"><span class="hs-n">২</span><div><h4>“জানুন” চেপে বুঝে নিন</h4><p>প্রতিটি টুল খুললেই উপরে “💡 জানুন” বাটন পাবেন। চাপ দিলে সহজ ভাষায় জানা যাবে — এটা কী, কখন ব্যবহার করবেন, আর একটি উদাহরণ।</p></div></div>
       <div class="help-step"><span class="hs-n">৩</span><div><h4>মাপ বসান, ফল সঙ্গে সঙ্গে</h4><p>হিসাবের টুলে মাপ বসালেই নিচে ফলাফল নিজে নিজে বদলে যাবে — আলাদা বাটন চাপতে হবে না। বাংলা সংখ্যা (১২৩) লিখলেও চলবে।</p></div></div>
       <div class="help-step"><span class="hs-n">৪</span><div><h4>কপি, সেভ, PDF / Excel</h4><p>“ফলাফল কপি করুন” চাপলে হিসাব কপি হবে। “সাম্প্রতিকে যোগ করুন” চাপলে নিচের সাম্প্রতিক হিসাবে জমা হবে, সেখান থেকে PDF বা Excel ডাউনলোড করা যাবে।</p></div></div>
@@ -3346,12 +3354,15 @@
     <div class="about-head"><svg class="app-logo" viewBox="0 0 64 64" role="img" aria-label="Civil Calculator লোগো" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg-bg-about" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a44"/><stop offset=".58" stop-color="#17557f"/><stop offset="1" stop-color="#0e3a5c"/></linearGradient><linearGradient id="lg-hat-about" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lg-bg-about)"/><rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><path d="M14 54V36h17v18Z" fill="#eaf3fa"/><path d="M17.5 36v-3h10v3Z" fill="#c9ddef"/><rect x="18" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="24.4" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="18" y="47" width="3.6" height="4" rx=".8" fill="#f97316"/><rect x="24.4" y="47" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="33" y="34" width="18" height="20" rx="3.5" fill="#ffffff"/><rect x="36.5" y="37.5" width="11" height="4" rx="1" fill="#f97316"/><circle cx="38.7" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="42" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="38.7" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="42" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="49.7" r="1.4" fill="#f97316"/><rect x="11" y="54.5" width="42" height="3" rx="1.5" fill="#ffb020"/><rect x="28.5" y="10" width="7" height="12" rx="3" fill="#ffcf5c"/><path d="M19 31c0-10 6-16 13-16s13 6 13 16Z" fill="url(#lg-hat-about)"/><path d="M24.5 27c.8-5.5 3.4-9 6.8-10.4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.4" stroke-linecap="round"/><rect x="14.5" y="30.5" width="35" height="5.5" rx="2.75" fill="#e85d04"/></svg><h3>অ্যাপ সম্পর্কে</h3></div>
     <div class="ab-rows">
       <div class="ab-row"><span class="k">অ্যাপ</span><span class="v">Civil Calculator (সিভিল ক্যালকুলেটর)</span></div>
-      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">10.3</span></div>
+      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">10.4</span></div>
       <div class="ab-row"><span class="k">Developed by</span><span class="v">Ahasan Ullah</span></div>
     </div>
     <div class="whats-new">
-      <h4>নতুন সংস্করণ — v10.3</h4>
+      <h4>নতুন সংস্করণ — v10.4</h4>
       <ul>
+        <li>🔍 সহজ সার্চ — পুরো প্রশ্ন লিখতে হবে না; কয়েকটা শব্দ, অর্ধেক শব্দ বা বানান একটু ভুল হলেও প্রশ্ন-উত্তর, নোট ও হিসাব চলে আসবে, সবচেয়ে মিল আছে এমনটা আগে</li>
+        <li>🧹 অপ্রয়োজনীয় ও ডুপ্লিকেট পড়া বাদ — শুধু গুরুত্বপূর্ণ, পরিষ্কার বিষয়; সার্চেও একই বিষয় একবারই, শুধু মিল আছে এমন ফলই আসবে</li>
+        <li>📖 শিয়ার পীড়ন (Shear Stress) — বইয়ের সংজ্ঞা হুবহু, τ = P/A সূত্র ও স্পর্শক বলের চিত্রসহ নোটে</li>
         <li>🔗 ছাদের রডের ল্যাপিং জোন (Lap Splicing Zone) — মিডল স্ট্রিপ, কলাম স্ট্রিপ, ক্র্যাঙ্ক বার ও স্ট্রেইট / মেইন বারের ল্যাপিংয়ের নিয়ম বর্ণনাসহ সাইট ইঞ্জিনিয়ার অংশে যোগ হয়েছে</li>
         <li>🟫 টু-ওয়ে স্ল্যাবের চিহ্নিত চিত্র — মেইন বার, টপ বার, ক্র্যাঙ্ক বার, ডিস্ট্রিবিউশন বার, বিম ও ল্যাপিং জোন সব চিহ্নিত করে দেখানো হয়েছে</li>
       </ul>
@@ -3817,12 +3828,12 @@
       alts.forEach(function(alt){
         var q = cleanQuery(alt);
         if (!q) return;
-        var score = 0, low = q.toLowerCase();
+        var score = 0;
         TOOLS.forEach(function(t){
-          if ((t.label + " " + t.kw).toLowerCase().indexOf(low) !== -1) score += 3;
+          score = Math.max(score, searchScore(q, t.label, t.kw, 10));
         });
         if (typeof QA !== "undefined" && QA) QA.forEach(function(item){
-          if (item.q.toLowerCase().indexOf(low) !== -1) score += 4;
+          score = Math.max(score, searchScore(q, item.q, item.cat, 13));
         });
         if (score > bestScore){ bestScore = score; best = q; }
       });
@@ -7277,7 +7288,7 @@
     {"cat": "বিষয়ভিত্তিক নোট — চিত্রসহ", "imp": true, "title": "৫৭) বিকৃতি (Strain) কাকে বলে", "body": "<div class='key-box'><strong>বিকৃতি কাকে বলে?</strong><br>কোনো বস্তুর উপর বাইরে হতে বল প্রয়োগের ফলে কোনো বস্তুর একক মাত্রায় যে পরিবর্তন হয়, তাকে <strong>বিকৃতি</strong> বলে।</div><span class='formula'>বিকৃতি = δ (মোট বিকৃতি) ÷ L (আদি দৈর্ঘ্য)</span><p>* বিকৃতির <strong>δ = এর একক নেই</strong> — একক মাত্রায় বস্তুটি কতটুকু দৈর্ঘ্য হলো, তা বোঝা যায়।</p><figure class='mom-fig'><svg viewBox='0 0 460 200' role='img' aria-label='বিকৃতির চিত্র: আদি দৈর্ঘ্য L থেকে মোট বিকৃতি δ'><text x='230' y='26' text-anchor='middle' font-size='13' font-weight='800' fill='var(--ink)'>বিকৃতি = δ ÷ L (একক নেই)</text><rect x='90' y='58' width='220' height='34' fill='rgba(23,87,127,.22)' stroke='#17557f' stroke-width='2'/><text x='200' y='80' text-anchor='middle' font-size='13' font-weight='800' fill='var(--ink)'>আদি দৈর্ঘ্য L</text><rect x='90' y='116' width='280' height='34' fill='rgba(230,126,34,.30)' stroke='#e67e22' stroke-width='2'/><rect x='310' y='116' width='60' height='34' fill='rgba(192,57,43,.40)' stroke='#c0392b' stroke-width='2'/><text x='340' y='138' text-anchor='middle' font-size='14' font-weight='800' fill='var(--ink)'>δ</text><text x='230' y='180' text-anchor='middle' font-size='12' font-weight='800' fill='var(--ink)'>লাল অংশ = মোট বিকৃতি δ</text></svg></figure>"},
     {"cat": "বিষয়ভিত্তিক নোট — চিত্রসহ", "imp": true, "title": "৫৮) স্থিতিস্থাপকতা, সমানুপাতিক সীমা ও চাপ পীড়ন", "body": "<div class='key-box'><strong>স্থিতিস্থাপকতা (Elasticity) কাকে বলে?</strong><br>কোনো বস্তুর উপর লোড প্রয়োগ করলে এর বিকৃতি ঘটে। আবার লোড সরিয়ে নিলে বস্তুটি পূর্বাবস্থায় ফিরে আসে। বস্তুর এ ধর্মকে আমরা <strong>স্থিতিস্থাপকতা</strong> বলি।</div><div class='key-box'><strong>সমানুপাতিক সীমা বলতে কী বুঝায়?</strong><br>যে সীমা পর্যন্ত পীড়ন ও বিকৃতি পরস্পর <strong>সমানুপাতিক</strong> হয়, তাকে <strong>সমানুপাতিক সীমা</strong> বলে।</div><div class='key-box'><strong>চাপ পীড়ন কাকে বলে?</strong><br>কোনো বস্তুর উপর চাপ বল প্রয়োগের ফলে একক ক্ষেত্রফলের উপর যে পীড়ন উৎপন্ন হয়, তাকে <strong>চাপ পীড়ন</strong> বলে।</div><figure class='mom-fig'><svg viewBox='0 0 460 200' role='img' aria-label='পীড়ন-বিকৃতি লেখচিত্র: সমানুপাতিক সীমা ও স্থিতিস্থাপক সীমা'><text x='230' y='24' text-anchor='middle' font-size='13' font-weight='800' fill='var(--ink)'>পীড়ন–বিকৃতি লেখচিত্র</text><path d='M90 168V44M90 168h300' stroke='#17557f' stroke-width='3'/><path d='M90 168L210 76q60-34 110-22 44 10 62 44' fill='none' stroke='#c0392b' stroke-width='4'/><circle cx='210' cy='76' r='6' fill='#e67e22'/><circle cx='272' cy='58' r='6' fill='#17557f'/><text x='204' y='60' text-anchor='end' font-size='11.5' font-weight='800' fill='var(--ink)'>সমানুপাতিক সীমা</text><text x='286' y='44' font-size='12' font-weight='800' fill='var(--ink)'>স্থিতিস্থাপক সীমা</text><text x='66' y='104' text-anchor='middle' font-size='12' font-weight='800' fill='var(--ink)'>পীড়ন</text><text x='360' y='190' text-anchor='middle' font-size='12' font-weight='800' fill='var(--ink)'>বিকৃতি</text><text x='196' y='156' text-anchor='middle' font-size='12' font-weight='800' fill='var(--ink)'>সরলরেখা অংশে পীড়ন ∝ বিকৃতি</text></svg></figure>"},
     {"cat": "বিষয়ভিত্তিক নোট — চিত্রসহ", "imp": true, "title": "৫৯) স্থিতিস্থাপক সীমা (Elastic Limit) ও টান পীড়ন", "body": "<div class='key-box'><strong>স্থিতিস্থাপক সীমা বা (Elastic Limit) কাকে বলে?</strong><br>যে সর্বোচ্চ লোড প্রয়োগ করে সরিয়ে নিলে বস্তুটি পূর্বাবস্থায় ফিরে আসে, সে লোডে সৃষ্ট পীড়নকে <strong>স্থিতিস্থাপক সীমা বা ইলাস্টিক লিমিট</strong> বলে।</div><span class='formula'>* ইলাস্টিক লিমিট = ইলাস্টিক পয়েন্টের লোড ÷ মূল ক্ষেত্রফল</span><div class='key-box'><strong>টান পীড়ন কাকে বলে?</strong><br>কোনো বস্তুর উপর টান বল প্রয়োগ করলে একক ক্ষেত্রফলের উপর যে পীড়ন উৎপন্ন হয়, তাকে <strong>টান পীড়ন</strong> বলে।</div><span class='formula'>টান পীড়ন St = টান বল (P) ÷ প্রস্থচ্ছেদের ক্ষেত্রফল (A)</span><figure class='mom-fig'><svg viewBox='0 0 460 200' role='img' aria-label='টান পীড়নের চিত্র: দুই দিকে টান বল'><text x='230' y='26' text-anchor='middle' font-size='13' font-weight='800' fill='var(--ink)'>টান পীড়ন St = P ÷ A</text><rect x='160' y='78' width='140' height='52' fill='rgba(23,87,127,.25)' stroke='#17557f' stroke-width='2.5'/><path d='M160 104H92M300 104h68' stroke='#c0392b' stroke-width='5'/><path d='M112 88l-22 16 22 16M348 88l22 16-22 16' fill='none' stroke='#c0392b' stroke-width='5'/><text x='230' y='108' text-anchor='middle' font-size='13' font-weight='800' fill='var(--ink)'>প্রস্থচ্ছেদ A</text><text x='84' y='76' text-anchor='middle' font-size='14' font-weight='800' fill='var(--ink)'>P</text><text x='376' y='76' text-anchor='middle' font-size='14' font-weight='800' fill='var(--ink)'>P</text><text x='230' y='168' text-anchor='middle' font-size='12' font-weight='800' fill='var(--ink)'>দুই দিক থেকে টান বল প্রয়োগ করা হয়</text></svg></figure>"},
-    {"cat": "বিষয়ভিত্তিক নোট — চিত্রসহ", "imp": true, "title": "৬০) শিয়ার পীড়ন (Shear Stress) কাকে বলে (প্রশ্ন ৮৮)", "body": "<div class='key-box'><strong>৮৮) শিয়ার পীড়ন (Shear Stress) কাকে বলে?</strong><br>কোনো বস্তুর উপর দুইটি <strong>সমান ও বিপরীতমুখী বল সমান্তরাল অবস্থায়</strong> ক্রিয়া করে বস্তুর অভ্যন্তরে <strong>একক ক্ষেত্রফলের উপর</strong> যে প্রতিরোধ বলের সৃষ্টি হয়, তাকে <strong>শিয়ার পীড়ন</strong> বলে।</div><span class='formula'>শিয়ার পীড়ন = শিয়ার বল ÷ ক্ষেত্রফল</span><span class='formula'>τ = P ÷ A</span><span class='formula'>একক: N/mm² = MPa (বা kg/cm²)</span><figure class='mom-fig'><svg viewBox='0 0 460 210' role='img' aria-label='শিয়ার পীড়নের চিত্র: দুই বিপরীতমুখী সমান্তরাল বল'><text x='230' y='24' text-anchor='middle' font-size='12.5' font-weight='800' fill='var(--ink)'>শিয়ার পীড়ন τ = P/A</text><rect x='110' y='70' width='150' height='52' fill='rgba(23,87,127,.25)' stroke='#17557f' stroke-width='2.5'/><rect x='200' y='122' width='150' height='52' fill='rgba(192,57,43,.22)' stroke='#c0392b' stroke-width='2.5'/><path d='M70 96h34M92 84l14 12-14 12' fill='none' stroke='#17557f' stroke-width='4'/><path d='M390 148h-34M368 136l-14 12 14 12' fill='none' stroke='#c0392b' stroke-width='4'/><text x='60' y='70' font-size='12.5' font-weight='800' fill='var(--ink)'>P →</text><text x='368' y='128' font-size='12.5' font-weight='800' fill='var(--ink)'>← P</text><text x='230' y='196' text-anchor='middle' font-size='12.5' font-weight='800' fill='var(--ink)'>সমান ও বিপরীতমুখী সমান্তরাল বল — অংশ দুটি পিছলে যেতে চায়</text></svg></figure><div class='key-box'><strong>উদাহরণ:</strong> শিয়ার বল P = 50 kN = 50,000 N, শিয়ার ক্ষেত্রফল A = 2,500 mm² হলে τ = P ÷ A = 50,000 ÷ 2,500 = <strong>20 N/mm² = 20 MPa</strong>। বিমে গড় শিয়ার পীড়ন τ<sub>avg</sub> = V ÷ (b × d); আয়তাকার সেকশনে সর্বোচ্চ শিয়ার পীড়ন নিউট্রাল অক্ষে গড়ের <strong>1.5 গুণ</strong>।</div>"},
+    {"cat": "বিষয়ভিত্তিক নোট — চিত্রসহ", "imp": true, "title": "৬০) শিয়ার পীড়ন (Shear Stress) কাকে বলে (প্রশ্ন ৮৮)", "body": "<div class='key-box'><strong>৮৮) শিয়ার পীড়ন (Shear Stress) কাকে বলে?</strong><br>কোন বস্তুর উপর দুটি <strong>সমান ও বিপরীতমুখী বল স্পর্শক অবস্থায়</strong> ক্রিয়া করে বস্তুর অভ্যন্তরে <strong>একক ক্ষেত্রফলের উপর</strong> যে <strong>প্রতিরোধী বলের</strong> সৃষ্টি হয়, তাকে <strong>শিয়ার পীড়ন</strong> বলে।</div><span class='formula'>শিয়ার পীড়ন = শিয়ার বল / ক্ষেত্রফল</span><span class='formula'>τ = P / A &nbsp;(kg/cm²)</span><span class='formula'>একক: kg/cm² &nbsp;·&nbsp; N/mm² = MPa</span><figure class='mom-fig'><svg viewBox='0 0 460 230' role='img' aria-label='শিয়ার পীড়নের চিত্র: বস্তুর উপরে ও নিচে স্পর্শক অবস্থায় দুটি সমান ও বিপরীতমুখী বল P, মাঝে শিয়ার তল ক্ষেত্রফল A'><text x='230' y='26' text-anchor='middle' font-size='17' font-weight='800' fill='var(--ink)'>শিয়ার পীড়ন τ = P / A</text><path d='M150 58h150M282 46l20 12-20 12' fill='none' stroke='#c0392b' stroke-width='4.5'/><text x='322' y='64' font-size='18' font-weight='800' fill='#c0392b'>P</text><rect x='140' y='78' width='180' height='84' fill='rgba(23,87,127,.20)' stroke='#17557f' stroke-width='3'/><path d='M140 120h180' stroke='#e67e22' stroke-width='3' stroke-dasharray='8 6'/><text x='230' y='112' text-anchor='middle' font-size='15' font-weight='800' fill='var(--ink)'>শিয়ার তল — ক্ষেত্রফল A</text><text x='230' y='146' text-anchor='middle' font-size='15' font-weight='700' fill='var(--muted)'>বস্তু</text><path d='M310 182H160M178 170l-20 12 20 12' fill='none' stroke='#c0392b' stroke-width='4.5'/><text x='122' y='188' font-size='18' font-weight='800' fill='#c0392b'>P</text><text x='230' y='218' text-anchor='middle' font-size='15' font-weight='800' fill='var(--ink)'>স্পর্শক অবস্থায় সমান ও বিপরীতমুখী বল — অংশ দুটি পিছলে যেতে চায়</text></svg></figure>"},
     {"cat": "বিষয়ভিত্তিক নোট — চিত্রসহ", "imp": true, "title": "৬১) মাইল্ড স্টিলের পীড়ন-বিকৃতি লেখচিত্র (প্রশ্ন ৯০)", "body": "<p><strong>৯০) মাইল্ড স্টিলের পীড়ন-বিকৃতি (Stress–Strain) লেখচিত্র</strong></p><figure class='mom-fig'><svg viewBox='0 0 460 265' role='img' aria-label='মাইল্ড স্টিলের পীড়ন বিকৃতি লেখচিত্র: PL EL UYP LYP ultimate necking breaking point'><text x='230' y='22' text-anchor='middle' font-size='12.5' font-weight='800' fill='var(--ink)'>মাইল্ড স্টিল: Stress (N/mm²) বনাম Strain</text><path d='M70 230V50M70 230h350' stroke='var(--ink)' stroke-width='2.5' fill='none'/><path d='M70 230 L150 120 L175 100 L205 82 L225 108 C265 78 320 66 355 74 C390 82 408 112 418 150' fill='none' stroke='#17557f' stroke-width='3.5'/><circle cx='150' cy='120' r='5' fill='#c0392b'/><circle cx='175' cy='100' r='5' fill='#c0392b'/><circle cx='205' cy='82' r='5' fill='#c0392b'/><circle cx='225' cy='108' r='5' fill='#c0392b'/><circle cx='355' cy='74' r='5' fill='#e67e22'/><circle cx='418' cy='150' r='5' fill='#c0392b'/><text x='128' y='142' font-size='12.5' font-weight='800' fill='var(--ink)'>PL</text><text x='168' y='92' font-size='12.5' font-weight='800' fill='var(--ink)'>EL</text><text x='196' y='66' font-size='12.5' font-weight='800' fill='var(--ink)'>UYP</text><text x='232' y='122' font-size='12.5' font-weight='800' fill='var(--ink)'>LYP</text><text x='330' y='56' font-size='12.5' font-weight='800' fill='var(--ink)'>Ultimate (max load)</text><text x='398' y='172' font-size='12.5' font-weight='800' fill='var(--ink)'>B</text><text x='352' y='112' font-size='12.5' font-weight='800' fill='var(--ink)'>necking →</text><text x='30' y='140' transform='rotate(-90 30 140)' text-anchor='middle' font-size='12.5' font-weight='800' fill='var(--ink)'>Stress (N/mm²)</text><text x='250' y='254' text-anchor='middle' font-size='12.5' font-weight='800' fill='var(--ink)'>Strain (বিকৃতি) →</text></svg></figure><ul><li><strong>PL — Proportional Limit</strong> → সমানুপাতিক সীমা (পীড়ন ও বিকৃতি সমানুপাতিক)</li><li><strong>EL — Elastic Limit</strong> → স্থিতিস্থাপক সীমা</li><li><strong>UYP — Upper/Maximum Yield Point</strong> → ঊর্ধ্ব নতি বিন্দু</li><li><strong>LYP — Lower/Minimum Yield Point</strong> → নিম্ন নতি বিন্দু</li><li><strong>Ultimate Strength</strong> → সর্বোচ্চ শক্তি (max load); এরপর <strong>necking</strong> শুরু হয়</li><li><strong>B — Breaking Point</strong> → ভাঙন বিন্দু</li></ul><div class='key-box green'><strong>মনে রাখুন:</strong> PL পার হওয়ার পর পীড়ন বাড়লে বিকৃতি বেশি হারে বাড়ে। EL থেকে বিকৃতি একটু বেশি হারে বেড়ে UYP-তে আসে; UYP-এর পর পীড়ন আর বাড়ে না, বরং আগের থেকে কমে যায় — বিকৃতি বেড়ে LYP-তে আসে।</div>"},
     {"cat": "বিষয়ভিত্তিক নোট — চিত্রসহ", "imp": true, "title": "৬২) কাজ ও গতিশক্তি (প্রশ্ন ৯১–৯২)", "body": "<div class='key-box'><strong>৯১) কাজ কাকে বলে?</strong><br>কোনো বস্তুর উপর <strong>বল প্রয়োগ করার ফলে বস্তুর সরণ হলে</strong> তাকে কাজ বলে।</div><div class='key-box'><strong>৯২) গতিশক্তি কাকে বলে?</strong><br>কোনো <strong>গতিশীল বস্তু তার গতির কারণে</strong> কাজ করার যে সামর্থ্য অর্জন করে, তাকে <strong>গতিশক্তি</strong> বলে।</div><span class='formula'>KE = ½ m v²</span><p><strong>একক:</strong> জুল (SI একক)।</p><figure class='mom-fig'><svg viewBox='0 0 460 210' role='img' aria-label='কাজ ও গতিশক্তির চিত্র: বল প্রয়োগে বস্তুর সরণ ও চলন্ত বস্তু'><text x='230' y='24' text-anchor='middle' font-size='12.5' font-weight='800' fill='var(--ink)'>কাজ: বল প্রয়োগে সরণ · গতিশক্তি KE = ½mv²</text><rect x='90' y='92' width='74' height='58' fill='rgba(23,87,127,.28)' stroke='#17557f' stroke-width='2.5'/><path d='M40 121h42M68 109l14 12-14 12' fill='none' stroke='#c0392b' stroke-width='4'/><path d='M90 172h150M226 160l14 12-14 12' fill='none' stroke='#17557f' stroke-width='3'/><text x='165' y='196' text-anchor='middle' font-size='12.5' font-weight='800' fill='var(--ink)'>সরণ</text><circle cx='340' cy='121' r='30' fill='rgba(230,126,34,.45)' stroke='#e67e22' stroke-width='2.5'/><path d='M376 121h48M410 109l14 12-14 12' fill='none' stroke='#e67e22' stroke-width='4'/><text x='340' y='128' text-anchor='middle' font-size='12.5' font-weight='800' fill='var(--ink)'>m</text><text x='398' y='100' font-size='12.5' font-weight='800' fill='var(--ink)'>v →</text></svg></figure>"},
     {"cat": "বিষয়ভিত্তিক নোট — চিত্রসহ", "imp": true, "title": "৬৩) স্থিতিশক্তি ও ভেক্টর-স্কেলার রাশি (প্রশ্ন ৯৩–৯৪)", "body": "<div class='key-box'><strong>৯৩) স্থিতিশক্তি কাকে বলে?</strong><br>কোনো বস্তু তার <strong>বর্তমান অবস্থান বা অবস্থার জন্য</strong> যে শক্তি প্রাপ্ত হয়, তাকে <strong>স্থিতিশক্তি</strong> বলে।</div><span class='formula'>PE = m g h</span><p>m = ভর, &nbsp;g = অভিকর্ষজ ত্বরণ, &nbsp;h = উচ্চতা।</p><div class='key-box'><strong>৯৪) ভেক্টর রাশি কাকে বলে?</strong><br>যে সকল রাশিকে সম্পূর্ণরূপে প্রকাশ করতে <strong>মান ও দিক উভয়েরই</strong> প্রয়োজন হয়, তাকে <strong>ভেক্টর রাশি</strong> বলে।</div><div class='key-box green'><strong>* স্কেলার রাশি:</strong> শুধু মানের প্রয়োজন হয়; কোনো দিক বা নির্দেশনার প্রয়োজন হয় না।</div><figure class='mom-fig'><svg viewBox='0 0 460 210' role='img' aria-label='স্থিতিশক্তি ও ভেক্টর রাশির চিত্র: উচ্চতায় বস্তু ও মানসহ দিকের তীর'><text x='230' y='24' text-anchor='middle' font-size='12.5' font-weight='800' fill='var(--ink)'>স্থিতিশক্তি PE = mgh · ভেক্টর = মান + দিক</text><rect x='60' y='168' width='170' height='8' fill='rgba(23,87,127,.4)' stroke='#17557f' stroke-width='2'/><circle cx='120' cy='66' r='24' fill='rgba(230,126,34,.45)' stroke='#e67e22' stroke-width='2.5'/><path d='M175 66v102M163 152l12 16 12-16' fill='none' stroke='#c0392b' stroke-width='3'/><text x='120' y='72' text-anchor='middle' font-size='12.5' font-weight='800' fill='var(--ink)'>m</text><text x='188' y='122' font-size='12.5' font-weight='800' fill='var(--ink)'>h</text><path d='M270 150 L400 70M378 66l24 2-8 22' fill='none' stroke='#17557f' stroke-width='4'/><text x='300' y='96' font-size='12.5' font-weight='800' fill='var(--ink)'>মান + দিক →</text><text x='335' y='196' text-anchor='middle' font-size='12.5' font-weight='800' fill='var(--ink)'>ভেক্টর রাশি</text></svg></figure>"},
@@ -7382,7 +7393,6 @@
     {"cat": "ড্রেনেজ ও পরিবেশ", "imp": false, "title": "EIA ও পরিবেশ ছাড়পত্র", "body": "<p><strong>EIA (Environmental Impact Assessment)</strong> — বড় প্রকল্প শুরুর আগে পরিবেশের উপর প্রভাব যাচাই।</p><ul><li>প্রকল্পের ধরন অনুযায়ী পরিবেশ অধিদপ্তরের ছাড়পত্র লাগে</li><li>ধুলা, শব্দ, বর্জ্য ও পানি দূষণ কমানোর ব্যবস্থা রিপোর্টে থাকে</li><li>গাছ কাটলে ক্ষতিপূরণমূলক বৃক্ষরোপণের শর্ত থাকতে পারে</li></ul>"},
     {"cat": "ড্রয়িং ও AutoCAD", "imp": true, "title": "ড্রয়িং পড়ার নিয়ম", "body": "<ul><li><strong>প্ল্যান:</strong> উপর থেকে — ঘর, দেয়াল, দরজা-জানালা</li><li><strong>সেকশন:</strong> কেটে দেখা — উচ্চতা, স্ল্যাব, ফাউন্ডেশন</li><li><strong>এলিভেশন:</strong> বাইরের দৃশ্য</li><li><strong>স্কেল 1:100</strong> মানে কাগজে ১ সেমি = বাস্তবে ১ মিটার; তবে লেখা মাপই (dimension) মানতে হবে</li><li>কাজ শুরুর আগে আর্কিটেকচারাল ও স্ট্রাকচারাল ড্রয়িং মিলিয়ে দেখা</li><li>সন্দেহ হলে নিজে বদল না করে ইঞ্জিনিয়ারকে জিজ্ঞাসা করা</li></ul>"},
     {"cat": "ড্রয়িং ও AutoCAD", "imp": true, "title": "AutoCAD শর্টকাট কমান্ড", "body": "<div class='table-wrap'><table class='chart'><thead><tr><th>কমান্ড</th><th>কাজ</th><th>কমান্ড</th><th>কাজ</th></tr></thead><tbody><tr><td><strong>L</strong></td><td>Line</td><td><strong>O</strong></td><td>Offset</td></tr><tr><td><strong>C</strong></td><td>Circle</td><td><strong>TR</strong></td><td>Trim</td></tr><tr><td><strong>REC</strong></td><td>Rectangle</td><td><strong>EX</strong></td><td>Extend</td></tr><tr><td><strong>PL</strong></td><td>Polyline</td><td><strong>CO</strong></td><td>Copy</td></tr><tr><td><strong>M</strong></td><td>Move</td><td><strong>MI</strong></td><td>Mirror</td></tr><tr><td><strong>RO</strong></td><td>Rotate</td><td><strong>SC</strong></td><td>Scale</td></tr><tr><td><strong>DLI</strong></td><td>Dimension</td><td><strong>LA</strong></td><td>Layer</td></tr><tr><td><strong>H</strong></td><td>Hatch</td><td><strong>MA</strong></td><td>Match Properties</td></tr></tbody></table></div><p>কমান্ড লিখে Enter/Space চাপলেই চলবে। F8 = Ortho (সোজা লাইন), F3 = Object Snap — এই দুটো সবচেয়ে বেশি কাজে লাগে।</p>"},
-    {"cat": "মাটি ও ফাউন্ডেশন", "imp": true, "title": "পাইলের ধরন বিস্তারিত", "body": "<ul><li><strong>End bearing:</strong> প্রান্ত শক্ত স্তরে ঠেকে ভার নেয়</li><li><strong>Friction:</strong> গায়ের ঘর্ষণে ভার নেয়</li><li><strong>Cast-in-situ:</strong> গর্ত করে জায়গায় ঢালাই (বাংলাদেশে প্রচলিত)</li><li><strong>Precast:</strong> আগে বানিয়ে হাতুড়ি/চাপে বসানো</li><li>পাইলের মাথায় <strong>পাইল ক্যাপ</strong> দিয়ে কলামের ভার ভাগ হয়</li><li>ভারবহন ক্ষমতা যাচাইয়ে <strong>পাইল লোড টেস্ট</strong> করা হয়</li></ul><p>পাইলের গভীরতা ও সংখ্যা মাটি পরীক্ষার রিপোর্ট (SPT) দেখে ডিজাইন করা হয়।</p>"},
     {"cat": "মাটি ও ফাউন্ডেশন", "imp": false, "title": "রিটেইনিং ওয়াল (retaining wall)", "body": "<p>উঁচু মাটি/পানি আটকে রাখার দেয়াল — যেমন বেসমেন্ট, রাস্তার পাশ, পুকুরপাড়।</p><ul><li>ধরন: গ্র্যাভিটি, ক্যান্টিলিভার, কাউন্টারফোর্ট</li><li>পেছনের পানি বের হতে <strong>উইপ হোল</strong> ও ড্রেনেজ স্তর জরুরি — পানির চাপেই বেশিরভাগ রিটেইনিং ওয়াল ভাঙে</li><li>উল্টে যাওয়া (overturning) ও পিছলানো (sliding) যাচাই করে ডিজাইন করতে হয়</li></ul>"},
     {"cat": "কংক্রিট গ্রেড", "imp": true, "title": "কংক্রিটের ত্রুটি ও মেরামত", "body": "<ul><li><strong>হানিকম্ব:</strong> মৌচাকের মতো গর্ত — কম ভাইব্রেশন; ছোট হলে মসলা/গ্রাউটে মেরামত, বড় হলে ইঞ্জিনিয়ারের সিদ্ধান্ত</li><li><strong>ফাটল:</strong> কিউরিং কম, সংকোচন, অতিরিক্ত ভার বা সেটেলমেন্টে</li><li><strong>সেগ্রিগেশন:</strong> খোয়া-বালি আলাদা হওয়া — উঁচু থেকে ঢালাইয়ে</li><li><strong>স্পলিং:</strong> রডে মরিচায় কংক্রিট খসে পড়া — কভার কম থাকলে</li></ul><p>প্রতিরোধই সেরা মেরামত: সঠিক W/C, ভাইব্রেশন, কভার ও কিউরিং (IS 456/ACI 318-এর নিয়ম অনুযায়ী)।</p>"},
     {"cat": "এস্টিমেটিং", "imp": true, "title": "রেট অ্যানালাইসিস ধাপে ধাপে", "body": "<ul><li>১. আইটেমের একক ঠিক করা (ঘনমিটার, বর্গমিটার, কেজি…)</li><li>২. প্রতি এককে <strong>মালামালের</strong> পরিমাণ × বাজার/PWD দর</li><li>৩. <strong>শ্রমিক</strong> (মিস্ত্রি, হেলপার) ও যন্ত্রের খরচ</li><li>৪. পরিবহন (লিড/লিফট), পানি-বিদ্যুৎ ইত্যাদি</li><li>৫. ঠিকাদারের লাভ ও ওভারহেড যোগ</li></ul><p>সরকারি কাজে ভিত্তি <strong>PWD Schedule of Rates</strong>; বেসরকারি কাজে বাজারের দর যাচাই করে বসাতে হয়।</p>"},
@@ -7467,62 +7477,184 @@
   /* global search: tools + viva/all Q&A + notes, by question text & keywords */
   var gBox = $("g-results");
   function stripTags(h){ return String(h).replace(/<[^>]+>/g, " "); }
+  /* Easy search (v10.4): a few letters, any one word, or a slightly wrong
+     spelling still finds the Q&A / note / tool. Bengali spelling variants
+     (শ/স, ণ/ন, ী/ি, য়/য, ড়/ড, ং/ঙ…) are folded together, common suffixes
+     (রডের→রড, ছাদের→ছাদ) are stripped, Bangla<->English/Banglish synonyms
+     are expanded, and near-spellings match by edit distance. Results are
+     ranked: title before body, exact before partial before fuzzy, more of
+     the typed words matched before fewer. */
   function normText(t){
     return bnDigits(String(t == null ? "" : t)).toLowerCase()
-      .replace(/[।,.!?;:()\[\]{}"'“”‘’\/\\|_+*=#@<>~`^%$&]+/g, " ")
+      .replace(/[‌‍]/g, "")
+      .replace(/ী/g, "ি").replace(/ূ/g, "ু").replace(/ৈ/g, "ে").replace(/ৌ/g, "ো")
+      .replace(/ঈ/g, "ই").replace(/ঊ/g, "উ").replace(/ঐ/g, "এ").replace(/ঔ/g, "ও")
+      .replace(/ৃ/g, "রি").replace(/ঋ/g, "রি")
+      .replace(/ণ/g, "ন").replace(/[শষ]/g, "স")
+      .replace(/য়/g, "য").replace(/ড়/g, "ড").replace(/ঢ়/g, "ঢ").replace(/়/g, "")
+      .replace(/য/g, "জ").replace(/ং/g, "ঙ").replace(/ঁ/g, "").replace(/ঃ/g, "")
+      .replace(/[।,.!?;:()\[\]{}"'“”‘’\/\\|_+*=#@<>~`^%$&\-–—]+/g, " ")
       .replace(/\s+/g, " ").trim();
   }
-  var SEARCH_STOP = {"কাকে":1,"বলে":1,"কী":1,"কি":1,"কেন":1,"কত":1,"হয়":1,"আছে":1,"এর":1,"ও":1,"এবং":1,"জন্য":1,"থেকে":1,"দিয়ে":1,"মানে":1,"the":1,"a":1,"an":1,"of":1,"is":1,"what":1,"how":1};
+  var SEARCH_STOP = {"কাকে":1,"বলে":1,"কী":1,"কি":1,"কেন":1,"কত":1,"হয়":1,"আছে":1,"এর":1,"ও":1,"এবং":1,"জন্য":1,"থেকে":1,"দিয়ে":1,"মানে":1,"কীভাবে":1,"কিভাবে":1,"কোন":1,"কোনটি":1,"কখন":1,"কোথায়":1,"কার":1,"কে":1,"তে":1,"টা":1,"টি":1,"গুলো":1,"গুলি":1,"দের":1,"ওপর":1,"উপর":1,"মধ্যে":1,"ভিতরে":1,"বলুন":1,"জানতে":1,"চাই":1,"দরকার":1,"হলে":1,"করা":1,"করতে":1,"দেওয়া":1,"দিতে":1,"the":1,"a":1,"an":1,"of":1,"is":1,"what":1,"how":1,"why":1,"when":1,"where":1,"which":1,"define":1,"meaning":1,"explain":1,"please":1};
   var SEARCH_SYN = {};
-  [["shear","শিয়ার"],["bending","বেন্ডিং"],["moment","মোমেন্ট"],["force","ফোর্স"],
-   ["stress","পীড়ন","স্ট্রেস"],["lap","ল্যাপ","ল্যাপিং"],["curing","কিউরিং"],["cover","কভার"],
-   ["stirrup","স্টিরাপ","রিং"],["column","কলাম"],["beam","বিম"],["slab","স্ল্যাব"],
-   ["foundation","ফাউন্ডেশন","ভিত্তি"],["footing","ফুটিং"],["pile","পাইল"],["concrete","কংক্রিট"],
-   ["cement","সিমেন্ট"],["steel","রড","লোহা"],["rod","রড"],["rebar","রড"],["brick","ইট"],
-   ["plaster","প্লাস্টার"],["setback","সেটব্যাক"],["cube","কিউব"],["slump","স্লাম্প"],
-   ["stair","সিঁড়ি"],["riser","রাইজার"],["tread","ট্রেড"],["soil","মাটি"],["sand","বালি"],
-   ["aggregate","খোয়া","পাথর"],["water","পানি"],["tank","ট্যাংক"],["land","জমি"],["katha","কাঠা"],
-   ["price","দাম","দর"],["cost","খরচ"],["estimate","এস্টিমেট"],["bill","বিল"],
-   ["checklist","চেকলিস্ট"],["viva","ভাইভা"],["question","প্রশ্ন"],["rules","রুলস","নিয়ম"],
-   ["note","নোট"],["formula","সূত্র"],["hook","হুক"],["spacing","স্পেসিং"],["load","লোড","ভার"],
+  [["shear","শিয়ার","siyar"],["bending","বেন্ডিং"],["moment","মোমেন্ট"],["force","ফোর্স"],
+   ["stress","পীড়ন","স্ট্রেস"],["tangential","স্পর্শক"],["strain","বিকৃতি","স্ট্রেইন"],
+   ["lap","lapping","ল্যাপ","ল্যাপিং","laping","splicing","স্প্লাইসিং","জোড়া"],
+   ["crank","ক্র্যাঙ্ক","ক্র্যাংক"],["distribution","ডিস্ট্রিবিউশন"],["main","মেইন"],
+   ["top","টপ"],["zone","জোন"],["middle","মিডল"],["strip","স্ট্রিপ"],
+   ["straight","স্ট্রেইট"],["roof","ছাদ","chad"],["slab","স্ল্যাব"],
+   ["curing","কিউরিং","kuring"],["cover","কভার","kavar"],
+   ["stirrup","স্টিরাপ","রিং","ring"],["column","কলাম","kolam"],["beam","বিম","bhim"],
+   ["foundation","ফাউন্ডেশন","ভিত্তি","vitti"],["footing","ফুটিং"],["pile","পাইল"],
+   ["concrete","কংক্রিট","dhalai","ঢালাই"],["cement","সিমেন্ট"],
+   ["steel","রড","লোহা","rod","rebar"],["brick","ইট","it"],["wall","দেয়াল","deyal"],
+   ["plaster","প্লাস্টার"],["masonry","গাঁথুনি","gathuni"],["setback","সেটব্যাক"],
+   ["cube","কিউব"],["slump","স্লাম্প"],["stair","সিঁড়ি","siri","সিড়ি"],
+   ["riser","রাইজার"],["tread","ট্রেড"],["soil","মাটি","mati"],["sand","বালি","balu"],
+   ["aggregate","খোয়া","পাথর","khoa"],["water","পানি","pani"],["tank","ট্যাংক"],
+   ["land","জমি","jomi"],["katha","কাঠা"],["price","দাম","দর","dam"],
+   ["cost","খরচ","khoroch"],["estimate","এস্টিমেট"],["bill","বিল"],
+   ["checklist","চেকলিস্ট"],["viva","ভাইভা"],["question","প্রশ্ন","prosno"],
+   ["answer","উত্তর","uttor"],["rules","রুলস","নিয়ম"],["note","নোট"],
+   ["formula","সূত্র"],["hook","হুক"],["spacing","স্পেসিং"],["load","লোড","ভার"],
    ["crack","ফাটল"],["tension","টান","টেনশন"],["compression","চাপ","কমপ্রেশন"],
-   ["cantilever","ক্যান্টিলিভার"],["level","লেভেল"],["slope","ঢাল"],["paint","রঙ","রং"],
-   ["tiles","টাইলস"],["truck","ট্রাক"],["road","রাস্তা"],["shuttering","শাটারিং"],
-   ["formwork","শাটারিং"],["far","এফএআর"],["pcc","পিসিসি"],["rcc","আরসিসি"],["boq","বিওকিউ"],
-   ["settings","সেটিংস"],["voice","ভয়েস"],["search","খুঁজুন","সার্চ"]
+   ["cantilever","ক্যান্টিলিভার"],["level","লেভেল"],["slope","ঢাল","dhal"],
+   ["paint","রঙ","রং","rong"],["tiles","টাইলস"],["truck","ট্রাক"],["road","রাস্তা","rasta"],
+   ["shuttering","শাটারিং","formwork"],["far","এফএআর"],["pcc","পিসিসি"],["rcc","আরসিসি"],
+   ["boq","বিওকিউ"],["settings","সেটিংস"],["voice","ভয়েস"],["search","খুঁজুন","সার্চ"],
+   ["hisab","হিসাব"],["calculation","হিসাব","ক্যালকুলেশন"],["waterproofing","ওয়াটারপ্রুফিং"],
+   ["safety","নিরাপত্তা","সেফটি"],["earthquake","ভূমিকম্প"],["survey","সার্ভেয়িং","সার্ভে"],
+   ["retaining","রিটেইনিং"],["anchorage","অ্যাংকরেজ"],["development","ডেভেলপমেন্ট"],
+   ["length","দৈর্ঘ্য"],["weight","ওজন"],["diameter","ব্যাস"],["thickness","পুরুত্ব"],
+   ["height","উচ্চতা"],["width","প্রস্থ"],["area","ক্ষেত্রফল"],["volume","আয়তন"]
   ].forEach(function(group){
-    group.forEach(function(w){
+    var folded = group.map(function(w){ return normText(w); }).filter(Boolean);
+    folded.forEach(function(w){
       SEARCH_SYN[w] = SEARCH_SYN[w] || [];
-      group.forEach(function(o){ if (o !== w && SEARCH_SYN[w].indexOf(o) === -1) SEARCH_SYN[w].push(o); });
+      folded.forEach(function(o){ if (o !== w && SEARCH_SYN[w].indexOf(o) === -1) SEARCH_SYN[w].push(o); });
     });
   });
+  function stemWord(w){
+    var sufs = ["গুলোতে","গুলোর","গুলো","গুলি","দেরকে","দের","য়ের","য়ে","এরকে","এর","থেকে","টাকে","টার","টা","টি","খানা","কে","তে","রা","য়","র"];
+    for (var i = 0; i < sufs.length; i++){
+      var suf = normText(sufs[i]);
+      if (w.length - suf.length >= 2 && w.slice(w.length - suf.length) === suf)
+        return w.slice(0, w.length - suf.length);
+    }
+    return w;
+  }
   function queryTokens(q){
-    var toks = normText(q).split(" ").filter(function(w){
-      return w && (w.length >= 2 || /[0-9]/.test(w)) && !(typeof SEARCH_STOP !== "undefined" && SEARCH_STOP && SEARCH_STOP[w]);
+    var seen = {}, toks = normText(q).split(" ").filter(function(w){
+      if (!w || seen[w]) return false;
+      seen[w] = 1;
+      return !SEARCH_STOP[w];
     });
     if (!toks.length) toks = normText(q).split(" ").filter(Boolean);
     return toks;
   }
-  function tokenVariants(w){ var syn = (typeof SEARCH_SYN !== "undefined" && SEARCH_SYN) ? SEARCH_SYN[w] : null; return [w].concat(syn || []); }
+  var variantCache = {};
+  function tokenVariants(w){
+    if (variantCache[w]) return variantCache[w];
+    var out = [], seen = {};
+    function add(word, f){
+      if (!word) return;
+      if (seen[word] === undefined){ seen[word] = out.length; out.push({w: word, f: f}); }
+      else if (f > out[seen[word]].f) out[seen[word]].f = f;
+    }
+    add(w, 1);
+    add(stemWord(w), 0.96);
+    [w, stemWord(w)].forEach(function(base){
+      (SEARCH_SYN[base] || []).forEach(function(syn){
+        add(syn, 0.92);
+        add(stemWord(syn), 0.9);
+      });
+    });
+    variantCache[w] = out;
+    return out;
+  }
+  function editDist(a, b, max){
+    var la = a.length, lb = b.length;
+    if (Math.abs(la - lb) > max) return max + 1;
+    var prev = [], cur = [], i, j;
+    for (j = 0; j <= lb; j++) prev[j] = j;
+    for (i = 1; i <= la; i++){
+      cur[0] = i;
+      var rowMin = cur[0];
+      for (j = 1; j <= lb; j++){
+        cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        if (cur[j] < rowMin) rowMin = cur[j];
+      }
+      if (rowMin > max) return max + 1;
+      var tmp = prev; prev = cur; cur = tmp;
+    }
+    return prev[lb];
+  }
+  function wordQuality(v, h){
+    if (v === h) return 1;
+    if (h.indexOf(v) === 0) return 0.62 + 0.3 * (v.length / h.length);
+    if (h.length >= 2 && v.indexOf(h) === 0) return 0.86;
+    if (v.length >= 2 && h.indexOf(v) !== -1) return 0.78;
+    if (h.length >= 3 && v.indexOf(h) !== -1) return 0.74;
+    if (v.length >= 4 && h.length >= 3 && v[0] === h[0]){
+      var maxD = Math.max(v.length, h.length) >= 6 ? 2 : 1;
+      var d = editDist(v, h, maxD);
+      if (d <= maxD) return 0.7 - 0.09 * (d - 1);
+      var p = 0;
+      while (p < v.length && p < h.length && v[p] === h[p]) p++;
+      if (p >= 4 && p >= 0.65 * Math.min(v.length, h.length)) return 0.6;
+    }
+    return 0;
+  }
+  function bestQuality(variants, words, stems){
+    var best = 0;
+    for (var i = 0; i < words.length && best < 1; i++){
+      for (var j = 0; j < variants.length; j++){
+        var q = wordQuality(variants[j].w, words[i]) * variants[j].f;
+        if (stems && stems[i] !== words[i])
+          q = Math.max(q, wordQuality(variants[j].w, stems[i]) * variants[j].f * 0.98);
+        if (q > best) best = q;
+        if (best >= 1) break;
+      }
+    }
+    return best;
+  }
+  var prepCache = {}, prepCacheSize = 0;
+  function prepText(title, body){
+    var key = String(title) + "" + String(body);
+    var hit = prepCache[key];
+    if (hit) return hit;
+    if (prepCacheSize > 900){ prepCache = {}; prepCacheSize = 0; }
+    var tn = normText(title), bn = normText(body);
+    var tw = tn ? tn.split(" ").filter(function(w){ return !SEARCH_STOP[w]; }) : [];
+    var bw = bn ? bn.split(" ").filter(function(w){ return !SEARCH_STOP[w]; }) : [];
+    hit = {tn: tn, bn: bn, tw: tw, bw: bw,
+           ts: tw.map(stemWord), bs: bw.map(stemWord)};
+    prepCache[key] = hit;
+    prepCacheSize++;
+    return hit;
+  }
   function searchScore(q, title, body, titleWeight){
     var toks = queryTokens(q);
     if (!toks.length) return 0;
-    var t = " " + normText(title) + " ", b = " " + normText(body) + " ";
+    var prep = prepText(title, body);
     var matched = 0, score = 0;
     toks.forEach(function(w){
-      var vars = tokenVariants(w), inTitle = false, inBody = false;
-      vars.forEach(function(v){
-        if (t.indexOf(v) !== -1) inTitle = true;
-        else if (b.indexOf(v) !== -1) inBody = true;
-      });
-      if (inTitle){ matched++; score += titleWeight; }
-      else if (inBody){ matched += 0.6; score += 2; }
+      var vars = tokenVariants(w);
+      var qt = bestQuality(vars, prep.tw, prep.ts);
+      var qb = bestQuality(vars, prep.bw, prep.bs);
+      var best = Math.max(qt, qb);
+      if (best >= 0.55){
+        matched++;
+        score += Math.max(qt * titleWeight, qb * titleWeight * 0.42);
+      }
     });
-    var need = toks.length === 1 ? 1 : Math.ceil(toks.length * 0.6);
-    if (matched < need) return 0;
+    if (!matched) return 0;
+    score += (matched / toks.length) * 6;
+    if (matched === toks.length && toks.length > 1) score += 4;
     var phrase = toks.join(" ");
-    if (phrase.length >= 3 && t.indexOf(phrase) !== -1) score += 18;
-    else if (phrase.length >= 3 && b.indexOf(phrase) !== -1) score += 5;
+    if (toks.length > 1 && phrase.length >= 3 && prep.tn.indexOf(phrase) !== -1) score += 18;
+    else if (toks.length > 1 && phrase.length >= 3 && prep.bn.indexOf(phrase) !== -1) score += 6;
     return score;
   }
   function searchMatch(q, haystack){
@@ -7541,75 +7673,140 @@
     setTimeout(function(){ item.classList.remove("flash"); }, 1800);
     setTimeout(function(){ item.scrollIntoView({behavior:"auto", block:"start"}); }, 70);
   }
-  $("tool-search").addEventListener("input", function(){
-    var q = this.value.trim();
-    if (normText(q).length < 2){ gBox.className = "g-results"; gBox.innerHTML = ""; return; }
-    var hits = [];
+  var gIndex = null;
+  function snippetOf(text){
+    var t = stripTags(text == null ? "" : text).replace(/\s+/g, " ").trim();
+    return t.length > 130 ? t.slice(0, 130).trim() + "…" : t;
+  }
+  function buildGIndex(){
+    var entries = [];
     TOOLS.forEach(function(t){
-      var sc = searchScore(q, t.label, t.kw, 10);
-      if (sc) hits.push({type:"টুল", title:t.label, tool:t.id, score:sc});
+      var info = (typeof LEARN_INFO !== "undefined" && LEARN_INFO) ? LEARN_INFO[t.id] : null;
+      entries.push({kind:"tool", type:"🧮 টুল", title:t.label, tool:t.id,
+        body:t.kw, snip: info ? info.what : "", weight:10, bonus:0});
     });
     QA.forEach(function(item, i){
-      var sc = searchScore(q, item.q, item.cat + " " + stripTags(item.a), 13);
-      if (sc) hits.push({
-        type: item.viva ? "🎓 ভাইভা প্রশ্ন" : "📚 প্রশ্নোত্তর",
-        title:item.q, tool:"qa", idx:i,
-        score: sc + (item.imp ? 1.5 : 0) + (item.viva ? 0.5 : 0)
-      });
+      entries.push({kind:"qa", type: item.viva ? "🎓 ভাইভা প্রশ্ন" : "📚 প্রশ্নোত্তর",
+        title:item.q, tool:"qa", idx:i, body:item.cat + " " + stripTags(item.a),
+        snip:snippetOf(item.a), weight:13,
+        bonus:(item.imp ? 1.5 : 0) + (item.viva ? 0.5 : 0) + 1});
     });
     MUSTKNOW.forEach(function(item, i){
-      var sc = searchScore(q, item.title, item.summary + " " + item.points.join(" "), 11);
-      if (sc) hits.push({type:"⭐ অবশ্যই জানুন", title:item.title, tool:"mustknow", idx:i, score:sc});
+      entries.push({kind:"mustknow", type:"⭐ অবশ্যই জানুন", title:item.title,
+        tool:"mustknow", idx:i, body:item.summary + " " + item.points.join(" "),
+        snip:snippetOf(item.summary), weight:11, bonus:0.5});
     });
     RULES.forEach(function(item, i){
-      var sc = searchScore(q, item.title, item.summary + " " + item.points.join(" "), 11);
-      if (sc) hits.push({type:"রুলস", title:item.title, tool:"rules", idx:i, score:sc});
+      entries.push({kind:"rules", type:"📏 রুলস", title:item.title,
+        tool:"rules", idx:i, body:item.summary + " " + item.points.join(" "),
+        snip:snippetOf(item.summary), weight:11, bonus:0.5});
     });
-    CHECKLIST.forEach(function(g){
-      g.items.forEach(function(item){
-        var sc = searchScore(q, item, g.group, 9);
-        if (sc) hits.push({type:"চেকলিস্ট", title:item, tool:"checklist", score:sc});
+    CHECKLIST.forEach(function(g, gi){
+      g.items.forEach(function(item, ii){
+        entries.push({kind:"checklist", type:"✅ চেকলিস্ট", title:item,
+          tool:"checklist", checkId:gi + "-" + ii, body:g.group,
+          snip:g.group, weight:9, bonus:0});
       });
     });
     REF.forEach(function(item, i){
-      var sc = searchScore(q, item.title, item.cat + " " + stripTags(item.body), 11);
-      if (sc) hits.push({type:"নোট", title:item.title, tool:"ref", idx:i, score:sc});
+      entries.push({kind:"ref", type:"📐 নোট", title:item.title, tool:"ref", idx:i,
+        body:item.cat + " " + stripTags(item.body), snip:snippetOf(item.body),
+        weight:11, bonus:0.8});
     });
-    if (!hits.length){ gBox.className = "g-results"; gBox.innerHTML = ""; return; }
+    document.querySelectorAll("#panel-siteeng .se-sec, #panel-help .se-sec").forEach(function(sec){
+      var head = sec.querySelector("h3, h2");
+      if (!head) return;
+      var tool = sec.closest(".panel").id.replace("panel-", "");
+      var firstP = sec.querySelector("p");
+      entries.push({kind:"section", type: tool === "help" ? "❓ সাহায্য" : "🏗️ সাইট ইঞ্জিনিয়ার",
+        title:head.textContent.replace(/\s+/g, " ").trim(), tool:tool, el:sec,
+        body:sec.textContent, snip:firstP ? snippetOf(firstP.textContent) : "",
+        weight:11, bonus:0.8});
+    });
+    return entries;
+  }
+  $("tool-search").addEventListener("input", function(){
+    var q = this.value.trim();
+    if (!normText(q)){ gBox.className = "g-results"; gBox.innerHTML = ""; return; }
+    if (!gIndex) gIndex = buildGIndex();
+    var hits = [];
+    gIndex.forEach(function(e){
+      var sc = searchScore(q, e.title, e.body, e.weight);
+      if (sc) hits.push({e:e, score: sc + e.bonus - Math.min(e.title.length, 80) / 200});
+    });
+    if (!hits.length){
+      gBox.className = "g-results"; gBox.innerHTML = "";
+      $("no-result").style.display = "block";
+      return;
+    }
     $("no-result").style.display = "none";
     hits.sort(function(a, b){ return b.score - a.score; });
-    var shown = hits.slice(0, 15);
-    gBox.innerHTML = "<h4>খুঁজে পাওয়া গেছে — চাপ দিলেই ঠিক জায়গাটা খুলবে</h4>" +
+    var cutoff = Math.max(7, hits[0].score * 0.35);
+    var pool = hits.filter(function(h){ return h.score >= cutoff; });
+    if (!pool.length) pool = hits.slice(0, 5);
+    /* one copy only: same/near-same title from Q&A, notes, site guide or
+       tools appears once — the best-matching copy wins */
+    function titleKey(t){
+      return normText(t).replace(/^[0-9]+ /, "").replace(/প্রশ্ন [0-9]+( [0-9]+)?/g, "").trim();
+    }
+    var shown = [], keptKeys = [];
+    pool.forEach(function(h){
+      if (shown.length >= 15) return;
+      var key = titleKey(h.e.title);
+      var words = key.split(" ").filter(function(w){ return w.length > 1; });
+      var dup = keptKeys.some(function(k){
+        if (k.key === key) return true;
+        var inter = words.filter(function(w){ return k.words.indexOf(w) !== -1; }).length;
+        var union = words.length + k.words.length - inter;
+        return union > 0 && inter / union >= 0.8;
+      });
+      if (!dup){ shown.push(h); keptKeys.push({key:key, words:words}); }
+    });
+    gBox.innerHTML = "<h4>খুঁজে পাওয়া গেছে — সবচেয়ে মিল আছে এমনটা আগে · চাপ দিলেই ঠিক উত্তরটা খুলবে</h4>" +
       shown.map(function(h, i){
-        return '<button class="g-item" type="button" data-g="' + i + '"><span>' + esc(h.title) +
-          '</span><span class="gt">' + h.type + "</span></button>";
+        return '<button class="g-item" type="button" data-g="' + i + '"><span class="g-main">' +
+          '<span class="g-title">' + esc(h.e.title) + "</span>" +
+          (h.e.snip ? '<span class="g-snip">' + esc(h.e.snip) + "</span>" : "") +
+          '</span><span class="gt">' + h.e.type + "</span></button>";
       }).join("");
     gBox.className = "g-results show";
     gBox.querySelectorAll("[data-g]").forEach(function(btn){
       btn.addEventListener("click", function(){
-        var h = shown[parseInt(btn.getAttribute("data-g"), 10)];
+        var h = shown[parseInt(btn.getAttribute("data-g"), 10)].e;
         openTool(h.tool);
-        if (h.tool === "qa" && h.idx !== undefined){
+        if (h.kind === "qa"){
           $("qa-search").value = "";
           setQaSection(QA[h.idx] && QA[h.idx].viva ? "viva" : "extra");
           setQaMode("list");
           filterQa();
           openExactCard(qaList, qaList.querySelector('[data-qa-idx="' + h.idx + '"]'));
-        } else if (h.tool === "ref" && h.idx !== undefined){
+        } else if (h.kind === "ref"){
           activeCat = "সব";
           refCats.querySelectorAll(".cat-chip").forEach(function(c){
             c.classList.toggle("active", c.getAttribute("data-cat") === "সব");
           });
           $("ref-search").value = ""; filterRef();
           openExactCard(refList, refList.querySelectorAll(".ref-card")[h.idx]);
-        } else if (h.tool === "mustknow" && h.idx !== undefined){
+        } else if (h.kind === "mustknow"){
           $("must-search").value = "";
           $("must-search").dispatchEvent(new Event("input"));
           openExactCard($("must-list"), $("must-list").querySelectorAll(".must-card")[h.idx]);
-        } else if (h.tool === "rules" && h.idx !== undefined){
+        } else if (h.kind === "rules"){
           $("rules-search").value = "";
           $("rules-search").dispatchEvent(new Event("input"));
           openExactCard($("rules-list"), $("rules-list").querySelectorAll(".must-card")[h.idx]);
+        } else if (h.kind === "checklist"){
+          var box = document.querySelector('[data-check="' + h.checkId + '"]');
+          var label = box ? box.closest(".check-item") : null;
+          if (label){
+            label.classList.add("flash");
+            setTimeout(function(){ label.classList.remove("flash"); }, 1800);
+            setTimeout(function(){ label.scrollIntoView({behavior:"auto", block:"center"}); }, 70);
+          } else window.scrollTo(0,0);
+        } else if (h.kind === "section" && h.el){
+          h.el.classList.add("flash");
+          setTimeout(function(){ h.el.classList.remove("flash"); }, 1800);
+          setTimeout(function(){ h.el.scrollIntoView({behavior:"auto", block:"start"}); }, 70);
         } else {
           window.scrollTo(0,0);
         }
@@ -8785,7 +8982,7 @@
      চেকের পথ: fetch (cache: no-store) → XMLHttpRequest → cache-bust URL দিয়ে আবার
      fetch ও XHR। একটা পথ ব্যর্থ হলেই পরেরটা নিজে নিজে চেষ্টা করে, তাই পুরোনো
      WebView বা ক্যাশের সমস্যায় আপডেট চেক আটকে থাকে না। */
-  var APP_VERSION = "10.3";
+  var APP_VERSION = "10.4";
   var UPDATE_INFO_URL = "https://ahasan-civilhub.github.io/version.json";
   var DEFAULT_APK_URL = "https://ahasan-civilhub.github.io/civil-calculator.apk";
   var UPDATE_CHECK_LABEL = "🔄 নতুন আপডেট আছে কিনা দেখুন";
