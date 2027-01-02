@@ -1049,6 +1049,11 @@
   .lap-legend span{font-size:13.5px;font-weight:800;padding:5px 12px;border-radius:999px;border:1.5px solid}
   .lap-legend .lg-ok{color:#177245;border-color:#1d9e5f;background:rgba(29,158,95,.12)}
   .lap-legend .lg-no{color:#c0392b;border-color:#d64545;background:rgba(214,69,69,.10)}
+  /* ===== v10.3 slab (ছাদ) rebar lapping zones with diagrams ===== */
+  .lap-sub{font-size:16.5px;font-weight:800;margin:18px 0 8px;letter-spacing:-.01em}
+  .lap-fig-wide{padding:10px 4px}
+  .lap-fig-wide svg{max-width:100%;padding:2px;margin:0 auto}
+  .lap-fig-wide figcaption{padding:0 8px}
   /* ===== v10.0 premium navy-gold ===== */
   :root{
     --bg:#e8edf3; --surface:#ffffff; --surface2:#f1f5f9; --ink:#0f1e2e; --muted:#4f6478;
@@ -1212,7 +1217,7 @@
       </div>
       <button class="theme-btn" id="theme-btn" type="button" aria-pressed="false">ডার্ক মোড</button>
     </div>
-    <div class="hero-credit"><span class="hc-seg">সংস্করণ <span id="hero-version">v10.2</span></span><span class="hc-seg" id="net-status" role="status">📴 অফলাইনেও চলবে</span></div>
+    <div class="hero-credit"><span class="hc-seg">সংস্করণ <span id="hero-version">v10.3</span></span><span class="hc-seg" id="net-status" role="status">📴 অফলাইনেও চলবে</span></div>
   </header>
 
   <div class="update-banner" id="update-banner" role="alert" hidden>
@@ -1792,7 +1797,7 @@
       <div class="field"><label for="lp-qty">কয়টি ল্যাপ <span class="unit">(টি)</span></label><input id="lp-qty" type="number" inputmode="numeric" min="0" step="1" value="10"></div>
     </div>
     <div class="result"><h3>ফলাফল</h3><div class="rows" id="lp-out"></div></div>
-    <p class="note">d = রডের ব্যাস। সাধারণ নিয়মে টানে ল্যাপ 50d, চাপে 40d; স্টিরাপ/টাইয়ের হুক 10d (কমপক্ষে ৭৫ মিমি), ১৩৫° বাঁক ভালো।<br><strong>মনে রাখুন:</strong> একই জায়গায় সব রডের ল্যাপ দেবেন না — ল্যাপ ছড়িয়ে (stagger) দিন, এক সেকশনে অর্ধেকের বেশি রডে ল্যাপ নয়। কলামের ল্যাপ মাঝের অংশে রাখা ভালো, জয়েন্টে নয়। বিমের নিচের রডের ল্যাপ মাঝখানে নয় (সাপোর্টের কাছাকাছি, জয়েন্টের বাইরে), উপরের রডের ল্যাপ সাপোর্টের উপরে নয় (মাঝখানের দিকে) — বিস্তারিত ছবি সাইট ইঞ্জিনিয়ার অংশের “ল্যাপিং জোন”-এ আছে। চূড়ান্ত মাপ ড্রয়িং ও ডিজাইন অনুযায়ী হবে।</p>
+    <p class="note">d = রডের ব্যাস। সাধারণ নিয়মে টানে ল্যাপ 50d, চাপে 40d; স্টিরাপ/টাইয়ের হুক 10d (কমপক্ষে ৭৫ মিমি), ১৩৫° বাঁক ভালো।<br><strong>মনে রাখুন:</strong> একই জায়গায় সব রডের ল্যাপ দেবেন না — ল্যাপ ছড়িয়ে (stagger) দিন, এক সেকশনে অর্ধেকের বেশি রডে ল্যাপ নয়। কলামের ল্যাপ মাঝের অংশে রাখা ভালো, জয়েন্টে নয়। ছাদ ও বিমের নিচের রডের ল্যাপ মাঝখানে নয় (সাপোর্টের কাছাকাছি, জয়েন্টের বাইরে), উপরের রডের ল্যাপ সাপোর্টের উপরে নয় (মাঝখানের দিকে) — বিস্তারিত ছবি সাইট ইঞ্জিনিয়ার অংশের “ছাদের রডের ল্যাপিং”-এ আছে। চূড়ান্ত মাপ ড্রয়িং ও ডিজাইন অনুযায়ী হবে।</p>
     <div class="actions"><button class="btn" data-copy="lp-out" data-title="রডের ল্যাপ ও হুকের হিসাব">ফলাফল কপি করুন</button><button class="btn ghost" data-save="lp-out" data-title="রডের ল্যাপ ও হুকের হিসাব">সাম্প্রতিকে যোগ করুন</button></div>
   </section>
 
@@ -2389,7 +2394,7 @@
       <button class="mini-btn" type="button" data-goto="se-column">🏛️ কলাম ঢালাই</button>
       <button class="mini-btn" type="button" data-goto="se-beam">🔩 বিম ঢালাই</button>
       <button class="mini-btn" type="button" data-goto="se-slab">🟫 স্ল্যাব ঢালাই</button>
-      <button class="mini-btn" type="button" data-goto="se-lap">🔗 ল্যাপিং জোন</button>
+      <button class="mini-btn" type="button" data-goto="se-lap">🔗 ছাদের রডের ল্যাপিং</button>
       <button class="mini-btn" type="button" data-goto="se-masonry">🧱 গাঁথুনি ও দিনের কাজ</button>
       <button class="mini-btn" type="button" data-goto="se-docs">🗂️ খাতাপত্র</button>
       <button class="mini-btn" type="button" data-goto="se-control">⏱️ সময়-খরচ-বিল</button>
@@ -2585,13 +2590,259 @@
       </ul>
       <div class="actions"><button class="btn ghost" type="button" data-se-copy="স্ল্যাব ঢালাই চেকলিস্ট">চেকলিস্ট কপি করুন</button>
       <button class="btn ghost" type="button" data-open="slabbar">স্ল্যাব রডের সংখ্যা</button>
+      <button class="btn ghost" type="button" data-goto="se-lap">🔗 ছাদের রডের ল্যাপিং</button>
       <button class="btn ghost" type="button" data-open="curing">💧 কিউরিং রিমাইন্ডার</button></div>
     </div>
 
     <div class="se-sec" id="se-lap">
-      <h3>🔗 ল্যাপিং জোন — কোথায় ল্যাপ দেওয়া যাবে, কোথায় নয়<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
+      <h3>🔗 ছাদের রডের ল্যাপিং ও ল্যাপিং জোন — কোথায় ল্যাপ দেওয়া যাবে, কোথায় নয়<span class="imp-badge">⭐ সবচেয়ে গুরুত্বপূর্ণ</span></h3>
       <p>মূল নীতি একটাই: <strong>যেখানে রডে টান সবচেয়ে বেশি, সেখানে ল্যাপ নয়।</strong> ল্যাপ দিতে হয় কম টানের জায়গায়। নিচের ছবিতে সবুজ = ল্যাপ দেওয়া যাবে, লাল = দেওয়া যাবে না। চূড়ান্ত জায়গা সবসময় ড্রয়িং ও ডিজাইন ইঞ্জিনিয়ারের নির্দেশ অনুযায়ী।</p>
       <div class="lap-legend"><span class="lg-ok">✅ সবুজ জোনে ল্যাপ দেওয়া যাবে</span><span class="lg-no">✕ লাল জোনে ল্যাপ নয়</span></div>
+
+      <h4 class="lap-sub">🔗 ছাদের রডের ল্যাপিং জোন (Lap Splicing Zone)</h4>
+
+      <figure class="lap-fig lap-fig-wide">
+        <svg viewBox="0 0 460 430" role="img" aria-label="টু-ওয়ে স্ল্যাবের প্ল্যান চিত্র: চারদিকে বিম, নীল মেইন বার, কমলা ক্র্যাঙ্ক বার, টিল টপ বার, ধূসর ডিস্ট্রিবিউশন বার, মাঝখানে লাল মিডল স্ট্রিপে ল্যাপ নয়, বিমের পাশে সবুজ কলাম স্ট্রিপ ও L/4 অংশে ল্যাপিং জোন">
+          <text x="230" y="24" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">টু-ওয়ে স্ল্যাব — উপর থেকে (প্ল্যান)</text>
+          <text x="230" y="46" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--muted)">বড় স্প্যান ÷ ছোট স্প্যান &lt; 2 · চারদিকে বিমের সাপোর্ট</text>
+          <rect x="50" y="64" width="360" height="268" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+          <rect x="76" y="90" width="308" height="50" fill="rgba(29,158,95,.16)"/>
+          <rect x="76" y="256" width="308" height="50" fill="rgba(29,158,95,.16)"/>
+          <rect x="76" y="168" width="308" height="60" fill="rgba(214,69,69,.16)"/>
+          <g stroke="#8aa0b4" stroke-width="2">
+            <line x1="76" y1="122" x2="384" y2="122"/><line x1="76" y1="152" x2="384" y2="152"/>
+            <line x1="76" y1="182" x2="384" y2="182"/><line x1="76" y1="212" x2="384" y2="212"/>
+            <line x1="76" y1="242" x2="384" y2="242"/><line x1="76" y1="272" x2="384" y2="272"/>
+          </g>
+          <g stroke="#17557f" stroke-width="4">
+            <line x1="150" y1="90" x2="150" y2="306"/><line x1="210" y1="90" x2="210" y2="306"/>
+            <line x1="270" y1="90" x2="270" y2="306"/><line x1="322" y1="90" x2="322" y2="306"/>
+          </g>
+          <g stroke="#e67e22" stroke-width="4" fill="none">
+            <path d="M180 90v26l14 22v120l-14 22v26"/>
+            <path d="M240 90v26l14 22v120l-14 22v26"/>
+            <path d="M300 90v26l14 22v120l-14 22v26"/>
+          </g>
+          <line x1="82" y1="104" x2="378" y2="104" stroke="#0e7c86" stroke-width="5"/>
+          <line x1="82" y1="292" x2="378" y2="292" stroke="#0e7c86" stroke-width="5"/>
+          <g stroke="#177245" stroke-width="9">
+            <line x1="150" y1="254" x2="150" y2="288"/>
+            <line x1="270" y1="254" x2="270" y2="288"/>
+            <line x1="322" y1="108" x2="322" y2="142"/>
+          </g>
+          <rect x="50" y="64" width="360" height="26" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"/>
+          <rect x="50" y="306" width="360" height="26" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"/>
+          <rect x="50" y="64" width="26" height="268" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"/>
+          <rect x="384" y="64" width="26" height="268" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"/>
+          <text x="230" y="82" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">বিম</text>
+          <text x="230" y="324" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">বিম</text>
+          <text x="63" y="198" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)" transform="rotate(-90 63 198)">বিম</text>
+          <text x="397" y="198" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)" transform="rotate(-90 397 198)">বিম</text>
+          <text x="135" y="132" text-anchor="middle" font-size="15" font-weight="800" fill="#177245" stroke="var(--surface)" stroke-width="4" paint-order="stroke">কলাম স্ট্রিপ ✅</text>
+          <text x="330" y="282" text-anchor="middle" font-size="15" font-weight="800" fill="#177245" stroke="var(--surface)" stroke-width="4" paint-order="stroke">কলাম স্ট্রিপ ✅</text>
+          <text x="230" y="204" text-anchor="middle" font-size="15" font-weight="800" fill="#c0392b" stroke="var(--surface)" stroke-width="4" paint-order="stroke">মিডল স্ট্রিপ ✕ ল্যাপ নয়</text>
+          <text x="141" y="198" text-anchor="middle" font-size="14.5" font-weight="800" fill="#17557f" stroke="var(--surface)" stroke-width="4" paint-order="stroke" transform="rotate(-90 141 198)">মেইন বার</text>
+          <text x="306" y="198" text-anchor="middle" font-size="14.5" font-weight="800" fill="#d35400" stroke="var(--surface)" stroke-width="4" paint-order="stroke" transform="rotate(-90 306 198)">ক্র্যাঙ্ক বার</text>
+          <text x="338" y="98" text-anchor="middle" font-size="14.5" font-weight="800" fill="#0e7c86" stroke="var(--surface)" stroke-width="4" paint-order="stroke">টপ বার</text>
+          <text x="150" y="246" text-anchor="middle" font-size="14.5" font-weight="800" fill="#177245" stroke="var(--surface)" stroke-width="4" paint-order="stroke">ল্যাপিং জোন ✅</text>
+          <text x="230" y="362" text-anchor="middle" font-size="15.5" font-weight="800" fill="#177245">সবুজ মোটা অংশ = ল্যাপিং জোন (কলাম স্ট্রিপ / L/4)</text>
+          <text x="230" y="388" text-anchor="middle" font-size="15" font-weight="800" fill="#c0392b">লাল মিডল স্ট্রিপের মধ্যবর্তী জোনে ল্যাপিং নয়</text>
+          <text x="230" y="412" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--muted)">ধূসর আড়াআড়ি রড = ডিস্ট্রিবিউশন বার · চিত্র ধারণার জন্য</text>
+        </svg>
+        <div class="lap-legend"><span style="color:#2f6da3;border-color:#2f6da3">নীল = মেইন / স্ট্রেইট বার</span><span style="color:#d35400;border-color:#d35400">কমলা = ক্র্যাঙ্ক বার</span><span style="color:#0e7c86;border-color:#0e7c86">টিল = টপ বার</span><span style="color:var(--muted);border-color:var(--muted)">ধূসর = ডিস্ট্রিবিউশন বার</span></div>
+        <figcaption><strong>টু-ওয়ে স্ল্যাব (প্ল্যান):</strong> চারদিকের ব্যান্ড = বিম। বিমের পাশে সবুজ কলাম স্ট্রিপ ও L/4 অংশে ল্যাপিং জোন; মাঝখানের লাল মিডল স্ট্রিপে ল্যাপ নয়।</figcaption>
+      </figure>
+
+      <figure class="lap-fig lap-fig-wide">
+        <svg viewBox="0 0 460 372" role="img" aria-label="ছাদের সেকশন চিত্র: দুই পাশে বিম ও কলাম, মাঝখানে নিচে থাকা ক্র্যাঙ্ক বার বিমের কাছে উপরে উঠেছে আবার নেমেছে, টপ বার বিমের উপরে, নিচে স্ট্রেইট মেইন বার, ডিস্ট্রিবিউশন বার বিন্দু আকারে, মিডল স্ট্রিপে লাল জোনে ল্যাপ নয়, বিমের পাশে L/4 সবুজ জোনে ল্যাপ">
+          <text x="230" y="22" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">ছাদ বিমের সঙ্গে — পাশ থেকে (সেকশন)</text>
+          <rect x="97" y="44" width="73" height="26" fill="rgba(29,158,95,.22)"/>
+          <rect x="185" y="44" width="90" height="26" fill="rgba(214,69,69,.20)"/>
+          <rect x="290" y="44" width="73" height="26" fill="rgba(29,158,95,.22)"/>
+          <text x="133" y="62" text-anchor="middle" font-size="14.5" font-weight="800" fill="#177245">✅ L/4</text>
+          <text x="230" y="62" text-anchor="middle" font-size="14.5" font-weight="800" fill="#c0392b">✕ মিডল স্ট্রিপ</text>
+          <text x="326" y="62" text-anchor="middle" font-size="14.5" font-weight="800" fill="#177245">✅ L/4</text>
+          <text x="42" y="94" font-size="14.5" font-weight="800" fill="#0e7c86">টপ বার</text>
+          <text x="145" y="94" text-anchor="middle" font-size="14.5" font-weight="800" fill="#d35400">ক্র্যাঙ্ক উঠেছে ↑</text>
+          <text x="330" y="94" text-anchor="middle" font-size="14.5" font-weight="800" fill="#d35400">ক্র্যাঙ্ক নেমেছে ↓</text>
+          <rect x="35" y="108" width="390" height="42" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+          <line x1="40" y1="117" x2="175" y2="117" stroke="#0e7c86" stroke-width="4.5"/>
+          <line x1="285" y1="117" x2="420" y2="117" stroke="#0e7c86" stroke-width="4.5"/>
+          <path d="M40 126 H100 L142 141 H318 L360 126 H420" fill="none" stroke="#e67e22" stroke-width="4"/>
+          <line x1="40" y1="145" x2="420" y2="145" stroke="#17557f" stroke-width="3.5"/>
+          <g stroke="#177245" stroke-width="8">
+            <line x1="105" y1="145" x2="150" y2="145"/>
+            <line x1="310" y1="145" x2="355" y2="145"/>
+          </g>
+          <g fill="#8aa0b4">
+            <circle cx="175" cy="131" r="3.5"/><circle cx="205" cy="131" r="3.5"/>
+            <circle cx="235" cy="131" r="3.5"/><circle cx="265" cy="131" r="3.5"/>
+            <circle cx="295" cy="131" r="3.5"/>
+          </g>
+          <rect x="55" y="150" width="42" height="58" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"/>
+          <rect x="363" y="150" width="42" height="58" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"/>
+          <text x="76" y="184" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">বিম</text>
+          <text x="384" y="184" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">বিম</text>
+          <rect x="63" y="208" width="26" height="34" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"/>
+          <rect x="371" y="208" width="26" height="34" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"/>
+          <text x="76" y="260" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted)">কলাম</text>
+          <text x="384" y="260" text-anchor="middle" font-size="14" font-weight="700" fill="var(--muted)">কলাম</text>
+          <line x1="76" y1="276" x2="384" y2="276" stroke="var(--muted)" stroke-width="1.5"/>
+          <line x1="76" y1="268" x2="76" y2="284" stroke="var(--muted)" stroke-width="1.5"/>
+          <line x1="384" y1="268" x2="384" y2="284" stroke="var(--muted)" stroke-width="1.5"/>
+          <text x="230" y="296" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">স্প্যান L (বিমের সেন্টার থেকে সেন্টার)</text>
+          <text x="230" y="322" text-anchor="middle" font-size="15" font-weight="800" fill="#17557f">নীল = স্ট্রেইট বার / মেইন বার · সবুজ মোটা = ল্যাপ</text>
+          <text x="230" y="346" text-anchor="middle" font-size="14.5" font-weight="700" fill="var(--muted)">ধূসর বিন্দু = ডিস্ট্রিবিউশন বার · কমলা = ক্র্যাঙ্ক বার</text>
+        </svg>
+        <figcaption><strong>সেকশন:</strong> ক্র্যাঙ্ক বার মাঝখানে নিচে থাকে, বিমের কাছে বাঁক নিয়ে উপরে ওঠে, বিম পার হয়ে আবার নেমে যায়। স্ট্রেইট / মেইন বারের ল্যাপ বিমের দুই পাশ পার করে, কলাম স্ট্রিপ বা ক্র্যাঙ্ক বারের অংশের নিচে L/4 অংশে (সবুজ) — মিডল স্ট্রিপে নয়।</figcaption>
+      </figure>
+
+      <div class="key-box red"><strong>১। নিচের রড (ক্র্যাঙ্ক বার) এর ক্ষেত্রে:</strong><br>স্ল্যাবের <strong>মিডল স্ট্রিপের মধ্যবর্তী জোনে ল্যাপিং দেওয়া যাবে না</strong>। কারণ, এই স্থানে <strong>সর্বোচ্চ পজিটিভ মোমেন্ট ও টেনশন</strong> কাজ করে। ফলে স্ল্যাব বেশি বেঁকে যাওয়ার (স্যাগ) সম্ভাবনা থাকে। তাই এই স্থানে ল্যাপিং পরিহার করতে হবে।</div>
+
+      <div class="key-box green"><strong>২। উপরের রডের ক্ষেত্রে:</strong><br><strong>ক্র্যাঙ্ক বার যেখান থেকে উপরে উঠেছে, সেই স্থান থেকে ল্যাপিং দেওয়া যাবে।</strong> যদি কলাম স্ট্রিপ / ক্র্যাঙ্ক অংশ বড় থাকে, ওই স্থানে নেগেটিভ মোমেন্ট কম থাকে। অথবা <strong>বিমের মাঝখানে রড ক্রস করে (পার করে) ল্যাপিং দেওয়া যাবে</strong>। এবং <strong>ক্র্যাঙ্ক বার যেখান থেকে নেমেছে, ওইখান থেকেও ল্যাপিং দেওয়া যাবে</strong>।</div>
+
+      <div class="key-box"><strong>৩। স্ট্রেইট বার বা মেইন বারের ক্ষেত্রে:</strong><br><strong>বিমের দুই পাশ অতিক্রম করে ল্যাপিং দিতে হবে।</strong> কলাম স্ট্রিপ বা ক্র্যাঙ্ক বারের অংশের নিচে <strong>L/4 অংশে</strong> রডের ল্যাপিং দেওয়া যাবে।</div>
+
+      <div class="key-box green"><strong>মূলনীতি:</strong> বিমের সেন্টার থেকে <strong>পজিটিভ মোমেন্টের সর্বনিম্ন</strong> এবং <strong>নেগেটিভ মোমেন্টের সর্বনিম্ন</strong> জোনে ল্যাপিং দিতে হবে।</div>
+
+      <div class="key-box red"><strong>বিশেষ দ্রষ্টব্য:</strong> ল্যাপিং দেওয়ার ক্ষেত্রে <strong>ডিজাইন ড্রয়িং ও প্রকৌশলীর নির্দেশনা</strong> অনুসরণ করতে হবে।</div>
+
+      <h4 class="lap-sub">🟫 ছাদ (স্ল্যাব) — কোন রডের ল্যাপ কোথায়</h4>
+      <div class="key-box green"><strong>মনে রাখুন:</strong> ছাদের <strong>নিচের রডের ল্যাপ সাপোর্টের (বিমের) কাছে</strong>, আর <strong>উপরের রডের ল্যাপ স্প্যানের মাঝখানে</strong>। কারণ নিচের রডে টান সবচেয়ে বেশি মাঝখানে, উপরের রডে টান সবচেয়ে বেশি সাপোর্টের উপরে।</div>
+
+      <figure class="lap-fig">
+        <svg viewBox="0 0 460 286" role="img" aria-label="ছাদের স্ল্যাবের সেকশন চিত্র: উপরের রডের ল্যাপ স্প্যানের মাঝখানে সবুজ জোনে, সাপোর্টের উপরে লাল জোনে নয়; নিচের রডের ল্যাপ বিমের কাছাকাছি সবুজ জোনে, মাঝখানে লাল জোনে নয়">
+          <text x="230" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">ছাদ (স্ল্যাব) — পাশ থেকে দেখা (সেকশন)</text>
+          <text x="40" y="48" font-size="13.5" font-weight="800" fill="var(--ink)">উপরের রডের ল্যাপ:</text>
+          <rect x="40" y="56" width="68" height="20" fill="rgba(214,69,69,.22)"/>
+          <rect x="108" y="56" width="74" height="20" fill="rgba(29,158,95,.25)"/>
+          <rect x="182" y="56" width="96" height="20" fill="rgba(214,69,69,.22)"/>
+          <rect x="278" y="56" width="74" height="20" fill="rgba(29,158,95,.25)"/>
+          <rect x="352" y="56" width="68" height="20" fill="rgba(214,69,69,.22)"/>
+          <text x="74" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#c0392b">✕ নয়</text>
+          <text x="145" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#177245">✅ মাঝখানে</text>
+          <text x="230" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#c0392b">✕ সাপোর্টে নয়</text>
+          <text x="315" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#177245">✅ মাঝখানে</text>
+          <text x="386" y="70" text-anchor="middle" font-size="12" font-weight="800" fill="#c0392b">✕ নয়</text>
+          <rect x="40" y="88" width="380" height="32" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+          <line x1="48" y1="96" x2="412" y2="96" stroke="var(--accent)" stroke-width="3"/>
+          <line x1="48" y1="112" x2="412" y2="112" stroke="var(--accent)" stroke-width="3"/>
+          <line x1="128" y1="96" x2="162" y2="96" stroke="#177245" stroke-width="7"/>
+          <line x1="298" y1="96" x2="332" y2="96" stroke="#177245" stroke-width="7"/>
+          <line x1="88" y1="112" x2="116" y2="112" stroke="#177245" stroke-width="7"/>
+          <line x1="176" y1="112" x2="204" y2="112" stroke="#177245" stroke-width="7"/>
+          <line x1="258" y1="112" x2="286" y2="112" stroke="#177245" stroke-width="7"/>
+          <line x1="346" y1="112" x2="374" y2="112" stroke="#177245" stroke-width="7"/>
+          <text x="64" y="101" text-anchor="middle" font-size="13" font-weight="800" fill="#c0392b">✕</text>
+          <text x="230" y="101" text-anchor="middle" font-size="13" font-weight="800" fill="#c0392b">✕</text>
+          <text x="396" y="101" text-anchor="middle" font-size="13" font-weight="800" fill="#c0392b">✕</text>
+          <text x="145" y="117" text-anchor="middle" font-size="13" font-weight="800" fill="#c0392b">✕</text>
+          <text x="315" y="117" text-anchor="middle" font-size="13" font-weight="800" fill="#c0392b">✕</text>
+          <rect x="48" y="120" width="32" height="46" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"/>
+          <rect x="214" y="120" width="32" height="46" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"/>
+          <rect x="380" y="120" width="32" height="46" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"/>
+          <text x="64" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">বিম</text>
+          <text x="230" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">বিম</text>
+          <text x="396" y="148" text-anchor="middle" font-size="12" font-weight="700" fill="var(--muted)">বিম</text>
+          <text x="145" y="148" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--muted)">স্প্যান</text>
+          <text x="315" y="148" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--muted)">স্প্যান</text>
+          <text x="40" y="190" font-size="13.5" font-weight="800" fill="var(--ink)">নিচের রডের ল্যাপ:</text>
+          <rect x="40" y="198" width="68" height="20" fill="rgba(29,158,95,.25)"/>
+          <rect x="108" y="198" width="74" height="20" fill="rgba(214,69,69,.22)"/>
+          <rect x="182" y="198" width="96" height="20" fill="rgba(29,158,95,.25)"/>
+          <rect x="278" y="198" width="74" height="20" fill="rgba(214,69,69,.22)"/>
+          <rect x="352" y="198" width="68" height="20" fill="rgba(29,158,95,.25)"/>
+          <text x="74" y="212" text-anchor="middle" font-size="12" font-weight="800" fill="#177245">✅ কাছে</text>
+          <text x="145" y="212" text-anchor="middle" font-size="12" font-weight="800" fill="#c0392b">✕ মাঝখানে নয়</text>
+          <text x="230" y="212" text-anchor="middle" font-size="12" font-weight="800" fill="#177245">✅ বিমের পাশে</text>
+          <text x="315" y="212" text-anchor="middle" font-size="12" font-weight="800" fill="#c0392b">✕ মাঝখানে নয়</text>
+          <text x="386" y="212" text-anchor="middle" font-size="12" font-weight="800" fill="#177245">✅ কাছে</text>
+          <line x1="64" y1="52" x2="64" y2="222" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 4" opacity=".55"/>
+          <line x1="230" y1="52" x2="230" y2="222" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 4" opacity=".55"/>
+          <line x1="396" y1="52" x2="396" y2="222" stroke="var(--muted)" stroke-width="1.2" stroke-dasharray="4 4" opacity=".55"/>
+          <text x="230" y="246" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--ink)">বিমের ভিতরে ল্যাপ নয় — বিমের পাশে, কম টানের জায়গায়</text>
+          <text x="230" y="268" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--muted)">মোটা সবুজ অংশ = ল্যাপের জায়গা · চিত্রটি ধারণার জন্য, মাপ অনুযায়ী নয়</text>
+        </svg>
+        <figcaption><strong>ছাদ (স্ল্যাব):</strong> নিচের মেইন রডের ল্যাপ বিমের কাছাকাছি — স্প্যানের প্রায় প্রথম এক-চতুর্থাংশের (L/4) মধ্যে, তবে বিমের ভিতরে নয়; স্প্যানের মাঝখানে কখনোই নয়। উপরের রড ও সাপোর্টের উপরের এক্সট্রা টপ রডের ল্যাপ সাপোর্টের উপরে নয় — দরকার হলে স্প্যানের মাঝের অংশে।</figcaption>
+      </figure>
+
+      <figure class="lap-fig">
+        <svg viewBox="0 0 460 286" role="img" aria-label="ছাদের প্ল্যান চিত্র: সব রডের ল্যাপ এক লাইনে দেওয়া ভুল, ল্যাপ ছড়িয়ে আগপিছু করে দেওয়া ঠিক">
+          <text x="230" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">ছাদ উপর থেকে দেখা (প্ল্যান) — ল্যাপ ছড়িয়ে দিন</text>
+          <text x="122" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#c0392b">✕ ভুল — সব ল্যাপ এক লাইনে</text>
+          <text x="337" y="52" text-anchor="middle" font-size="14" font-weight="800" fill="#177245">✅ ঠিক — ল্যাপ ছড়ানো</text>
+          <rect x="30" y="64" width="185" height="150" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+          <rect x="245" y="64" width="185" height="150" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
+          <g stroke="var(--accent)" stroke-width="3">
+            <line x1="40" y1="88" x2="205" y2="88"/><line x1="40" y1="116" x2="205" y2="116"/>
+            <line x1="40" y1="144" x2="205" y2="144"/><line x1="40" y1="172" x2="205" y2="172"/>
+            <line x1="40" y1="200" x2="205" y2="200"/>
+            <line x1="255" y1="88" x2="420" y2="88"/><line x1="255" y1="116" x2="420" y2="116"/>
+            <line x1="255" y1="144" x2="420" y2="144"/><line x1="255" y1="172" x2="420" y2="172"/>
+            <line x1="255" y1="200" x2="420" y2="200"/>
+          </g>
+          <g stroke="#c0392b" stroke-width="7">
+            <line x1="108" y1="88" x2="138" y2="88"/><line x1="108" y1="116" x2="138" y2="116"/>
+            <line x1="108" y1="144" x2="138" y2="144"/><line x1="108" y1="172" x2="138" y2="172"/>
+            <line x1="108" y1="200" x2="138" y2="200"/>
+          </g>
+          <line x1="123" y1="70" x2="123" y2="208" stroke="#c0392b" stroke-width="2" stroke-dasharray="6 4"/>
+          <g stroke="#177245" stroke-width="7">
+            <line x1="272" y1="88" x2="302" y2="88"/><line x1="348" y1="116" x2="378" y2="116"/>
+            <line x1="272" y1="144" x2="302" y2="144"/><line x1="348" y1="172" x2="378" y2="172"/>
+            <line x1="272" y1="200" x2="302" y2="200"/>
+          </g>
+          <text x="122" y="238" text-anchor="middle" font-size="13" font-weight="800" fill="#c0392b">এক লাইনে দুর্বল সেকশন তৈরি হয়</text>
+          <text x="337" y="238" text-anchor="middle" font-size="13" font-weight="800" fill="#177245">আগপিছু করে ছড়িয়ে (stagger) দিন</text>
+          <text x="230" y="266" text-anchor="middle" font-size="13" font-weight="700" fill="var(--muted)">এক সেকশনে অর্ধেকের বেশি রডে ল্যাপ নয়</text>
+        </svg>
+        <figcaption><strong>ছড়িয়ে দিন (stagger):</strong> পাশাপাশি রডের ল্যাপ একই লাইনে পড়লে ওই লাইনটাই দুর্বল হয়ে ফাটল ধরতে পারে। ল্যাপগুলো আগপিছু করে ছড়িয়ে দিন — এক সেকশনে অর্ধেকের বেশি রডে ল্যাপ নয়, পাশাপাশি ল্যাপের মাঝে যথেষ্ট দূরত্ব রাখুন। ডিস্ট্রিবিউশন রডের ল্যাপেও একই নিয়ম।</figcaption>
+      </figure>
+
+      <figure class="lap-fig">
+        <svg viewBox="0 0 460 176" role="img" aria-label="ল্যাপের দৈর্ঘ্যের চিত্র: দুই রড পাশাপাশি ঠেকিয়ে বাঁধা, টানে ল্যাপ দৈর্ঘ্য প্রায় 50d">
+          <text x="230" y="24" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)">ল্যাপের দৈর্ঘ্য — টানে প্রায় 50d</text>
+          <line x1="50" y1="66" x2="280" y2="66" stroke="var(--accent)" stroke-width="5"/>
+          <line x1="180" y1="84" x2="410" y2="84" stroke="var(--accent)" stroke-width="5"/>
+          <g stroke="#177245" stroke-width="3">
+            <line x1="192" y1="56" x2="192" y2="94"/><line x1="230" y1="56" x2="230" y2="94"/>
+            <line x1="268" y1="56" x2="268" y2="94"/>
+          </g>
+          <text x="105" y="52" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--muted)">এক রড</text>
+          <text x="355" y="106" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--muted)">আরেক রড</text>
+          <line x1="180" y1="124" x2="280" y2="124" stroke="var(--ink)" stroke-width="2"/>
+          <line x1="180" y1="116" x2="180" y2="132" stroke="var(--ink)" stroke-width="2"/>
+          <line x1="280" y1="116" x2="280" y2="132" stroke="var(--ink)" stroke-width="2"/>
+          <text x="230" y="148" text-anchor="middle" font-size="13.5" font-weight="800" fill="var(--ink)">ল্যাপ দৈর্ঘ্য = 50d (d = রডের ব্যাস)</text>
+          <text x="230" y="168" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--muted)">দুই রড গায়ে গায়ে ঠেকিয়ে বাঁধাই তারে বাঁধুন</text>
+        </svg>
+        <figcaption><strong>ল্যাপের দৈর্ঘ্য:</strong> ছাদের রড টানে থাকে, তাই ল্যাপ প্রায় <strong>50d</strong>। যেমন ১০ মিমি রডে ল্যাপ ৫০০ মিমি, ১২ মিমি রডে ৬০০ মিমি। দুই রডের ব্যাস আলাদা হলে ছোট ব্যাস ধরে হিসাব করুন।</figcaption>
+      </figure>
+
+      <div class="rt-card">
+        <h4>📋 ছাদের রডে ল্যাপ দৈর্ঘ্য (টানে 50d)</h4>
+        <table>
+          <tr><th>রডের ব্যাস</th><th>ল্যাপ দৈর্ঘ্য</th><th>ইঞ্চিতে প্রায়</th></tr>
+          <tr><td><strong>৮ মিমি</strong></td><td class="v">৪০০ মিমি</td><td>১৬″</td></tr>
+          <tr><td><strong>১০ মিমি</strong></td><td class="v">৫০০ মিমি</td><td>২০″</td></tr>
+          <tr><td><strong>১২ মিমি</strong></td><td class="v">৬০০ মিমি</td><td>২৪″</td></tr>
+          <tr><td><strong>১৬ মিমি</strong></td><td class="v">৮০০ মিমি</td><td>৩২″</td></tr>
+        </table>
+        <p class="rt-src">ড্রয়িংয়ে আলাদা ল্যাপ দৈর্ঘ্য দেওয়া থাকলে সেটাই মানতে হবে।</p>
+      </div>
+
+      <ul class="se-list plain">
+        <li><strong>নিচের মেইন রড:</strong> ল্যাপ বিমের কাছাকাছি (স্প্যানের প্রায় প্রথম L/4 অংশে), বিমের ভিতরে নয়; স্প্যানের মাঝখানে নয় — ওখানে টান সবচেয়ে বেশি</li>
+        <li><strong>উপরের রড / এক্সট্রা টপ:</strong> সাপোর্টের উপরে ল্যাপ নয়; এক্সট্রা টপ রড সাধারণত একটানা বসে, ড্রয়িংয়ের দৈর্ঘ্য কমাবেন না</li>
+        <li><strong>টু-ওয়ে স্ল্যাব:</strong> দুই দিকের মেইন রডেই একই নিয়ম — নিচেরটা সাপোর্টের কাছে, উপরেরটা মাঝখানে</li>
+        <li><strong>ডিস্ট্রিবিউশন রড:</strong> ল্যাপ ছড়িয়ে দিন, সব এক লাইনে নয়</li>
+        <li><strong>ক্র্যাংক/বাঁকে ল্যাপ নয়:</strong> বাঁকানো (crank) জায়গায় ল্যাপ দেবেন না, সোজা অংশে দিন</li>
+        <li><strong>ক্যান্টিলিভার (বারান্দা/ছাউনি):</strong> উপরের রডে ল্যাপ নয় — একটানা পুরো লম্বা রড (নিচে চিত্র আছে)</li>
+        <li><strong>ছিদ্রের কিনারায় নয়:</strong> সিঁড়ি, ডাক্ট ও পাইপের ছিদ্রের ঠিক কিনারায় এবং ফ্ল্যাট স্ল্যাবে কলামের কাছে ল্যাপ এড়িয়ে চলুন</li>
+        <li><strong>বাঁধাই ও কভার:</strong> ল্যাপের দুই রড গায়ে গায়ে ঠেকিয়ে বাঁধাই তারে অন্তত দুই জায়গায় বাঁধুন; নিচে ২০ মিমি কভার ও উপরের রডে চেয়ার ঠিক রাখুন, যাতে ঢালাইয়ে রড সরে বা বসে না যায়</li>
+      </ul>
+
+      <h4 class="lap-sub">🏛️ কলাম, বিম ও ক্যান্টিলিভারে ল্যাপিং জোন</h4>
 
       <figure class="lap-fig">
         <svg viewBox="0 0 460 360" role="img" aria-label="কলামে ল্যাপিং জোন: দুই প্রান্ত ও জয়েন্টের কাছে লাল জোনে ল্যাপ নয়, মাঝের সবুজ অংশে ল্যাপ দেওয়া যাবে">
@@ -2641,9 +2892,9 @@
           <text x="317" y="210" text-anchor="middle" font-size="12.5" font-weight="800" fill="#177245">✅ কাছে</text>
           <rect x="70" y="242" width="36" height="34" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"/>
           <rect x="354" y="242" width="36" height="34" fill="var(--surface2)" stroke="var(--line)" stroke-width="1.5"/>
-          <text x="230" y="300" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--muted)">স্ল্যাবেও একই নীতি</text><text x="230" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="var(--muted)">নিচের রডের ল্যাপ মাঝখানে নয় · উপরের রডের ল্যাপ সাপোর্টে নয়</text>
+          <text x="230" y="300" text-anchor="middle" font-size="13.5" font-weight="700" fill="var(--muted)">বিমেও একই নীতি</text><text x="230" y="320" text-anchor="middle" font-size="13" font-weight="700" fill="var(--muted)">নিচের রডের ল্যাপ মাঝখানে নয় · উপরের রডের ল্যাপ সাপোর্টে নয়</text>
         </svg>
-        <figcaption><strong>বিম ও স্ল্যাব:</strong> উপরের রডে টান সাপোর্টের উপরে, তাই ল্যাপ মাঝখানের দিকে। নিচের রডে টান মাঝখানে, তাই ল্যাপ সাপোর্টের কাছাকাছি — কিন্তু কলাম/জয়েন্টের ভিতরে নয়।</figcaption>
+        <figcaption><strong>বিম:</strong> উপরের রডে টান সাপোর্টের উপরে, তাই ল্যাপ মাঝখানের দিকে। নিচের রডে টান মাঝখানে, তাই ল্যাপ সাপোর্টের কাছাকাছি — কিন্তু কলাম/জয়েন্টের ভিতরে নয়। ছাদের (স্ল্যাবের) বিস্তারিত চিত্র উপরে দেওয়া আছে।</figcaption>
       </figure>
 
       <figure class="lap-fig">
@@ -3095,15 +3346,14 @@
     <div class="about-head"><svg class="app-logo" viewBox="0 0 64 64" role="img" aria-label="Civil Calculator লোগো" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg-bg-about" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2a44"/><stop offset=".58" stop-color="#17557f"/><stop offset="1" stop-color="#0e3a5c"/></linearGradient><linearGradient id="lg-hat-about" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb020"/><stop offset="1" stop-color="#f97316"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="15" fill="url(#lg-bg-about)"/><rect x="3" y="3" width="58" height="58" rx="14" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.5"/><path d="M14 54V36h17v18Z" fill="#eaf3fa"/><path d="M17.5 36v-3h10v3Z" fill="#c9ddef"/><rect x="18" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="24.4" y="40" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="18" y="47" width="3.6" height="4" rx=".8" fill="#f97316"/><rect x="24.4" y="47" width="3.6" height="4" rx=".8" fill="#174a6e"/><rect x="33" y="34" width="18" height="20" rx="3.5" fill="#ffffff"/><rect x="36.5" y="37.5" width="11" height="4" rx="1" fill="#f97316"/><circle cx="38.7" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="42" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="45.5" r="1.4" fill="#174a6e"/><circle cx="38.7" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="42" cy="49.7" r="1.4" fill="#174a6e"/><circle cx="45.3" cy="49.7" r="1.4" fill="#f97316"/><rect x="11" y="54.5" width="42" height="3" rx="1.5" fill="#ffb020"/><rect x="28.5" y="10" width="7" height="12" rx="3" fill="#ffcf5c"/><path d="M19 31c0-10 6-16 13-16s13 6 13 16Z" fill="url(#lg-hat-about)"/><path d="M24.5 27c.8-5.5 3.4-9 6.8-10.4" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="2.4" stroke-linecap="round"/><rect x="14.5" y="30.5" width="35" height="5.5" rx="2.75" fill="#e85d04"/></svg><h3>অ্যাপ সম্পর্কে</h3></div>
     <div class="ab-rows">
       <div class="ab-row"><span class="k">অ্যাপ</span><span class="v">Civil Calculator (সিভিল ক্যালকুলেটর)</span></div>
-      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">10.2</span></div>
+      <div class="ab-row"><span class="k">সংস্করণ</span><span class="v" id="app-version">10.3</span></div>
       <div class="ab-row"><span class="k">Developed by</span><span class="v">Ahasan Ullah</span></div>
     </div>
     <div class="whats-new">
-      <h4>নতুন সংস্করণ — v10.2</h4>
+      <h4>নতুন সংস্করণ — v10.3</h4>
       <ul>
-        <li>🎤 ভয়েস সার্চ ঠিক করা হয়েছে — সোনালি মাইক বাটনে চাপ দিয়ে বাংলায় বললেই খুঁজবে, অনুমতি বা সমস্যা হলে বাংলায় বুঝিয়ে দেবে</li>
-        <li>⚙️ ইউজার সেটিংস — থিম, লেখার আকার ও ভয়েসের ভাষার পছন্দ মনে থাকবে</li>
-        <li>🔍 সার্চে ভাইভা ও সব প্রশ্নোত্তর প্রশ্নের লেখা বা কীওয়ার্ডে খুঁজে ঠিক উত্তরটাই খুলবে</li>
+        <li>🔗 ছাদের রডের ল্যাপিং জোন (Lap Splicing Zone) — মিডল স্ট্রিপ, কলাম স্ট্রিপ, ক্র্যাঙ্ক বার ও স্ট্রেইট / মেইন বারের ল্যাপিংয়ের নিয়ম বর্ণনাসহ সাইট ইঞ্জিনিয়ার অংশে যোগ হয়েছে</li>
+        <li>🟫 টু-ওয়ে স্ল্যাবের চিহ্নিত চিত্র — মেইন বার, টপ বার, ক্র্যাঙ্ক বার, ডিস্ট্রিবিউশন বার, বিম ও ল্যাপিং জোন সব চিহ্নিত করে দেখানো হয়েছে</li>
       </ul>
     </div>
     <p>🙏 কোথাও ভুল থাকলে পরবর্তী ভার্সনে সংশোধন করা হবে। ধন্যবাদ।</p>
@@ -3329,7 +3579,7 @@
     {id:"cost", label:"খরচের হিসাব", kw:"cost estimate budget খরচ বাজেট এস্টিমেট দর", icon:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>'},
     {id:"pricelist", label:"দর তালিকা", kw:"price list rate দর তালিকা মালামালের দাম রেট", icon:'<path d="M4 4h7l9 9-7 7-9-9zM8 8h.01"/>'},
     {id:"convert", label:"একক বদল", kw:"unit convert ফুট মিটার কাঠা শতাংশ বিঘা ব্রাস গ্যালন মণ", icon:'<path d="M7 4v13M7 4L4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/>'},
-    {id:"siteeng", label:"সাইট ইঞ্জিনিয়ার", kw:"site engineer dpr daily progress report material receiving cube test slump curing measurement book mb toolbox safety layout level drawing indent labour quality documentation handover snag mobilization excavation foundation pour day cold joint variation running bill সাইট ইঞ্জিনিয়ার দৈনিক দায়িত্ব রিপোর্ট মালামাল গ্রহণ কিউব টেস্ট স্লাম্প কিউরিং মেজারমেন্ট বুক টুলবক্স ঢালাই যাচাই লেআউট লেভেল ড্রয়িং ইনডেন্ট শ্রমিক মান যাচাই খাতাপত্র হ্যান্ডওভার সমস্যা সমাধান কাজ শুরুর প্রস্তুতি খনন ফাউন্ডেশন ঢালাইয়ের দিন কোল্ড জয়েন্ট বিল যাচাই সময় খরচ নিয়ন্ত্রণ সোনালি নিয়ম কলাম ঢালাই বিম ঢালাই স্ল্যাব ঢালাই ল্যাপিং জোন কোথায় ল্যাপ গাঁথুনি ইটের কাজ মিস্ত্রি দিনে কতটুকু masonry brickwork output per day column beam slab casting lapping zone", icon:'<path d="M4 21h16M6 21V10l6-6 6 6v11M10 21v-5h4v5M4 10h16"/>'},
+    {id:"siteeng", label:"সাইট ইঞ্জিনিয়ার", kw:"site engineer dpr daily progress report material receiving cube test slump curing measurement book mb toolbox safety layout level drawing indent labour quality documentation handover snag mobilization excavation foundation pour day cold joint variation running bill সাইট ইঞ্জিনিয়ার দৈনিক দায়িত্ব রিপোর্ট মালামাল গ্রহণ কিউব টেস্ট স্লাম্প কিউরিং মেজারমেন্ট বুক টুলবক্স ঢালাই যাচাই লেআউট লেভেল ড্রয়িং ইনডেন্ট শ্রমিক মান যাচাই খাতাপত্র হ্যান্ডওভার সমস্যা সমাধান কাজ শুরুর প্রস্তুতি খনন ফাউন্ডেশন ঢালাইয়ের দিন কোল্ড জয়েন্ট বিল যাচাই সময় খরচ নিয়ন্ত্রণ সোনালি নিয়ম কলাম ঢালাই বিম ঢালাই স্ল্যাব ঢালাই ল্যাপিং জোন কোথায় ল্যাপ গাঁথুনি ইটের কাজ মিস্ত্রি দিনে কতটুকু masonry brickwork output per day column beam slab casting lapping zone ছাদ ছাদের রড ছাদের রডের ল্যাপিং স্ল্যাবের ল্যাপিং roof slab lapping stagger ল্যাপিং জোন মিডল স্ট্রিপ কলাম স্ট্রিপ ক্র্যাঙ্ক বার টপ বার ডিস্ট্রিবিউশন বার মেইন বার স্ট্রেইট বার টু-ওয়ে স্ল্যাব lap splicing zone middle strip column strip crank bar top bar distribution bar main bar straight bar two way slab", icon:'<path d="M4 21h16M6 21V10l6-6 6 6v11M10 21v-5h4v5M4 10h16"/>'},
     {id:"checklist", label:"সাইট চেকলিস্ট", kw:"checklist site daily চেকলিস্ট সাইট দৈনিক যাচাই নিরাপত্তা", icon:'<path d="M9 6h11M9 12h11M9 18h11M4 5l1.5 1.5L8 4M4 11l1.5 1.5L8 10M4 17l1.5 1.5L8 16"/>'},
     {id:"sitenotes", label:"সাইট নোট", kw:"site note diary daily note save সাইট নোট ডায়েরি লিখে রাখুন সেভ", icon:'<path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/>'},
     {id:"curing", label:"কিউরিং রিমাইন্ডার", kw:"curing reminder record water casting date schedule কিউরিং রিমাইন্ডার রেকর্ড পানি ঢালাই তারিখ মনে করিয়ে দিন", icon:'<path d="M12 3c3.5 4.2 6 7.6 6 11a6 6 0 1 1-12 0c0-3.4 2.5-6.8 6-11z"/>'},
@@ -8535,7 +8785,7 @@
      চেকের পথ: fetch (cache: no-store) → XMLHttpRequest → cache-bust URL দিয়ে আবার
      fetch ও XHR। একটা পথ ব্যর্থ হলেই পরেরটা নিজে নিজে চেষ্টা করে, তাই পুরোনো
      WebView বা ক্যাশের সমস্যায় আপডেট চেক আটকে থাকে না। */
-  var APP_VERSION = "10.2";
+  var APP_VERSION = "10.3";
   var UPDATE_INFO_URL = "https://ahasan-civilhub.github.io/version.json";
   var DEFAULT_APK_URL = "https://ahasan-civilhub.github.io/civil-calculator.apk";
   var UPDATE_CHECK_LABEL = "🔄 নতুন আপডেট আছে কিনা দেখুন";
